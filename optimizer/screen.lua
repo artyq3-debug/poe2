@@ -349,7 +349,12 @@ local function newBase(classId, gem, weaponBase)
   if (gem.reqDex or 0) > (gem.reqStr or 0) and (gem.reqDex or 0) >= (gem.reqInt or 0) then attr = 2
   elseif (gem.reqInt or 0) > (gem.reqStr or 0) and (gem.reqInt or 0) > (gem.reqDex or 0) then attr = 3 end
   build.spec.attributeIndex = attr
-  build.skillsTab:PasteSocketGroup(gem.name .. " " .. (gem.naturalMaxLevel or 20) .. "/20  1")
+  -- Grupo creado a mano (pegarlo como texto falla con nombres con comas, p. ej. los djinn).
+  local e = gemEntry(gem)
+  e.level, e.quality = gem.naturalMaxLevel or 20, 20
+  local group = { label = "", enabled = true, gemList = { e } }
+  table.insert(build.skillsTab.socketGroupList, group)
+  build.skillsTab:ProcessSocketGroup(group)
   build.mainSocketGroup = 1
   fullRecalc()
 end

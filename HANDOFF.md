@@ -42,11 +42,15 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   Las builds del ranking se meten a mano (códigos PoB, pobb.in, poe2db.tw).
 - Dominios a permitir en Claude (Capabilities): `poe.ninja`, `pobb.in`, `pathofexile.com`, `poe2db.tw`.
 
-- `optimizer/`: fase 1 (cribado) hecha y en marcha; ver "Estado (fase 1)" en `PLAN.md` y `results/screen/ranking.md`.
+- `optimizer/`: fase 1 (cribado) **terminada**; ver "Resultado del cribado" en `PLAN.md` y `results/screen/ranking.md`.
+- `.github/workflows/screen.yml`: reparte el cribado en 20 máquinas de GitHub Actions (repo público = gratis) y sube
+  los resultados solo. Se lanza desde la pestaña Actions o cambiando `optimizer/screen.trigger`. Desde Claude no se
+  puede consultar la API de Actions, pero sí ver el estado con `gh api repos/artyq3-debug/poe2/commits/<sha>/check-runs`.
 
 ## Siguiente paso
-Terminar el cribado (`python3 -m optimizer.screen`, luego `--granted`), revisar el top y los ⚠ y pasar a la
-**fase 2** (búsqueda profunda con algoritmo genético) sobre los mejores candidatos de cada ascensión.
+Revisar a mano Hammer of the Gods y Detonate Dead, y pasar a la **fase 2** (algoritmo genético con equipo por
+presupuesto) sobre los mejores candidatos de cada ascensión (top por DPS + top por ventaja). Lanzarla también en
+GitHub Actions: aquí solo hay 2 núcleos.
 
 ## Reglas de trabajo en el repo
 - `git pull --rebase` antes de cada push.

@@ -19,6 +19,9 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Habilidades que explotan cadáveres: PoB supone que siempre hay un cadáver de monstruo normal
+# disponible. Con un jefe solo no los hay, así que su DPS en el escenario pinnacle es optimista.
+CORPSE = {"Detonate Dead", "Detonate Living", "Corpse Cloud", "Ancient Gifts"}
 OUT = ROOT / "results" / "screen"
 
 
@@ -50,6 +53,10 @@ def flag_outliers(rows: list[dict]) -> None:
         vals = by_gem[r["gem"]]
         med = statistics.median(vals) if len(vals) >= 5 else None
         r["revisar"] = bool(med and r["DPS"] > 5 * med)
+        # Ventaja de la ascensión: DPS frente a la mediana de la misma habilidad en todas las ascensiones.
+        # >1 = esta ascensión saca más de esa habilidad que la media; es la pista de sinergias ocultas.
+        allmed = statistics.median(vals)
+        r["ventaja"] = r["DPS"] / allmed if allmed > 0 else 0.0
 
 
 def fmt(x: float) -> str:
@@ -57,6 +64,8 @@ def fmt(x: float) -> str:
 
 
 def table(rows: list[dict], cols: list[tuple[str, str]]) -> list[str]:
+    for r in rows:
+        r["ventajaTxt"] = f"{r.get('ventaja', 0):.2f}".replace(".", ",")
     out = ["| " + " | ".join(h for h, _ in cols) + " |", "|" + "---|" * len(cols)]
     for r in rows:
         cells = []
@@ -78,6 +87,8 @@ def main() -> int:
     flag_outliers(rows)
     catalog = json.loads((OUT / "catalogo.json").read_text())
     n_jobs = len(catalog["skills"]) * len(catalog["classes"])
+    if (OUT / "concedidas.json").exists():
+        n_jobs += len(json.loads((OUT / "concedidas.json").read_text()))
     from optimizer.screen import done_from_raw
     done = len(done_from_raw(OUT / "raw.jsonl"))
     by_asc = defaultdict(list)
@@ -99,36 +110,53 @@ def main() -> int:
           "Abyssal Lich no sale: PoB 0.26 no trae sus nodos de ascensión. "
           "Detonate Dead y similares dependen de la vida del cadáver que PoB supone: pendiente de revisar.", ""]
 
-    top = sorted(rows, key=lambda r: r["DPS"], reverse=True)[:40]
-    md += ["## Top 40 global por DPS", ""]
+    top = sorted((r for r in rows if r["gem"] not in CORPSE), key=lambda r: r["DPS"], reverse=True)[:40]
+    md += ["## Top 40 global por DPS (sin habilidades de cadáver)", "",
+           "Detonate Dead sale primera en todas las ascensiones (~200.000–340.000 DPS) porque PoB supone que siempre "
+           "hay un cadáver de monstruo normal que detonar; contra un jefe solo eso no se cumple. Va aparte, abajo.", ""]
     md += table(top, [("Ascensión", "ascendancy"), ("Habilidad", "gem"), ("DPS", "DPS"), ("EHP", "TotalEHP"),
                       ("Vida", "Life"), ("ES", "EnergyShield"), ("Arma", "weapon"), ("Soportes", "supports"),
                       ("", "revisar")])
-    top = sorted((r for r in rows if not r["ehpRaro"]), key=lambda r: r["DxD"], reverse=True)[:40]
+    corpse = sorted((r for r in rows if r["gem"] in CORPSE), key=lambda r: r["DPS"], reverse=True)[:10]
+    md += ["", "## Habilidades de cadáver (DPS optimista: supone cadáveres siempre disponibles)", ""]
+    md += table(corpse, [("Ascensión", "ascendancy"), ("Habilidad", "gem"), ("DPS", "DPS"), ("EHP", "TotalEHP"),
+                         ("Soportes", "supports"), ("", "revisar")])
+    top = sorted((r for r in rows if not r["ehpRaro"] and r["gem"] not in CORPSE), key=lambda r: r["DxD"], reverse=True)[:40]
     md += ["", "## Top 40 global por daño × defensa (DPS × EHP / 10⁶)", "",
-           "Sin las filas con EHP no fiable (más de 5× la mediana; ver «EHP?»).", ""]
+           "Sin las filas con EHP no fiable (más de 5× la mediana; ver «EHP?») ni las de cadáver.", ""]
     md += table(top, [("Ascensión", "ascendancy"), ("Habilidad", "gem"), ("DxD", "DxD"), ("DPS", "DPS"),
                       ("EHP", "TotalEHP"), ("", "revisar")])
 
     md += ["", "## Resumen por clase de ascensión", "",
-           "| Ascensión | Filas | Mejor DPS | Habilidad | Mejor DxD | Habilidad |", "|---|---|---|---|---|---|"]
+           "| Ascensión | Filas | Mejor DPS | Habilidad | Mejor DPS sin cadáveres | Habilidad | Mejor DxD | Habilidad |",
+           "|---|---|---|---|---|---|---|---|"]
     for asc in sorted(by_asc, key=lambda a: -max(r["DPS"] for r in by_asc[a])):
         rs = by_asc[asc]
         a = max(rs, key=lambda r: r["DPS"])
-        b = max((r for r in rs if not r["ehpRaro"]), key=lambda r: r["DxD"], default=a)
-        md.append(f"| {asc} | {len(rs)} | {fmt(a['DPS'])} | {a['gem']} | {fmt(b['DxD'])} | {b['gem']} |")
+        b = max((r for r in rs if not r["ehpRaro"]), key=lambda r: r["DxD"], default=None)
+        c = max((r for r in rs if r["gem"] not in CORPSE), key=lambda r: r["DPS"])
+        bd = (fmt(b["DxD"]), b["gem"]) if b else ("— (EHP no fiable)", "")
+        md.append(f"| {asc} | {len(rs)} | {fmt(a['DPS'])} | {a['gem']} | {fmt(c['DPS'])} | {c['gem']} | {bd[0]} | {bd[1]} |")
 
+    md += ["", "## Dónde rinde más cada habilidad (ventaja de la ascensión)", "",
+           "Con equipo blanco y árbol greedy, el DPS bruto depende sobre todo de la habilidad, así que las mismas "
+           "habilidades encabezan todas las ascensiones. La **ventaja** compara el DPS de una habilidad en una ascensión "
+           "con su mediana en todas: 2,0 = el doble que la ascensión típica. Es la mejor pista de combinaciones que la "
+           "ascensión potencia de verdad (incluidas las que nadie juega). Solo habilidades con DPS ≥ 10.000.", ""]
+    adv = sorted((r for r in rows if r["DPS"] >= 10000 and not r["revisar"]), key=lambda r: r["ventaja"], reverse=True)[:40]
+    md += table(adv, [("Ascensión", "ascendancy"), ("Habilidad", "gem"), ("Ventaja", "ventajaTxt"), ("DPS", "DPS"),
+                      ("EHP", "TotalEHP"), ("Soportes", "supports")])
     md += ["", "## Top 10 por clase de ascensión (por DPS)", ""]
     for asc in sorted(by_asc):
         md += [f"### {asc}", ""]
         md += table(sorted(by_asc[asc], key=lambda r: r["DPS"], reverse=True)[:10],
-                    [("Habilidad", "gem"), ("DPS", "DPS"), ("EHP", "TotalEHP"), ("DxD", "DxD"),
+                    [("Habilidad", "gem"), ("DPS", "DPS"), ("Ventaja", "ventajaTxt"), ("EHP", "TotalEHP"), ("DxD", "DxD"),
                      ("Soportes", "supports"), ("", "revisar")])
         md.append("")
     (OUT / "ranking.md").write_text("\n".join(md) + "\n")
 
     keys = ["ascendancy", "class", "gem", "tags", "weapon", "DPS", "TotalEHP", "DxD", "Life", "EnergyShield",
-            "Armour", "Evasion", "TotalDPS", "TotalDot", "MinionDPS", "revisar", "supports"]
+            "Armour", "Evasion", "TotalDPS", "TotalDot", "MinionDPS", "ventaja", "revisar", "supports"]
     with open(OUT / "ranking.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(keys)

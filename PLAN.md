@@ -75,6 +75,20 @@ o enlaces de pobb.in / poe2db.tw. Los dominios hay que permitirlos en la configu
   (~2.200 evaluaciones de árbol). Cribado completo: ~4 h con 2 núcleos, ~25 min en una VM de 32 vCPU (`optimizer/vm.sh`).
 - **Pendiente en el cribado:** gemas por encima de nivel 20 y +niveles del equipo (fase 2), soportes de linaje y
   habilidades que dan los únicos (fase 3), habilidades secundarias (auras, heraldos, maldiciones; fase 2).
-- **A revisar a mano:** Detonate Dead sale muy alto; depende de la vida del cadáver que PoB supone por defecto.
 
-Siguiente: terminar el cribado (y la 1b), revisar el top y los ⚠, y elegir candidatos por ascensión para la fase 2.
+### Resultado del cribado (19-12-2026, GitHub Actions, 20 máquinas, ~35 min)
+2.981 trabajos (2.900 clase × habilidad + 81 habilidades de ascensión) → 4.995 filas con daño. Informe: `results/screen/ranking.md`.
+- **Con equipo blanco manda la habilidad, no la ascensión:** Oil Barrage, Rain of Arrows y Supercharged Slam
+  encabezan casi todas las ascensiones (45k–100k DPS). Por eso el informe añade la **ventaja de la ascensión**
+  (DPS frente a la mediana de esa habilidad en todas), que es la pista de sinergias reales.
+- **Acolyte of Chayula** multiplica ×2,2–2,9 casi cualquier habilidad (proyectiles, veneno, rayo): coincide con su S
+  en las tier lists. **Ritualist + Explosive Grenade** ×2,9: encaja con la discrepancia de Ritualist (muy jugada,
+  mal valorada) → prioridad en la fase 2.
+- **A revisar a mano antes de creérselo:** Detonate Dead (200k–340k; PoB supone cadáveres siempre disponibles,
+  se muestra aparte), Hammer of the Gods (90k–200k en todas; posible límite de uso que PoB no aplica),
+  EHP fijo de ~208.000 en Blood Mage (marcado «EHP?»).
+- **Huecos de PoB 0.26:** Abyssal Lich no tiene nodos de ascensión (excluida). Navira (djinn de Disciple) sale sin daño.
+- Corregido: los djinn de Disciple of Varashta fallaban por las comas del nombre (ya se crean bien).
+
+Siguiente: revisar a mano Hammer of the Gods y Detonate Dead; elegir candidatos por ascensión para la fase 2
+(top por DPS + top por ventaja) y montar el algoritmo genético con equipo por presupuesto.
