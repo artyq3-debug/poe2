@@ -1,0 +1,464 @@
+-- Fase 1 (cribado): para cada clase × habilidad principal genera una build con equipo
+-- estándar, soportes elegidos por greedy y árbol greedy; después, para cada clase de
+-- ascensión de esa clase, reparte los 8 puntos de ascensión por greedy y reajusta los
+-- soportes. Devuelve una línea "@@RESULT@@{json}" por (ascensión, habilidad).
+--
+-- Uso (desde vendor/PathOfBuilding-PoE2/src):
+--   luajit ../../../optimizer/screen.lua --skills                 → lista de habilidades candidatas
+--   luajit ../../../optimizer/screen.lua --run trabajos.txt       → una línea "classId<TAB>gemId" por trabajo
+--
+-- Variables de entorno:
+--   SCREEN_LEVEL   nivel del personaje (90)
+--   SCREEN_LAMBDA  peso de la vida en el objetivo del árbol: ln(DPS) + λ·ln(Vida+ES)  (0.5)
+--   SCREEN_SUPPORTS número de soportes (5)
+--   SCREEN_LINEAGE 1 = incluir soportes de linaje (Lineage); por defecto no: son objetos
+--                  raros y caros, se tratan como los únicos (fase 3)
+--   POE2_BOSS      tipo de enemigo (Pinnacle)
+
+local ARGS = { unpack(arg) }
+dofile("HeadlessWrapper.lua")
+local dkjson = require("dkjson")
+
+local LEVEL = tonumber(os.getenv("SCREEN_LEVEL") or "90")
+local LAMBDA = tonumber(os.getenv("SCREEN_LAMBDA") or "0.5")
+local N_SUPPORTS = tonumber(os.getenv("SCREEN_SUPPORTS") or "5")
+local BOSS = os.getenv("POE2_BOSS") or "Pinnacle"
+local LINEAGE = os.getenv("SCREEN_LINEAGE") == "1"
+local MAX_DIST = 7          -- distancia máxima de los candidatos del árbol
+local TOP_EXACT = 8         -- candidatos que se evalúan con el camino completo
+local REFRESH_EVERY = 6     -- cada cuántas asignaciones se recalcula la tabla de ganancias
+local SUPPORT_POOL = 15     -- soportes que pasan el precribado individual
+
+local function now() return os.clock() end
+
+---------------------------------------------------------------------------
+-- Datos estáticos
+---------------------------------------------------------------------------
+-- Defensa de la armadura estándar según los atributos de la clase.
+local CLASS_DEF = {
+  Witch = "Energy Shield", Sorceress = "Energy Shield", Ranger = "Evasion", Warrior = "Armour",
+  Duelist = "Armour/Evasion", Mercenary = "Armour/Evasion", Huntress = "Armour/Evasion",
+  Shadow = "Evasion/Energy Shield", Monk = "Evasion/Energy Shield", Druid = "Armour/Energy Shield",
+}
+
+local function topBase(pred)
+  local best
+  for _, b in pairs(data.itemBases) do
+    if pred(b) and (not best or (b.req and b.req.level or 0) > (best.req and best.req.level or 0)
+                    or ((b.req and b.req.level or 0) == (best.req and best.req.level or 0) and b.name < best.name)) then
+      best = b
+    end
+  end
+  return best
+end
+
+local function weaponBasesFor(ge)
+  -- Devuelve las bases candidatas de arma para una habilidad (la mejor de cada tipo permitido).
+  local out = {}
+  local wt = ge.weaponTypes
+  if not wt then
+    for _, t in ipairs({ "Staff", "Wand", "Sceptre" }) do
+      local b = topBase(function(b) return b.type == t and not b.subType end)
+      if b then out[#out + 1] = b end
+    end
+    return out
+  end
+  for t in pairs(wt) do
+    local b
+    if t == "None" then
+      b = nil
+    elseif t == "Staff" then
+      b = topBase(function(b) return b.type == "Staff" and b.subType == "Warstaff" end)
+    else
+      b = topBase(function(b) return b.type == t end)
+    end
+    if b then out[#out + 1] = b end
+  end
+  table.sort(out, function(a, b) return a.name < b.name end)
+  return out
+end
+
+local function makeItem(text)
+  local it = new("Item"):Item(text)
+  it:BuildModList()
+  return it
+end
+
+local STD_MODS = "+60 to maximum Life\n+17% to all Elemental Resistances"
+
+local function equipStandardGear(className, weaponBase)
+  local def = CLASS_DEF[className] or "Armour"
+  local itemsTab = build.itemsTab
+  for _, slot in ipairs({ "Helmet", "Body Armour", "Gloves", "Boots" }) do
+    local b = topBase(function(b) return b.type == slot and b.subType == def end)
+             or topBase(function(b) return b.type == slot end)
+    itemsTab:AddItem(makeItem("Rarity: RARE\nEstandar\n" .. b.name .. "\n" .. STD_MODS))
+  end
+  for _, t in ipairs({ "Belt", "Amulet", "Ring", "Ring" }) do
+    local b = topBase(function(b) return b.type == t end)
+    itemsTab:AddItem(makeItem("Rarity: RARE\nEstandar\n" .. b.name .. "\n" .. STD_MODS))
+  end
+  if weaponBase then
+    itemsTab:AddItem(makeItem("Rarity: NORMAL\n" .. weaponBase.name .. "\nQuality: 20"))
+  end
+  itemsTab:PopulateSlots()
+end
+
+---------------------------------------------------------------------------
+-- Cálculo
+---------------------------------------------------------------------------
+local function fullRecalc()
+  build.buildFlag = true
+  runCallback("OnFrame")
+end
+
+local function dpsOf(out)
+  return (out.CombinedDPS or 0) + (out.Minion and out.Minion.CombinedDPS or 0)
+end
+
+local function poolOf(out)
+  return (out.Life or 0) + (out.EnergyShield or 0)
+end
+
+local function objective(out)
+  return math.log(dpsOf(out) + 1) + LAMBDA * math.log(poolOf(out) + 1)
+end
+
+local function mainGroup() return build.skillsTab.socketGroupList[1] end
+
+local function mainActiveSkill()
+  local g = mainGroup()
+  return g and g.displaySkillList and g.displaySkillList[1]
+end
+
+---------------------------------------------------------------------------
+-- Soportes
+---------------------------------------------------------------------------
+local supportList
+local function allSupports()
+  if supportList then return supportList end
+  supportList = {}
+  for id, g in pairs(data.gems) do
+    local ge = g.grantedEffect
+    if ge.support and not ge.fromItem and (LINEAGE or not g.tags.lineage) then supportList[#supportList + 1] = g end
+  end
+  table.sort(supportList, function(a, b) return a.name < b.name end)
+  return supportList
+end
+
+local function family(g)
+  -- "Arcane Tempo II" y "Arcane Tempo I" no se pueden usar juntos.
+  return (g.name:gsub("%s+[IVX]+$", ""))
+end
+
+local function gemEntry(g)
+  return {
+    level = g.naturalMaxLevel or 1, quality = 0, count = 1, enabled = true,
+    enableGlobal1 = true, enableGlobal2 = true, gemId = g.id, nameSpec = g.name,
+    skillId = g.grantedEffectId, gemData = g,
+  }
+end
+
+local function setSupports(list)
+  local group = mainGroup()
+  for i = #group.gemList, 2, -1 do group.gemList[i] = nil end
+  for i, g in ipairs(list) do group.gemList[i + 1] = gemEntry(g) end
+  build.skillsTab:ProcessSocketGroup(group)
+end
+
+local FAST = { nodeAlloc = true, requirementsItems = true, requirementsGems = true, skipEHP = true }
+
+local function evalWithSupports(list)
+  setSupports(list)
+  local calcFunc = build.calcsTab:GetMiscCalculator()
+  return objective(calcFunc(nil, false, FAST))
+end
+
+local function chooseSupports(current)
+  -- Greedy: precribado individual, luego se llenan las ranuras una a una con el mejor.
+  fullRecalc()
+  local active = mainActiveSkill()
+  if not active then return current or {}, 0 end
+  local cands = {}
+  for _, g in ipairs(allSupports()) do
+    if calcLib.canGrantedEffectSupportActiveSkill(g.grantedEffect, active) then cands[#cands + 1] = g end
+  end
+  local base = evalWithSupports({})
+  local single = {}
+  for _, g in ipairs(cands) do single[#single + 1] = { g = g, v = evalWithSupports({ g }) - base } end
+  table.sort(single, function(a, b) return a.v > b.v end)
+  local pool = {}
+  for i = 1, math.min(SUPPORT_POOL, #single) do
+    if single[i].v > 0 then pool[#pool + 1] = single[i].g end
+  end
+  local chosen, used = {}, {}
+  local cur = base
+  for _ = 1, N_SUPPORTS do
+    local bestG, bestV
+    for _, g in ipairs(pool) do
+      if not used[family(g)] then
+        local trial = { unpack(chosen) }
+        trial[#trial + 1] = g
+        local v = evalWithSupports(trial)
+        if not bestV or v > bestV then bestG, bestV = g, v end
+      end
+    end
+    if not bestG or bestV <= cur then break end
+    chosen[#chosen + 1] = bestG
+    used[family(bestG)] = true
+    cur = bestV
+  end
+  setSupports(chosen)
+  fullRecalc()
+  return chosen, #cands
+end
+
+---------------------------------------------------------------------------
+-- Árbol
+---------------------------------------------------------------------------
+local function treeBudget()
+  return LEVEL - 1 + build.acts[build.maxActs].questPoints
+end
+
+local function usedPoints()
+  local used = build.spec:CountAllocNodes()
+  return used
+end
+
+local function candidateOK(node)
+  return not node.alloc and not node.ascendancyName and node.path and node.modKey and node.modKey ~= ""
+     and node.type ~= "Socket" and not node.isMultipleChoiceOption and not node.containJewelSocket
+end
+
+local function pathSet(node)
+  local s = {}
+  for _, n in ipairs(node.path) do s[n] = true end
+  return s
+end
+
+local function greedyTree()
+  local budget = treeBudget()
+  local spec = build.spec
+  local gainCache, sinceRefresh = {}, REFRESH_EVERY
+  local evals = 0
+  while true do
+    local remaining = budget - usedPoints()
+    if remaining <= 0 then break end
+    fullRecalc()
+    local calcFunc, baseOut = build.calcsTab:GetMiscCalculator()
+    local baseObj = objective(baseOut)
+    if sinceRefresh >= REFRESH_EVERY then gainCache, sinceRefresh = {}, 0 end
+    -- Ganancia de cada nodo por separado (caché por modKey; se refresca cada pocas asignaciones).
+    local cands = {}
+    for _, node in pairs(spec.nodes) do
+      if candidateOK(node) and #node.path <= math.min(MAX_DIST, remaining) then
+        local key = node.modKey .. "|" .. node.type
+        local g = gainCache[key]
+        if not g then
+          g = objective(calcFunc({ addNodes = { [node] = true } }, false, nil, true)) - baseObj
+          gainCache[key] = g
+          evals = evals + 1
+        end
+        cands[#cands + 1] = node
+      end
+    end
+    if #cands == 0 then break end
+    -- Estimación aditiva del camino entero; los mejores se evalúan exactos.
+    local est = {}
+    for _, node in ipairs(cands) do
+      local s = 0
+      for _, n in ipairs(node.path) do
+        local g = gainCache[n.modKey .. "|" .. n.type]
+        if g and g > 0 then s = s + g end
+      end
+      est[#est + 1] = { node = node, v = s / #node.path }
+    end
+    table.sort(est, function(a, b) return a.v > b.v or (a.v == b.v and a.node.id < b.node.id) end)
+    local bestNode, bestV
+    for i = 1, math.min(TOP_EXACT, #est) do
+      local node = est[i].node
+      local v = (objective(calcFunc({ addNodes = pathSet(node) }, false, nil, true)) - baseObj) / #node.path
+      evals = evals + 1
+      if not bestV or v > bestV then bestNode, bestV = node, v end
+    end
+    spec:AllocNode(bestNode)
+    spec:BuildAllDependsAndPaths()
+    sinceRefresh = sinceRefresh + 1
+  end
+  fullRecalc()
+  return evals
+end
+
+local function greedyAscendancy()
+  local spec = build.spec
+  local evals = 0
+  for _ = 1, 8 do
+    local _, ascUsed = spec:CountAllocNodes()
+    if ascUsed >= 8 then break end
+    fullRecalc()
+    local calcFunc, baseOut = build.calcsTab:GetMiscCalculator()
+    local baseObj = objective(baseOut)
+    local bestNode, bestV
+    for _, node in pairs(spec.nodes) do
+      if not node.alloc and node.ascendancyName == spec.curAscendClassName and node.path
+         and not node.isAscendancyStart and #node.path <= 8 - ascUsed then
+        local v = (objective(calcFunc({ addNodes = pathSet(node) }, false, nil, true)) - baseObj) / #node.path
+        evals = evals + 1
+        if not bestV or v > bestV or (v == bestV and node.id < bestNode.id) then bestNode, bestV = node, v end
+      end
+    end
+    if not bestNode then break end
+    spec:AllocNode(bestNode)
+    spec:BuildAllDependsAndPaths()
+  end
+  fullRecalc()
+  return evals
+end
+
+---------------------------------------------------------------------------
+-- Construcción de una build
+---------------------------------------------------------------------------
+local function newBase(classId, gem, weaponBase)
+  newBuild()
+  build.spec:SelectClass(classId)
+  build.characterLevel = LEVEL
+  build.characterLevelAutoMode = false
+  build.configTab.input.enemyIsBoss = BOSS
+  build.configTab:BuildModList()
+  equipStandardGear(build.spec.curClassName, weaponBase)
+  -- Atributo de los nodos de atributo: el principal de la gema.
+  local attr = 1
+  if (gem.reqDex or 0) > (gem.reqStr or 0) and (gem.reqDex or 0) >= (gem.reqInt or 0) then attr = 2
+  elseif (gem.reqInt or 0) > (gem.reqStr or 0) and (gem.reqInt or 0) > (gem.reqDex or 0) then attr = 3 end
+  build.spec.attributeIndex = attr
+  build.skillsTab:PasteSocketGroup(gem.name .. " " .. (gem.naturalMaxLevel or 20) .. "/20  1")
+  build.mainSocketGroup = 1
+  fullRecalc()
+end
+
+local function finalStats()
+  fullRecalc()
+  local out = build.calcsTab.mainOutput
+  return {
+    DPS = dpsOf(out), TotalDPS = out.TotalDPS, TotalDot = out.TotalDot, MinionDPS = out.Minion and out.Minion.CombinedDPS,
+    Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
+    TotalEHP = out.TotalEHP, FireResist = out.FireResist, ColdResist = out.ColdResist,
+    LightningResist = out.LightningResist, ChaosResist = out.ChaosResist,
+  }
+end
+
+local function allocatedIds(ascOnly)
+  local ids = {}
+  for id, node in pairs(build.spec.allocNodes) do
+    if (node.ascendancyName ~= nil) == ascOnly then ids[#ids + 1] = id end
+  end
+  table.sort(ids)
+  return ids
+end
+
+local function names(list)
+  local t = {}
+  for i, g in ipairs(list) do t[i] = g.name end
+  return t
+end
+
+local function emit(r)
+  io.stdout:write("@@RESULT@@", dkjson.encode(r), "\n")
+  io.stdout:flush()
+end
+
+local function runJob(classId, gemId)
+  local gem = data.gems[gemId]
+  local t0 = now()
+  local cls = build.spec.tree.classes[classId]
+  -- 1) Arma: la base que más objetivo da sin árbol ni soportes.
+  local bestW, bestObj
+  local wbases = weaponBasesFor(gem.grantedEffect)
+  if #wbases == 0 then wbases = { false } end
+  for _, wb in ipairs(wbases) do
+    newBase(classId, gem, wb or nil)
+    local o = objective(build.calcsTab.mainOutput)
+    if not bestObj or o > bestObj then bestW, bestObj = wb, o end
+  end
+  newBase(classId, gem, bestW or nil)
+  if dpsOf(build.calcsTab.mainOutput) <= 0 then
+    emit({ classId = classId, class = cls.name, gem = gem.name, gemId = gemId, error = "sin daño" })
+    return
+  end
+  -- 2) Soportes sin árbol, 3) árbol greedy, 4) soportes otra vez con el árbol.
+  local sup, nCands = chooseSupports()
+  local treeEvals = greedyTree()
+  sup = chooseSupports()
+  local treeIds = allocatedIds(false)
+  local tClass = now() - t0
+  -- 5) Por cada ascensión: puntos de ascensión greedy y reajuste de soportes.
+  for ascId, asc in pairs(cls.classes) do
+    if ascId ~= 0 then
+      local t1 = now()
+      build.spec:SelectAscendClass(ascId)
+      build.spec:BuildAllDependsAndPaths()
+      setSupports(sup)
+      local ascEvals = greedyAscendancy()
+      local supA = chooseSupports()
+      local st = finalStats()
+      local r = {
+        classId = classId, class = cls.name, ascendancy = asc.name, gem = gem.name, gemId = gemId,
+        tags = gem.tagString, weapon = bestW and bestW.name or "ninguna", supports = names(supA),
+        level = LEVEL, lambda = LAMBDA, boss = BOSS,
+        treePoints = #treeIds, tree = treeIds, ascNodes = allocatedIds(true),
+        supportCandidates = nCands, treeEvals = treeEvals, ascEvals = ascEvals,
+        secondsClass = tClass, secondsAsc = now() - t1,
+      }
+      for k, v in pairs(st) do r[k] = v end
+      emit(r)
+      -- Deshacer la ascensión para la siguiente.
+      for id, node in pairs(build.spec.allocNodes) do
+        if node.ascendancyName then node.alloc = false; build.spec.allocNodes[id] = nil end
+      end
+      build.spec:SelectAscendClass(0)
+      build.spec:BuildAllDependsAndPaths()
+      setSupports(sup)
+    end
+  end
+end
+
+---------------------------------------------------------------------------
+-- Modos
+---------------------------------------------------------------------------
+if ARGS[1] == "--skills" then
+  local list = {}
+  for id, g in pairs(data.gems) do
+    local ge = g.grantedEffect
+    if not ge.support and not ge.fromItem and (g.Tier or 0) > 0 then list[#list + 1] = g end
+  end
+  table.sort(list, function(a, b) return a.name < b.name end)
+  for _, g in ipairs(list) do
+    local wt = {}
+    for k in pairs(g.grantedEffect.weaponTypes or {}) do wt[#wt + 1] = k end
+    table.sort(wt)
+    io.stdout:write("@@SKILL@@", dkjson.encode({ gemId = g.id, name = g.name, tags = g.tagString,
+      gemType = g.gemType, weaponTypes = wt }), "\n")
+  end
+  local cls = {}
+  for id, c in pairs(build.spec.tree.classes) do
+    local a = {}
+    for aid, x in pairs(c.classes) do if aid ~= 0 then a[#a + 1] = x.name end end
+    table.sort(a)
+    io.stdout:write("@@CLASS@@", dkjson.encode({ id = id, name = c.name, ascendancies = a }), "\n")
+  end
+elseif ARGS[1] == "--run" then
+  for line in io.lines(ARGS[2]) do
+    local classId, gemId = line:match("^(%d+)\t(.+)$")
+    if classId then
+      local ok, err = pcall(runJob, tonumber(classId), gemId)
+      if not ok then
+        emit({ classId = tonumber(classId), gemId = gemId, error = tostring(err) })
+      end
+      io.stdout:write("@@DONE@@", classId, "\t", gemId, "\n")
+      io.stdout:flush()
+    end
+  end
+else
+  io.stderr:write("uso: screen.lua --skills | --run trabajos.txt\n")
+  os.exit(2)
+end

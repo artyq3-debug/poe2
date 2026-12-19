@@ -1,3 +1,5 @@
 vendor/
 __pycache__/
 *.pyc
+results/screen/raw.jsonl
+results/screen/done.txt
