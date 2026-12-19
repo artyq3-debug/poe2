@@ -1,0 +1,37 @@
+# Precios de únicos desde la API pública de economía de poe.ninja → results/prices.json.
+# Se lanza a mano (pestaña Actions → "Precios poe.ninja" → Run workflow), al cambiar ranking/prices.trigger
+# o solo cada lunes. Desde Claude no se llega a poe.ninja, por eso se hace aquí.
+name: Precios poe.ninja
+on:
+  workflow_dispatch:
+    inputs:
+      league:
+        description: "Liga (id de poe.ninja; vacío = la de desafío actual)"
+        default: ""
+  push:
+    branches: [main]
+    paths: [ranking/prices.trigger]
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar precios
+        run: |
+          league="${{ github.event.inputs.league }}"
+          if [ -n "$league" ]; then python3 -m ranking.prices fetch --league "$league"
+          else python3 -m ranking.prices fetch; fi
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/prices.json
+          git commit -m "Precios de poe.ninja (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

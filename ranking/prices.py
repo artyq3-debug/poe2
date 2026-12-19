@@ -29,28 +29,47 @@ UNIQUE_TYPES = ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFl
                 "UniqueCharms", "UniqueJewels"]
 
 
-def _get(url: str) -> dict:
+def _get(url: str, tries: int = 3) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(5 * (i + 1))
 
 
 def fetch(league: str | None) -> dict:
+    league_name = league
     if not league:
         leagues = _get(f"{BASE}/leagues")
-        league = leagues[0]["name"]  # la primera es la liga de desafío actual (docs)
+        # La primera es la liga de desafío actual. La API pide el campo `id` como parámetro
+        # `league` (docs: EconomyLeagueDto = {id, name}); `name` es solo para mostrar.
+        league = leagues[0].get("id") or leagues[0]["name"]
+        league_name = leagues[0].get("name", league)
     q = lambda t: urllib.parse.urlencode({"league": league, "type": t})
-    core = _get(f"{BASE}/exchange/current/overview?{q('Currency')}").get("core", {})
+    try:
+        core = _get(f"{BASE}/exchange/current/overview?{q('Currency')}").get("core", {})
+    except Exception:
+        core = {}
     uniques: dict[str, float] = {}
+    listings: dict[str, int] = {}
     for t in UNIQUE_TYPES:
         for line in _get(f"{BASE}/stash/current/item/overview?{q(t)}").get("lines", []):
             if line.get("corrupted") or line.get("primaryValue") is None:
                 continue
             name, v = line["name"], float(line["primaryValue"])
-            uniques[name] = min(v, uniques.get(name, v))  # variante más barata
+            if name not in uniques or v < uniques[name]:  # variante más barata
+                uniques[name] = v
+                listings[name] = int(line.get("listingCount") or 0)
         time.sleep(1)  # sin prisa: es un recurso comunitario
-    data = {"league": league, "unit": core.get("primary"), "fetched": time.strftime("%Y-%m-%d %H:%M"),
-            "uniques": uniques}
+    if not uniques:
+        raise SystemExit(f"poe.ninja no devolvió precios para la liga {league!r}")
+    data = {"league": league_name, "leagueId": league, "unit": core.get("primary"),
+            "fetched": time.strftime("%Y-%m-%d %H:%M"), "uniques": uniques,
+            "listings": listings}
     PRICES.parent.mkdir(parents=True, exist_ok=True)
     PRICES.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     return data
