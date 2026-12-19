@@ -36,6 +36,10 @@ def load() -> tuple[list[dict], int]:
 
 
 def flag_outliers(rows: list[dict]) -> None:
+    # EHP: más de 5× la mediana global → no fiable (p. ej. Blood Mage da un EHP fijo de ~208.000).
+    ehp_med = statistics.median(r.get("TotalEHP") or 0 for r in rows) if rows else 0
+    for r in rows:
+        r["ehpRaro"] = bool(ehp_med and (r.get("TotalEHP") or 0) > 5 * ehp_med)
     by_gem = defaultdict(list)
     for r in rows:
         by_gem[r["gem"]].append(r["DPS"])
@@ -58,7 +62,7 @@ def table(rows: list[dict], cols: list[tuple[str, str]]) -> list[str]:
             if k == "supports":
                 v = ", ".join(v or [])
             elif k == "revisar":
-                v = "⚠" if v else ""
+                v = ("⚠" if v else "") + (" EHP?" if r.get("ehpRaro") else "")
             elif isinstance(v, float):
                 v = fmt(v)
             cells.append(str(v))
@@ -87,15 +91,18 @@ def main() -> int:
           "sin únicos, sin joyas, sin auras ni buffs extra, configuración de PoB por defecto con jefe pinnacle. "
           "Sirve para **cribar**: qué combinaciones merecen la búsqueda profunda (fase 2). "
           "Los DPS entre arquetipos (ataque/hechizo/minion) no son del todo comparables con equipo blanco.", "",
-          "⚠ = DPS más de 5× la mediana de esa habilidad en otras ascensiones: revisar a mano (puede ser un bug de PoB).", ""]
+          "⚠ = DPS más de 5× la mediana de esa habilidad en otras ascensiones: revisar a mano (puede ser un bug de PoB). "
+          "EHP? = EHP más de 5× la mediana global (no fiable; Blood Mage sale siempre con ~208.000). "
+          "Detonate Dead y similares dependen de la vida del cadáver que PoB supone: pendiente de revisar.", ""]
 
     top = sorted(rows, key=lambda r: r["DPS"], reverse=True)[:40]
     md += ["## Top 40 global por DPS", ""]
     md += table(top, [("Ascensión", "ascendancy"), ("Habilidad", "gem"), ("DPS", "DPS"), ("EHP", "TotalEHP"),
                       ("Vida", "Life"), ("ES", "EnergyShield"), ("Arma", "weapon"), ("Soportes", "supports"),
                       ("", "revisar")])
-    top = sorted(rows, key=lambda r: r["DxD"], reverse=True)[:40]
-    md += ["", "## Top 40 global por daño × defensa (DPS × EHP / 10⁶)", ""]
+    top = sorted((r for r in rows if not r["ehpRaro"]), key=lambda r: r["DxD"], reverse=True)[:40]
+    md += ["", "## Top 40 global por daño × defensa (DPS × EHP / 10⁶)", "",
+           "Sin las filas con EHP no fiable (más de 5× la mediana; ver «EHP?»).", ""]
     md += table(top, [("Ascensión", "ascendancy"), ("Habilidad", "gem"), ("DxD", "DxD"), ("DPS", "DPS"),
                       ("EHP", "TotalEHP"), ("", "revisar")])
 
@@ -104,7 +111,7 @@ def main() -> int:
     for asc in sorted(by_asc, key=lambda a: -max(r["DPS"] for r in by_asc[a])):
         rs = by_asc[asc]
         a = max(rs, key=lambda r: r["DPS"])
-        b = max(rs, key=lambda r: r["DxD"])
+        b = max((r for r in rs if not r["ehpRaro"]), key=lambda r: r["DxD"], default=a)
         md.append(f"| {asc} | {len(rs)} | {fmt(a['DPS'])} | {a['gem']} | {fmt(b['DxD'])} | {b['gem']} |")
 
     md += ["", "## Top 10 por clase de ascensión (por DPS)", ""]

@@ -1,10 +1,10 @@
 # Fase 1 — cribado: clase de ascensión × habilidad principal
 
-Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por ascensión). Filas con daño: 309. Habilidades sin daño propio (auras, buffs, etc.): 41.
+Trabajos hechos: **158 de 2900** (clase × habilidad; cada uno da una fila por ascensión). Filas con daño: 314. Habilidades sin daño propio (auras, buffs, etc.): 41.
 
 **Qué cubre cada número.** Heurístico, no exhaustivo: árbol greedy (objetivo ln DPS + 0,5·ln(Vida+ES)), 5 soportes greedy (sin soportes de linaje), 8 puntos de ascensión greedy, nivel 90, equipo estándar igual para todos (arma blanca de la mejor base con calidad 20; resto raros con +60 vida y +17% a todas las resistencias elementales; base de armadura según los atributos de la clase), sin únicos, sin joyas, sin auras ni buffs extra, configuración de PoB por defecto con jefe pinnacle. Sirve para **cribar**: qué combinaciones merecen la búsqueda profunda (fase 2). Los DPS entre arquetipos (ataque/hechizo/minion) no son del todo comparables con equipo blanco.
 
-⚠ = DPS más de 5× la mediana de esa habilidad en otras ascensiones: revisar a mano (puede ser un bug de PoB).
+⚠ = DPS más de 5× la mediana de esa habilidad en otras ascensiones: revisar a mano (puede ser un bug de PoB). EHP? = EHP más de 5× la mediana global (no fiable; Blood Mage sale siempre con ~208.000). Detonate Dead y similares dependen de la vida del cadáver que PoB supone: pendiente de revisar.
 
 ## Top 40 global por DPS
 
@@ -53,31 +53,14 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 
 ## Top 40 global por daño × defensa (DPS × EHP / 10⁶)
 
+Sin las filas con EHP no fiable (más de 5× la mediana; ver «EHP?»).
+
 | Ascensión | Habilidad | DxD | DPS | EHP |  |
 |---|---|---|---|---|---|
-| Blood Mage | Leap Slam | 3.628 | 17.439 | 208054 |  |
-| Blood Mage | Rapid Shot | 2.961 | 14.229 | 208054 |  |
-| Blood Mage | Rhoa Mount | 2.918 | 14.025 | 208054 |  |
-| Blood Mage | Rolling Magma | 2.373 | 11.407 | 208054 |  |
-| Blood Mage | Ball Lightning | 2.267 | 10.895 | 208054 |  |
-| Blood Mage | Tempest Flurry | 1.912 | 9.188 | 208054 |  |
-| Blood Mage | Pounce | 1.739 | 8.361 | 208054 |  |
-| Blood Mage | Blade of Night | 1.534 | 7.371 | 208054 |  |
-| Blood Mage | Snipe | 1.528 | 7.347 | 208054 |  |
-| Blood Mage | Detonating Arrow | 1.471 | 7.072 | 208054 |  |
-| Blood Mage | Lunar Assault | 1.269 | 6.101 | 208054 |  |
-| Blood Mage | Siege Cascade | 1.191 | 5.725 | 208054 |  |
 | Oracle | Detonate Dead | 1.058 | 237.701 | 4.449 |  |
 | Shaman | Detonate Dead | 1.025 | 230.921 | 4.439 |  |
-| Blood Mage | Cyclone | 882 | 4.241 | 208054 |  |
-| Blood Mage | Whirling Assault | 834 | 4.009 | 208054 |  |
-| Blood Mage | Herald of Blood | 677 | 3.252 | 208054 |  |
-| Blood Mage | Haemorrhage | 561 | 2.699 | 208054 |  |
-| Blood Mage | Shattering Palm | 546 | 2.622 | 208054 |  |
-| Blood Mage | Ethereal Knives | 390 | 1.873 | 208054 |  |
 | Master at Arms | Oil Barrage | 280 | 62.894 | 4.459 |  |
 | Knight | Oil Barrage | 250 | 56.092 | 4.449 |  |
-| Blood Mage | Elemental Sundering | 244 | 1.171 | 208054 |  |
 | Amazon | Rain of Arrows | 225 | 62.156 | 3.625 |  |
 | Assassin | Boneshatter | 223 | 51.134 | 4.371 |  |
 | Spirit Walker | Rain of Arrows | 206 | 56.851 | 3.625 |  |
@@ -91,10 +74,29 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 | Assassin | Poisonburst Arrow | 155 | 40.983 | 3.792 |  |
 | Infiltrator | Plasma Blast | 149 | 28.506 | 5.225 |  |
 | Master at Arms | Wind Blast | 148 | 37.356 | 3.964 |  |
-| Blood Mage | Incendiary Shot | 147 | 704 | 208054 |  |
 | Pathfinder | Wind Serpent's Fury | 144 | 36.537 | 3.931 |  |
 | Knight | Wind Blast | 141 | 35.092 | 4.005 |  |
 | Acolyte of Chayula | Cull The Weak | 136 | 31.160 | 4.358 |  |
+| Disciple of Varashta | Bonestorm | 136 | 19.647 | 6.904 |  |
+| Deadeye | Wind Serpent's Fury | 133 | 35.758 | 3.725 |  |
+| Master at Arms | High Velocity Rounds | 132 | 28.974 | 4.565 |  |
+| Knight | High Velocity Rounds | 122 | 26.927 | 4.543 |  |
+| Infiltrator | Poisonburst Arrow | 116 | 30.352 | 3.806 |  |
+| Gemling Legionnaire | Eviscerate | 109 | 22.393 | 4.847 |  |
+| Stormweaver | Bonestorm | 107 | 20.857 | 5.152 |  |
+| Lich | Rapid Shot | 106 | 18.245 | 5.814 |  |
+| Infernalist | Rhoa Mount | 105 | 14.025 | 7.490 |  |
+| Lich | Rhoa Mount | 104 | 15.149 | 6.833 |  |
+| Pathfinder | Bonestorm | 102 | 25.910 | 3.954 |  |
+| Chronomancer | Bonestorm | 101 | 19.647 | 5.152 |  |
+| Witchhunter | Eviscerate | 98 | 20.486 | 4.800 |  |
+| Lich | Leap Slam | 96 | 17.079 | 5.650 |  |
+| Deadeye | Bonestorm | 96 | 25.678 | 3.747 |  |
+| Acolyte of Chayula | Gas Arrow | 95 | 25.150 | 3.792 |  |
+| Infernalist | Leap Slam | 93 | 17.079 | 5.423 |  |
+| Disciple of Varashta | Wing Blast | 92 | 15.035 | 6.139 |  |
+| Abyssal Lich | Leap Slam | 89 | 17.079 | 5.207 |  |
+| Abyssal Lich | Rhoa Mount | 88 | 13.706 | 6.436 |  |
 
 ## Resumen por clase de ascensión
 
@@ -107,10 +109,10 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 | Spirit Walker | 17 | 56.851 | Rain of Arrows | 206 | Rain of Arrows |
 | Knight | 12 | 56.092 | Oil Barrage | 250 | Oil Barrage |
 | Ritualist | 17 | 54.450 | Rain of Arrows | 203 | Rain of Arrows |
-| Assassin | 11 | 51.134 | Boneshatter | 223 | Boneshatter |
-| Infiltrator | 11 | 39.672 | Boneshatter | 174 | Boneshatter |
-| Pathfinder | 9 | 36.537 | Wind Serpent's Fury | 144 | Wind Serpent's Fury |
-| Deadeye | 9 | 35.758 | Wind Serpent's Fury | 133 | Wind Serpent's Fury |
+| Assassin | 12 | 51.134 | Boneshatter | 223 | Boneshatter |
+| Infiltrator | 12 | 39.672 | Boneshatter | 174 | Boneshatter |
+| Pathfinder | 10 | 36.537 | Wind Serpent's Fury | 144 | Wind Serpent's Fury |
+| Deadeye | 10 | 35.758 | Wind Serpent's Fury | 133 | Wind Serpent's Fury |
 | Acolyte of Chayula | 10 | 34.498 | Eviscerate | 167 | Eviscerate |
 | Martial Artist | 10 | 22.829 | Profane Ritual | 158 | Profane Ritual |
 | Invoker | 10 | 22.829 | Profane Ritual | 159 | Profane Ritual |
@@ -123,7 +125,7 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 | Lich | 21 | 18.245 | Rapid Shot | 106 | Rapid Shot |
 | Blood Mage | 21 | 17.439 | Leap Slam | 3.628 | Leap Slam |
 | Infernalist | 21 | 17.079 | Leap Slam | 105 | Rhoa Mount |
-| Abyssal Lich | 20 | 17.079 | Leap Slam | 89 | Leap Slam |
+| Abyssal Lich | 21 | 17.079 | Leap Slam | 89 | Leap Slam |
 | Titan | 9 | 16.592 | Disengage | 83 | Disengage |
 | Smith of Kitava | 9 | 11.344 | Disengage | 50 | Disengage |
 | Warbringer | 9 | 11.041 | Disengage | 48 | Disengage |
@@ -187,23 +189,23 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 | Ice Nova | 11.646 | 4.114 | 48 | Inexorable Critical, Concentrated Area, Cold Attunement, Elemental Focus, Deliberation |  |
 | Toxic Growth | 10.456 | 3.792 | 40 | Poison II, Inexorable Critical, Concentrated Area, Brutality II, Hit and Run |  |
 | Frost Wall | 7.538 | 4.213 | 32 | Spell Echo, Considered Casting, Concentrated Area, Inexorable Critical, Elemental Focus |  |
+| Sandblast | 7.164 | 4.300 | 31 | Poison III, Brutality II, Inexorable Critical, Bleed III, Heft |  |
 | Earthrend | 6.319 | 4.755 | 30 | Poison II, Inexorable Critical, Brutality II, Bleed III, Deliberation |  |
-| Freezing Trap | 1.669 | 4.477 | 7 | Runic Infusion, Elemental Armament II, Elemental Penetration, Close Combat II, Chaos Attunement |  |
 
 ### Blood Mage
 
 | Habilidad | DPS | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|
-| Leap Slam | 17.439 | 208054 | 3.628 | Heavy Swing, Pure Brutality, Concentrated Area, Close Combat II, Runic Infusion |  |
-| Rapid Shot | 14.229 | 208054 | 2.961 | Fire Penetration II, Hit and Run, Fire Attunement, Elemental Armament II, Runic Infusion |  |
-| Rhoa Mount | 14.025 | 208054 | 2.918 | Bleed III, Feeding Frenzy II, Brutality II, Heavy Swing, Heft |  |
-| Rolling Magma | 11.407 | 208054 | 2.373 | Fire Penetration II, Hit and Run, Concentrated Area, Elemental Armament II, Fire Attunement |  |
-| Ball Lightning | 10.895 | 208054 | 2.267 | Considered Casting, Inexorable Critical, Hourglass, Elemental Penetration, Concentrated Area |  |
-| Tempest Flurry | 9.188 | 208054 | 1.912 | Hit and Run, Concentrated Area, Inexorable Critical, Lightning Attunement, Elemental Penetration |  |
-| Pounce | 8.361 | 208054 | 1.739 | Bleed III, Heavy Swing, Living Lightning II, Pure Brutality, Concentrated Area |  |
-| Blade of Night | 7.371 | 208054 | 1.534 | Bleed III, Runic Infusion, Brutality II, Poison III, Inexorable Critical |  |
-| Snipe | 7.347 | 208054 | 1.528 | Bleed III, Brutality II, Hit and Run, Inexorable Critical, Poison III |  |
-| Detonating Arrow | 7.072 | 208054 | 1.471 | Fire Penetration II, Hit and Run, Bleed III, Inexorable Critical, Close Combat II |  |
+| Leap Slam | 17.439 | 208054 | 3.628 | Heavy Swing, Pure Brutality, Concentrated Area, Close Combat II, Runic Infusion |  EHP? |
+| Rapid Shot | 14.229 | 208054 | 2.961 | Fire Penetration II, Hit and Run, Fire Attunement, Elemental Armament II, Runic Infusion |  EHP? |
+| Rhoa Mount | 14.025 | 208054 | 2.918 | Bleed III, Feeding Frenzy II, Brutality II, Heavy Swing, Heft |  EHP? |
+| Rolling Magma | 11.407 | 208054 | 2.373 | Fire Penetration II, Hit and Run, Concentrated Area, Elemental Armament II, Fire Attunement |  EHP? |
+| Ball Lightning | 10.895 | 208054 | 2.267 | Considered Casting, Inexorable Critical, Hourglass, Elemental Penetration, Concentrated Area |  EHP? |
+| Tempest Flurry | 9.188 | 208054 | 1.912 | Hit and Run, Concentrated Area, Inexorable Critical, Lightning Attunement, Elemental Penetration |  EHP? |
+| Pounce | 8.361 | 208054 | 1.739 | Bleed III, Heavy Swing, Living Lightning II, Pure Brutality, Concentrated Area |  EHP? |
+| Blade of Night | 7.371 | 208054 | 1.534 | Bleed III, Runic Infusion, Brutality II, Poison III, Inexorable Critical |  EHP? |
+| Snipe | 7.347 | 208054 | 1.528 | Bleed III, Brutality II, Hit and Run, Inexorable Critical, Poison III |  EHP? |
+| Detonating Arrow | 7.072 | 208054 | 1.471 | Fire Penetration II, Hit and Run, Bleed III, Inexorable Critical, Close Combat II |  EHP? |
 
 ### Chronomancer
 
@@ -223,6 +225,7 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 |---|---|---|---|---|---|
 | Wind Serpent's Fury | 35.758 | 3.725 | 133 | Bleed II, Poison III, Heavy Swing, Concentrated Area, Brutality II |  |
 | Bonestorm | 25.678 | 3.747 | 96 | Bleed III, Considered Casting, Pure Brutality, Inexorable Critical, Deliberation |  |
+| Entangle | 11.406 | 4.179 | 48 | Poison III, Bleed II, Concentrated Area, Brutality II, Inexorable Critical |  |
 | Frostbolt | 8.287 | 3.622 | 30 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Cold Attunement |  |
 | Sandblast | 6.450 | 4.303 | 28 | Bleed II, Poison III, Brutality II, Heft, Inexorable Critical |  |
 | Frost Wall | 3.071 | 3.566 | 11 | Spell Echo, Considered Casting, Concentrated Area, Inexorable Critical, Elemental Focus |  |
@@ -282,8 +285,8 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 | Ice Nova | 9.553 | 4.128 | 39 | Inexorable Critical, Concentrated Area, Cold Attunement, Elemental Focus, Deliberation |  |
 | Toxic Growth | 7.653 | 3.806 | 29 | Poison III, Inexorable Critical, Concentrated Area, Brutality II, Hit and Run |  |
 | Frost Wall | 6.233 | 4.227 | 26 | Spell Echo, Concentrated Area, Considered Casting, Inexorable Critical, Elemental Focus |  |
+| Sandblast | 5.266 | 4.315 | 23 | Poison III, Brutality II, Inexorable Critical, Bleed III, Heft |  |
 | Earthrend | 4.687 | 4.769 | 22 | Poison III, Bleed II, Brutality II, Inexorable Critical, Deliberation |  |
-| Null Trap | 1.546 | 5.099 | 8 | Runic Infusion, Close Combat II, Chaos Attunement, Brutality II, Delayed Reaction |  |
 
 ### Invoker
 
@@ -377,6 +380,7 @@ Trabajos hechos: **156 de 2900** (clase × habilidad; cada uno da una fila por a
 |---|---|---|---|---|---|
 | Wind Serpent's Fury | 36.537 | 3.931 | 144 | Bleed II, Poison III, Heavy Swing, Concentrated Area, Brutality II |  |
 | Bonestorm | 25.910 | 3.954 | 102 | Bleed III, Considered Casting, Brutality II, Heft, Inexorable Critical |  |
+| Entangle | 11.824 | 4.353 | 51 | Poison III, Bleed II, Concentrated Area, Brutality II, Inexorable Critical |  |
 | Frostbolt | 8.337 | 3.790 | 32 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Cold Attunement |  |
 | Sandblast | 6.816 | 4.540 | 31 | Bleed II, Poison III, Brutality II, Heft, Close Combat II |  |
 | Frost Wall | 3.071 | 3.715 | 11 | Spell Echo, Considered Casting, Concentrated Area, Inexorable Critical, Elemental Focus |  |
