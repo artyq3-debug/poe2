@@ -35,6 +35,9 @@ def main() -> int:
         v = prices.get(name)
         return "—" if v is None else f"{v:.1f}"
 
+    if not (OUT / "raw.jsonl.gz").exists():
+        print("sin resultados de la fase 3")
+        return 0
     rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
     ok = [r for r in rows if not r.get("error")]
     errs = [r for r in rows if r.get("error")]

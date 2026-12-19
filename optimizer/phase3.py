@@ -77,6 +77,9 @@ def run_chunk(items, lock, out, progress):
 
 def merge(folder: Path) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    if not list(folder.rglob("raw.jsonl")):
+        print("sin trozos: no se toca results/phase3", file=sys.stderr)
+        return 0
     seen, n = set(), 0
     with gzip.open(OUT / "raw.jsonl.gz", "wt") as g:
         for p in sorted(folder.rglob("raw.jsonl")):
@@ -99,6 +102,15 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.merge:
         return merge(Path(args.merge))
+    # results/phase2/STALE guarda el hash de unos resultados de la fase 2 ya descartados (p. ej. la v1,
+    # que contaba habilidades que solo salen al morir un enemigo): con esos no se hace la fase 3.
+    stale = ROOT / "results" / "phase2" / "STALE"
+    if stale.exists():
+        import hashlib
+        h = hashlib.sha256((ROOT / "results" / "phase2" / "raw.jsonl.gz").read_bytes()).hexdigest()
+        if h in stale.read_text().split():
+            print("resultados de la fase 2 descartados (STALE): no se hace la fase 3", file=sys.stderr)
+            return 0
     bs = bases()
     if args.list:
         print(len(bs), "bases")
