@@ -367,7 +367,9 @@ local function emit(r)
   io.stdout:flush()
 end
 
-local function runJob(classId, gemId)
+local function runJob(classId, gemId, onlyAsc, forceNode)
+  -- onlyAsc/forceNode: fase 1b, habilidades que da un nodo de ascensión; solo se evalúan en
+  -- esa ascensión y con ese nodo asignado antes del greedy.
   local gem = data.gems[gemId]
   local t0 = now()
   local cls = build.spec.tree.classes[classId]
@@ -393,10 +395,14 @@ local function runJob(classId, gemId)
   local tClass = now() - t0
   -- 5) Por cada ascensión: puntos de ascensión greedy y reajuste de soportes.
   for ascId, asc in pairs(cls.classes) do
-    if ascId ~= 0 then
+    if ascId ~= 0 and (not onlyAsc or ascId == onlyAsc) then
       local t1 = now()
       build.spec:SelectAscendClass(ascId)
       build.spec:BuildAllDependsAndPaths()
+      if forceNode then
+        build.spec:AllocNode(build.spec.nodes[forceNode])
+        build.spec:BuildAllDependsAndPaths()
+      end
       setSupports(sup)
       local ascEvals = greedyAscendancy()
       local supA = chooseSupports()
@@ -407,7 +413,7 @@ local function runJob(classId, gemId)
         level = LEVEL, lambda = LAMBDA, boss = BOSS,
         treePoints = #treeIds, tree = treeIds, ascNodes = allocatedIds(true),
         supportCandidates = nCands, treeEvals = treeEvals, ascEvals = ascEvals,
-        secondsClass = tClass, secondsAsc = now() - t1,
+        secondsClass = tClass, secondsAsc = now() - t1, grantedBy = forceNode and build.spec.nodes[forceNode].dn,
       }
       for k, v in pairs(st) do r[k] = v end
       emit(r)
@@ -446,15 +452,37 @@ if ARGS[1] == "--skills" then
     table.sort(a)
     io.stdout:write("@@CLASS@@", dkjson.encode({ id = id, name = c.name, ascendancies = a }), "\n")
   end
+elseif ARGS[1] == "--granted" then
+  -- Habilidades que concede un nodo de ascensión ("Grants Skill: X") y que existen como gema en PoB.
+  local byName = {}
+  for id, g in pairs(data.gems) do
+    if not g.grantedEffect.support and (not byName[g.name] or byName[g.name].grantedEffect.fromItem) then byName[g.name] = g end
+  end
+  for classId, c in pairs(build.spec.tree.classes) do
+    for ascId, a in pairs(c.classes) do
+      for nodeId, node in pairs(build.spec.nodes) do
+        if node.ascendancyName == a.name then
+          for _, line in ipairs(node.sd or {}) do
+            local nm = line:match("^Grants Skill: (.+)$")
+            local g = nm and byName[nm]
+            if g then
+              io.stdout:write("@@GRANT@@", dkjson.encode({ classId = classId, ascId = ascId, ascendancy = a.name,
+                nodeId = nodeId, node = node.dn, gemId = g.id, name = g.name }), "\n")
+            end
+          end
+        end
+      end
+    end
+  end
 elseif ARGS[1] == "--run" then
   for line in io.lines(ARGS[2]) do
-    local classId, gemId = line:match("^(%d+)\t(.+)$")
+    local classId, gemId, ascId, nodeId = line:match("^(%d+)\t([^\t]+)\t?(%d*)\t?(%d*)$")
     if classId then
-      local ok, err = pcall(runJob, tonumber(classId), gemId)
+      local ok, err = pcall(runJob, tonumber(classId), gemId, tonumber(ascId), tonumber(nodeId))
       if not ok then
         emit({ classId = tonumber(classId), gemId = gemId, error = tostring(err) })
       end
-      io.stdout:write("@@DONE@@", classId, "\t", gemId, "\n")
+      io.stdout:write("@@DONE@@", line, "\n")
       io.stdout:flush()
     end
   end

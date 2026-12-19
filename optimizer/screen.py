@@ -2,6 +2,7 @@
 
 Uso:
     python3 -m optimizer.screen [--jobs N] [--limit N] [--classes Warrior,Witch] [--skills "Molten Blast,Spark"]
+    python3 -m optimizer.screen --granted   # fase 1b: habilidades que da un nodo de ascensión
 
 Es reanudable: cada trabajo terminado se apunta en results/screen/done.txt y sus resultados
 en results/screen/raw.jsonl (una línea por clase de ascensión × habilidad). Si se corta,
@@ -45,9 +46,15 @@ def catalog() -> tuple[list[dict], list[dict]]:
     return skills, sorted(classes, key=lambda c: c["id"])
 
 
-def worker(jobs: list[tuple[int, str]], lock: threading.Lock, raw, done, progress: dict) -> None:
+def granted() -> list[dict]:
+    p = subprocess.run([str(LUAJIT), str(SCREEN), "--granted"], cwd=SRC, env=lua_env(),
+                       capture_output=True, text=True, check=True)
+    return [json.loads(l[9:]) for l in p.stdout.splitlines() if l.startswith("@@GRANT@@")]
+
+
+def worker(jobs: list[str], lock: threading.Lock, raw, done, progress: dict) -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
-        f.write("".join(f"{c}\t{g}\n" for c, g in jobs))
+        f.write("".join(j + "\n" for j in jobs))
         listfile = f.name
     proc = subprocess.Popen([str(LUAJIT), str(SCREEN), "--run", listfile], cwd=SRC, env=lua_env(),
                             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
@@ -75,6 +82,7 @@ def main(argv=None) -> int:
     ap.add_argument("--classes", default="", help="lista de clases separadas por comas")
     ap.add_argument("--skills", default="", help="lista de habilidades separadas por comas")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--granted", action="store_true", help="fase 1b: habilidades concedidas por la ascensión")
     args = ap.parse_args(argv)
 
     if not LUAJIT.exists():
@@ -90,14 +98,18 @@ def main(argv=None) -> int:
         want = {s.strip() for s in args.skills.split(",")}
         skills = [s for s in skills if s["name"] in want]
 
-    jobs = [(c["id"], s["gemId"]) for c in classes for s in skills]
+    if args.granted:
+        gr = granted()
+        (OUT / "concedidas.json").write_text(json.dumps(gr, indent=1, ensure_ascii=False))
+        gr = [g for g in gr if any(c["id"] == g["classId"] for c in classes)]
+        jobs = sorted({f'{g["classId"]}\t{g["gemId"]}\t{g["ascId"]}\t{g["nodeId"]}' for g in gr})
+    else:
+        jobs = [f'{c["id"]}\t{s["gemId"]}' for c in classes for s in skills]
     random.Random(args.seed).shuffle(jobs)
     done_path = OUT / "done.txt"
     finished = set()
     if done_path.exists():
-        for l in done_path.read_text().splitlines():
-            c, g = l.split("\t")
-            finished.add((int(c), g))
+        finished = set(done_path.read_text().splitlines())
     todo = [j for j in jobs if j not in finished]
     if args.limit:
         todo = todo[:args.limit]
