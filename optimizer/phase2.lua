@@ -1,0 +1,355 @@
+-- Fase 2 (búsqueda profunda): para un candidato del cribado (ascensión × habilidad) y un
+-- presupuesto (barato/medio/caro) monta una build con equipo realista y la mejora por
+-- coordenadas: equipo raro con mods reales de cada base → únicos (con precio de poe.ninja)
+-- → soportes (incluidos los de linaje) → árbol → ascensión, y vuelta a empezar.
+-- Devuelve una línea "@@P2@@{json}" por trabajo.
+--
+-- Uso (desde vendor/PathOfBuilding-PoE2/src):
+--   luajit ../../../optimizer/phase2.lua trabajos.jsonl
+--   (cada línea: fila del cribado + "budget" + "prices" {único: divines})
+--
+-- Velocidad: todo se evalúa con el calculador rápido de PoB (sin EHP) y sustituyendo una pieza
+-- con repSlotName/repItem, sin reconstruir la build; el EHP completo solo al final.
+
+local ARGS = { unpack(arg) }
+SCREEN_LIB = true
+local S = dofile("../../../optimizer/screen.lua")
+local dkjson = require("dkjson")
+
+local ROUNDS = tonumber(os.getenv("P2_ROUNDS") or "2")
+local ILVL = 82
+-- Tier de cada mod según presupuesto (1 = el mejor que sale a nivel de objeto 82).
+local TIER = { barato = 5, medio = 3, caro = 1 }
+-- Valor del rango del mod: mínimo, medio o máximo.
+local ROLL = { barato = 0.0, medio = 0.5, caro = 0.9 }
+-- Tope de gasto en únicos (divines). Los raros no tienen precio de mercado: se supone que un
+-- raro barato cuesta ~0, uno medio ~0,3 y uno caro ~3 divines por pieza (orientativo).
+local CAP = { barato = 2, medio = 25, caro = 1e9 }
+local RARE_PRICE = { barato = 0.02, medio = 0.3, caro = 3 }
+
+local SLOTS = { "Weapon 1", "Helmet", "Body Armour", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2" }
+local SLOT_UNIQUE_TYPE = { Helmet = "helmet", ["Body Armour"] = "body", Gloves = "gloves", Boots = "boots",
+  Belt = "belt", Amulet = "amulet", ["Ring 1"] = "ring", ["Ring 2"] = "ring" }
+
+---------------------------------------------------------------------------
+-- Objetivo: ln DPS + λ ln(Vida+EE) − penalización si faltan atributos
+---------------------------------------------------------------------------
+local reqCache = {}
+local function attrPenalty(out)
+  local p = 0
+  for _, a in ipairs({ "Str", "Dex", "Int" }) do
+    local need = reqCache[a] or 0
+    if need > (out[a] or 0) then p = p + (need - (out[a] or 0)) / 20 end
+  end
+  return p
+end
+S.HOOK.full = true
+-- Resistencias elementales al 75 % (máximo) son obligatorias en el juego real: cada punto que
+-- falte penaliza; la de caos suma un poco (hasta 0 %, luego nada).
+local function resPenalty(out)
+  local p = 0
+  for _, e in ipairs({ "Fire", "Cold", "Lightning" }) do
+    local r = out[e .. "Resist"] or 0
+    if r < 75 then p = p + (75 - r) / 25 end
+  end
+  local c = out.ChaosResist or 0
+  if c < 0 then p = p + (-c) / 100 end
+  return p
+end
+S.HOOK.objective = function(out)
+  return math.log(S.dpsOf(out) + 1) + S.LAMBDA * math.log(S.poolOf(out) + 1) - attrPenalty(out) - resPenalty(out)
+end
+
+local function refreshRequirements()
+  reqCache = { Str = 0, Dex = 0, Int = 0 }
+  for _, slot in ipairs(SLOTS) do
+    local s = build.itemsTab.slots[slot]
+    local it = s and build.itemsTab.items[s.selItemId]
+    if it and it.requirements then
+      reqCache.Str = math.max(reqCache.Str, it.requirements.strMod or it.requirements.str or 0)
+      reqCache.Dex = math.max(reqCache.Dex, it.requirements.dexMod or it.requirements.dex or 0)
+      reqCache.Int = math.max(reqCache.Int, it.requirements.intMod or it.requirements.int or 0)
+    end
+  end
+end
+
+---------------------------------------------------------------------------
+-- Mods reales por base
+---------------------------------------------------------------------------
+local function modWeight(mod, tags)
+  for i, key in ipairs(mod.weightKey or {}) do
+    if tags[key] or key == "default" then return mod.weightVal[i] or 0 end
+  end
+  return 0
+end
+
+local poolCache = {}
+local function modPool(base)
+  -- { Prefix = { group = {mods ordenados de mejor a peor} }, Suffix = {...} }
+  if poolCache[base.name] then return poolCache[base.name] end
+  local tags = base.tags or {}
+  local pool = { Prefix = {}, Suffix = {} }
+  for id, mod in pairs(data.itemMods.Item) do
+    if (mod.type == "Prefix" or mod.type == "Suffix") and (mod.level or 1) <= ILVL and modWeight(mod, tags) > 0 then
+      local g = pool[mod.type][mod.group] or {}
+      g[#g + 1] = mod
+      pool[mod.type][mod.group] = g
+    end
+  end
+  for _, t in pairs(pool) do
+    for _, g in pairs(t) do table.sort(g, function(a, b) return (a.level or 0) > (b.level or 0) end) end
+  end
+  poolCache[base.name] = pool
+  return pool
+end
+
+local function rollLine(line, f)
+  return (line:gsub("%((%-?[%d%.]+)%-(%-?[%d%.]+)%)", function(a, b)
+    a, b = tonumber(a), tonumber(b)
+    local v = a + (b - a) * f
+    if math.floor(a) == a and math.floor(b) == b then v = math.floor(v + 0.5) end
+    return tostring(v)
+  end))
+end
+
+local function modLines(mod, budget)
+  local out = {}
+  for _, line in ipairs(mod) do out[#out + 1] = rollLine(line, ROLL[budget]) end
+  return out
+end
+
+local function pickTier(group, budget)
+  return group[math.min(TIER[budget], #group)]
+end
+
+local function rareItem(base, mods, budget, slot)
+  local lines = { "Rarity: RARE", "Fase2", base.name }
+  if slot == "Weapon 1" then lines[#lines + 1] = "Quality: 20" end
+  for _, m in ipairs(mods) do
+    for _, l in ipairs(modLines(m, budget)) do lines[#lines + 1] = l end
+  end
+  return S.makeItem(table.concat(lines, "\n"))
+end
+
+---------------------------------------------------------------------------
+-- Evaluación con una pieza sustituida (sin reconstruir la build)
+---------------------------------------------------------------------------
+local calc, calcBase
+local function resetCalc()
+  S.fullRecalc()
+  refreshRequirements()
+  calc, calcBase = S.freshCalc()
+end
+-- Al cambiar una pieza no se puede reutilizar la parte de objetos (requirementsItems).
+local ITEM_FAST = { nodeAlloc = true, requirementsGems = true, skipEHP = true }
+local function evalItem(slot, item)
+  return S.objective(calc({ repSlotName = slot, repItem = item }, true, ITEM_FAST))
+end
+local function equip(slot, item)
+  local id = build.itemsTab:AddItem(item, true)
+  build.itemsTab.slots[slot]:SetSelItemId(item.id)
+  build.itemsTab:PopulateSlots()
+end
+
+local function currentBase(slot)
+  local s = build.itemsTab.slots[slot]
+  local it = s and build.itemsTab.items[s.selItemId]
+  return it and it.baseName, it
+end
+
+local baseByName = {}
+local function findBase(name)
+  if baseByName[name] == nil then
+    baseByName[name] = S.topBase(function(b) return b.name == name end) or false
+  end
+  return baseByName[name] or nil
+end
+
+local TOPK = tonumber(os.getenv("P2_TOPK") or "10")
+local function optimiseRare(slot, budget, baseName)
+  -- Greedy: 3 prefijos + 3 sufijos. Para no evaluar todos los grupos en cada paso, primero se
+  -- mide cada grupo solo y en cada paso se prueban exactos solo los TOPK mejores que queden.
+  local base = findBase(baseName)
+  if not base then return nil end
+  local pool = modPool(base)
+  local chosen, used = {}, {}
+  local cur = evalItem(slot, rareItem(base, chosen, budget, slot))
+  local single = {}
+  for _, t in ipairs({ "Prefix", "Suffix" }) do
+    for grp, g in pairs(pool[t]) do
+      local m = pickTier(g, budget)
+      single[#single + 1] = { m = m, v = evalItem(slot, rareItem(base, { m }, budget, slot)) - cur }
+    end
+  end
+  table.sort(single, function(a, b) return a.v > b.v or (a.v == b.v and a.m.group < b.m.group) end)
+  local nPre, nSuf = 0, 0
+  for _ = 1, 6 do
+    local bestM, bestV, tried = nil, nil, 0
+    for _, c in ipairs(single) do
+      local m = c.m
+      if not used[m.group] and ((m.type == "Prefix" and nPre < 3) or (m.type == "Suffix" and nSuf < 3)) then
+        local trial = { unpack(chosen) }
+        trial[#trial + 1] = m
+        local v = evalItem(slot, rareItem(base, trial, budget, slot))
+        if not bestV or v > bestV then bestM, bestV = m, v end
+        tried = tried + 1
+        if tried >= TOPK then break end
+      end
+    end
+    if not bestM or bestV <= cur then break end
+    chosen[#chosen + 1] = bestM
+    used[bestM.group] = true
+    if bestM.type == "Prefix" then nPre = nPre + 1 else nSuf = nSuf + 1 end
+    cur = bestV
+  end
+  return rareItem(base, chosen, budget, slot), cur, chosen
+end
+
+---------------------------------------------------------------------------
+-- Únicos
+---------------------------------------------------------------------------
+-- PoB ya trae los únicos parseados en main.uniqueDB (443 en 0.26).
+local SLOT_TYPE = { Helmet = "Helmet", ["Body Armour"] = "Body Armour", Gloves = "Gloves", Boots = "Boots",
+  Belt = "Belt", Amulet = "Amulet", ["Ring 1"] = "Ring", ["Ring 2"] = "Ring" }
+local uniqueCache = {}
+local function uniqueOK(it)
+  return it and it.title and it.base and (not it.requirements or (it.requirements.level or 0) <= S.LEVEL)
+end
+local function uniquesFor(slot, baseName)
+  local key = slot == "Weapon 1" and ("W|" .. tostring(baseName)) or slot
+  if uniqueCache[key] then return uniqueCache[key] end
+  local list, wb = {}, slot == "Weapon 1" and findBase(baseName)
+  for _, it in pairs(main.uniqueDB.list) do
+    if uniqueOK(it) then
+      if wb then
+        if it.base.type == wb.type and it.base.subType == wb.subType then list[#list + 1] = it end
+      elseif it.base.type == SLOT_TYPE[slot] then
+        list[#list + 1] = it
+      end
+    end
+  end
+  table.sort(list, function(a, b) return a.title < b.title end)
+  uniqueCache[key] = list
+  return list
+end
+
+---------------------------------------------------------------------------
+-- Un trabajo
+---------------------------------------------------------------------------
+local function snapshotItems()
+  local t = {}
+  for _, slot in ipairs(SLOTS) do
+    local s = build.itemsTab.slots[slot]
+    local it = s and build.itemsTab.items[s.selItemId]
+    if it then t[slot] = { name = it.title or it.name, base = it.baseName, rarity = it.rarity, raw = it.raw } end
+  end
+  return t
+end
+
+local function runJob(job)
+  local t0 = os.clock()
+  if job.weaponType then
+    local b = S.topBase(function(b) return b.type == job.weaponType and not b.subType end)
+    job.weapon = b and b.name or "ninguna"
+  end
+  S.rebuildRow(job)
+  S.mainGroup().includeInFullDPS = true
+  local budget = job.budget or "medio"
+  local prices = job.prices or {}
+  local spent, uniques = 0, {}
+  local baseNames = {}
+  for _, slot in ipairs(SLOTS) do baseNames[slot] = (currentBase(slot)) end
+  local log = {}
+  for round = 1, ROUNDS do
+    -- 1) Raros con mods reales
+    for _, slot in ipairs(SLOTS) do
+      if not uniques[slot] and baseNames[slot] then
+        resetCalc()
+        local it = optimiseRare(slot, budget, baseNames[slot])
+        if it then equip(slot, it) end
+      end
+    end
+    -- 2) Únicos: cada uno se compara con la pieza actual, dentro del presupuesto
+    for _, slot in ipairs(SLOTS) do
+      resetCalc()
+      local cur = S.objective(calcBase)
+      local list = uniquesFor(slot, baseNames[slot])
+      if round == 1 then log[#log + 1] = string.format("%s: %d únicos posibles", slot, #list) end
+      local bestIt, bestV, bestP
+      local freed = uniques[slot] and (prices[uniques[slot]] or 0) or 0
+      for _, it in ipairs(list) do
+        local p = prices[it.title]
+        local cost = p or (budget == "caro" and 0 or nil)  -- sin precio: solo en el presupuesto caro
+        local other = (slot == "Ring 1" and uniques["Ring 2"] == it.title) or (slot == "Ring 2" and uniques["Ring 1"] == it.title)
+        if cost and not other and spent - freed + cost <= CAP[budget] then
+          local v = evalItem(slot, it)
+          if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
+        end
+      end
+      if bestIt then
+        spent = spent - freed + bestP
+        uniques[slot] = bestIt.title
+        equip(slot, S.makeItem(bestIt.raw))
+        log[#log + 1] = string.format("r%d %s: %s (+%.3f)", round, slot, bestIt.title, bestV - cur)
+      end
+    end
+    -- 3) Soportes (con linaje), 4) árbol desde cero con el equipo nuevo, 5) ascensión
+    S.fullRecalc()
+    local sup = S.chooseSupports()
+    -- El árbol del cribado ya es greedy para esta habilidad: se rehace desde cero solo en la
+    -- última vuelta (con el equipo definitivo) o si el trabajo no trae árbol (maldiciones).
+    if round == ROUNDS or #(job.tree or {}) == 0 and round == 1 then
+    for id, node in pairs(build.spec.allocNodes) do
+      if node ~= build.spec.nodes[build.spec.curClass.startNodeId] and not node.isAscendancyStart
+         and not (job.grantedBy and node.ascendancyName) then
+        node.alloc = false; build.spec.allocNodes[id] = nil
+      end
+    end
+    build.spec:BuildAllDependsAndPaths()
+    S.greedyTree()
+    S.greedyAscendancy()
+    S.chooseSupports()
+    end
+  end
+  -- Final: cálculo completo con EHP
+  S.HOOK.full = true
+  local st = S.finalStats()
+  local out = build.calcsTab.mainOutput
+  local r = {
+    key = job.key, ascendancy = job.ascendancy, class = job.class, gem = job.gem, gemId = job.gemId, budget = budget,
+    DPS = S.dpsOf(out), FullDPS = out.FullDPS, CombinedDPS = out.CombinedDPS, TotalEHP = out.TotalEHP,
+    Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
+    Speed = out.Speed, AreaOfEffectRadius = out.AreaOfEffectRadius, ProjectileCount = out.ProjectileCount,
+    PierceCount = out.PierceCount, ChainMax = out.ChainMax, CritChance = out.CritChance,
+    Str = out.Str, Dex = out.Dex, Int = out.Int, req = reqCache, reqOK = attrPenalty(out) == 0,
+    FireResist = out.FireResist, ColdResist = out.ColdResist, LightningResist = out.LightningResist,
+    ChaosResist = out.ChaosResist, resOK = resPenalty(out) == 0,
+    uniquesPrice = spent, rarePrice = 0, uniques = uniques, supports = S.names((function()
+      local l = {}
+      for i = 2, #S.mainGroup().gemList do l[#l + 1] = S.mainGroup().gemList[i].gemData end
+      return l
+    end)()), tree = S.allocatedIds(false), ascNodes = S.allocatedIds(true), items = snapshotItems(),
+    seconds = os.clock() - t0, log = log,
+  }
+  local nr = 0
+  for _, slot in ipairs(SLOTS) do if not uniques[slot] then nr = nr + 1 end end
+  r.rarePrice = nr * RARE_PRICE[budget]
+  r.price = r.uniquesPrice + r.rarePrice
+  -- Habilidades del grupo (p. ej. las que crea un soporte) con su DPS
+  local skills = {}
+  for i, ds in ipairs(S.mainGroup().displaySkillList or {}) do
+    skills[#skills + 1] = ds.activeEffect.grantedEffect.name
+  end
+  r.groupSkills = skills
+  return r
+end
+
+for line in io.lines(ARGS[1]) do
+  if line:match("%S") then
+    local job = dkjson.decode(line)
+    local ok, res = pcall(runJob, job)
+    if not ok then res = { key = job.key, gem = job.gem, ascendancy = job.ascendancy, budget = job.budget, error = tostring(res) } end
+    io.stdout:write("@@P2@@", dkjson.encode(res), "\n")
+    io.stdout:flush()
+  end
+end

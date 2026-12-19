@@ -15,8 +15,8 @@
 --                  raros y caros, se tratan como los únicos (fase 3)
 --   POE2_BOSS      tipo de enemigo (Pinnacle)
 
-local ARGS = { unpack(arg) }
-dofile("HeadlessWrapper.lua")
+local ARGS = { unpack(arg or {}) }
+if not SCREEN_LIB_NOLOAD then dofile("HeadlessWrapper.lua") end
 local dkjson = require("dkjson")
 
 local LEVEL = tonumber(os.getenv("SCREEN_LEVEL") or "90")
@@ -118,7 +118,14 @@ local function fullRecalc()
   runCallback("OnFrame")
 end
 
+-- HOOK: la fase 2 cambia el objetivo (full = sumar las habilidades que crean los soportes,
+-- penalización por requisitos) sin duplicar el greedy del árbol y de los soportes.
+local HOOK = { full = false, objective = nil }
+
 local function dpsOf(out)
+  local f = out.FullDPS
+  -- FullDPS puede salir infinito o NaN (p. ej. Living Lightning: ritmo de disparo sin límite en PoB 0.26).
+  if HOOK.full and f and f == f and f < 1e12 and f > 0 then return f end
   return (out.CombinedDPS or 0) + (out.Minion and out.Minion.CombinedDPS or 0)
 end
 
@@ -127,6 +134,7 @@ local function poolOf(out)
 end
 
 local function objective(out)
+  if HOOK.objective then return HOOK.objective(out) end
   return math.log(dpsOf(out) + 1) + LAMBDA * math.log(poolOf(out) + 1)
 end
 
@@ -181,10 +189,22 @@ local function freshCalc()
   return build.calcsTab.calcs.getMiscCalculator(build)
 end
 
+-- Soportes que crean otra habilidad (Doedre's Undoing → Dark Consequences): la lista de
+-- habilidades del grupo solo se actualiza con un cálculo completo, y FullDPS la necesita.
+local function grantsSkill(list)
+  for _, g in ipairs(list) do if g.additionalGrantedEffectId1 then return true end end
+  return false
+end
+local lastGrant = false
 local function evalWithSupports(list)
   setSupports(list)
+  if HOOK.full then
+    local gr = grantsSkill(list)
+    if gr or lastGrant then fullRecalc() end
+    lastGrant = gr
+  end
   local calcFunc = build.calcsTab:GetMiscCalculator()
-  return objective(calcFunc(nil, false, FAST))
+  return objective(calcFunc(nil, HOOK.full, FAST))
 end
 
 local function chooseSupports(poolIn)
@@ -265,7 +285,7 @@ local function greedyTree()
     local remaining = budget - usedPoints()
     if remaining <= 0 then break end
     local calcFunc0, baseOut = freshCalc()
-    local calcFunc = function(o) return calcFunc0(o, false, TREE_FAST) end
+    local calcFunc = function(o) return calcFunc0(o, HOOK.full, TREE_FAST) end
     local baseObj = objective(baseOut)
     if sinceRefresh >= REFRESH_EVERY then gainCache, sinceRefresh = {}, 0 end
     -- Ganancia de cada nodo por separado (caché por modKey; se refresca cada pocas asignaciones).
@@ -315,7 +335,7 @@ local function greedyAscendancy()
     local _, ascUsed = spec:CountAllocNodes()
     if ascUsed >= 8 then break end
     local calcFunc0, baseOut = freshCalc()
-    local calcFunc = function(o) return calcFunc0(o, false, TREE_FAST) end
+    local calcFunc = function(o) return calcFunc0(o, HOOK.full, TREE_FAST) end
     local baseObj = objective(baseOut)
     local bestNode, bestV
     for _, node in pairs(spec.nodes) do
@@ -621,7 +641,38 @@ end
 ---------------------------------------------------------------------------
 -- Modos
 ---------------------------------------------------------------------------
-if ARGS[1] == "--inspect" then
+if SCREEN_LIB then
+  -- Modo librería (optimizer/phase2.lua): se exportan las funciones sin ejecutar ningún modo.
+  return {
+    newBase = newBase, equipStandardGear = equipStandardGear, makeItem = makeItem, topBase = topBase,
+    fullRecalc = fullRecalc, dpsOf = dpsOf, poolOf = poolOf, objective = objective, freshCalc = freshCalc,
+    mainGroup = mainGroup, mainActiveSkill = mainActiveSkill, allSupports = allSupports, family = family,
+    gemEntry = gemEntry, setSupports = setSupports, chooseSupports = chooseSupports, greedyTree = greedyTree,
+    greedyAscendancy = greedyAscendancy, finalStats = finalStats, allocatedIds = allocatedIds, names = names,
+    emit = emit, rebuildRow = rebuildRow, inspectRow = inspectRow, gemByName = gemByName,
+    FAST = FAST, TREE_FAST = TREE_FAST, HOOK = HOOK, LAMBDA = LAMBDA, CLASS_DEF = CLASS_DEF, LEVEL = LEVEL,
+  }
+end
+if ARGS[1] == "--assets" then
+  -- Datos para los iconos del informe visual (optimizer/icons.py).
+  local gems, nodes, ascs = {}, {}, {}
+  for id, g in pairs(data.gems) do
+    local ge = g.grantedEffect
+    gems[id] = { name = g.name, icon = ge.icon, color = ge.color, support = ge.support or false,
+                 lineage = g.tags and g.tags.lineage or false }
+  end
+  for id, n in pairs(build.spec.tree.nodes) do
+    if n.type == "Keystone" or n.type == "Notable" then
+      nodes[tostring(id)] = { dn = n.dn, type = n.type, icon = n.icon, asc = n.ascendancyName, sd = n.sd }
+    end
+  end
+  for cid, c in pairs(build.spec.tree.classes) do
+    for aid, a in pairs(c.classes) do
+      ascs[a.name] = { class = c.name, image = a.background and a.background.image, ascId = aid, classId = cid }
+    end
+  end
+  io.stdout:write("@@ASSETS@@", dkjson.encode({ gems = gems, nodes = nodes, ascendancies = ascs }), "\n")
+elseif ARGS[1] == "--inspect" then
   for line in io.lines(ARGS[2]) do
     if line:match("%S") then
       local r = dkjson.decode(line)

@@ -4,3 +4,4 @@ __pycache__/
 results/screen/raw.jsonl
 results/screen/done.txt
 results/screen/details.jsonl
+results/phase2/raw.jsonl
