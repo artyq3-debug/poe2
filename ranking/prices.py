@@ -67,9 +67,29 @@ def fetch(league: str | None) -> dict:
         time.sleep(1)  # sin prisa: es un recurso comunitario
     if not uniques:
         raise SystemExit(f"poe.ninja no devolvió precios para la liga {league!r}")
+    # Soportes de linaje: van por el endpoint de intercambio (type=LineageSupportGems). Cada línea
+    # trae un id; el nombre está en core.items (o en la propia línea, según la versión de la API).
+    lineage: dict[str, float] = {}
+    try:
+        ex = _get(f"{BASE}/exchange/current/overview?{q('LineageSupportGems')}")
+        names = {}
+        items = (ex.get("core") or {}).get("items") or ex.get("items") or []
+        if isinstance(items, dict):
+            items = [dict(v, id=k) if isinstance(v, dict) else {"id": k, "name": v} for k, v in items.items()]
+        for it in items:
+            if isinstance(it, dict) and it.get("id") is not None:
+                names[str(it["id"])] = it.get("name") or it.get("text") or str(it["id"])
+        for line in ex.get("lines", []):
+            if line.get("primaryValue") is None:
+                continue
+            nm = line.get("name") or names.get(str(line.get("id")), str(line.get("id")))
+            lineage[nm] = float(line["primaryValue"])
+        (PRICES.parent / "prices_lineage_raw.json").write_text(json.dumps(ex, ensure_ascii=False)[:2_000_000])
+    except Exception as e:  # no bloquea los precios de únicos
+        print(f"aviso: sin precios de linaje ({e})", file=sys.stderr)
     data = {"league": league_name, "leagueId": league, "unit": core.get("primary"),
             "fetched": time.strftime("%Y-%m-%d %H:%M"), "uniques": uniques,
-            "listings": listings}
+            "listings": listings, "lineage": lineage}
     PRICES.parent.mkdir(parents=True, exist_ok=True)
     PRICES.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     return data
@@ -117,7 +137,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     if args.cmd == "fetch":
         d = fetch(args.league)
-        print(f"{len(d['uniques'])} únicos con precio ({d['league']}, unidad {d['unit']})")
+        print(f"{len(d['uniques'])} únicos y {len(d['lineage'])} soportes de linaje con precio ({d['league']}, unidad {d['unit']})")
     else:
         table = json.loads(PRICES.read_text()) if PRICES.exists() else {}
         print(json.dumps(price_build(Path(args.xml).read_text(), table), ensure_ascii=False, indent=1))
