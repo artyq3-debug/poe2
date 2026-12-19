@@ -47,10 +47,25 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   los resultados solo. Se lanza desde la pestaña Actions o cambiando `optimizer/screen.trigger`. Desde Claude no se
   puede consultar la API de Actions, pero sí ver el estado con `gh api repos/artyq3-debug/poe2/commits/<sha>/check-runs`.
 
-## Siguiente paso
-Revisar a mano Hammer of the Gods y Detonate Dead, y pasar a la **fase 2** (algoritmo genético con equipo por
-presupuesto) sobre los mejores candidatos de cada ascensión (top por DPS + top por ventaja). Lanzarla también en
-GitHub Actions: aquí solo hay 2 núcleos.
+## Siguiente paso (actualizado 19-12-2026, 22:20)
+1. **Precios:** en el chat anterior `poe.ninja` no era accesible (el permiso de Capabilities solo vale en chats nuevos).
+   Primero comprobar `curl -s https://poe.ninja/poe2/api/economy/leagues`; si responde, `python3 -m ranking.prices fetch`
+   → `results/prices.json` y subirlo. Necesario para "daño por precio" y para los presupuestos de equipo de la fase 2.
+2. **Pendientes de revisión a mano:**
+   - Habilidades marcadas "cond." (53, lista en `results/screen/condicionadas.json`): limitadas por Gloria, condición
+     de uso o consumo de cargas. PoB puede contar su DPS como si se usaran sin parar. Hammer of the Gods está claramente
+     inflado (20 de Gloria por golpe). Oil Barrage y Rain of Arrows (top del cribado) también están marcadas:
+     comprobar qué supone PoB por defecto sobre las cargas y calcular el ritmo real de uso.
+   - EHP fijo de ~208.000 en todas las builds de Blood Mage: buscar la causa en PoB.
+   - Detonate Dead: supone siempre un cadáver de monstruo normal; definir un escenario de jefe realista.
+3. **Fase 2** (búsqueda profunda), lanzarla en GitHub Actions como el cribado (aquí solo hay 2 núcleos):
+   candidatos por ascensión = top 5 por DPS + top 5 por "ventaja" (≈250); equipo raro por presupuesto
+   (barato/medio/caro) con mods reales por base; gemas >20 y +niveles; algoritmo genético con cruce sobre árbol,
+   soportes y habilidades secundarias (auras, heraldos, maldiciones); métricas DPS, daño × defensa y daño/precio.
+4. **Fase 3**: cada único y soporte de linaje × keystones y nodos de ascensión de los mejores candidatos.
+
+Notas: el workflow de precios en Actions se planteó pero no se creó (necesita el sí explícito de Hugo).
+Los soportes de linaje están excluidos del cribado (`SCREEN_LINEAGE=1` para incluirlos).
 
 ## Reglas de trabajo en el repo
 - `git pull --rebase` antes de cada push.
