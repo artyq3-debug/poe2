@@ -83,6 +83,25 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   la build) y sin EHP salvo al final; ojo: para cambiar objetos no vale el acelerador `requirementsItems`.
   Lanzada el 19-12-2026 a las 22:54.
 
+## Noche del 19-12-2026 (continuación, 23:00–00:15)
+- **Precios de soportes de linaje**: endpoint de intercambio `type=LineageSupportGems` → `results/prices.json["lineage"]`
+  (86, en divines; p. ej. Doedre's Undoing 0,42, Zerphi's Infamy 7,99). El nombre viene en `items` de la respuesta.
+- **Fase 2 v1 (descartada, hash en `results/phase2/STALE`)**: 1.037 builds sin errores, pero el top estaba inflado por
+  soportes cuya habilidad solo sale al **morir** un enemigo (Bone Shrapnel, Fiery Death, Impending Doom…): PoB 0.26
+  los cuenta como si salieran sin parar (Lich Ravenous Swarm barato: 589k → 17k real). También salía otra vez el EHP de
+  Blood Mage inflado (Grasping Wounds).
+- **Fase 2 v2** (lanzada 00:05): se restan esas habilidades (`DEATH_SUPPORTS` en `optimizer/phase2.lua`, quedan en el
+  campo `excluded`), EHP de Blood Mage corregido, soportes de linaje en todos los presupuestos con su precio (≤ 1 div
+  por gema en barato, ≤ 10 en medio, sin tope en caro) y el merge genera `results/phase2/index.html`.
+- **Fase 3** (`optimizer/phase3.*`, `.github/workflows/phase3.yml`): se lanza sola al acabar «Fase 2» (workflow_run) y
+  no corre sobre resultados marcados como STALE. Bases: 2 mejores por ascensión en medio y caro. Pares único ×
+  keystone, único × notable de ascensión, keystone × notable, linaje × único, linaje × keystone; solo cuentan los que
+  mejoran la build y superan a su mejor pieza suelta («extra»). ~160 s por base.
+- `optimizer/validate.lua`: reconstruye builds de la fase 2 y desglosa el FullDPS por habilidad (para revisar el top).
+- **Parche 1.0.0c** (aviso de Hugo): el motor está fijado a PoB2 v0.26.0, que es la última etiqueta publicada a las
+  00:00 del 20-12. Cuando PoB saque versión para 1.0.0c: cambiar `POB_TAG` en `setup.sh` (la caché de `vendor` en
+  Actions se invalida sola con el hash de setup.sh), relanzar precios, cribado, fase 2 y fase 3.
+
 ## Siguiente paso
 1. Revisar `results/phase2/ranking.md` cuando termine Actions; validar a mano el top (bugs de PoB, mods raros).
 2. Informe visual de la fase 2 (mismo estilo que el cribado) y precio de los soportes de linaje (ahora solo en «caro»).
