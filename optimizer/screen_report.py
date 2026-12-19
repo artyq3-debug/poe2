@@ -41,7 +41,17 @@ def load() -> tuple[list[dict], int]:
     return rows, len(nodmg)
 
 
+def load_conditioned() -> dict:
+    # Habilidades con condición de uso, gloria o consumo de cargas (según los datos de PoB): su DPS
+    # puede suponer que se usan sin parar. Lista generada desde PoB en results/screen/condicionadas.json.
+    p = OUT / "condicionadas.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
 def flag_outliers(rows: list[dict]) -> None:
+    cond = load_conditioned()
+    for r in rows:
+        r["condicion"] = cond.get(r["gem"], "")
     # EHP: más de 5× la mediana global → no fiable (p. ej. Blood Mage da un EHP fijo de ~208.000).
     ehp_med = statistics.median(r.get("TotalEHP") or 0 for r in rows) if rows else 0
     for r in rows:
@@ -74,7 +84,7 @@ def table(rows: list[dict], cols: list[tuple[str, str]]) -> list[str]:
             if k == "supports":
                 v = ", ".join(v or [])
             elif k == "revisar":
-                v = ("⚠" if v else "") + (" EHP?" if r.get("ehpRaro") else "")
+                v = ("⚠" if v else "") + (" EHP?" if r.get("ehpRaro") else "") + (" cond." if r.get("condicion") else "")
             elif isinstance(v, float):
                 v = fmt(v)
             cells.append(str(v))
@@ -107,7 +117,9 @@ def main() -> int:
           "Los DPS entre arquetipos (ataque/hechizo/minion) no son del todo comparables con equipo blanco.", "",
           "⚠ = DPS más de 5× la mediana de esa habilidad en otras ascensiones: revisar a mano (puede ser un bug de PoB). "
           "EHP? = EHP más de 5× la mediana global (no fiable; Blood Mage sale siempre con ~208.000). "
-          "Abyssal Lich no sale: PoB 0.26 no trae sus nodos de ascensión. "
+          "cond. = habilidad limitada por gloria, una condición de uso o el consumo de cargas: PoB puede contar su DPS "
+          "como si se usara sin parar (Hammer of the Gods necesita Gloria llena por cada golpe, así que su DPS real es "
+          "mucho menor). Abyssal Lich no sale: PoB 0.26 no trae sus nodos de ascensión. "
           "Detonate Dead y similares dependen de la vida del cadáver que PoB supone: pendiente de revisar.", ""]
 
     top = sorted((r for r in rows if r["gem"] not in CORPSE), key=lambda r: r["DPS"], reverse=True)[:40]
