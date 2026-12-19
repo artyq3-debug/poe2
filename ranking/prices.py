@@ -73,7 +73,7 @@ def fetch(league: str | None) -> dict:
     try:
         ex = _get(f"{BASE}/exchange/current/overview?{q('LineageSupportGems')}")
         names = {}
-        items = (ex.get("core") or {}).get("items") or ex.get("items") or []
+        items = list(ex.get("items") or []) + list((ex.get("core") or {}).get("items") or [])
         if isinstance(items, dict):
             items = [dict(v, id=k) if isinstance(v, dict) else {"id": k, "name": v} for k, v in items.items()]
         for it in items:
