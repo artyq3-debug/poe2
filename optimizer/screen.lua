@@ -30,6 +30,12 @@ local REFRESH_EVERY = 6     -- cada cuántas asignaciones se recalcula la tabla 
 local SUPPORT_POOL = 15     -- soportes que pasan el precribado individual
 
 local function now() return os.clock() end
+local PROFILE = os.getenv("SCREEN_PROFILE") == "1"
+local prof = {}
+local function tick(label, t0)
+  if PROFILE then prof[label] = (prof[label] or 0) + (now() - t0) end
+  return now()
+end
 
 ---------------------------------------------------------------------------
 -- Datos estáticos
@@ -167,6 +173,13 @@ local function setSupports(list)
 end
 
 local FAST = { nodeAlloc = true, requirementsItems = true, requirementsGems = true, skipEHP = true }
+-- En el árbol cambian los nodos pero no el equipo ni las gemas: se reutiliza lo demás.
+local TREE_FAST = { requirementsItems = true, requirementsGems = true, skipEHP = true }
+
+local function freshCalc()
+  -- Solo el pase de calculadora (sin los pases MAIN y CALCS de la interfaz): ~3× más barato.
+  return build.calcsTab.calcs.getMiscCalculator(build)
+end
 
 local function evalWithSupports(list)
   setSupports(list)
@@ -174,22 +187,29 @@ local function evalWithSupports(list)
   return objective(calcFunc(nil, false, FAST))
 end
 
-local function chooseSupports(current)
+local function chooseSupports(poolIn)
   -- Greedy: precribado individual, luego se llenan las ranuras una a una con el mejor.
+  -- Con poolIn se salta el precribado y solo se reparte entre esos soportes.
   fullRecalc()
   local active = mainActiveSkill()
-  if not active then return current or {}, 0 end
+  if not active then return {}, 0, {} end
   local cands = {}
   for _, g in ipairs(allSupports()) do
     if calcLib.canGrantedEffectSupportActiveSkill(g.grantedEffect, active) then cands[#cands + 1] = g end
   end
   local base = evalWithSupports({})
-  local single = {}
-  for _, g in ipairs(cands) do single[#single + 1] = { g = g, v = evalWithSupports({ g }) - base } end
-  table.sort(single, function(a, b) return a.v > b.v end)
   local pool = {}
-  for i = 1, math.min(SUPPORT_POOL, #single) do
-    if single[i].v > 0 then pool[#pool + 1] = single[i].g end
+  if poolIn then
+    for _, g in ipairs(poolIn) do
+      if calcLib.canGrantedEffectSupportActiveSkill(g.grantedEffect, active) then pool[#pool + 1] = g end
+    end
+  else
+    local single = {}
+    for _, g in ipairs(cands) do single[#single + 1] = { g = g, v = evalWithSupports({ g }) - base } end
+    table.sort(single, function(a, b) return a.v > b.v or (a.v == b.v and a.g.name < b.g.name) end)
+    for i = 1, math.min(SUPPORT_POOL, #single) do
+      if single[i].v > 0 then pool[#pool + 1] = single[i].g end
+    end
   end
   local chosen, used = {}, {}
   local cur = base
@@ -210,7 +230,7 @@ local function chooseSupports(current)
   end
   setSupports(chosen)
   fullRecalc()
-  return chosen, #cands
+  return chosen, #cands, pool
 end
 
 ---------------------------------------------------------------------------
@@ -244,8 +264,8 @@ local function greedyTree()
   while true do
     local remaining = budget - usedPoints()
     if remaining <= 0 then break end
-    fullRecalc()
-    local calcFunc, baseOut = build.calcsTab:GetMiscCalculator()
+    local calcFunc0, baseOut = freshCalc()
+    local calcFunc = function(o) return calcFunc0(o, false, TREE_FAST) end
     local baseObj = objective(baseOut)
     if sinceRefresh >= REFRESH_EVERY then gainCache, sinceRefresh = {}, 0 end
     -- Ganancia de cada nodo por separado (caché por modKey; se refresca cada pocas asignaciones).
@@ -255,7 +275,7 @@ local function greedyTree()
         local key = node.modKey .. "|" .. node.type
         local g = gainCache[key]
         if not g then
-          g = objective(calcFunc({ addNodes = { [node] = true } }, false, nil, true)) - baseObj
+          g = objective(calcFunc({ addNodes = { [node] = true } })) - baseObj
           gainCache[key] = g
           evals = evals + 1
         end
@@ -277,12 +297,11 @@ local function greedyTree()
     local bestNode, bestV
     for i = 1, math.min(TOP_EXACT, #est) do
       local node = est[i].node
-      local v = (objective(calcFunc({ addNodes = pathSet(node) }, false, nil, true)) - baseObj) / #node.path
+      local v = (objective(calcFunc({ addNodes = pathSet(node) })) - baseObj) / #node.path
       evals = evals + 1
       if not bestV or v > bestV then bestNode, bestV = node, v end
     end
     spec:AllocNode(bestNode)
-    spec:BuildAllDependsAndPaths()
     sinceRefresh = sinceRefresh + 1
   end
   fullRecalc()
@@ -295,21 +314,20 @@ local function greedyAscendancy()
   for _ = 1, 8 do
     local _, ascUsed = spec:CountAllocNodes()
     if ascUsed >= 8 then break end
-    fullRecalc()
-    local calcFunc, baseOut = build.calcsTab:GetMiscCalculator()
+    local calcFunc0, baseOut = freshCalc()
+    local calcFunc = function(o) return calcFunc0(o, false, TREE_FAST) end
     local baseObj = objective(baseOut)
     local bestNode, bestV
     for _, node in pairs(spec.nodes) do
       if not node.alloc and node.ascendancyName == spec.curAscendClassName and node.path
          and not node.isAscendancyStart and #node.path <= 8 - ascUsed then
-        local v = (objective(calcFunc({ addNodes = pathSet(node) }, false, nil, true)) - baseObj) / #node.path
+        local v = (objective(calcFunc({ addNodes = pathSet(node) })) - baseObj) / #node.path
         evals = evals + 1
         if not bestV or v > bestV or (v == bestV and node.id < bestNode.id) then bestNode, bestV = node, v end
       end
     end
     if not bestNode then break end
     spec:AllocNode(bestNode)
-    spec:BuildAllDependsAndPaths()
   end
   fullRecalc()
   return evals
@@ -382,15 +400,19 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
     local o = objective(build.calcsTab.mainOutput)
     if not bestObj or o > bestObj then bestW, bestObj = wb, o end
   end
+  local tp = tick("arma", t0)
   newBase(classId, gem, bestW or nil)
   if dpsOf(build.calcsTab.mainOutput) <= 0 then
     emit({ classId = classId, class = cls.name, gem = gem.name, gemId = gemId, error = "sin daño" })
     return
   end
   -- 2) Soportes sin árbol, 3) árbol greedy, 4) soportes otra vez con el árbol.
-  local sup, nCands = chooseSupports()
+  local sup, nCands, supPool = chooseSupports()
+  tp = tick("soportes1", tp)
   local treeEvals = greedyTree()
-  sup = chooseSupports()
+  tp = tick("arbol", tp)
+  sup, _, supPool = chooseSupports()
+  tp = tick("soportes2", tp)
   local treeIds = allocatedIds(false)
   local tClass = now() - t0
   -- 5) Por cada ascensión: puntos de ascensión greedy y reajuste de soportes.
@@ -404,9 +426,13 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
         build.spec:BuildAllDependsAndPaths()
       end
       setSupports(sup)
+      local ta = now()
       local ascEvals = greedyAscendancy()
-      local supA = chooseSupports()
+      ta = tick("ascension", ta)
+      local supA = chooseSupports(supPool)
+      ta = tick("soportesAsc", ta)
       local st = finalStats()
+      ta = tick("final", ta)
       local r = {
         classId = classId, class = cls.name, ascendancy = asc.name, gem = gem.name, gemId = gemId,
         tags = gem.tagString, weapon = bestW and bestW.name or "ninguna", supports = names(supA),
@@ -484,6 +510,7 @@ elseif ARGS[1] == "--run" then
         emit({ classId = tonumber(classId), gemId = gemId, error = tostring(err) })
       end
       io.stdout:write("@@DONE@@", line, "\n")
+      if PROFILE then io.stderr:write("PROFILE ", dkjson.encode(prof), "\n") end
       io.stdout:flush()
     end
   end

@@ -31,6 +31,9 @@ def load() -> tuple[list[dict], int]:
                 nodmg.add(r["gem"])
             continue
         r["DxD"] = r["DPS"] * (r.get("TotalEHP") or 0) / 1e6
+        if len(r.get("ascNodes") or []) <= 1:
+            # PoB 0.26 no trae nodos para esta ascensión (p. ej. Abyssal Lich): sería la clase sin ascensión.
+            continue
         rows.append(r)
     return rows, len(nodmg)
 
@@ -93,6 +96,7 @@ def main() -> int:
           "Los DPS entre arquetipos (ataque/hechizo/minion) no son del todo comparables con equipo blanco.", "",
           "⚠ = DPS más de 5× la mediana de esa habilidad en otras ascensiones: revisar a mano (puede ser un bug de PoB). "
           "EHP? = EHP más de 5× la mediana global (no fiable; Blood Mage sale siempre con ~208.000). "
+          "Abyssal Lich no sale: PoB 0.26 no trae sus nodos de ascensión. "
           "Detonate Dead y similares dependen de la vida del cadáver que PoB supone: pendiente de revisar.", ""]
 
     top = sorted(rows, key=lambda r: r["DPS"], reverse=True)[:40]

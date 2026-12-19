@@ -94,6 +94,7 @@ def main(argv=None) -> int:
     ap.add_argument("--skills", default="", help="lista de habilidades separadas por comas")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--granted", action="store_true", help="fase 1b: habilidades concedidas por la ascensión")
+    ap.add_argument("--shard", default="", help="I/N: hacer solo el trozo I (0..N-1) de N, para repartir entre máquinas")
     args = ap.parse_args(argv)
 
     if not LUAJIT.exists():
@@ -122,6 +123,9 @@ def main(argv=None) -> int:
     if done_path.exists():
         finished = set(done_path.read_text().splitlines())
     finished |= done_from_raw(OUT / "raw.jsonl")
+    if args.shard:
+        i, n = (int(x) for x in args.shard.split("/"))
+        jobs = jobs[i::n]
     todo = [j for j in jobs if j not in finished]
     if args.limit:
         todo = todo[:args.limit]
