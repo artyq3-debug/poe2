@@ -61,4 +61,20 @@ de economía son públicos; los de builds, personajes y exportación de PoB son 
 Así que los personajes del ranking no se descargan en masa: la ingesta acepta códigos de PoB copiados a mano
 o enlaces de pobb.in / poe2db.tw. Los dominios hay que permitirlos en la configuración de Claude (Capabilities).
 
-Siguiente: fase 1 (cribado) — generador de builds por ascensión × habilidad con árbol greedy y equipo estándar.
+## Estado (19-12-2026, fase 1)
+- **Generador de cribado** (`optimizer/screen.lua` + `optimizer/screen.py`, informe en `optimizer/screen_report.py`):
+  por cada clase × habilidad (10 × 290 gemas de habilidad) → arma blanca de la mejor base permitida (calidad 20),
+  equipo estándar igual para todos (+60 vida y +17% a todas las resistencias por pieza, base de armadura según
+  atributos de la clase), 5 soportes greedy (sin soportes de linaje, un tier por familia), árbol greedy con el
+  calculador rápido de PoB (objetivo ln DPS + 0,5·ln(Vida+ES)), reajuste de soportes; después, por cada ascensión,
+  8 puntos greedy y otro reajuste de soportes. Reanudable, en paralelo, trabajos barajados con semilla fija.
+- **Fase 1b**: las 81 habilidades que concede un nodo de ascensión (brebajes de Pathfinder, Demon Form, estandartes
+  de Knight…) se evalúan solo en su ascensión y con ese nodo asignado (`--granted`).
+- **Tiempos medidos (build real, 2 núcleos):** recálculo completo de PoB ~41 ms (MAIN + CALCS); solo MAIN ~14 ms;
+  calculador rápido (añadir un nodo) ~2,6 ms. Un trabajo clase × habilidad (todas sus ascensiones) ~12–20 s
+  (~2.200 evaluaciones de árbol). Cribado completo: ~4 h con 2 núcleos, ~25 min en una VM de 32 vCPU (`optimizer/vm.sh`).
+- **Pendiente en el cribado:** gemas por encima de nivel 20 y +niveles del equipo (fase 2), soportes de linaje y
+  habilidades que dan los únicos (fase 3), habilidades secundarias (auras, heraldos, maldiciones; fase 2).
+- **A revisar a mano:** Detonate Dead sale muy alto; depende de la vida del cadáver que PoB supone por defecto.
+
+Siguiente: terminar el cribado (y la 1b), revisar el top y los ⚠, y elegir candidatos por ascensión para la fase 2.

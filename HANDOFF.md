@@ -42,10 +42,11 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   Las builds del ranking se meten a mano (códigos PoB, pobb.in, poe2db.tw).
 - Dominios a permitir en Claude (Capabilities): `poe.ninja`, `pobb.in`, `pathofexile.com`, `poe2db.tw`.
 
+- `optimizer/`: fase 1 (cribado) hecha y en marcha; ver "Estado (fase 1)" en `PLAN.md` y `results/screen/ranking.md`.
+
 ## Siguiente paso
-**Fase 1 — cribado:** generador de builds por clase de ascensión × habilidad principal (todas, sin filtrar por meta),
-con árbol greedy y equipo estándar → puntuación en el escenario de jefe pinnacle. Medir primero cuánto tarda
-el recálculo de una build real para dimensionar el resto de fases.
+Terminar el cribado (`python3 -m optimizer.screen`, luego `--granted`), revisar el top y los ⚠ y pasar a la
+**fase 2** (búsqueda profunda con algoritmo genético) sobre los mejores candidatos de cada ascensión.
 
 ## Reglas de trabajo en el repo
 - `git pull --rebase` antes de cada push.
