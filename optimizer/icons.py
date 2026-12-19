@@ -122,7 +122,8 @@ def main() -> int:
     # Habilidades
     idx = skill_asset_index()
     want = {}
-    for gid in used_gems:
+    # Todas las gemas de habilidad (la fase 2 usa también maldiciones y otras sin daño en el cribado).
+    for gid in used_gems | {k for k, g in a["gems"].items() if not g.get("support")}:
         g = a["gems"].get(gid)
         if g and g.get("icon") in idx:
             want[g["icon"]] = idx[g["icon"]]
