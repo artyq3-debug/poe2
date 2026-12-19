@@ -1,0 +1,80 @@
+# Fase 3 (sinergias por pares) repartida en GitHub Actions. Se lanza sola al terminar «Fase 2»,
+# a mano (Actions → "Fase 3" → Run workflow) o al cambiar optimizer/phase3.trigger.
+name: Fase 3
+on:
+  workflow_run:
+    workflows: ["Fase 2"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "Número de trozos (máquinas en paralelo, máx. 20)"
+        default: "20"
+  push:
+    branches: [main]
+    paths: [optimizer/phase3.trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+      n: ${{ steps.s.outputs.n }}
+    steps:
+      - id: s
+        run: |
+          n="${{ github.event.inputs.shards || '20' }}"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: Fase 3 (trozo ${{ matrix.shard }})
+        run: |
+          rm -f results/phase3/raw.jsonl
+          python3 -m optimizer.phase3 --jobs "$(nproc)" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-${{ matrix.shard }}
+          path: results/phase3/raw.jsonl
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Juntar y generar el informe
+        run: |
+          python3 -m optimizer.phase3 --merge parts
+          python3 -m optimizer.phase3_report
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/phase3/raw.jsonl.gz results/phase3/ranking.md
+          git commit -m "Fase 3: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

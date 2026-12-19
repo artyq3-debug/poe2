@@ -344,6 +344,12 @@ local function runJob(job)
   return r
 end
 
+if PHASE2_LIB then
+  -- Modo librería (optimizer/phase3.lua)
+  return { S = S, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, uniquesFor = uniquesFor, findBase = findBase,
+           resPenalty = resPenalty, attrPenalty = attrPenalty, refreshRequirements = refreshRequirements,
+           snapshotItems = snapshotItems }
+end
 for line in io.lines(ARGS[1]) do
   if line:match("%S") then
     local job = dkjson.decode(line)
