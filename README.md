@@ -30,6 +30,15 @@ python3 -m ranking.prices fetch          # opcional, precios de únicos
 python3 -m ranking.aggregate             # → results/ranking.md, ranking.csv, frontera.png
 ```
 
+## Fase 1: cribado (clase de ascensión × habilidad)
+```bash
+python3 -m optimizer.screen --jobs 2        # reanudable → results/screen/raw.jsonl, done.txt
+python3 -m optimizer.screen_report           # → results/screen/ranking.md, ranking.csv, raw.jsonl.gz
+./optimizer/vm.sh                            # lo mismo en una VM con muchos núcleos (usa nproc)
+```
+Opciones: `--classes Warrior,Witch`, `--skills "Molten Blast"`, `--limit N`. Variables: `SCREEN_LEVEL`,
+`SCREEN_LAMBDA`, `SCREEN_SUPPORTS`, `SCREEN_LINEAGE=1` (incluir soportes de linaje).
+
 ## Limitaciones
 - El resultado depende del equipo: para comparar arquetipos hay que fijar el mismo presupuesto de equipo.
 - PoB no mide la velocidad para limpiar mapas, la comodidad de juego ni el coste del equipo.

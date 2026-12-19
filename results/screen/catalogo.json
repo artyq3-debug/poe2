@@ -1,0 +1,2617 @@
+{
+ "skills": [
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemAlchemistsBoon",
+   "gemType": "Buff",
+   "name": "Alchemist's Boon",
+   "tags": "Persistent, Aura",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemAncestralCry",
+   "gemType": "Warcry",
+   "name": "Ancestral Cry",
+   "tags": "Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional",
+   "weaponTypes": [
+    "Claw",
+    "Dagger",
+    "Flail",
+    "None",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemAncestralWarriorTotem",
+   "gemType": "Totem",
+   "name": "Ancestral Warrior Totem",
+   "tags": "Attack, Melee, AoE, Duration, Conditional, Meta",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArc",
+   "gemType": "Spell",
+   "name": "Arc",
+   "tags": "Projectile, Lightning, Chaining, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArcaneParry",
+   "gemType": "Buff",
+   "name": "Arcane Parry",
+   "tags": "Attack, Persistent, Trigger, Melee, AoE, Physical, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArchmage",
+   "gemType": "Buff",
+   "name": "Archmage",
+   "tags": "Persistent, Lightning",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArcticArmour",
+   "gemType": "Buff",
+   "name": "Arctic Armour",
+   "tags": "Spell, Persistent, Sustained, Cold, Staged",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWolfArcticHowl",
+   "gemType": "Warcry",
+   "name": "Arctic Howl",
+   "tags": "Shapeshift, Buff, Werewolf, AoE, Cold, Duration, Nova",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArmourBreaker",
+   "gemType": "Attack",
+   "name": "Armour Breaker",
+   "tags": "Melee, Strike, AoE, Physical",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArmourPiercingRounds",
+   "gemType": "Attack",
+   "name": "Armour Piercing Rounds",
+   "tags": "Ammunition, Projectile, Physical",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemArtilleryBallista",
+   "gemType": "Attack",
+   "name": "Artillery Ballista",
+   "tags": "Totem, Projectile, AoE, Sustained, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemAttrition",
+   "gemType": "Buff",
+   "name": "Attrition",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBallLightning",
+   "gemType": "Spell",
+   "name": "Ball Lightning",
+   "tags": "Projectile, AoE, Sustained, Lightning, Duration, Chaining, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBarkskin",
+   "gemType": "Buff",
+   "name": "Barkskin",
+   "tags": "Persistent, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBarrage",
+   "gemType": "Spell",
+   "name": "Barrage",
+   "tags": "Buff",
+   "weaponTypes": [
+    "Bow",
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBarrierInvocation",
+   "gemType": "Buff",
+   "name": "Barrier Invocation",
+   "tags": "Persistent, Trigger, Invocation, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBerserk",
+   "gemType": "Buff",
+   "name": "Berserk",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeConduit",
+   "gemType": "Attack",
+   "name": "Blade Conduit",
+   "tags": "Sword, AoE, Lightning, Duration, Nova",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBladePlunge",
+   "gemType": "Attack",
+   "name": "Blade Plunge",
+   "tags": "Sword, Trigger, Melee, AoE, Sustained, Physical, Duration, Channelling",
+   "weaponTypes": [
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeVortex",
+   "gemType": "Attack",
+   "name": "Blade Vortex",
+   "tags": "AoE, Sustained, Physical, Duration, Channelling",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBladeOfNight",
+   "gemType": "Attack",
+   "name": "Blade of Night",
+   "tags": "Trigger, Melee, Strike, AoE, Duration, Remnant",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBlasphemy",
+   "gemType": "Buff",
+   "name": "Blasphemy",
+   "tags": "Persistent, AoE, Aura, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBlinkReservation",
+   "gemType": "Buff",
+   "name": "Blink",
+   "tags": "Spell, Persistent, Travel",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBloodHunt",
+   "gemType": "Attack",
+   "name": "Blood Hunt",
+   "tags": "Melee, Strike, AoE, Physical, Payoff",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBloodRage",
+   "gemType": "Buff",
+   "name": "Blood Rage",
+   "tags": "Conditional",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBloodhoundsMark",
+   "gemType": "Mark",
+   "name": "Bloodhound's Mark",
+   "tags": "Attack, Trigger, AoE, Physical, Duration, Payoff",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBloodiedBlade",
+   "gemType": "Attack",
+   "name": "Bloodied Blade",
+   "tags": "Sword, Melee, Strike, AoE, Physical, Channelling",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneCage",
+   "gemType": "Spell",
+   "name": "Bone Cage",
+   "tags": "AoE, Physical, Duration, Nova, Repeatable, Bone",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneOffering",
+   "gemType": "Minion",
+   "name": "Bone Offering",
+   "tags": "Buff, AoE, Physical, Duration, Bone",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBoneshatter",
+   "gemType": "Attack",
+   "name": "Boneshatter",
+   "tags": "Melee, Strike, AoE",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBonestorm",
+   "gemType": "Spell",
+   "name": "Bonestorm",
+   "tags": "Projectile, AoE, Physical, Channelling, Bone",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBriarpatch",
+   "gemType": "Buff",
+   "name": "Briarpatch",
+   "tags": "Spell, Persistent, AoE, Sustained, Physical, Duration, Plant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCastOnCriticalStrike",
+   "gemType": "Buff",
+   "name": "Cast on Critical",
+   "tags": "Persistent, Trigger, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCastOnDodge",
+   "gemType": "Buff",
+   "name": "Cast on Dodge",
+   "tags": "Persistent, Trigger, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCastOnElementalAilment",
+   "gemType": "Buff",
+   "name": "Cast on Elemental Ailment",
+   "tags": "Persistent, Trigger, Lightning, Cold, Fire, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCastOnMinionDeath",
+   "gemType": "Buff",
+   "name": "Cast on Minion Death",
+   "tags": "Minion, Persistent, Trigger, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemChargeRegulation",
+   "gemType": "Buff",
+   "name": "Charge Regulation",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemChargedSlash",
+   "gemType": "Attack",
+   "name": "Charged Slash",
+   "tags": "Sword, Melee, Strike, Projectile, AoE, Lightning",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemChargedStaff",
+   "gemType": "Spell",
+   "name": "Charged Staff",
+   "tags": "Attack, Buff, AoE, Lightning, Duration, Conditional",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCloakOfDarkness",
+   "gemType": "Buff",
+   "name": "Cloak of Darkness",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemClusterGrenade",
+   "gemType": "Attack",
+   "name": "Cluster Grenade",
+   "tags": "Projectile, AoE, Grenade, Fire",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemClusterTrap",
+   "gemType": "Attack",
+   "name": "Cluster Trap",
+   "tags": "Trigger, Trap, Projectile, AoE, Physical, Hazard",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCobraLash",
+   "gemType": "Attack",
+   "name": "Cobra Lash",
+   "tags": "Projectile, Chaos",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCombatFrenzy",
+   "gemType": "Buff",
+   "name": "Combat Frenzy",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemComet",
+   "gemType": "Spell",
+   "name": "Comet",
+   "tags": "AoE, Cold, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemConcussiveTrap",
+   "gemType": "Attack",
+   "name": "Concussive Trap",
+   "tags": "Trigger, Trap, AoE, Duration, Payoff, Hazard, Wind",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemContagion",
+   "gemType": "Spell",
+   "name": "Contagion",
+   "tags": "AoE, Chaos, Duration, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemContingencyPlan",
+   "gemType": "Buff",
+   "name": "Contingency Plan",
+   "tags": "Trap, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemConvalescence",
+   "gemType": "Spell",
+   "name": "Convalescence",
+   "tags": "Buff, Persistent, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWolfCrossSlash",
+   "gemType": "Attack",
+   "name": "Cross Slash",
+   "tags": "Shapeshift, Werewolf, Melee, AoE",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCullTheWeak",
+   "gemType": "Attack",
+   "name": "Cull The Weak",
+   "tags": "Melee, Strike, AoE",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCyclone",
+   "gemType": "Attack",
+   "name": "Cyclone",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration, Channelling, Wind",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDarkEffigy",
+   "gemType": "Totem",
+   "name": "Dark Effigy",
+   "tags": "Spell, Projectile, AoE, Chaos, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDefianceBanner",
+   "gemType": "Banner",
+   "name": "Defiance Banner",
+   "tags": "Buff, Persistent, AoE, Aura, Duration, Conditional",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDespair",
+   "gemType": "Spell",
+   "name": "Despair",
+   "tags": "AoE, Chaos, Duration, Curse, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDetonate",
+   "gemType": "Trap",
+   "name": "Detonate",
+   "tags": "Detonator",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDetonateDead",
+   "gemType": "Spell",
+   "name": "Detonate Dead",
+   "tags": "AoE, Physical, Fire, Detonator, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDetonatingArrow",
+   "gemType": "Attack",
+   "name": "Detonating Arrow",
+   "tags": "Projectile, AoE, Fire, Channelling, Detonator, Staged, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWyvernDevour",
+   "gemType": "Attack",
+   "name": "Devour",
+   "tags": "Shapeshift, Wyvern, Melee, Slam, AoE",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDisengage",
+   "gemType": "Attack",
+   "name": "Disengage",
+   "tags": "Melee, Strike, AoE, Travel",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDreadBanner",
+   "gemType": "Banner",
+   "name": "Dread Banner",
+   "tags": "Buff, Persistent, AoE, Aura, Duration, Conditional",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemDuplicity",
+   "gemType": "Attack",
+   "name": "Duplicity",
+   "tags": "Trigger, Melee, AoE, Duration, Channelling, Remnant",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthquake",
+   "gemType": "Attack",
+   "name": "Earthquake",
+   "tags": "Melee, Slam, AoE",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthrend",
+   "gemType": "Attack",
+   "name": "Earthrend",
+   "tags": "Sword, Trigger, Melee, AoE, Sustained, Duration",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEarthshatter",
+   "gemType": "Attack",
+   "name": "Earthshatter",
+   "tags": "Melee, Slam, AoE, Duration",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEchoingStrikes",
+   "gemType": "Spell",
+   "name": "Echoing Strikes",
+   "tags": "Buff, Sword, Conditional",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEclipse",
+   "gemType": "Spell",
+   "name": "Eclipse",
+   "tags": "Buff, Conditional",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "None",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemElectrocutingArrow",
+   "gemType": "Attack",
+   "name": "Electrocuting Arrow",
+   "tags": "Projectile, AoE, Lightning, Duration, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemElectrocutionTrap",
+   "gemType": "Attack",
+   "name": "Electrocution Trap",
+   "tags": "Trigger, Trap, AoE, Lightning, Hazard",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalConflux",
+   "gemType": "Buff",
+   "name": "Elemental Conflux",
+   "tags": "Persistent, Lightning, Cold, Fire, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalInvocation",
+   "gemType": "Buff",
+   "name": "Elemental Invocation",
+   "tags": "Persistent, Trigger, Lightning, Cold, Fire, Invocation, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalSundering",
+   "gemType": "Attack",
+   "name": "Elemental Sundering",
+   "tags": "Melee, AoE, Lightning, Cold, Fire, Nova, Payoff",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemElementalWeakness",
+   "gemType": "Spell",
+   "name": "Elemental Weakness",
+   "tags": "AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEmberFusillade",
+   "gemType": "Spell",
+   "name": "Ember Fusillade",
+   "tags": "Projectile, AoE, Fire, Duration, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEmergencyReload",
+   "gemType": "Buff",
+   "name": "Emergency Reload",
+   "tags": "",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEnfeeble",
+   "gemType": "Spell",
+   "name": "Enfeeble",
+   "tags": "AoE, Duration, Curse, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEngage",
+   "gemType": "Attack",
+   "name": "Engage",
+   "tags": "Sword, Melee, Strike, AoE, Payoff",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEntangle",
+   "gemType": "Spell",
+   "name": "Entangle",
+   "tags": "AoE, Sustained, Physical, Duration, Repeatable, Plant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEscapeShot",
+   "gemType": "Attack",
+   "name": "Escape Shot",
+   "tags": "Trigger, Projectile, AoE, Cold, Fragment",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEssenceDrain",
+   "gemType": "Spell",
+   "name": "Essence Drain",
+   "tags": "Projectile, Chaos, Duration, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEternalRage",
+   "gemType": "Buff",
+   "name": "Eternal Rage",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEtherealKnives",
+   "gemType": "Attack",
+   "name": "Ethereal Knives",
+   "tags": "Projectile, Physical, Chaos",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSwordEviscerate",
+   "gemType": "Attack",
+   "name": "Eviscerate",
+   "tags": "Sword, Melee, Strike, AoE, Physical, Conditional",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveGrenade",
+   "gemType": "Attack",
+   "name": "Explosive Grenade",
+   "tags": "Projectile, AoE, Grenade, Fire, Detonator",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveShot",
+   "gemType": "Attack",
+   "name": "Explosive Shot",
+   "tags": "Ammunition, Projectile, AoE, Fire, Detonator",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemExplosiveSpear",
+   "gemType": "Attack",
+   "name": "Explosive Spear",
+   "tags": "Projectile, AoE, Fire, Duration, Detonator, Repeatable",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemEyeOfWinter",
+   "gemType": "Spell",
+   "name": "Eye of Winter",
+   "tags": "Projectile, Cold",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFallingThunder",
+   "gemType": "Attack",
+   "name": "Falling Thunder",
+   "tags": "Melee, Slam, Projectile, AoE, Lightning",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFangsOfFrost",
+   "gemType": "Attack",
+   "name": "Fangs of Frost",
+   "tags": "Melee, Strike, AoE, Cold, Duration",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFeralInvocation",
+   "gemType": "Buff",
+   "name": "Feral Invocation",
+   "tags": "Persistent, Invocation, Meta",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFerociousRoar",
+   "gemType": "Warcry",
+   "name": "Ferocious Roar",
+   "tags": "Shapeshift, Bear, AoE, Nova, Meta",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFireTrap",
+   "gemType": "Attack",
+   "name": "Fire Trap",
+   "tags": "Trigger, Trap, AoE, Fire, Detonator, Hazard",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFireball",
+   "gemType": "Spell",
+   "name": "Fireball",
+   "tags": "Projectile, AoE, Fire, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFirestorm",
+   "gemType": "Spell",
+   "name": "Firestorm",
+   "tags": "AoE, Sustained, Fire, Duration, Repeatable, Storm",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWyvernFlameBreath",
+   "gemType": "Attack",
+   "name": "Flame Breath",
+   "tags": "Shapeshift, Wyvern, AoE, Sustained, Fire, Duration, Channelling, Detonator",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameWall",
+   "gemType": "Spell",
+   "name": "Flame Wall",
+   "tags": "AoE, Fire, Duration, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFlameblast",
+   "gemType": "Spell",
+   "name": "Flameblast",
+   "tags": "AoE, Fire, Channelling, Nova, Staged",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFlashGrenade",
+   "gemType": "Attack",
+   "name": "Flash Grenade",
+   "tags": "Projectile, AoE, Grenade",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFlickerStrike",
+   "gemType": "Attack",
+   "name": "Flicker Strike",
+   "tags": "Melee, Strike, AoE",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemForgeHammer",
+   "gemType": "Attack",
+   "name": "Forge Hammer",
+   "tags": "Melee, Slam, AoE, Fire, Duration",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFortifyingCry",
+   "gemType": "Warcry",
+   "name": "Fortifying Cry",
+   "tags": "Attack, Trigger, Melee, AoE, Physical, Duration, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFragmentationRounds",
+   "gemType": "Attack",
+   "name": "Fragmentation Rounds",
+   "tags": "Ammunition, Projectile, AoE, Payoff, Merging",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFreezingMark",
+   "gemType": "Mark",
+   "name": "Freezing Mark",
+   "tags": "Buff, Cold, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFreezingSalvo",
+   "gemType": "Attack",
+   "name": "Freezing Salvo",
+   "tags": "Projectile, AoE, Cold, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFreezingTrap",
+   "gemType": "Attack",
+   "name": "Freezing Trap",
+   "tags": "Trigger, Trap, Projectile, AoE, Cold, Hazard, Fragment",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBomb",
+   "gemType": "Spell",
+   "name": "Frost Bomb",
+   "tags": "AoE, Cold, Duration, Orb, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostDarts",
+   "gemType": "Spell",
+   "name": "Frost Darts",
+   "tags": "Projectile, AoE, Cold, Payoff, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostWall",
+   "gemType": "Spell",
+   "name": "Frost Wall",
+   "tags": "AoE, Cold, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFrostBolt",
+   "gemType": "Spell",
+   "name": "Frostbolt",
+   "tags": "Projectile, AoE, Cold, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFrozenLocus",
+   "gemType": "Attack",
+   "name": "Frozen Locus",
+   "tags": "Melee, AoE, Cold, Duration",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFuriousSlam",
+   "gemType": "Attack",
+   "name": "Furious Slam",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Duration",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBearFuryOfTheMountain",
+   "gemType": "Attack",
+   "name": "Fury of the Mountain",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Sustained, Fire, Duration, Channelling",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGalvanicRounds",
+   "gemType": "Attack",
+   "name": "Galvanic Rounds",
+   "tags": "Ammunition, Projectile, AoE, Lightning",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGasArrow",
+   "gemType": "Attack",
+   "name": "Gas Arrow",
+   "tags": "Projectile, AoE, Fire, Chaos, Duration, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemToxicGrenade",
+   "gemType": "Attack",
+   "name": "Gas Grenade",
+   "tags": "Projectile, AoE, Grenade, Fire, Chaos, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGatheringStorm",
+   "gemType": "Attack",
+   "name": "Gathering Storm",
+   "tags": "Melee, AoE, Lightning, Duration, Channelling, Travel",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGhostDance",
+   "gemType": "Buff",
+   "name": "Ghost Dance",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialBolt",
+   "gemType": "Attack",
+   "name": "Glacial Bolt",
+   "tags": "Ammunition, Projectile, AoE, Cold, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialCascade",
+   "gemType": "Attack",
+   "name": "Glacial Cascade",
+   "tags": "Melee, AoE, Cold, Payoff",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGlacialLance",
+   "gemType": "Attack",
+   "name": "Glacial Lance",
+   "tags": "Projectile, AoE, Cold, Duration, Repeatable",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGladiatorsProwess",
+   "gemType": "Attack",
+   "name": "Gladiator's Prowess",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Physical, Duration, Channelling",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGrimBargain",
+   "gemType": "Buff",
+   "name": "Grim Bargain",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemGrimFeast",
+   "gemType": "Buff",
+   "name": "Grim Feast",
+   "tags": "Spell, Minion, Persistent, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHaemorrhage",
+   "gemType": "Attack",
+   "name": "Haemorrhage",
+   "tags": "Sword, Melee, Strike, AoE, Physical, Payoff",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHailstormRounds",
+   "gemType": "Attack",
+   "name": "Hailstorm Rounds",
+   "tags": "Ammunition, Projectile, AoE, Sustained, Cold",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHammerOfTheGods",
+   "gemType": "Attack",
+   "name": "Hammer of the Gods",
+   "tags": "Melee, Slam, AoE, Duration, Conditional",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHandOfChayula",
+   "gemType": "Attack",
+   "name": "Hand of Chayula",
+   "tags": "Melee, Strike, AoE, Chaos, Meta",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+   "gemType": "Attack",
+   "name": "Herald of Ash",
+   "tags": "Buff, Persistent, AoE, Fire, Herald",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfBlood",
+   "gemType": "Buff",
+   "name": "Herald of Blood",
+   "tags": "Attack, Persistent, AoE, Physical, Herald, Payoff",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfIce",
+   "gemType": "Buff",
+   "name": "Herald of Ice",
+   "tags": "Attack, Persistent, AoE, Cold, Herald, Payoff",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfPlague",
+   "gemType": "Buff",
+   "name": "Herald of Plague",
+   "tags": "Persistent, Chaos, Herald",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+   "gemType": "Buff",
+   "name": "Herald of Thunder",
+   "tags": "Attack, Persistent, AoE, Lightning, Herald, Payoff",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHexblast",
+   "gemType": "Spell",
+   "name": "Hexblast",
+   "tags": "AoE, Chaos, Payoff, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHighVelocityRounds",
+   "gemType": "Attack",
+   "name": "High Velocity Rounds",
+   "tags": "Ammunition, Projectile, Physical, Duration, Payoff",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIceNova",
+   "gemType": "Spell",
+   "name": "Ice Nova",
+   "tags": "AoE, Cold, Duration, Nova, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIceShards",
+   "gemType": "Attack",
+   "name": "Ice Shards",
+   "tags": "Ammunition, Projectile, AoE, Sustained, Cold, Duration, Hazard",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIceShot",
+   "gemType": "Attack",
+   "name": "Ice Shot",
+   "tags": "Projectile, Cold, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIceStrike",
+   "gemType": "Attack",
+   "name": "Ice Strike",
+   "tags": "Melee, Strike, AoE, Cold",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIceTippedArrows",
+   "gemType": "Spell",
+   "name": "Ice-Tipped Arrows",
+   "tags": "Attack, Buff, Trigger, Projectile, AoE, Cold, Duration, Fragment",
+   "weaponTypes": [
+    "Bow",
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIncendiaryShot",
+   "gemType": "Attack",
+   "name": "Incendiary Shot",
+   "tags": "Ammunition, Projectile, AoE, Fire, Merging",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIncinerate",
+   "gemType": "Spell",
+   "name": "Incinerate",
+   "tags": "AoE, Sustained, Fire, Duration, Channelling",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemInfernallCry",
+   "gemType": "Attack",
+   "name": "Infernal Cry",
+   "tags": "Warcry, Trigger, AoE, Fire, Duration, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIntimidate",
+   "gemType": "Warcry",
+   "name": "Intimidate",
+   "tags": "Attack, Trigger, Melee, AoE, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemIronWard",
+   "gemType": "Buff",
+   "name": "Iron Ward",
+   "tags": "Persistent, AoE, Physical, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemJaggedEdge",
+   "gemType": "Buff",
+   "name": "Jagged Edge",
+   "tags": "Persistent, Duration",
+   "weaponTypes": [
+    "Claw",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemKillingPalm",
+   "gemType": "Attack",
+   "name": "Killing Palm",
+   "tags": "Melee, Strike, AoE, Physical",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLeapSlam",
+   "gemType": "Attack",
+   "name": "Leap Slam",
+   "tags": "Melee, Slam, AoE, Travel, Payoff",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningArrow",
+   "gemType": "Attack",
+   "name": "Lightning Arrow",
+   "tags": "Projectile, AoE, Lightning, Chaining, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningConduit",
+   "gemType": "Spell",
+   "name": "Lightning Conduit",
+   "tags": "AoE, Lightning, Payoff",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningRod",
+   "gemType": "Attack",
+   "name": "Lightning Rod",
+   "tags": "Projectile, AoE, Sustained, Lightning, Duration, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningSpear",
+   "gemType": "Attack",
+   "name": "Lightning Spear",
+   "tags": "Projectile, AoE, Lightning, Repeatable",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLightningWarp",
+   "gemType": "Spell",
+   "name": "Lightning Warp",
+   "tags": "AoE, Lightning, Duration, Remnant, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLingeringIllusion",
+   "gemType": "Buff",
+   "name": "Lingering Illusion",
+   "tags": "Persistent, Duration, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLivingBombPlayer",
+   "gemType": "Spell",
+   "name": "Living Bomb",
+   "tags": "AoE, Fire, Duration, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemLunarAssault",
+   "gemType": "Attack",
+   "name": "Lunar Assault",
+   "tags": "Shapeshift, Werewolf, Melee, Strike, AoE, Cold",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWolfLunarBlessing",
+   "gemType": "Warcry",
+   "name": "Lunar Blessing",
+   "tags": "Attack, Shapeshift, Buff, Werewolf, Trigger, AoE, Cold, Duration",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMagmaBarrier",
+   "gemType": "Buff",
+   "name": "Magma Barrier",
+   "tags": "Attack, Persistent, Trigger, Melee, AoE, Fire",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMagneticSalvo",
+   "gemType": "Attack",
+   "name": "Magnetic Salvo",
+   "tags": "Projectile, AoE, Lightning",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemManaRemnants",
+   "gemType": "Buff",
+   "name": "Mana Remnants",
+   "tags": "Persistent, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemManaTempest",
+   "gemType": "Spell",
+   "name": "Mana Tempest",
+   "tags": "Buff, Lightning, Storm",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMantraOfDestruction",
+   "gemType": "Spell",
+   "name": "Mantra of Destruction",
+   "tags": "Buff, Chaos, Conditional",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenBlast",
+   "gemType": "Attack",
+   "name": "Molten Blast",
+   "tags": "Projectile, AoE, Fire",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenForge",
+   "gemType": "Attack",
+   "name": "Molten Forge",
+   "tags": "Trigger, Melee, Slam, AoE, Sustained, Fire, Duration",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMortarCannon",
+   "gemType": "Totem",
+   "name": "Mortar Cannon",
+   "tags": "Grenade, Duration, Meta",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemNightmare",
+   "gemType": "Attack",
+   "name": "Nightmare",
+   "tags": "Melee, Strike, AoE, Duration, Conditional",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemNullTrap",
+   "gemType": "Attack",
+   "name": "Null Trap",
+   "tags": "Trigger, Trap, AoE, Chaos, Duration, Remnant, Hazard",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemOilBarrage",
+   "gemType": "Attack",
+   "name": "Oil Barrage",
+   "tags": "Shapeshift, Wyvern, Projectile, AoE, Sustained, Duration, Channelling",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemOilGrenade",
+   "gemType": "Attack",
+   "name": "Oil Grenade",
+   "tags": "Projectile, AoE, Grenade, Fire, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemOrbOfStorms",
+   "gemType": "Spell",
+   "name": "Orb of Storms",
+   "tags": "AoE, Sustained, Lightning, Duration, Chaining, Orb, Remnant, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemOverwhelmingPresence",
+   "gemType": "Buff",
+   "name": "Overwhelming Presence",
+   "tags": "Persistent, Aura",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPainOffering",
+   "gemType": "Minion",
+   "name": "Pain Offering",
+   "tags": "Buff, AoE, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPerfectStrike",
+   "gemType": "Attack",
+   "name": "Perfect Strike",
+   "tags": "Melee, Strike, AoE, Fire, Channelling",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPerforate",
+   "gemType": "Attack",
+   "name": "Perforate",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Physical, Duration",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPermafrostBolts",
+   "gemType": "Attack",
+   "name": "Permafrost Bolts",
+   "tags": "Ammunition, Projectile, AoE, Cold, Merging",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPestilentVolley",
+   "gemType": "Attack",
+   "name": "Pestilent Volley",
+   "tags": "Projectile, AoE, Chaos, Duration, Payoff",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPlagueBearer",
+   "gemType": "Buff",
+   "name": "Plague Bearer",
+   "tags": "Persistent, AoE, Physical, Chaos, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPlasmaBlast",
+   "gemType": "Attack",
+   "name": "Plasma Blast",
+   "tags": "Ammunition, Projectile, AoE, Lightning, Channelling",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPoisonTrap",
+   "gemType": "Attack",
+   "name": "Poison Trap",
+   "tags": "Trigger, Trap, AoE, Fire, Chaos, Duration, Hazard",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPoisonBurstArrow",
+   "gemType": "Attack",
+   "name": "Poisonburst Arrow",
+   "tags": "Projectile, AoE, Chaos, Duration, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWolfPounce",
+   "gemType": "Attack",
+   "name": "Pounce",
+   "tags": "Minion, Shapeshift, Werewolf, Trigger, Melee, Slam, AoE, Mark, Duration, Travel, Meta",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPrimalStrikes",
+   "gemType": "Attack",
+   "name": "Primal Strikes",
+   "tags": "Melee, Strike, AoE, Lightning, Payoff",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemProfaneRitual",
+   "gemType": "Spell",
+   "name": "Profane Ritual",
+   "tags": "AoE, Chaos, Duration, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMirageArcher",
+   "gemType": "Buff",
+   "name": "Projected Mirage",
+   "tags": "Persistent, Trigger, Duration, Meta",
+   "weaponTypes": [
+    "Bow",
+    "Crossbow",
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRagingSpirits",
+   "gemType": "Buff",
+   "name": "Raging Spirits",
+   "tags": "Minion, Persistent, Fire, Duration, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRainOfArrows",
+   "gemType": "Attack",
+   "name": "Rain of Arrows",
+   "tags": "Projectile, AoE, Sustained",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRainOfSteel",
+   "gemType": "Attack",
+   "name": "Rain of Steel",
+   "tags": "Sword, Trigger, Melee, Projectile, AoE, Sustained, Duration, Conditional",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRaiseZombie",
+   "gemType": "Minion",
+   "name": "Raise Zombie",
+   "tags": "Physical, Duration, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRake",
+   "gemType": "Attack",
+   "name": "Rake",
+   "tags": "Melee, Strike, AoE, Physical",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBearRampage",
+   "gemType": "Attack",
+   "name": "Rampage",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Sustained, Channelling, Travel",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRapidAssault",
+   "gemType": "Attack",
+   "name": "Rapid Assault",
+   "tags": "Melee, Strike, AoE, Physical, Duration",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRapidShot",
+   "gemType": "Attack",
+   "name": "Rapid Shot",
+   "tags": "Ammunition, Projectile, Fire",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRavenousSwarm",
+   "gemType": "Buff",
+   "name": "Ravenous Swarm",
+   "tags": "Minion, Persistent, Physical, Chaos, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemReapersInvocation",
+   "gemType": "Buff",
+   "name": "Reaper's Invocation",
+   "tags": "Persistent, Trigger, Invocation, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRendingDash",
+   "gemType": "Attack",
+   "name": "Rending Dash",
+   "tags": "Sword, Melee, AoE, Physical, Travel, Payoff",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemResonatingShield",
+   "gemType": "Blocking",
+   "name": "Resonating Shield",
+   "tags": "Attack, Melee, AoE, Sustained, Physical, Channelling",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRhoaMount",
+   "gemType": "Minion",
+   "name": "Rhoa Mount",
+   "tags": "Buff, Companion, Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRollingMagma",
+   "gemType": "Attack",
+   "name": "Rolling Magma",
+   "tags": "Shapeshift, Wyvern, Projectile, AoE, Fire, Detonator",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRollingSlam",
+   "gemType": "Attack",
+   "name": "Rolling Slam",
+   "tags": "Melee, Slam, AoE",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSacrifice",
+   "gemType": "Buff",
+   "name": "Sacrifice",
+   "tags": "Minion, Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSandScour",
+   "gemType": "Attack",
+   "name": "Sand Scour",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration, Channelling",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSandblast",
+   "gemType": "Attack",
+   "name": "Sandblast",
+   "tags": "Sword, Melee, Strike, AoE, Sustained, Physical, Duration, Conditional",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSavageFury",
+   "gemType": "Buff",
+   "name": "Savage Fury",
+   "tags": "Persistent, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemScavengedPlating",
+   "gemType": "Buff",
+   "name": "Scavenged Plating",
+   "tags": "Persistent, Physical, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemScrapCollector",
+   "gemType": "Buff",
+   "name": "Scrap Collector",
+   "tags": "Persistent, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSeethingMetal",
+   "gemType": "Attack",
+   "name": "Seething Metal",
+   "tags": "Buff, Sword, Persistent, Trigger, Projectile, AoE, Duration",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSeismicCry",
+   "gemType": "Warcry",
+   "name": "Seismic Cry",
+   "tags": "AoE, Physical, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShadowAssault",
+   "gemType": "Attack",
+   "name": "Shadow Assault",
+   "tags": "Melee, Strike, AoE, Duration",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShadowExtraction",
+   "gemType": "Attack",
+   "name": "Shadow Extraction",
+   "tags": "Melee, Strike, AoE, Duration",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShardScavenger",
+   "gemType": "Buff",
+   "name": "Shard Scavenger",
+   "tags": "Persistent, Physical, Lightning, Cold, Fire, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShatteringPalm",
+   "gemType": "Attack",
+   "name": "Shattering Palm",
+   "tags": "Trigger, Melee, Strike, AoE, Cold",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShieldCharge",
+   "gemType": "Blocking",
+   "name": "Shield Charge",
+   "tags": "Attack, Melee, AoE, Physical, Channelling, Travel",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShieldWall",
+   "gemType": "Attack",
+   "name": "Shield Wall",
+   "tags": "Melee, AoE, Physical, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShockAndAwe",
+   "gemType": "Spell",
+   "name": "Shock and Awe",
+   "tags": "Attack, Buff, Sword, Projectile, Lightning, Duration, Conditional",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShockburstShards",
+   "gemType": "Attack",
+   "name": "Shockburst Shards",
+   "tags": "Ammunition, Projectile, Lightning, Chaining, Payoff, Merging",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShockchainArrow",
+   "gemType": "Attack",
+   "name": "Shockchain Arrow",
+   "tags": "Projectile, AoE, Lightning, Duration, Chaining, Payoff, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShockwaveTotem",
+   "gemType": "Attack",
+   "name": "Shockwave Totem",
+   "tags": "Totem, Melee, Slam, AoE, Duration, Nova",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShroud",
+   "gemType": "Attack",
+   "name": "Shroud",
+   "tags": "Melee, AoE, Duration, Travel",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSiegeBallista",
+   "gemType": "Attack",
+   "name": "Siege Ballista",
+   "tags": "Totem, Projectile, AoE, Sustained, Fire, Duration, Repeatable",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSiegeCascade",
+   "gemType": "Attack",
+   "name": "Siege Cascade",
+   "tags": "Ammunition, Projectile, AoE, Sustained",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSiphonElements",
+   "gemType": "Buff",
+   "name": "Siphon Elements",
+   "tags": "Persistent, Lightning, Cold, Fire, Remnant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSiphoningStrike",
+   "gemType": "Attack",
+   "name": "Siphoning Strike",
+   "tags": "Melee, Strike, AoE, Lightning, Payoff",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalArsonist",
+   "gemType": "Minion",
+   "name": "Skeletal Arsonist",
+   "tags": "Persistent, Fire, Detonator, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalBrute",
+   "gemType": "Minion",
+   "name": "Skeletal Brute",
+   "tags": "Warcry, Persistent, Physical, Payoff, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalCleric",
+   "gemType": "Minion",
+   "name": "Skeletal Cleric",
+   "tags": "Persistent, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalFrostMage",
+   "gemType": "Minion",
+   "name": "Skeletal Frost Mage",
+   "tags": "Persistent, Cold, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalReaver",
+   "gemType": "Minion",
+   "name": "Skeletal Reaver",
+   "tags": "Persistent, Physical, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalSniper",
+   "gemType": "Minion",
+   "name": "Skeletal Sniper",
+   "tags": "Persistent, Physical, Fire, Chaos, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkeletalStormMage",
+   "gemType": "Minion",
+   "name": "Skeletal Storm Mage",
+   "tags": "Persistent, Lightning, Undead",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSkewer",
+   "gemType": "Attack",
+   "name": "Skewer",
+   "tags": "Sword, Melee, Strike, Physical, Travel",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSlicingWinds",
+   "gemType": "Spell",
+   "name": "Slicing Winds",
+   "tags": "Attack, Buff, Sword, AoE, Physical, Duration, Conditional",
+   "weaponTypes": [
+    "One Hand Sword",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSnap",
+   "gemType": "Spell",
+   "name": "Snap",
+   "tags": "AoE, Lightning, Cold, Fire, Payoff, Remnant, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSnipe",
+   "gemType": "Attack",
+   "name": "Snipe",
+   "tags": "Projectile, AoE, Cold, Channelling, Payoff, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSnipersMark",
+   "gemType": "Mark",
+   "name": "Sniper's Mark",
+   "tags": "Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSoulExtraction",
+   "gemType": "Spell",
+   "name": "Soul Extraction",
+   "tags": "AoE, Sustained, Chaos, Duration, Channelling",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSoulOffering",
+   "gemType": "Minion",
+   "name": "Soul Offering",
+   "tags": "Buff, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSpark",
+   "gemType": "Spell",
+   "name": "Spark",
+   "tags": "Projectile, Lightning, Duration, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSpearOfSolaris",
+   "gemType": "Attack",
+   "name": "Spear of Solaris",
+   "tags": "Projectile, AoE, Sustained, Fire, Conditional",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSpearfield",
+   "gemType": "Attack",
+   "name": "Spearfield",
+   "tags": "Melee, AoE, Sustained, Duration, Hazard",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMetaSpellTotem",
+   "gemType": "Totem",
+   "name": "Spell Totem",
+   "tags": "Spell, Duration, Conditional, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSpiralVolley",
+   "gemType": "Attack",
+   "name": "Spiral Volley",
+   "tags": "Projectile, Sustained",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSpiritsOfSolerai",
+   "gemType": "Spell",
+   "name": "Spirits of Solerai",
+   "tags": "Buff, Persistent, AoE, Fire, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemStaggeringPalm",
+   "gemType": "Attack",
+   "name": "Staggering Palm",
+   "tags": "Buff, Melee, Strike, Projectile, AoE, Physical, Duration, Wind",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemStampede",
+   "gemType": "Attack",
+   "name": "Stampede",
+   "tags": "Melee, Slam, AoE, Duration, Travel",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemStormLance",
+   "gemType": "Attack",
+   "name": "Storm Lance",
+   "tags": "Projectile, AoE, Sustained, Lightning, Duration, Repeatable",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemStormWave",
+   "gemType": "Attack",
+   "name": "Storm Wave",
+   "tags": "Melee, AoE, Lightning",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemStormblastBolts",
+   "gemType": "Attack",
+   "name": "Stormblast Bolts",
+   "tags": "Ammunition, Projectile, AoE, Lightning, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemStormcallerArrow",
+   "gemType": "Attack",
+   "name": "Stormcaller Arrow",
+   "tags": "Projectile, AoE, Lightning, Duration, Repeatable",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSunder",
+   "gemType": "Attack",
+   "name": "Sunder",
+   "tags": "Melee, Slam, AoE, Duration, Payoff",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSuperchargedSlam",
+   "gemType": "Attack",
+   "name": "Supercharged Slam",
+   "tags": "Melee, Slam, AoE, Channelling, Staged",
+   "weaponTypes": [
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTameBeast",
+   "gemType": "Minion",
+   "name": "Tame Beast",
+   "tags": "Companion, Persistent, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTempestBell",
+   "gemType": "Attack",
+   "name": "Tempest Bell",
+   "tags": "Melee, AoE, Sustained, Duration, Conditional",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTempestFlurry",
+   "gemType": "Attack",
+   "name": "Tempest Flurry",
+   "tags": "Melee, Strike, AoE, Lightning",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTemporalChains",
+   "gemType": "Spell",
+   "name": "Temporal Chains",
+   "tags": "AoE, Duration, Curse, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemThrashingVines",
+   "gemType": "Spell",
+   "name": "Thrashing Vines",
+   "tags": "AoE, Sustained, Physical, Duration, Plant",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemThunderousLeap",
+   "gemType": "Attack",
+   "name": "Thunderous Leap",
+   "tags": "Melee, Slam, AoE, Lightning, Detonator, Travel",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemThunderstorm",
+   "gemType": "Spell",
+   "name": "Thunderstorm",
+   "tags": "AoE, Sustained, Lightning, Duration, Storm",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTimeOfNeed",
+   "gemType": "Buff",
+   "name": "Time of Need",
+   "tags": "Persistent",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTornado",
+   "gemType": "Spell",
+   "name": "Tornado",
+   "tags": "AoE, Physical, Lightning, Cold, Fire, Duration, Wind, Storm",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTornadoShot",
+   "gemType": "Attack",
+   "name": "Tornado Shot",
+   "tags": "Projectile, AoE, Physical, Duration, Repeatable, Wind",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemToxicDomain",
+   "gemType": "Buff",
+   "name": "Toxic Domain",
+   "tags": "Attack, AoE, Physical, Chaos, Duration, Plant",
+   "weaponTypes": [
+    "Bow",
+    "Crossbow",
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemToxicGrowth",
+   "gemType": "Attack",
+   "name": "Toxic Growth",
+   "tags": "Projectile, AoE, Chaos, Repeatable, Plant",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTrailOfCaltrops",
+   "gemType": "Attack",
+   "name": "Trail of Caltrops",
+   "tags": "Buff, Persistent, Trigger, Projectile, AoE, Physical, Duration, Hazard",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTrinity",
+   "gemType": "Buff",
+   "name": "Trinity",
+   "tags": "Persistent, Lightning, Cold, Fire",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemTwister",
+   "gemType": "Attack",
+   "name": "Twister",
+   "tags": "Projectile, AoE, Duration, Repeatable, Wind",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemUnearth",
+   "gemType": "Spell",
+   "name": "Unearth",
+   "tags": "Minion, AoE, Physical, Duration, Repeatable, Undead, Bone",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVaultingImpact",
+   "gemType": "Attack",
+   "name": "Vaulting Impact",
+   "tags": "Melee, Slam, AoE, Physical, Duration, Travel, Payoff",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVineArrow",
+   "gemType": "Attack",
+   "name": "Vine Arrow",
+   "tags": "Projectile, AoE, Chaos, Duration, Repeatable, Plant",
+   "weaponTypes": [
+    "Bow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemViperStrike",
+   "gemType": "Attack",
+   "name": "Viper Strike",
+   "tags": "Trigger, Melee, Strike, AoE, Chaos",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVipersBite",
+   "gemType": "Attack",
+   "name": "Viper's Bite",
+   "tags": "Melee, Strike, AoE, Chaos",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVolcanicFissure",
+   "gemType": "Attack",
+   "name": "Volcanic Fissure",
+   "tags": "Melee, Slam, AoE, Sustained, Fire, Duration",
+   "weaponTypes": [
+    "One Hand Mace",
+    "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVolcano",
+   "gemType": "Spell",
+   "name": "Volcano",
+   "tags": "Projectile, AoE, Sustained, Fire, Duration, Channelling",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShockGrenade",
+   "gemType": "Attack",
+   "name": "Voltaic Grenade",
+   "tags": "Projectile, AoE, Grenade, Lightning, Duration",
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVoltaicMark",
+   "gemType": "Mark",
+   "name": "Voltaic Mark",
+   "tags": "Buff, Lightning, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemVulnerability",
+   "gemType": "Spell",
+   "name": "Vulnerability",
+   "tags": "AoE, Physical, Duration, Curse, Repeatable",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWalkingCalamity",
+   "gemType": "Attack",
+   "name": "Walking Calamity",
+   "tags": "Shapeshift, Buff, Bear, Trigger, AoE, Fire, Duration, Conditional",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWarBanner",
+   "gemType": "Banner",
+   "name": "War Banner",
+   "tags": "Buff, Persistent, AoE, Aura, Duration, Conditional",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWaveOfFrost",
+   "gemType": "Attack",
+   "name": "Wave of Frost",
+   "tags": "Melee, AoE, Cold",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWeaverTrap",
+   "gemType": "Attack",
+   "name": "Weaver's Trap",
+   "tags": "Trap, Hazard, Meta",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWhirlingAssault",
+   "gemType": "Attack",
+   "name": "Whirling Assault",
+   "tags": "Melee, Strike, AoE",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWhirlingBlades",
+   "gemType": "Attack",
+   "name": "Whirling Blades",
+   "tags": "Projectile, Physical",
+   "weaponTypes": [
+    "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWhirlingSlash",
+   "gemType": "Attack",
+   "name": "Whirling Slash",
+   "tags": "Melee, Strike, AoE, Staged, Wind",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWhirlwindLance",
+   "gemType": "Attack",
+   "name": "Whirlwind Lance",
+   "tags": "Projectile, AoE, Duration, Repeatable, Wind",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWhispersOfTheDamned",
+   "gemType": "Warcry",
+   "name": "Whispers of the Damned",
+   "tags": "AoE, Chaos, Duration, Nova",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWindBlast",
+   "gemType": "Attack",
+   "name": "Wind Blast",
+   "tags": "Melee, AoE, Wind",
+   "weaponTypes": [
+    "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWindDancer",
+   "gemType": "Buff",
+   "name": "Wind Dancer",
+   "tags": "Attack, Persistent, Trigger, AoE, Staged",
+   "weaponTypes": [
+    "Bow",
+    "Claw",
+    "Crossbow",
+    "Dagger",
+    "Flail",
+    "One Hand Axe",
+    "One Hand Mace",
+    "One Hand Sword",
+    "Spear",
+    "Staff",
+    "Talisman",
+    "Two Hand Axe",
+    "Two Hand Mace",
+    "Two Hand Sword"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWindSerpentsFury",
+   "gemType": "Attack",
+   "name": "Wind Serpent's Fury",
+   "tags": "Melee, AoE, Sustained, Conditional, Wind",
+   "weaponTypes": [
+    "Spear"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWingBlast",
+   "gemType": "Attack",
+   "name": "Wing Blast",
+   "tags": "Shapeshift, Wyvern, Melee, AoE, Wind",
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWitheringPresence",
+   "gemType": "Buff",
+   "name": "Withering Presence",
+   "tags": "Persistent, Aura, Chaos, Duration",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWolfPack",
+   "gemType": "Minion",
+   "name": "Wolf Pack",
+   "tags": "Companion, Persistent, Physical, Pack",
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemWorldcutter",
+   "gemType": "Attack",
+   "name": "Worldcutter",
+   "tags": "Sword, Melee, Strike, AoE, Duration, Channelling, Staged",
+   "weaponTypes": [
+    "Two Hand Sword"
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "ascendancies": [
+    "Abyssal Lich",
+    "Blood Mage",
+    "Infernalist",
+    "Lich"
+   ],
+   "id": 1,
+   "name": "Witch"
+  },
+  {
+   "ascendancies": [
+    "Deadeye",
+    "Pathfinder"
+   ],
+   "id": 2,
+   "name": "Ranger"
+  },
+  {
+   "ascendancies": [
+    "Knight",
+    "Master at Arms"
+   ],
+   "id": 3,
+   "name": "Duelist"
+  },
+  {
+   "ascendancies": [
+    "Assassin",
+    "Infiltrator"
+   ],
+   "id": 4,
+   "name": "Shadow"
+  },
+  {
+   "ascendancies": [
+    "Smith of Kitava",
+    "Titan",
+    "Warbringer"
+   ],
+   "id": 6,
+   "name": "Warrior"
+  },
+  {
+   "ascendancies": [
+    "Chronomancer",
+    "Disciple of Varashta",
+    "Stormweaver"
+   ],
+   "id": 7,
+   "name": "Sorceress"
+  },
+  {
+   "ascendancies": [
+    "Amazon",
+    "Ritualist",
+    "Spirit Walker"
+   ],
+   "id": 8,
+   "name": "Huntress"
+  },
+  {
+   "ascendancies": [
+    "Gemling Legionnaire",
+    "Tactician",
+    "Witchhunter"
+   ],
+   "id": 9,
+   "name": "Mercenary"
+  },
+  {
+   "ascendancies": [
+    "Acolyte of Chayula",
+    "Invoker",
+    "Martial Artist"
+   ],
+   "id": 10,
+   "name": "Monk"
+  },
+  {
+   "ascendancies": [
+    "Oracle",
+    "Shaman"
+   ],
+   "id": 11,
+   "name": "Druid"
+  }
+ ]
+}
