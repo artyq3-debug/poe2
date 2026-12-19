@@ -461,9 +461,177 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
 end
 
 ---------------------------------------------------------------------------
+-- Inspección: reconstruye una fila del cribado y vuelca lo que supone PoB
+---------------------------------------------------------------------------
+local function gemByName(name)
+  local best
+  for _, g in pairs(data.gems) do
+    if g.name == name and (not best or best.grantedEffect.fromItem) then best = g end
+  end
+  return best
+end
+
+local function rebuildRow(r)
+  local gem = data.gems[r.gemId]
+  local wb = r.weapon ~= "ninguna" and topBase(function(b) return b.name == r.weapon end) or nil
+  newBase(r.classId, gem, wb)
+  local spec = build.spec
+  -- Igual que PassiveSpec:AllocNode: los nodos de atributo toman el atributo elegido y los de
+  -- variante la primera opción; si no, darían otros stats que en el cribado.
+  local function allocRaw(id)
+    local n = spec.nodes[id]
+    if not n or n.alloc then return end
+    if n.isAttribute then
+      spec:SwitchAttributeNode(id, spec.attributeIndex or 1)
+    elseif n.isMultipleChoiceVariant and not spec.hashOverrides[id] then
+      spec:SwitchVariantNode(id, n.options[1].effectId)
+    end
+    n = spec.nodes[id]
+    n.alloc = true
+    spec.allocNodes[id] = n
+  end
+  local drop = {}
+  for _, nm in ipairs(r.dropNodeNames or {}) do drop[nm] = true end
+  for _, id in ipairs(r.tree or {}) do allocRaw(id) end
+  local cls = spec.tree.classes[r.classId]
+  for ascId, asc in pairs(cls.classes) do
+    if asc.name == r.ascendancy then spec:SelectAscendClass(ascId) end
+  end
+  for _, id in ipairs(r.ascNodes or {}) do
+    local n = spec.nodes[id]
+    if not (n and drop[n.dn]) then allocRaw(id) end
+  end
+  spec:BuildAllDependsAndPaths()
+  local sup = {}
+  for _, nm in ipairs(r.supports or {}) do sup[#sup + 1] = gemByName(nm) end
+  setSupports(sup)
+  for k, v in pairs(r.config or {}) do build.configTab.input[k] = v end
+  build.configTab:BuildModList()
+  fullRecalc()
+end
+
+local INSPECT_KEYS = {
+  "CombinedDPS", "TotalDPS", "TotalDot", "BleedDPS", "PoisonDPS", "IgniteDPS", "AverageHit", "AverageDamage",
+  "Speed", "HitSpeed", "HitChance", "CritChance", "ProjectileCount", "PoisonStacks", "BleedStacks",
+  "PoisonDuration", "BleedDuration", "IgniteDuration", "Duration", "WithBleedDPS", "WithPoisonDPS",
+  "Life", "EnergyShield", "Mana", "TotalEHP", "PhysicalMaximumHitTaken", "FireMaximumHitTaken",
+  "ColdMaximumHitTaken", "LightningMaximumHitTaken", "ChaosMaximumHitTaken", "LifeUnreserved",
+  "LifeRecoverable", "EnergyShieldRecoveryCap", "PhysicalTakenHitMult", "ehpSectionAnySpecificTypes",
+  "FrenzyCharges", "FrenzyChargesMax", "PowerCharges", "PowerChargesMax", "EnduranceCharges",
+  "EnduranceChargesMax", "Glory", "MaximumGlory", "TotalDotDPS", "TotalPoisonDPS", "ManaCost", "LifeCost", "AreaOfEffectRadius", "HitTime", "Time", "EHPSurvivalTime", "LifeLossLostOverTime",
+}
+
+local function inspectRow(r)
+  rebuildRow(r)
+  local out = build.calcsTab.mainOutput
+  local res = { ascendancy = r.ascendancy, gem = r.gem, gemId = r.gemId, classId = r.classId, label = r.label,
+                config = r.config, grantedBy = r.grantedBy }
+  for _, k in ipairs(INSPECT_KEYS) do
+    if type(out[k]) ~= "table" then res[k] = out[k] end
+  end
+  -- Multiplicadores y condiciones relevantes del modDB del jugador.
+  local db = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.modDB
+  if db then
+    local mult = {}
+    for _, nm in ipairs({ "FrenzyCharge", "PowerCharge", "EnduranceCharge", "RemovableFrenzyCharge",
+                          "RemovablePowerCharge", "RemovableEnduranceCharge", "Glory" }) do
+      mult[nm] = db:GetMultiplier(nm)
+    end
+    res.multipliers = mult
+  end
+  -- Nodos de ascensión asignados (texto) para revisar a mano.
+  local asc = {}
+  for _, id in ipairs(r.ascNodes or {}) do
+    local n = build.spec.nodes[id]
+    if n and n.dn and not n.isAscendancyStart then asc[#asc + 1] = n.dn .. ": " .. table.concat(n.sd or {}, " / ") end
+  end
+  res.ascNodeText = asc
+  -- Partes de la habilidad (statSets) y su DPS.
+  local active = mainActiveSkill()
+  if active then
+    res.skillFlags = {}
+    for k, v in pairs(active.skillFlags or {}) do if v == true then res.skillFlags[#res.skillFlags + 1] = k end end
+    table.sort(res.skillFlags)
+  end
+  -- Datos para el informe visual y para la corrección de habilidades condicionadas.
+  local o = out.MainHand or out
+  res.CritMultiplier = o.CritMultiplier or out.CritMultiplier
+  local types = {}
+  for _, t in ipairs({ "Physical", "Fire", "Cold", "Lightning", "Chaos" }) do
+    local v = o[t .. "HitAverage"] or out[t .. "HitAverage"]
+    if v and v > 0 then types[t] = v end
+  end
+  res.hitByType = types
+  local nodes = { keystones = {}, notables = {}, ascNotables = {} }
+  for id, n in pairs(build.spec.allocNodes) do
+    if n.type == "Keystone" then nodes.keystones[#nodes.keystones + 1] = id
+    elseif n.type == "Notable" and n.ascendancyName then nodes.ascNotables[#nodes.ascNotables + 1] = id
+    elseif n.type == "Notable" then nodes.notables[#nodes.notables + 1] = id end
+  end
+  for _, l in pairs(nodes) do table.sort(l) end
+  res.nodes = nodes
+  local gem = data.gems[r.gemId]
+  local cs = {}
+  for _, st in ipairs(gem.grantedEffect.statSets and gem.grantedEffect.statSets[1]
+                      and gem.grantedEffect.statSets[1].constantStats or {}) do
+    if st[1]:match("glory") or st[1]:match("corpse") or st[1]:match("rain") or st[1]:match("secondary_area") then
+      cs[st[1]] = st[2]
+    end
+  end
+  res.skillStats = cs
+  local act = mainActiveSkill()
+  res.explodeCorpse = act and act.skillData and act.skillData.explodeCorpse or nil
+  -- Fallo de PoB 0.26: con "X% of Life Loss from Hits is prevented" (Grasping Wounds de Blood Mage)
+  -- la simulación del EHP no llega a matar al personaje (la vida tiende a 1) y TotalEHP sale con el
+  -- tope de iteraciones (~208.000). El daño prevenido se pierde igual en 4 s, así que para el EHP
+  -- se usa la build sin ese nodo (conservador; el golpe máximo real es algo mayor).
+  if (res.TotalEHP or 0) > 20 * ((res.Life or 0) + (res.EnergyShield or 0)) and not r.dropNodeNames then
+    local bad = {}
+    for _, id in ipairs(r.ascNodes or {}) do
+      local n = build.spec.nodes[id]
+      for _, line in ipairs(n and n.sd or {}) do
+        if line:match("of Life Loss from Hits is prevented") then bad[#bad + 1] = n.dn end
+      end
+    end
+    if #bad > 0 then
+      local r2 = {}
+      for k, v in pairs(r) do r2[k] = v end
+      r2.dropNodeNames = bad
+      rebuildRow(r2)
+      local o2 = build.calcsTab.mainOutput
+      res.TotalEHPPoB = res.TotalEHP
+      res.TotalEHP = o2.TotalEHP
+      res.ehpNote = "EHP sin " .. table.concat(bad, ", ") .. " (fallo de PoB con la vida prevenida)"
+      rebuildRow(r)
+    end
+  end
+  -- Desglose del EHP (sección de PoB): qué limita el golpe máximo.
+  if r.ehpDetail then
+    local keys = {}
+    for k, v in pairs(out) do
+      if type(v) == "number" and (k:match("MaximumHitTaken") or k:match("EHP") or k:match("^Life")
+         or k:match("Guard") or k:match("Ward") or k:match("Recoup") or k:match("Pool") or k:match("Sacrific")
+         or k:match("Mind") or k:match("Aegis") or k:match("Overkill")) then keys[k] = v end
+    end
+    res.ehp = keys
+  end
+  return res
+end
+
+---------------------------------------------------------------------------
 -- Modos
 ---------------------------------------------------------------------------
-if ARGS[1] == "--skills" then
+if ARGS[1] == "--inspect" then
+  for line in io.lines(ARGS[2]) do
+    if line:match("%S") then
+      local r = dkjson.decode(line)
+      local ok, res = pcall(inspectRow, r)
+      if not ok then res = { gem = r.gem, ascendancy = r.ascendancy, error = tostring(res) } end
+      io.stdout:write("@@INSPECT@@", dkjson.encode(res), "\n")
+      io.stdout:flush()
+    end
+  end
+elseif ARGS[1] == "--skills" then
   local list = {}
   for id, g in pairs(data.gems) do
     local ge = g.grantedEffect

@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 results/screen/raw.jsonl
 results/screen/done.txt
+results/screen/details.jsonl

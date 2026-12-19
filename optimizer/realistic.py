@@ -1,0 +1,112 @@
+"""DPS realista de las habilidades condicionadas (revisión a mano del cribado, 19-12-2026).
+
+PoB calcula el DPS como si la habilidad se usara a su velocidad de ataque/lanzamiento sin
+límite. Para algunas habilidades eso no es posible. Aquí se corrige con los datos de la fila
+(optimizer/details.py) y unos escenarios explícitos. Lo que se encontró al revisar PoB 0.26:
+
+* **Gloria** (Hammer of the Gods, Rain of Steel, Spear of Solaris…): PoB no aplica el coste de
+  Gloria. La Gloria se gana con un evento (golpe, aturdimiento fuerte, ignición…) y vale el
+  «Power» del monstruo: un jefe único tiene siempre 20. Cada habilidad solo gana Gloria de un
+  mismo monstruo una vez cada 0,5 s. Hammer of the Gods pide 20 de Gloria y la gana con
+  aturdimientos fuertes: contra un jefe, un martillo por cada aturdimiento fuerte.
+* **Cadáveres** (Detonate Dead…): PoB supone siempre un cadáver de monstruo normal del nivel del
+  enemigo (~33.000 de vida a nivel 83). Contra un jefe solo no hay cadáveres salvo que la build
+  los genere: se limita el ritmo de uso al de cadáveres disponibles.
+* **Rain of Arrows**: PoB supone que la lluvia golpea al jefe cada 0,12 s sin parar (el máximo
+  por enemigo). Las flechas caen repartidas en el radio de la lluvia, así que solo una parte cae
+  sobre el jefe: fracción ≈ ((radio del jefe + radio de la flecha) / radio de la lluvia)².
+* **Consumo de cargas** (Oil Barrage, Rain of Arrows, Barrage…): la configuración por defecto
+  tiene 0 cargas, así que PoB **no** cuenta el bonus de consumirlas. No inflan el DPS: correcto.
+* **Dolencias**: el sangrado y la ignición (solo cuenta la más fuerte) mantienen su DPS mientras
+  se reaplican antes de expirar; el veneno escala con las acumulaciones. Con menos usos por
+  segundo se recalcula la parte de golpe y la de cada dolencia por separado.
+"""
+from __future__ import annotations
+
+BOSS_POWER = 20          # Power de un jefe único
+GLORY_CD = 0.5           # s entre ganancias de Gloria del mismo monstruo con la misma habilidad
+
+# Escenarios de jefe: aturdimientos fuertes por segundo, cadáveres por segundo y radio del jefe.
+SCENARIOS = {
+    "pesimista": {"heavyStun": 1 / 30, "corpses": 0.0, "bossRadius": 10},
+    "medio": {"heavyStun": 1 / 15, "corpses": 0.5, "bossRadius": 15},
+    "optimista": {"heavyStun": 1 / 8, "corpses": 1.0, "bossRadius": 20},
+}
+DEFAULT = "medio"
+
+
+def _glory_uses(d: dict, sc: dict) -> float | None:
+    st = d.get("skillStats") or {}
+    req = st.get("active_skill_requires_X_glory")
+    if not req:
+        return None
+    rate = 0.0
+    for k, v in st.items():
+        if "glory_per_" not in k:
+            continue
+        if k.startswith("virtual_hundred_times") or k.startswith("active_skill_hundred_times"):
+            v = v / 100
+        event = k.split("glory_per_", 1)[1]
+        ev_rate = sc["heavyStun"] if "heavy_stun" in event else 1 / GLORY_CD
+        mp = BOSS_POWER * v / 100 if "mp_%" in k else v
+        rate += ev_rate * mp
+    if rate == 0:  # Gloria por otra vía (no la da la gema): se supone la cadencia máxima
+        rate = BOSS_POWER / GLORY_CD
+    return rate / req
+
+
+def _ailment_factor(u: float, s: float, dur: float | None, stacking: bool) -> float:
+    if not dur or s <= 0:
+        return u / s if s > 0 else 1.0
+    up = lambda x: min(1.0, x * dur)
+    f = up(u) / up(s) if up(s) > 0 else 1.0
+    if stacking:
+        f *= max(1.0, u * dur) / max(1.0, s * dur)
+    return f
+
+
+def adjust(d: dict, scenario: str = DEFAULT) -> dict:
+    """Devuelve {'dps', 'ratio', 'kind', 'note'} con el DPS contra jefe en ese escenario."""
+    sc = SCENARIOS[scenario]
+    comb = d.get("CombinedDPS") or 0.0
+    s = d.get("Speed") or 0.0
+    hit = d.get("TotalDPS") or 0.0
+    bleed, poison, ignite = (d.get("BleedDPS") or 0.0), (d.get("PoisonDPS") or 0.0), (d.get("IgniteDPS") or 0.0)
+    rest = max(0.0, comb - hit - bleed - poison - ignite)
+    kind, note, hit_ratio, u = None, "", 1.0, s
+
+    gu = _glory_uses(d, sc)
+    if gu is not None and s > 0:
+        u = min(s, gu)
+        kind = "gloria"
+        note = f"Gloria: {u:.3g} usos/s (PoB {s:.3g})"
+    elif d.get("explodeCorpse") and s > 0:
+        u = min(s, sc["corpses"])
+        kind = "cadáver"
+        note = f"cadáveres: {u:.3g} usos/s (PoB {s:.3g})"
+    elif d.get("gem") == "Rain of Arrows" and d.get("HitSpeed"):
+        st = d.get("skillStats") or {}
+        R = d.get("AreaOfEffectRadius") or 36
+        r2 = st.get("active_skill_base_secondary_area_of_effect_radius", 7)
+        frac = min(1.0, ((sc["bossRadius"] + r2) / R) ** 2)
+        per_arrow = st.get("rain_of_arrows_delay_per_arrow", 80) / 1000
+        cap = 1 / (st.get("rain_hit_delay_ms", 120) / 1000)
+        real = min(cap, frac / per_arrow)
+        hit_ratio = real / d["HitSpeed"]
+        kind = "lluvia"
+        note = f"lluvia: {real:.3g} golpes/s al jefe (PoB {d['HitSpeed']:.3g}; {frac:.0%} de las flechas)"
+        u = s * hit_ratio
+    if kind in ("gloria", "cadáver"):
+        hit_ratio = u / s if s else 0.0
+    if kind is None:
+        return {"dps": comb, "ratio": 1.0, "kind": None, "note": ""}
+
+    dps = (hit + rest) * hit_ratio
+    dps += bleed * _ailment_factor(u, s, d.get("BleedDuration"), stacking=False)
+    dps += ignite * _ailment_factor(u, s, d.get("IgniteDuration"), stacking=False)
+    dps += poison * _ailment_factor(u, s, d.get("PoisonDuration"), stacking=True)
+    return {"dps": dps, "ratio": dps / comb if comb else 0.0, "kind": kind, "note": note}
+
+
+def all_scenarios(d: dict) -> dict:
+    return {k: adjust(d, k) for k in SCENARIOS}
