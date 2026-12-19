@@ -43,3 +43,22 @@ Objetivo: encontrar por cálculo las mejores builds de cada una de las 22 clases
 
 ## Dominios de red necesarios
 `poe.ninja`, `pobb.in`, `pathofexile.com` (precios y validación).
+
+## Estado (19-12-2026, noche)
+Hecho y probado (ver `README.md`):
+- **Motor en lote** (`engine/eval.lua`): varias builds por proceso; con 2 núcleos, 6 builds en ~4,7 s
+  incluyendo la carga de PoB (~3 s una vez por proceso). Corregido un fallo: `HeadlessWrapper` pisaba `arg`,
+  así que antes siempre se evaluaba la build vacía.
+- **Primer escenario** (`POE2_CONFIG=reset`): se descarta la configuración del autor y el enemigo es jefe pinnacle.
+  Base para la fase 4: los demás escenarios serán conjuntos de `configTab.input` fijos.
+  En una prueba, la misma build da 88 de DPS con config fija y 212 con la del autor (cargas, Onslaught).
+- **Fase 6 (contraste con el ranking)**: `ranking/` — ingesta de códigos PoB, evaluación en paralelo con caché,
+  precios de únicos (API pública de economía de poe.ninja), agregado por ascensión y gráfica de frontera.
+- PoB2 v0.26.0 tiene 27 ascensiones (incluida Abyssal Lich), no 22.
+
+Restricción para la fase 6: la documentación de poe.ninja (https://poe.ninja/docs/api) dice que solo los endpoints
+de economía son públicos; los de builds, personajes y exportación de PoB son internos y no se permiten a terceros.
+Así que los personajes del ranking no se descargan en masa: la ingesta acepta códigos de PoB copiados a mano
+o enlaces de pobb.in / poe2db.tw. Los dominios hay que permitirlos en la configuración de Claude (Capabilities).
+
+Siguiente: fase 1 (cribado) — generador de builds por ascensión × habilidad con árbol greedy y equipo estándar.
