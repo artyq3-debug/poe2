@@ -6,7 +6,8 @@ Candidatos (≈ 250 + maldiciones):
     y las 5 con más «ventaja» de la ascensión (DPS ≥ 10.000), sin repetir;
   * cada maldición en cada ascensión (presupuestos medio y caro): sin daño propio, pero un soporte
     puede crear una habilidad que sí lo tiene (p. ej. Doedre's Undoing → Dark Consequences).
-Presupuestos: barato, medio, caro. Los soportes de linaje solo en «caro» (son objetos caros).
+Presupuestos: barato, medio, caro. Soportes de linaje con precio de poe.ninja: hasta 1 div por gema en
+«barato», 10 en «medio», sin tope en «caro» (sin precio conocido, solo en «caro»).
 
 Uso:
     python3 -m optimizer.phase2 --list                     → cuántos trabajos hay
@@ -143,18 +144,15 @@ def main(argv=None) -> int:
     todo = [j for j in jobs if j["key"] not in done]
     if args.limit:
         todo = todo[:args.limit]
-    prices = json.loads((ROOT / "results" / "prices.json").read_text())["uniques"]
+    pr = json.loads((ROOT / "results" / "prices.json").read_text())
     for j in todo:
-        j["prices"] = prices
+        j["prices"] = pr["uniques"]
+        j["lineagePrices"] = pr.get("lineage", {})
     print(f"{len(jobs)} trabajos, {len(todo)} por hacer ({args.jobs} procesos)", file=sys.stderr)
     if not todo:
         return 0
-    # Reparto: caro (con linaje) y el resto en procesos distintos, intercalando para equilibrar.
-    groups = [[j for j in todo if j["budget"] == "caro"], [j for j in todo if j["budget"] != "caro"]]
-    chunks = []
-    for lineage, g in ((True, groups[0]), (False, groups[1])):
-        k = max(1, round(args.jobs * len(g) / len(todo))) if g else 0
-        chunks += [(g[i::k], lineage) for i in range(k)]
+    # Soportes de linaje en todos los presupuestos, filtrados por precio en phase2.lua.
+    chunks = [(todo[i::args.jobs], True) for i in range(args.jobs)]
     lock = threading.Lock()
     progress = {"n": 0, "total": len(todo)}
     with open(raw, "a") as out:

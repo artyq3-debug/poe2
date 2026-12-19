@@ -67,7 +67,7 @@ def main() -> int:
     errs = [r for r in rows if r.get("error")]
     L = ["# Fase 2 — búsqueda profunda con equipo realista", "",
          f"Builds: **{len(ok)}** (errores: {len(errs)}). Presupuestos: barato (mods de tier 5, únicos ≤ 2 div), medio "
-         "(tier 3, únicos ≤ 25 div), caro (tier 1, sin tope, con soportes de linaje). Raros con mods reales de cada base "
+         "(tier 3, únicos ≤ 25 div), caro (tier 1, sin tope); soportes de linaje con precio de poe.ninja (≤ 1 div por gema en barato, ≤ 10 en medio). Raros con mods reales de cada base "
          "(3 prefijos + 3 sufijos), resistencias elementales al 75 % y requisitos de atributos obligatorios, únicos con "
          "precio de poe.ninja, soportes, árbol y ascensión re-optimizados (2 vueltas). Heurístico: búsqueda por "
          "coordenadas, no exhaustiva. «DPS jefe» aplica el uso real de Gloria/cadáveres/lluvia (escenario medio). "

@@ -246,8 +246,28 @@ local function snapshotItems()
   return t
 end
 
+-- Soportes de linaje con precio de poe.ninja: entran en cualquier presupuesto si cuestan menos
+-- que el tope por gema (sin precio conocido, solo en «caro»). Se filtra la lista de soportes
+-- de screen.lua en su sitio (la cachea), partiendo siempre de la lista completa.
+local GEM_CAP = { barato = 1, medio = 10, caro = 1e9 }
+local fullSupportList
+local function filterLineage(budget, lp)
+  local list = S.allSupports()
+  if not fullSupportList then fullSupportList = { unpack(list) } end
+  for i = #list, 1, -1 do list[i] = nil end
+  for _, g in ipairs(fullSupportList) do
+    local ok = true
+    if g.tags and g.tags.lineage then
+      local p = lp and lp[g.name]
+      ok = (p and p <= GEM_CAP[budget]) or (not p and budget == "caro")
+    end
+    if ok then list[#list + 1] = g end
+  end
+end
+
 local function runJob(job)
   local t0 = os.clock()
+  filterLineage(job.budget or "medio", job.lineagePrices)
   if job.weaponType then
     local b = S.topBase(function(b) return b.type == job.weaponType and not b.subType end)
     job.weapon = b and b.name or "ninguna"
@@ -334,7 +354,12 @@ local function runJob(job)
   local nr = 0
   for _, slot in ipairs(SLOTS) do if not uniques[slot] then nr = nr + 1 end end
   r.rarePrice = nr * RARE_PRICE[budget]
-  r.price = r.uniquesPrice + r.rarePrice
+  r.lineagePrice = 0
+  for _, nm in ipairs(r.supports or {}) do
+    local g = S.gemByName(nm)
+    if g and g.tags and g.tags.lineage then r.lineagePrice = r.lineagePrice + ((job.lineagePrices or {})[nm] or 0) end
+  end
+  r.price = r.uniquesPrice + r.rarePrice + r.lineagePrice
   -- Habilidades del grupo (p. ej. las que crea un soporte) con su DPS
   local skills = {}
   for i, ds in ipairs(S.mainGroup().displaySkillList or {}) do
