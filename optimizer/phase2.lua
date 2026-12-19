@@ -43,11 +43,18 @@ local function attrPenalty(out)
   end
   return p
 end
--- Soportes cuya habilidad creada solo sale cuando muere un enemigo (o al destruir cadáveres):
--- contra un jefe no cuenta. Revisado a mano en PoB 0.26 (19-12-2026).
+-- Soportes cuya habilidad creada depende de algo que contra un jefe no pasa o que la build no
+-- controla, y que PoB 0.26 cuenta como si saliera sin parar (revisado a mano, 20-12-2026):
+--   * al morir un enemigo o con cadáveres: Bone Shrapnel, Bursting Plague, Eonyr's Thunder, Fiery Death,
+--     Frozen Spite, Impending Doom, Infernal Empowerment, Tawhoa's Tending, Volatile Shades, Xibaqua's Rending;
+--   * con la armadura del enemigo rota del todo por otra fuente (la habilidad soportada no puede romperla):
+--     Armour Implosion, Battershout, Runeforged Blades;
+--   * al recibir golpes o aturdimientos: Deadly Resolve, Wind Wave.
 local DEATH_SUPPORTS = { ["Bone Shrapnel"] = true, ["Bursting Plague"] = true, ["Eonyr's Thunder"] = true,
   ["Fiery Death"] = true, ["Frozen Spite"] = true, ["Impending Doom"] = true, ["Infernal Empowerment"] = true,
-  ["Tawhoa's Tending"] = true, ["Volatile Shades"] = true, ["Xibaqua's Rending"] = true }
+  ["Tawhoa's Tending"] = true, ["Volatile Shades"] = true, ["Xibaqua's Rending"] = true,
+  ["Armour Implosion"] = true, ["Battershout"] = true, ["Runeforged Blades"] = true,
+  ["Deadly Resolve"] = true, ["Wind Wave"] = true }
 local function updateExclude()
   local ex = {}
   local g = S.mainGroup()
@@ -59,6 +66,8 @@ local function updateExclude()
     end
   end
   S.HOOK.exclude = ex
+  local act = S.mainActiveSkill()
+  S.HOOK.mainName = act and act.activeEffect and act.activeEffect.grantedEffect.name or nil
 end
 S.HOOK.full = true
 -- Resistencias elementales al 75 % (máximo) son obligatorias en el juego real: cada punto que

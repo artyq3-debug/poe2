@@ -134,6 +134,16 @@ local function dpsOf(out)
       end
     end
   end
+  -- La entrada de la habilidad principal en FullDPS no siempre coincide con su DPS normal: en
+  -- Flameblast, Snap y Living Bomb sale 3–11 veces mayor (fases/acumulaciones). Se usa el menor.
+  if HOOK.full and HOOK.mainName and out.SkillDPS and f then
+    local mainPart = 0
+    for _, sk in ipairs(out.SkillDPS) do
+      if sk.name == HOOK.mainName or sk.source == HOOK.mainName then mainPart = mainPart + (sk.dps or 0) * (sk.count or 1) end
+    end
+    local comb = out.CombinedDPS or 0
+    if mainPart > comb * 1.05 then f = f - mainPart + comb end
+  end
   -- FullDPS puede salir infinito o NaN (p. ej. Living Lightning: ritmo de disparo sin límite en PoB 0.26).
   if HOOK.full and f and f == f and f < 1e12 and f > 0 then return f end
   return (out.CombinedDPS or 0) + (out.Minion and out.Minion.CombinedDPS or 0)

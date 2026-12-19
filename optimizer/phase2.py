@@ -105,18 +105,25 @@ def run_chunk(jobs, lineage, lock, out, progress):
     os.unlink(path)
 
 
-def merge(folder: Path) -> int:
+def merge(folder: Path, update: bool = False) -> int:
+    """Junta los trozos. Con update, parte de results/phase2/raw.jsonl.gz y sustituye solo las filas
+    que se han vuelto a calcular (relanzamientos parciales con --gems)."""
     OUT.mkdir(parents=True, exist_ok=True)
-    seen, n = set(), 0
+    rows: dict[str, str] = {}
+    if update and (OUT / "raw.jsonl.gz").exists():
+        for l in gzip.open(OUT / "raw.jsonl.gz", "rt"):
+            if l.strip():
+                rows[json.loads(l).get("key")] = l.rstrip("\n")
+    n_new = 0
+    for p in sorted(folder.rglob("raw.jsonl")):
+        for l in p.read_text().splitlines():
+            if l.strip():
+                rows[json.loads(l).get("key")] = l
+                n_new += 1
     with gzip.open(OUT / "raw.jsonl.gz", "wt") as g:
-        for p in sorted(folder.rglob("raw.jsonl")):
-            for l in p.read_text().splitlines():
-                d = json.loads(l)
-                if d.get("key") not in seen:
-                    seen.add(d.get("key"))
-                    g.write(l + "\n")
-                    n += 1
-    print(f"{n} resultados", file=sys.stderr)
+        for l in rows.values():
+            g.write(l + "\n")
+    print(f"{len(rows)} resultados ({n_new} nuevos)", file=sys.stderr)
     return 0
 
 
@@ -127,10 +134,15 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--merge", default="")
+    ap.add_argument("--update", action="store_true", help="con --merge: sustituir solo las filas recalculadas")
+    ap.add_argument("--gems", default="", help="solo estas habilidades (relanzamiento parcial)")
     args = ap.parse_args(argv)
     if args.merge:
-        return merge(Path(args.merge))
+        return merge(Path(args.merge), args.update)
     jobs = candidates()
+    if args.gems:
+        want = {g.strip() for g in args.gems.split(",")}
+        jobs = [j for j in jobs if j["gem"] in want]
     if args.list:
         from collections import Counter
         print(len(jobs), "trabajos", Counter(j["why"] for j in jobs), Counter(j["budget"] for j in jobs))

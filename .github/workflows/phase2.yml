@@ -45,7 +45,10 @@ jobs:
       - name: Fase 2 (trozo ${{ matrix.shard }})
         run: |
           rm -f results/phase2/raw.jsonl
-          python3 -m optimizer.phase2 --jobs "$(nproc)" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+          # Relanzamiento parcial: una línea "gems: A,B" en optimizer/phase2.trigger
+          GEMS="$(grep '^gems:' optimizer/phase2.trigger | cut -d: -f2- | xargs || true)"
+          python3 -m optimizer.phase2 --jobs "$(nproc)" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}" ${GEMS:+--gems "$GEMS"}
+          touch results/phase2/raw.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: phase2-${{ matrix.shard }}
@@ -62,7 +65,8 @@ jobs:
           path: parts
       - name: Juntar y generar el informe
         run: |
-          python3 -m optimizer.phase2 --merge parts
+          GEMS="$(grep '^gems:' optimizer/phase2.trigger | cut -d: -f2- | xargs || true)"
+          python3 -m optimizer.phase2 --merge parts ${GEMS:+--update}
           python3 -m optimizer.phase2_report
           python3 -m optimizer.phase2_html
       - name: Subir resultados
