@@ -124,6 +124,16 @@ local HOOK = { full = false, objective = nil }
 
 local function dpsOf(out)
   local f = out.FullDPS
+  -- Habilidades que solo se disparan al morir un enemigo (Bone Shrapnel, Fiery Death, Impending
+  -- Doom…): PoB las cuenta como si salieran sin parar, pero contra un jefe no hay muertes. Se restan.
+  if HOOK.full and HOOK.exclude and next(HOOK.exclude) and out.SkillDPS then
+    f = 0
+    for _, sk in ipairs(out.SkillDPS) do
+      if not (HOOK.exclude[sk.name] or (sk.source and HOOK.exclude[sk.source])) then
+        f = f + (sk.dps or 0) * (sk.count or 1)
+      end
+    end
+  end
   -- FullDPS puede salir infinito o NaN (p. ej. Living Lightning: ritmo de disparo sin límite en PoB 0.26).
   if HOOK.full and f and f == f and f < 1e12 and f > 0 then return f end
   return (out.CombinedDPS or 0) + (out.Minion and out.Minion.CombinedDPS or 0)

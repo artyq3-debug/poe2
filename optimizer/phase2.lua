@@ -43,6 +43,23 @@ local function attrPenalty(out)
   end
   return p
 end
+-- Soportes cuya habilidad creada solo sale cuando muere un enemigo (o al destruir cadáveres):
+-- contra un jefe no cuenta. Revisado a mano en PoB 0.26 (19-12-2026).
+local DEATH_SUPPORTS = { ["Bone Shrapnel"] = true, ["Bursting Plague"] = true, ["Eonyr's Thunder"] = true,
+  ["Fiery Death"] = true, ["Frozen Spite"] = true, ["Impending Doom"] = true, ["Infernal Empowerment"] = true,
+  ["Tawhoa's Tending"] = true, ["Volatile Shades"] = true, ["Xibaqua's Rending"] = true }
+local function updateExclude()
+  local ex = {}
+  local g = S.mainGroup()
+  for i = 2, #(g and g.gemList or {}) do
+    local gd = g.gemList[i].gemData
+    if gd and DEATH_SUPPORTS[gd.name] and gd.additionalGrantedEffectId1 then
+      local ge = data.skills[gd.additionalGrantedEffectId1]
+      if ge and ge.name then ex[ge.name] = true end
+    end
+  end
+  S.HOOK.exclude = ex
+end
 S.HOOK.full = true
 -- Resistencias elementales al 75 % (máximo) son obligatorias en el juego real: cada punto que
 -- falte penaliza; la de caos suma un poco (hasta 0 %, luego nada).
@@ -57,6 +74,7 @@ local function resPenalty(out)
   return p
 end
 S.HOOK.objective = function(out)
+  updateExclude()
   return math.log(S.dpsOf(out) + 1) + S.LAMBDA * math.log(S.poolOf(out) + 1) - attrPenalty(out) - resPenalty(out)
 end
 
@@ -337,7 +355,8 @@ local function runJob(job)
   local out = build.calcsTab.mainOutput
   local r = {
     key = job.key, ascendancy = job.ascendancy, class = job.class, gem = job.gem, gemId = job.gemId, budget = budget,
-    DPS = S.dpsOf(out), FullDPS = out.FullDPS, CombinedDPS = out.CombinedDPS, TotalEHP = out.TotalEHP,
+    DPS = (function() updateExclude(); return S.dpsOf(out) end)(), FullDPS = out.FullDPS,
+    excluded = (function() local l = {} for k in pairs(S.HOOK.exclude or {}) do l[#l + 1] = k end return l end)(), CombinedDPS = out.CombinedDPS, TotalEHP = out.TotalEHP,
     Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
     Speed = out.Speed, AreaOfEffectRadius = out.AreaOfEffectRadius, ProjectileCount = out.ProjectileCount,
     PierceCount = out.PierceCount, ChainMax = out.ChainMax, CritChance = out.CritChance,
@@ -351,6 +370,24 @@ local function runJob(job)
     end)()), tree = S.allocatedIds(false), ascNodes = S.allocatedIds(true), items = snapshotItems(),
     seconds = os.clock() - t0, log = log,
   }
+  -- Fallo de PoB 0.26 con Grasping Wounds (Blood Mage): EHP con el tope de iteraciones. Igual que
+  -- en el cribado, se recalcula sin ese nodo (ver optimizer/screen.lua, inspectRow).
+  if (r.TotalEHP or 0) > 20 * ((r.Life or 0) + (r.EnergyShield or 0)) then
+    local off = {}
+    for id, n in pairs(build.spec.allocNodes) do
+      for _, line in ipairs(n.sd or {}) do
+        if line:match("of Life Loss from Hits is prevented") then off[#off + 1] = n end
+      end
+    end
+    if #off > 0 then
+      for _, n in ipairs(off) do n.alloc = false; build.spec.allocNodes[n.id] = nil end
+      S.fullRecalc()
+      r.TotalEHPPoB, r.TotalEHP = r.TotalEHP, build.calcsTab.mainOutput.TotalEHP
+      r.ehpNote = "EHP sin " .. off[1].dn .. " (fallo de PoB)"
+      for _, n in ipairs(off) do n.alloc = true; build.spec.allocNodes[n.id] = n end
+      S.fullRecalc()
+    end
+  end
   local nr = 0
   for _, slot in ipairs(SLOTS) do if not uniques[slot] then nr = nr + 1 end end
   r.rarePrice = nr * RARE_PRICE[budget]
@@ -373,7 +410,7 @@ if PHASE2_LIB then
   -- Modo librería (optimizer/phase3.lua)
   return { S = S, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, uniquesFor = uniquesFor, findBase = findBase,
            resPenalty = resPenalty, attrPenalty = attrPenalty, refreshRequirements = refreshRequirements,
-           snapshotItems = snapshotItems }
+           snapshotItems = snapshotItems, updateExclude = updateExclude }
 end
 for line in io.lines(ARGS[1]) do
   if line:match("%S") then
