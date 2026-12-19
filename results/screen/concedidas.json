@@ -1,0 +1,731 @@
+[
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemDemonForm",
+  "name": "Demon Form",
+  "node": "Demonic Possession",
+  "nodeId": 25239
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemDemonMagus",
+  "name": "Demon Magus",
+  "node": "Vassal of K'Tash",
+  "nodeId": 13174
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancySummonInfernalHound",
+  "name": "Summon Infernal Hound",
+  "node": "Loyal Hellhound",
+  "nodeId": 17754
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemPyromanticPact",
+  "name": "Pyromantic Pact",
+  "node": "Pyromantic Pact",
+  "nodeId": 34419
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfBeidat",
+  "name": "Covenant of Beidat",
+  "node": "Infernal Covenant",
+  "nodeId": 18158
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfGhorr",
+  "name": "Covenant of Ghorr",
+  "node": "Infernal Covenant",
+  "nodeId": 18158
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Infernalist",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfKtash",
+  "name": "Covenant of K'Tash",
+  "node": "Infernal Covenant",
+  "nodeId": 18158
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Blood Mage",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemLeechBearer",
+  "name": "Blood Reservoir",
+  "node": "Sanguine Tides",
+  "nodeId": 52703
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Blood Mage",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemDominate",
+  "name": "Dominate",
+  "node": "Dominion of Blood",
+  "nodeId": 65518
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Blood Mage",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyLifeRemnants",
+  "name": "Life Remnants",
+  "node": "Sanguimancy",
+  "nodeId": 8415
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Blood Mage",
+  "classId": 1,
+  "gemId": "Metadata/Items/Gems/SkillGemExsanguinate",
+  "name": "Exsanguinate",
+  "node": "Blood Barbs",
+  "nodeId": 26282
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Deadeye",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemMetaDeadeyeMarks",
+  "name": "Called Shots",
+  "node": "Called Shots",
+  "nodeId": 59913
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Deadeye",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemMirageDeadeye",
+  "name": "Mirage Deadeye",
+  "node": "Mirage Deadeye",
+  "nodeId": 5817
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Pathfinder",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyExplosiveConcoction",
+  "name": "Explosive Concoction",
+  "node": "Brew Concoction",
+  "nodeId": 57141
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Pathfinder",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyShatteringConcoction",
+  "name": "Shattering Concoction",
+  "node": "Brew Concoction",
+  "nodeId": 57141
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Pathfinder",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyFulminatingConcoction",
+  "name": "Fulminating Concoction",
+  "node": "Brew Concoction",
+  "nodeId": 57141
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Pathfinder",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyPoisonousConcoction",
+  "name": "Acidic Concoction",
+  "node": "Brew Concoction",
+  "nodeId": 57141
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Pathfinder",
+  "classId": 2,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyBleedingConcoction",
+  "name": "Bleeding Concoction",
+  "node": "Brew Concoction",
+  "nodeId": 57141
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Master at Arms",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemRedbladeForge",
+  "name": "Forge of the Molten One",
+  "node": "Lessons in War",
+  "nodeId": 635
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Master at Arms",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemMutewindTempest",
+  "name": "Tempest of the Snowy Peaks",
+  "node": "Lessons in War",
+  "nodeId": 635
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Master at Arms",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemBrinerotConduit",
+  "name": "Conduit of the Stormy Seas",
+  "node": "Lessons in War",
+  "nodeId": 635
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Master at Arms",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar",
+  "name": "Blades of the Blackguard",
+  "node": "Formative Years",
+  "nodeId": 30726
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Master at Arms",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemWeaponmasterBloodLossReservation",
+  "name": "Blood of the Arena",
+  "node": "Formative Years",
+  "nodeId": 30726
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Master at Arms",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemWeaponmasterEncrust",
+  "name": "Sand of the Dunes",
+  "node": "Formative Years",
+  "nodeId": 30726
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemCulturalBannerMaraketh",
+  "name": "Maraketh Standard",
+  "node": "Bannerlord",
+  "nodeId": 36189
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemCulturalBannerKarui",
+  "name": "Karui Standard",
+  "node": "Bannerlord",
+  "nodeId": 36189
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemCulturalBannerVaal",
+  "name": "Vaal Standard",
+  "node": "Bannerlord",
+  "nodeId": 36189
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemCulturalBannerEzomyte",
+  "name": "Ezomyte Standard",
+  "node": "Bannerlord",
+  "nodeId": 36189
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemCulturalBannerKalguur",
+  "name": "Kalguuran Standard",
+  "node": "Bannerlord",
+  "nodeId": 36189
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemHonourboundBlade",
+  "name": "Honourbound Blade",
+  "node": "Honourbound",
+  "nodeId": 39210
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemSquireCompanion",
+  "name": "Summon Squire",
+  "node": "Esteemed Mentor",
+  "nodeId": 52006
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Knight",
+  "classId": 3,
+  "gemId": "Metadata/Items/Gems/SkillGemMountedCharge",
+  "name": "Liberator's Chariot",
+  "node": "Glorious Entrance",
+  "nodeId": 7040
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Assassin",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyBloodstalker",
+  "name": "Bloodstalker",
+  "node": "First Blood",
+  "nodeId": 19530
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Assassin",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemIntoTheShadows",
+  "name": "Into The Shadows",
+  "node": "Into the Shadows",
+  "nodeId": 11312
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Assassin",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemAssassinsMark",
+  "name": "Assassin's Mark",
+  "node": "Marked for Death",
+  "nodeId": 20159
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemIzarosPrototype",
+  "name": "Izaro's Prototype",
+  "node": "The Grand Heist",
+  "nodeId": 42151
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemCadigansMasterwork",
+  "name": "Cadigan's Masterwork",
+  "node": "The Grand Heist",
+  "nodeId": 42151
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemLeylines",
+  "name": "Leylines",
+  "node": "Target: Cadigan's Forge",
+  "nodeId": 15622
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemRemnantsOfKalguur",
+  "name": "Remnants of Kalguur",
+  "node": "Target: Cadigan's Forge",
+  "nodeId": 15622
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemConductiveRunes",
+  "name": "Conductive Runes",
+  "node": "Target: Cadigan's Forge",
+  "nodeId": 15622
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemFragmentsOfThePast",
+  "name": "Fragments Of The Past",
+  "node": "Target: Cadigan's Forge",
+  "nodeId": 15622
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyScapegoat",
+  "name": "Scapegoat",
+  "node": "Perfect Crime",
+  "nodeId": 1226
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Infiltrator",
+  "classId": 4,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyReleaseDarts",
+  "name": "Dart Traps",
+  "node": "Target: The Lord's Labyrinth",
+  "nodeId": 38263
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Warbringer",
+  "classId": 6,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyEncasedInJade",
+  "name": "Encase in Jade",
+  "node": "Jade Heritage",
+  "nodeId": 6127
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Warbringer",
+  "classId": 6,
+  "gemId": "Metadata/Items/Gems/SkillGemAncestralSpriits",
+  "name": "Ancestral Spirits",
+  "node": "Answered Call",
+  "nodeId": 39411
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Smith of Kitava",
+  "classId": 6,
+  "gemId": "Metadata/Items/Gems/SkillGemTemperWeapon",
+  "name": "Temper Weapon",
+  "node": "Against the Anvil",
+  "nodeId": 60298
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Smith of Kitava",
+  "classId": 6,
+  "gemId": "Metadata/Items/Gems/SkillGemCastFireSpellOnHit",
+  "name": "Fire Spell on Hit",
+  "node": "Heat of the Forge",
+  "nodeId": 22541
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Smith of Kitava",
+  "classId": 6,
+  "gemId": "Metadata/Items/Gems/SkillGemManifestWeapon",
+  "name": "Manifest Weapon",
+  "node": "Living Weapon",
+  "nodeId": 47184
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Stormweaver",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyElementalStorm",
+  "name": "Elemental Storm",
+  "node": "Tempest Caller",
+  "nodeId": 12882
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Chronomancer",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemTimeFreeze",
+  "name": "Time Freeze",
+  "node": "Ultimate Command",
+  "nodeId": 58747
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Chronomancer",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemTimeSnap",
+  "name": "Time Snap",
+  "node": "Unbound Encore",
+  "nodeId": 3605
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Chronomancer",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemTemporalRift",
+  "name": "Temporal Rift",
+  "node": "Footprints in the Sand",
+  "nodeId": 26638
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Chronomancer",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemInevitableAgony",
+  "name": "Inevitable Agony",
+  "node": "Inevitability",
+  "nodeId": 42035
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Disciple of Varashta",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancySummonSandDjinn",
+  "name": "Kelari, the Tainted Sands",
+  "node": "Barya of Kelari",
+  "nodeId": 13289
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Disciple of Varashta",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyCorpseBeetles",
+  "name": "Kelari's Malediction",
+  "node": "Kelari's Malediction",
+  "nodeId": 36109
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Disciple of Varashta",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancySummonFireDjinn",
+  "name": "Ruzhan, the Blazing Sword",
+  "node": "Barya of Ruzhan",
+  "nodeId": 34207
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Disciple of Varashta",
+  "classId": 7,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancySummonWaterDjinn",
+  "name": "Navira, the Last Mirage",
+  "node": "Barya of Navira",
+  "nodeId": 32705
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Amazon",
+  "classId": 8,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyTriggerElementalSurge",
+  "name": "Elemental Surge",
+  "node": "Elemental Surge",
+  "nodeId": 7979
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Spirit Walker",
+  "classId": 8,
+  "gemId": "Metadata/Items/Gems/SkillGemVividStampede",
+  "name": "Vivid Stampede",
+  "node": "Vivid Stampede",
+  "nodeId": 41401
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Spirit Walker",
+  "classId": 8,
+  "gemId": "Metadata/Items/Gems/SkillGemWildProtector",
+  "name": "Wild Protector",
+  "node": "Wild Protector",
+  "nodeId": 62743
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Spirit Walker",
+  "classId": 8,
+  "gemId": "Metadata/Items/Gems/SkillGemPrimalBounty",
+  "name": "Primal Bounty",
+  "node": "Primal Bounty",
+  "nodeId": 46070
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Ritualist",
+  "classId": 8,
+  "gemId": "Metadata/Items/Gems/SkillGemRitualSacrifice",
+  "name": "Ritual Sacrifice",
+  "node": "As the Whispers Demand",
+  "nodeId": 30233
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Ritualist",
+  "classId": 8,
+  "gemId": "Metadata/Items/Gems/SkillGemBloodBoil",
+  "name": "Blood Boil",
+  "node": "Corrupted Lifeforce",
+  "nodeId": 37046
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Tactician",
+  "classId": 9,
+  "gemId": "Metadata/Items/Gems/SkillGemSupportingFire",
+  "name": "Supporting Fire",
+  "node": "Unleash Hell!",
+  "nodeId": 1988
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Witchhunter",
+  "classId": 9,
+  "gemId": "Metadata/Items/Gems/SkillGemSorceryWard",
+  "name": "Sorcery Ward",
+  "node": "Obsessive Rituals",
+  "nodeId": 38601
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Gemling Legionnaire",
+  "classId": 9,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyGemlingVirtuousBarrier",
+  "name": "Virtuous Barrier",
+  "node": "Essence of Virtue",
+  "nodeId": 11641
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Martial Artist",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemHollowForm",
+  "name": "Hollow Form",
+  "node": "Hollow Form Technique",
+  "nodeId": 1739
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Martial Artist",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemHollowResonance",
+  "name": "Hollow Resonance",
+  "node": "Hollow Resonance Technique",
+  "nodeId": 17356
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Martial Artist",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemHollowFocus",
+  "name": "Hollow Focus",
+  "node": "Hollow Focus Technique",
+  "nodeId": 19370
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Invoker",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyElementalExpression",
+  "name": "Elemental Expression",
+  "node": "...and Scatter Them to the Winds",
+  "nodeId": 52448
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Invoker",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyMeditate",
+  "name": "Meditate",
+  "node": "Faith is a Choice",
+  "nodeId": 12876
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Invoker",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyUnboundAvatar",
+  "name": "Unbound Avatar",
+  "node": "...and I Shall Rage",
+  "nodeId": 64031
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemVoidIllusion",
+  "name": "Void Illusion",
+  "node": "Grasp of the Void",
+  "nodeId": 31116
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemIntoTheBreach",
+  "name": "Into the Breach",
+  "node": "Waking Dream",
+  "nodeId": 50098
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemHeraldOfChayula",
+  "name": "Herald of Chayula",
+  "node": "Herald of the Dreamer",
+  "nodeId": 34817
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemChayulaCloneBodySwap",
+  "name": "Dreamer's Path",
+  "node": "Shared Teachings",
+  "nodeId": 41076
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemArchonOfChayula",
+  "name": "Archon of Chayula",
+  "node": "Archon of Chayula",
+  "nodeId": 34567
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemChayulaClone",
+  "name": "Keeper of the Flame",
+  "node": "Order of the Keepers",
+  "nodeId": 18826
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Oracle",
+  "classId": 11,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyAlignFate",
+  "name": "Align Fate",
+  "node": "Fateful Vision",
+  "nodeId": 37782
+ },
+ {
+  "ascId": 1,
+  "ascendancy": "Oracle",
+  "classId": 11,
+  "gemId": "Metadata/Items/Gems/SkillGemAscendancyMomentOfVulnerability",
+  "name": "Moment of Vulnerability",
+  "node": "Converging Paths",
+  "nodeId": 4197
+ },
+ {
+  "ascId": 2,
+  "ascendancy": "Shaman",
+  "classId": 11,
+  "gemId": "Metadata/Items/Gems/SkillGemApocalypse",
+  "name": "Apocalypse",
+  "node": "Bringer of the Apocalypse",
+  "nodeId": 28745
+ }
+]
