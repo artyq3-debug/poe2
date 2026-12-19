@@ -414,6 +414,7 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
         treePoints = #treeIds, tree = treeIds, ascNodes = allocatedIds(true),
         supportCandidates = nCands, treeEvals = treeEvals, ascEvals = ascEvals,
         secondsClass = tClass, secondsAsc = now() - t1, grantedBy = forceNode and build.spec.nodes[forceNode].dn,
+        job = forceNode and (classId .. "\t" .. gemId .. "\t" .. onlyAsc .. "\t" .. forceNode) or nil,
       }
       for k, v in pairs(st) do r[k] = v end
       emit(r)

@@ -71,7 +71,8 @@ def main() -> int:
     flag_outliers(rows)
     catalog = json.loads((OUT / "catalogo.json").read_text())
     n_jobs = len(catalog["skills"]) * len(catalog["classes"])
-    done = len((OUT / "done.txt").read_text().splitlines()) if (OUT / "done.txt").exists() else 0
+    from optimizer.screen import done_from_raw
+    done = len(done_from_raw(OUT / "raw.jsonl"))
     by_asc = defaultdict(list)
     for r in rows:
         by_asc[r["ascendancy"]].append(r)

@@ -46,6 +46,17 @@ def catalog() -> tuple[list[dict], list[dict]]:
     return skills, sorted(classes, key=lambda c: c["id"])
 
 
+def done_from_raw(path: Path) -> set[str]:
+    """Trabajos terminados según raw.jsonl (cada trabajo deja al menos una línea)."""
+    out = set()
+    if path.exists():
+        for l in path.read_text().splitlines():
+            r = json.loads(l)
+            if "classId" in r and "gemId" in r:
+                out.add(r.get("job") or f'{r["classId"]}\t{r["gemId"]}')
+    return out
+
+
 def granted() -> list[dict]:
     p = subprocess.run([str(LUAJIT), str(SCREEN), "--granted"], cwd=SRC, env=lua_env(),
                        capture_output=True, text=True, check=True)
@@ -110,6 +121,7 @@ def main(argv=None) -> int:
     finished = set()
     if done_path.exists():
         finished = set(done_path.read_text().splitlines())
+    finished |= done_from_raw(OUT / "raw.jsonl")
     todo = [j for j in jobs if j not in finished]
     if args.limit:
         todo = todo[:args.limit]
