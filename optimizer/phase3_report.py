@@ -20,7 +20,21 @@ def x(v):
     return f"×{math.exp(v):.2f}"
 
 
+def load_prices() -> dict:
+    p = ROOT / "results" / "prices.json"
+    if not p.exists():
+        return {}
+    d = json.loads(p.read_text())
+    return {**d.get("uniques", {}), **d.get("lineage", {})}
+
+
 def main() -> int:
+    prices = load_prices()
+
+    def price(name):
+        v = prices.get(name)
+        return "—" if v is None else f"{v:.1f}"
+
     rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
     ok = [r for r in rows if not r.get("error")]
     errs = [r for r in rows if r.get("error")]
@@ -37,10 +51,10 @@ def main() -> int:
         for p in r.get("topExtra") or []:
             allc.append((r, p))
     L += ["## Top 60 combos ocultos (por «extra» sobre la mejor pieza suelta)", "",
-          "| Ascensión | Habilidad | Presup. | Par | Tipo | Extra | Ganancia | A sola | B sola |", "|---|---|---|---|---|---|---|---|---|"]
+          "| Ascensión | Habilidad | Presup. | Par | Tipo | Extra | Ganancia | A sola | B sola | Precio A / B (div) |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r, p in sorted(allc, key=lambda t: -t[1]["extra"])[:60]:
         L.append(f"| {r['ascendancy']} | {r['gem']} | {r['budget']} | {p['a']} + {p['b']} | {p['kind']} | {x(p['extra'])} | "
-                 f"{x(p['gain'])} | {x(p.get('ga') or 0)} | {x(p.get('gb') or 0)} |")
+                 f"{x(p['gain'])} | {x(p.get('ga') or 0)} | {x(p.get('gb') or 0)} | {price(p['a'])} / {price(p['b'])} |")
     L += ["", "## Por build base: mejores mejoras sueltas y mejores combos", ""]
     for r in sorted(ok, key=lambda r: (r["ascendancy"], r["budget"], r["gem"])):
         L.append(f"### {r['ascendancy']} · {r['gem']} · {r['budget']} (DPS base {r.get('baseDPS', 0):,.0f})".replace(",", "."))
