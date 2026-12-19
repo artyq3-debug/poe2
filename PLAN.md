@@ -1,23 +1,45 @@
-# Plan: ranking de todas las clases de ascensión (PoE2 1.0)
+# Plan: buscar las mejores builds de cada clase de ascensión (PoE2 1.0)
+
+Objetivo: encontrar por cálculo las mejores builds de cada una de las 22 clases de ascensión,
+**incluidas las que nadie juega**. El ranking de jugadores se usa solo para validar, no como punto de partida.
 
 ## Decisiones (Hugo, 19-12-2026)
-- **Fuente:** personajes reales del top del ranking (poe.ninja, liga Conquerors of Wraeclast, softcore).
-- **Métricas:** DPS total, daño × defensa y daño por precio del equipo.
-- **Motor:** PoB2 v0.26.0 sin interfaz (`setup.sh`, `engine/eval.lua`).
+- Métricas: DPS total, daño × defensa, daño por precio del equipo.
+- Motor: PoB2 v0.26.0 sin interfaz (`setup.sh`, `engine/eval.lua`).
+- Se explora todo el espacio: árbol, ascensión, habilidades, soportes, objetos únicos y equipo.
 
-## Pasos
-1. **Descarga:** por cada una de las 22 clases de ascensión, los N mejores personajes (N≈50) de poe.ninja con su export de PoB.
-   Dominios necesarios: `poe.ninja`, `pobb.in` (y `pathofexile.com` para el ranking oficial).
-2. **Evaluación:** pasar cada build por `engine/eval.lua` con la misma configuración (jefe pinnacle,
-   sin buffs exóticos) → `results/raw.jsonl` (FullDPS, TotalEHP, golpe máximo por tipo, resistencias).
-3. **Precio:** valorar el equipo de cada personaje con los precios de poe.ninja → coste en divines.
-4. **Agregado por clase de ascensión:** mediana y percentil 75 de:
-   - DPS
-   - DPS × EHP (media geométrica normalizada)
-   - DPS / precio del equipo
-5. **Salida:** tabla y gráficas (frontera daño/defensa por clase de ascensión) en `results/`.
+## Dos tipos de variables
+1. **Decisiones** (se optimizan): nodos del árbol, nodos de ascensión, habilidad principal y secundarias,
+   soportes, objetos únicos, mods del equipo raro.
+2. **Condiciones de partida** (no se optimizan, se evalúan como escenarios): estado del enemigo,
+   cargas, minions vivos, tiempo de colocar trampas o tótems, movimiento del jefe.
+   Si se optimizaran, el buscador "haría trampa" eligiendo condiciones irreales.
+   Cada build se evalúa en varios escenarios: jefe pinacle realista, mapeo y peor caso.
 
-## Cautelas
-- Clases de ascensión con pocos jugadores en el top → muestra pequeña, se marca.
-- El DPS de PoB depende de la configuración (cargas, debuffs del enemigo): la fijamos igual para todas.
-- Las builds de minions, tótems y trampas se miden con el DPS combinado de PoB; puede infravalorar o sobrevalorar algunas.
+## El espacio de búsqueda
+- Árbol: ~5.400 nodos en los datos (pasivos, ascensión, variantes); ~120 puntos + ascensión.
+  Imposible de enumerar (más de 10^150 combinaciones) → búsqueda heurística.
+- Gemas: ~1.240 entradas (habilidades + soportes).
+- Únicos: lista finita → cada único es un "gen" que se puede activar en su ranura.
+- Raros: infinitos → plantillas por presupuesto (barato / medio / caro) con los mods posibles por base y nivel.
+
+## Fases
+1. **Cribado**: cada clase de ascensión × cada habilidad principal viable, con árbol greedy y equipo estándar
+   → puntuación rápida. Nada se descarta por no ser meta.
+2. **Búsqueda profunda**: algoritmo genético (con cruce, para combinar piezas que solo funcionan juntas)
+   sobre los mejores candidatos de cada clase de ascensión, más una muestra aleatoria de combinaciones raras.
+3. **Caza de sinergias**: barrido por pares (único × keystone / grupo de notables / nodo de ascensión).
+   Interacción = f(A+B) − f(A) − f(B) + f(base). Una interacción alta y positiva = combo oculto.
+4. **Escenarios**: las builds finales se evalúan en todos los escenarios; se reporta la media y el peor caso.
+5. **Validación**: revisar a mano el top. PoB ignora los mods que no sabe interpretar y puede tener fallos,
+   así que una build "rotísima" puede ser un bug. Se marca cualquier mod no soportado.
+6. **Contraste con el ranking** (poe.ninja): ¿encontramos lo que juega la gente? ¿Qué encontramos que nadie juega?
+
+## Cómputo
+- Medido aquí: ~29 ms por recálculo con una build vacía; una build real costará más (hay que medirlo).
+- Cada evaluación es independiente → se paraleliza de forma trivial.
+- Esta sesión tiene 2 núcleos (~50.000–100.000 evaluaciones por hora). Para la búsqueda completa conviene
+  una VM con muchos núcleos (p. ej. instancia spot de 32–64 vCPU en Azure o AWS) o un contenedor por clase de ascensión.
+
+## Dominios de red necesarios
+`poe.ninja`, `pobb.in`, `pathofexile.com` (precios y validación).
