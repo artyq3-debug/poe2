@@ -92,3 +92,11 @@ o enlaces de pobb.in / poe2db.tw. Los dominios hay que permitirlos en la configu
 
 Siguiente: revisar a mano Hammer of the Gods y Detonate Dead; elegir candidatos por ascensión para la fase 2
 (top por DPS + top por ventaja) y montar el algoritmo genético con equipo por presupuesto.
+
+## Estado (19-12-2026, 23:00) — revisión a mano y fase 2
+Ver «Hecho el 19-12-2026» en `HANDOFF.md`. Resumen: precios por Actions; habilidades «cond.» corregidas con
+escenarios (Gloria, cadáveres, lluvia; las de cargas no estaban infladas); fallo de EHP de Blood Mage localizado
+(Grasping Wounds) y corregido; informe visual con iconos; fase 2 con equipo realista por presupuesto lanzada en
+GitHub Actions. Cambio de método: la fase 2 es una búsqueda por coordenadas (equipo → únicos → soportes → árbol →
+ascensión, 2 vueltas) en lugar de un genético: es más barata por evaluación y se puede repetir desde varias
+semillas; el cruce de piezas que solo funcionan juntas queda para la fase 3 (barrido por pares).

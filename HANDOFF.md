@@ -47,25 +47,49 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   los resultados solo. Se lanza desde la pestaña Actions o cambiando `optimizer/screen.trigger`. Desde Claude no se
   puede consultar la API de Actions, pero sí ver el estado con `gh api repos/artyq3-debug/poe2/commits/<sha>/check-runs`.
 
-## Siguiente paso (actualizado 19-12-2026, 22:20)
-1. **Precios:** en el chat anterior `poe.ninja` no era accesible (el permiso de Capabilities solo vale en chats nuevos).
-   Primero comprobar `curl -s https://poe.ninja/poe2/api/economy/leagues`; si responde, `python3 -m ranking.prices fetch`
-   → `results/prices.json` y subirlo. Necesario para "daño por precio" y para los presupuestos de equipo de la fase 2.
-2. **Pendientes de revisión a mano:**
-   - Habilidades marcadas "cond." (53, lista en `results/screen/condicionadas.json`): limitadas por Gloria, condición
-     de uso o consumo de cargas. PoB puede contar su DPS como si se usaran sin parar. Hammer of the Gods está claramente
-     inflado (20 de Gloria por golpe). Oil Barrage y Rain of Arrows (top del cribado) también están marcadas:
-     comprobar qué supone PoB por defecto sobre las cargas y calcular el ritmo real de uso.
-   - EHP fijo de ~208.000 en todas las builds de Blood Mage: buscar la causa en PoB.
-   - Detonate Dead: supone siempre un cadáver de monstruo normal; definir un escenario de jefe realista.
-3. **Fase 2** (búsqueda profunda), lanzarla en GitHub Actions como el cribado (aquí solo hay 2 núcleos):
-   candidatos por ascensión = top 5 por DPS + top 5 por "ventaja" (≈250); equipo raro por presupuesto
-   (barato/medio/caro) con mods reales por base; gemas >20 y +niveles; algoritmo genético con cruce sobre árbol,
-   soportes y habilidades secundarias (auras, heraldos, maldiciones); métricas DPS, daño × defensa y daño/precio.
-4. **Fase 3**: cada único y soporte de linaje × keystones y nodos de ascensión de los mejores candidatos.
+## Hecho el 19-12-2026 (noche, chat nuevo)
+- **Precios:** desde Claude poe.ninja da 403 (proxy). Se descargan con `.github/workflows/prices.yml` (a mano, al
+  cambiar `ranking/prices.trigger` o cada lunes) → `results/prices.json` (489 únicos, liga Conquerors of Wraeclast, en divines).
+  Corregido: la API pide el `id` de la liga, no el `name`.
+- **Revisión a mano** (`optimizer/realistic.py`, `optimizer/screen.lua --inspect`, `optimizer/details.py`):
+  - Gloria: PoB no aplica el coste. Un jefe único da 20 de Gloria por evento (Power 20), una vez cada 0,5 s por
+    habilidad. Hammer of the Gods (20 de Gloria por aturdimiento fuerte) = un martillo por aturdimiento fuerte del jefe:
+    con uno cada 15 s el DPS baja ~2–4× (Titan 191k → 99k; el sangrado largo aguanta parte).
+  - Cadáveres: Detonate Dead supone un cadáver de monstruo normal del nivel del enemigo (~33.000 de vida) siempre.
+    Escenario medio 0,5 cadáveres/s (pesimista 0 → DPS 0).
+  - Rain of Arrows: PoB supone un golpe cada 0,12 s sin parar; con un jefe de 1,5 m cae ~66 % de las flechas, así que
+    se mantiene casi entero (pesimista −40 %).
+  - Consumo de cargas (Oil Barrage, Rain of Arrows…): la config por defecto tiene 0 cargas → PoB **no** suma su
+    bonus. No estaban inflados.
+  - EHP de Blood Mage ~208.000: fallo de PoB 0.26 con Grasping Wounds («25 % of Life Loss from Hits is prevented»):
+    la simulación nunca mata al personaje y sale el tope. Se corrige calculando el EHP sin ese nodo (~5.000).
+  - `details.jsonl.gz`: datos de PoB de las 5.185 filas (usos/s, crítico, proyectiles, tipos de daño, keystones…).
+    Reproduce el DPS del cribado en el 96 %; difieren sobre todo habilidades de buff/minion con poco DPS.
+- **Informe visual** `results/screen/index.html` (generado por `optimizer/icons.py` + `optimizer/screen_html.py`):
+  estilo poe.ninja, retratos de ascensión, iconos de habilidades y keystones/notables de ascensión sacados de los
+  datos de PoB2, tooltip con usos/s, crítico, proyectiles, radio y tipos de daño, DPS realista contra jefe.
+  GitHub no muestra HTML: se ve como artifact de Claude o descargándolo.
+- **Hallazgo de Hugo en poe.ninja:** arriba salen Infernalist/Blood Mage con «Dark Consequences» = explosión de los
+  Witchtoads del soporte de linaje **Doedre's Undoing** puesto en una maldición. El cribado no podía verlo (sin linaje
+  y sin habilidades creadas por soportes). La fase 2 ya lo cubre (FullDPS del grupo + maldiciones como candidatas).
+- **Fase 2** (`optimizer/phase2.lua`, `optimizer/phase2.py`, `optimizer/phase2_report.py`,
+  `.github/workflows/phase2.yml`, se lanza cambiando `optimizer/phase2.trigger`): 1.037 trabajos = por ascensión top 5
+  DPS jefe + top 5 ventaja (× barato/medio/caro) + 5 maldiciones × 26 ascensiones (medio/caro). Por trabajo, 2 vueltas
+  de: raros con mods reales de cada base (3+3, tier según presupuesto, greedy con preselección top-10) → únicos de
+  `main.uniqueDB` con precio de poe.ninja y tope por presupuesto → soportes (linaje solo en caro) → árbol (desde cero
+  en la última vuelta) → ascensión. Restricciones: resistencias elementales al 75 % y requisitos de atributos.
+  Objetivo ln(DPS) + 0,5·ln(Vida+EE); el DPS es el FullDPS del grupo (suma las habilidades que crean los soportes).
+  ~50–140 s por trabajo con 1 núcleo. Velocidad: calculador rápido de PoB con `repSlotName/repItem` (sin reconstruir
+  la build) y sin EHP salvo al final; ojo: para cambiar objetos no vale el acelerador `requirementsItems`.
+  Lanzada el 19-12-2026 a las 22:54.
 
-Notas: el workflow de precios en Actions se planteó pero no se creó (necesita el sí explícito de Hugo).
-Los soportes de linaje están excluidos del cribado (`SCREEN_LINEAGE=1` para incluirlos).
+## Siguiente paso
+1. Revisar `results/phase2/ranking.md` cuando termine Actions; validar a mano el top (bugs de PoB, mods raros).
+2. Informe visual de la fase 2 (mismo estilo que el cribado) y precio de los soportes de linaje (ahora solo en «caro»).
+3. Pendiente en la fase 2: joyas, offhand (escudo/carcaj/foco), auras y heraldos con el Espíritu, gemas con +calidad
+   distinta de 20, escenario de mapeo de verdad (ahora índice aproximado: DPS × cobertura de área/proyectiles).
+4. Fase 3: cada único y soporte de linaje × keystones y nodos de ascensión de los mejores (sinergias por pares).
+5. Contrastar con poe.ninja: códigos PoB de las builds top (Hugo los pega) → `ranking/ingest`.
 
 ## Reglas de trabajo en el repo
 - `git pull --rebase` antes de cada push.
