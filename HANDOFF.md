@@ -111,13 +111,34 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   Doedre's Undoing + Imminent Doom + Wasting Hex (Acolyte Despair medio ~191k por ~2,3 div, EHP 12,6k).
   Relanzamientos parciales: línea `gems: A,B` en `optimizer/phase2.trigger` (el merge solo sustituye esas filas).
 
+## Resultados (20-12-2026, 01:50) — fase 2 v3 y fase 3 válidas
+- **Fase 2 v3** (`results/phase2/ranking.md`, `index.html`): 1.037 builds, 0 errores, 1.019 con resistencias al 75 %,
+  todas con requisitos cumplidos. Validado: el DPS cuadra con el de la habilidad principal (solo 3 filas difieren algo)
+  y ya no entra ningún disparo irreal. Top DPS contra jefe (escenario medio):
+  - barato: Acolyte of Chayula · Oil Barrage 662k (0,3 div); Detonate Dead ~410–450k si hay cadáveres (0,5/s supuesto).
+  - medio: Titan · Hammer of the Gods 1,44M (14,8 div, Zerphi's Infamy, ya con el límite de Gloria); Titan ·
+    Supercharged Slam 1,30M; Acolyte · Oil Barrage 1,29M.
+  - caro: Acolyte · Supercharged Slam 6,2M (434 div: Mageblood + Atsak's Sight + Zerphi's/Garukhan's).
+  - Maldiciones + Doedre's Undoing + Imminent Doom + Wasting Hex: Acolyte · Despair medio ~191k por ~2,3 div.
+  - Patrones: Zerphi's Infamy (8 div) aparece en casi todo el top de medio/caro; Acolyte of Chayula domina.
+- **Fase 3** (`results/phase3/ranking.md`, 108 bases, 0 errores, ~176 s/base): sobre builds ya optimizadas no hay
+  combos ocultos grandes; el mayor «extra» es ×1,07 (Garukhan's Resolve + Mageblood en Spirit Walker Oil Barrage).
+  Barato y útil: Venopuncture (0 div) + Crimson Assault ×1,18 en Supercharged Slam (Disciple, Chronomancer,
+  Stormweaver). Mageblood + Chaos Inoculation ×1,12–1,14 en Detonate Dead. Lectura: la fase 2 ya recoge casi todo lo
+  que dan las piezas sueltas; para combos de verdad hay que buscarlos desde builds base distintas (no solo el top).
+- Hay ejecuciones de fase 3 anteriores sobre la v1/v2 en el historial de commits: no valen (la última, run 50559755991,
+  es la buena).
+
 ## Siguiente paso
-1. Revisar `results/phase2/ranking.md` cuando termine Actions; validar a mano el top (bugs de PoB, mods raros).
-2. Informe visual de la fase 2 (mismo estilo que el cribado) y precio de los soportes de linaje (ahora solo en «caro»).
-3. Pendiente en la fase 2: joyas, offhand (escudo/carcaj/foco), auras y heraldos con el Espíritu, gemas con +calidad
-   distinta de 20, escenario de mapeo de verdad (ahora índice aproximado: DPS × cobertura de área/proyectiles).
-4. Fase 3: cada único y soporte de linaje × keystones y nodos de ascensión de los mejores (sinergias por pares).
-5. Contrastar con poe.ninja: códigos PoB de las builds top (Hugo los pega) → `ranking/ingest`.
+1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
+   un exportador `optimizer/export_pob.py`).
+2. Fase 2: joyas, offhand (escudo/carcaj/foco), auras y heraldos con el Espíritu, gemas +nivel por calidad, frascos y
+   charms; escenario de mapeo de verdad. Eso acercará los números a los de poe.ninja (top 12M).
+3. Fase 3 desde más bases (top 5 por ascensión y presupuesto barato) y tríos solo para los mejores pares.
+4. Contrastar con poe.ninja: códigos PoB de las builds top (Hugo) → `ranking/ingest`.
+5. Parche 1.0.0c: cuando PoB2 publique versión, subir `POB_TAG` y relanzar todo.
+6. Los informes HTML llevan cientos de imágenes incrustadas: si hay que compartirlos fuera, repartir los iconos en
+   varios ficheros.
 
 ## Reglas de trabajo en el repo
 - `git pull --rebase` antes de cada push.
