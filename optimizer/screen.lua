@@ -285,9 +285,18 @@ local function usedPoints()
   return used
 end
 
+-- CAND.sockets: los huecos de joya cuentan como nodos (la fase 2 pone una joya de prueba en cada hueco).
+local CAND = { sockets = false }
+local function nodeKey(n)
+  if n.type == "Socket" then return "socket|" .. n.id end
+  return (n.modKey or "") .. "|" .. n.type
+end
 local function candidateOK(node)
-  return not node.alloc and not node.ascendancyName and node.path and node.modKey and node.modKey ~= ""
-     and node.type ~= "Socket" and not node.isMultipleChoiceOption and not node.containJewelSocket
+  if node.alloc or node.ascendancyName or not node.path or node.isMultipleChoiceOption or node.containJewelSocket then
+    return false
+  end
+  if node.type == "Socket" then return CAND.sockets end
+  return node.modKey and node.modKey ~= ""
 end
 
 local function pathSet(node)
@@ -312,7 +321,7 @@ local function greedyTree()
     local cands = {}
     for _, node in pairs(spec.nodes) do
       if candidateOK(node) and #node.path <= math.min(MAX_DIST, remaining) then
-        local key = node.modKey .. "|" .. node.type
+        local key = nodeKey(node)
         local g = gainCache[key]
         if not g then
           g = objective(calcFunc({ addNodes = { [node] = true } })) - baseObj
@@ -328,7 +337,7 @@ local function greedyTree()
     for _, node in ipairs(cands) do
       local s = 0
       for _, n in ipairs(node.path) do
-        local g = gainCache[n.modKey .. "|" .. n.type]
+        local g = gainCache[nodeKey(n)]
         if g and g > 0 then s = s + g end
       end
       est[#est + 1] = { node = node, v = s / #node.path }
@@ -663,7 +672,7 @@ end
 ---------------------------------------------------------------------------
 if SCREEN_LIB then
   -- Modo librería (optimizer/phase2.lua): se exportan las funciones sin ejecutar ningún modo.
-  return {
+  return { CAND = CAND,
     newBase = newBase, equipStandardGear = equipStandardGear, makeItem = makeItem, topBase = topBase,
     fullRecalc = fullRecalc, dpsOf = dpsOf, poolOf = poolOf, objective = objective, freshCalc = freshCalc,
     mainGroup = mainGroup, mainActiveSkill = mainActiveSkill, allSupports = allSupports, family = family,

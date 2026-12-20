@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   shard:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -46,7 +47,7 @@ jobs:
 
   merge:
     needs: shard
-    if: always()
+    if: always() && needs.shard.result != 'skipped'
     runs-on: ubuntu-latest
     env:
       P2_DIR: phase2_all

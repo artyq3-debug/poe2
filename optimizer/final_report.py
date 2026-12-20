@@ -1,0 +1,77 @@
+"""Clasificación final (fase 5): por presupuesto (0–10, 10–50, 50+ div), tres listas:
+DPS, «inmortal» (EHP con un mínimo de daño) y equilibrada (ln DPS + ln EHP).
+Una fila por (ascensión, habilidad): su mejor variante (con o sin combo) para cada lista.
+
+Uso: python3 -m optimizer.final_report  → results/final/ranking.md y ranking.csv
+"""
+from __future__ import annotations
+
+import csv
+import gzip
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "results" / "final"
+BUDGET_NAME = {"barato": "0–10 div", "medio": "10–50 div", "caro": "más de 50 div"}
+MIN_DPS = 100_000   # para la lista «inmortal»
+N = 40
+
+
+def load():
+    rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
+    return [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK")]
+
+
+def best_per_pair(rows, score):
+    best = {}
+    for r in rows:
+        k = (r["ascendancy"], r["gem"])
+        if k not in best or score(r) > score(best[k]):
+            best[k] = r
+    return sorted(best.values(), key=lambda r: -score(r))
+
+
+def fmt(x):
+    return f"{x/1e6:.2f} M" if x >= 1e6 else f"{x/1e3:.0f} k"
+
+
+def main():
+    rows = load()
+    lists = {
+        "DPS": lambda r: r["DPS"],
+        "Inmortal (EHP, DPS ≥ 100 k)": lambda r: (r.get("TotalEHP") or 0) if r["DPS"] >= MIN_DPS else -1,
+        "Equilibrada (ln DPS + ln EHP)": lambda r: math.log(r["DPS"]) + math.log(max(r.get("TotalEHP") or 1, 1)),
+    }
+    md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
+          "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado).",
+          "Solo builds con resistencias elementales al 75 %. Precio = únicos + raros (orientativo) + soportes de linaje.", ""]
+    out_csv = []
+    for b in ("barato", "medio", "caro"):
+        rb = [r for r in rows if r["budget"] == b]
+        md += [f"## Presupuesto {BUDGET_NAME[b]} ({len(rb)} builds)", ""]
+        for title, score in lists.items():
+            top = [r for r in best_per_pair(rb, score) if score(r) > 0][:N]
+            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Precio | Combo | Únicos |",
+                   "|---|---|---|---|---|---|---|---|---|"]
+            for i, r in enumerate(top, 1):
+                uniq = ", ".join(sorted(set((r.get("uniques") or {}).values())))
+                md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]} | {fmt(r["DPS"])} | '
+                          f'{round((r.get("Life") or 0) + (r.get("EnergyShield") or 0))} | {fmt(r.get("TotalEHP") or 0)} | '
+                          f'{r.get("price", 0):.1f} | {r.get("combo") or "—"} | {uniq} |')
+                out_csv.append({"presupuesto": BUDGET_NAME[b], "lista": title, "puesto": i, "ascension": r["ascendancy"],
+                                 "habilidad": r["gem"], "DPS": round(r["DPS"]), "EHP": round(r.get("TotalEHP") or 0),
+                                 "vida_ee": round((r.get("Life") or 0) + (r.get("EnergyShield") or 0)),
+                                 "precio": round(r.get("price", 0), 2), "combo": r.get("combo") or "", "unicos": uniq})
+            md.append("")
+    (OUT / "ranking.md").write_text("\n".join(md))
+    with open(OUT / "ranking.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out_csv[0].keys()) if out_csv else ["vacío"])
+        w.writeheader()
+        w.writerows(out_csv)
+    print(f"{len(rows)} builds válidas → results/final/ranking.md")
+
+
+if __name__ == "__main__":
+    main()

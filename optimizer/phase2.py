@@ -116,6 +116,68 @@ def all_pairs(budgets=("medio",)) -> list[dict]:
     return jobs
 
 
+CAPS = {"barato": 10, "medio": 50, "caro": float("inf")}   # = CAP de phase2.lua (divines)
+
+
+def combo_jobs(per_gain=10, per_dps=3, per_pool=2) -> list[dict]:
+    """Fase 5: reconstruir builds alrededor de sus mejores combos (results/combos) en los 3 presupuestos.
+
+    Por ascensión se cogen las habilidades con mejor estimación (objetivo base + mejor combo; DPS base ×
+    mejor ratio de DPS; vida base × mejor ratio de vida) y, para cada una, la build sin combo forzado y sus
+    mejores combos (3 por ganancia, 2 por DPS, 1 por vida). Un combo entra en un presupuesto solo si sus
+    piezas caben en el tope de ese presupuesto.
+    """
+    combos = {d["key"]: d for d in map(json.loads, gzip.open(ROOT / "results" / "combos" / "raw.jsonl.gz", "rt"))
+              if not d.get("error")}
+    p2 = {d["key"]: d for d in map(json.loads, gzip.open(ROOT / "results" / "phase2_all" / "raw.jsonl.gz", "rt"))
+          if not d.get("error") and d.get("items")}
+    prices = json.loads((ROOT / "results" / "prices.json").read_text())["uniques"]
+    cid = {c["name"]: c["id"] for c in json.loads((SCREEN_OUT / "catalogo.json").read_text())["classes"]}
+    by_asc = {}
+    for k, c in combos.items():
+        if k in p2:
+            by_asc.setdefault(c["ascendancy"], []).append(c)
+    chosen = []
+    for asc, lst in by_asc.items():
+        def best(c, key, field):
+            l = c.get(key) or []
+            return max([x.get(field) or 0 for x in l] + [0])
+        picks = {}
+        for c in sorted(lst, key=lambda c: -(c["baseObj"] + max(best(c, "topGain", "gain"), 0)))[:per_gain]:
+            picks[c["key"]] = c
+        for c in sorted(lst, key=lambda c: -(c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1)))[:per_dps]:
+            picks[c["key"]] = c
+        for c in sorted(lst, key=lambda c: -(c["basePool"] * max(best(c, "topPool", "poolRatio"), 1)))[:per_pool]:
+            picks[c["key"]] = c
+        chosen += picks.values()
+    jobs = []
+    for c in chosen:
+        r = p2[c["key"]]
+        variants, seen = [None], set()
+        for key, n in (("topGain", 3), ("topDPS", 2), ("topPool", 1)):
+            for x in (c.get(key) or [])[:n]:
+                sig = "+".join(sorted(x["pieces"]))
+                if sig not in seen:
+                    seen.add(sig)
+                    variants.append(x)
+        base = {k: r.get(k) for k in ("class", "ascendancy", "gem", "gemId", "supports", "tree", "ascNodes", "grantedBy")}
+        base["classId"] = cid.get(r["class"])
+        base["weapon"] = r["items"].get("Weapon 1", {}).get("base") or "ninguna"
+        for v in variants:
+            cost = sum(prices.get(i["name"], 0) for i in (v or {}).get("items", []))
+            for b in ("barato", "medio", "caro"):
+                if cost > CAPS[b]:
+                    continue
+                j = dict(base, budget=b, why="combo" if v else "base")
+                if v:
+                    j["forced"] = {"items": v["items"], "nodes": v["nodes"]}
+                    j["combo"] = " + ".join(v["pieces"])
+                j["key"] = f'{c["key"].rsplit("|", 1)[0]}|{b}|{j.get("combo", "-")}'
+                jobs.append(j)
+    jobs.sort(key=lambda j: j["key"])
+    return jobs
+
+
 def run_chunk(jobs, lineage, lock, out, progress):
     with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
         for j in jobs:
@@ -168,12 +230,14 @@ def main(argv=None) -> int:
     ap.add_argument("--merge", default="")
     ap.add_argument("--update", action="store_true", help="con --merge: sustituir solo las filas recalculadas")
     ap.add_argument("--gems", default="", help="solo estas habilidades (relanzamiento parcial)")
+    ap.add_argument("--combos", action="store_true",
+                    help="reconstrucción alrededor de los combos de results/combos (usar con P2_DIR=final)")
     ap.add_argument("--all", action="store_true",
                     help="todas las parejas ascensión × habilidad, presupuesto medio (usar con P2_ROUNDS=1 y P2_DIR=phase2_all)")
     args = ap.parse_args(argv)
     if args.merge:
         return merge(Path(args.merge), args.update)
-    jobs = all_pairs() if args.all else candidates()
+    jobs = all_pairs() if args.all else combo_jobs() if args.combos else candidates()
     if args.gems:
         want = {g.strip() for g in args.gems.split(",")}
         jobs = [j for j in jobs if j["gem"] in want]
