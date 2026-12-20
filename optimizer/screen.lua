@@ -706,7 +706,9 @@ elseif ARGS[1] == "--skills" then
   local list = {}
   for id, g in pairs(data.gems) do
     local ge = g.grantedEffect
-    if not ge.support and not ge.fromItem and (g.Tier or 0) > 0 then list[#list + 1] = g end
+    -- Antes solo Tier > 0; las 205 activas con Tier 0 (muchas de 1.0: Guillotine, Thunderous Impact,
+    -- Blazing Vortex, Coiling Bolts…) quedaban fuera (contraste con poe.ninja, 20-12-2026).
+    if not ge.support and not ge.fromItem then list[#list + 1] = g end
   end
   table.sort(list, function(a, b) return a.name < b.name end)
   for _, g in ipairs(list) do
@@ -714,7 +716,7 @@ elseif ARGS[1] == "--skills" then
     for k in pairs(g.grantedEffect.weaponTypes or {}) do wt[#wt + 1] = k end
     table.sort(wt)
     io.stdout:write("@@SKILL@@", dkjson.encode({ gemId = g.id, name = g.name, tags = g.tagString,
-      gemType = g.gemType, weaponTypes = wt }), "\n")
+      gemType = g.gemType, weaponTypes = wt, tier = g.Tier or 0 }), "\n")
   end
   local cls = {}
   for id, c in pairs(build.spec.tree.classes) do

@@ -46,8 +46,15 @@ jobs:
       - name: Cribado (trozo ${{ matrix.shard }})
         run: |
           rm -f results/screen/raw.jsonl results/screen/done.txt
-          python3 -m optimizer.screen --jobs "$(nproc)" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
-          python3 -m optimizer.screen --jobs "$(nproc)" --granted --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+          # Con una línea "mode: new" en optimizer/screen.trigger solo se criban las habilidades que aún no
+          # están en results/screen/raw.jsonl.gz (y se salta la fase 1b, ya hecha).
+          if grep -q '^mode: new' optimizer/screen.trigger; then
+            python3 -m optimizer.screen --jobs "$(nproc)" --only-new --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+          else
+            python3 -m optimizer.screen --jobs "$(nproc)" --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+            python3 -m optimizer.screen --jobs "$(nproc)" --granted --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}"
+          fi
+          touch results/screen/raw.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: screen-${{ matrix.shard }}

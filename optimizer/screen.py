@@ -94,6 +94,8 @@ def main(argv=None) -> int:
     ap.add_argument("--skills", default="", help="lista de habilidades separadas por comas")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--granted", action="store_true", help="fase 1b: habilidades concedidas por la ascensión")
+    ap.add_argument("--only-new", action="store_true",
+                    help="solo habilidades que no están en results/screen/raw.jsonl.gz (ampliaciones del catálogo)")
     ap.add_argument("--shard", default="", help="I/N: hacer solo el trozo I (0..N-1) de N, para repartir entre máquinas")
     args = ap.parse_args(argv)
 
@@ -109,6 +111,11 @@ def main(argv=None) -> int:
     if args.skills:
         want = {s.strip() for s in args.skills.split(",")}
         skills = [s for s in skills if s["name"] in want]
+    if args.only_new and (OUT / "raw.jsonl.gz").exists():
+        import gzip
+        have = {json.loads(l).get("gemId") for l in gzip.open(OUT / "raw.jsonl.gz", "rt") if l.strip()}
+        skills = [s for s in skills if s["gemId"] not in have]
+        print(f"{len(skills)} habilidades nuevas", file=sys.stderr)
 
     if args.granted:
         gr = granted()
