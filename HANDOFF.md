@@ -168,6 +168,23 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
 - Pendiente: Thunderous Impact sale 239k con equipo blanco (es «Trigger»): revisar si se puede usar sola. Joyas,
   frascos/charms. Detalles (`details.jsonl.gz`) de las habilidades nuevas para el DPS realista.
 
+## 20-12-2026 (noche): cadena nueva de 3 pasos encadenados en Actions
+1. «Fase 2 completa» (`phase2_all.yml`, `--all`, P2_ROUNDS=1, presupuesto medio): todas las parejas, ahora con
+   joyas (una rara de prueba en todos los huecos para que el árbol greedy valore los huecos + únicas hueco a hueco).
+2. «Combos» (`combos.yml`, `optimizer/combos.lua|py`): sobre cada build, todas las piezas sueltas (únicos de cada
+   ranura, joyas únicas, keystones, notables de ascensión), pares entre las candidatas (6 mejores por ranura + las
+   «con mecánica» que no hunden la build) y tríos desde los 20 mejores pares. Sin tope de precio. ~75 s/build.
+3. «Reconstrucción» (`final.yml`, `phase2.py --combos`, P2_DIR=final): por ascensión 15 habilidades (10 por
+   ganancia estimada, 3 por DPS, 2 por vida) × (sin combo + 6 combos) × 3 presupuestos, combo forzado
+   (`job.forced`: únicos fijos, nodos siempre asignados) y todo lo demás reoptimizado. `optimizer/final_report.py`
+   → `results/final/ranking.md|csv`: listas DPS, inmortal (EHP con DPS ≥ 100 k) y equilibrada, por presupuesto.
+- Presupuestos nuevos: barato 0–10 div, medio 10–50, caro 50+ (CAP en phase2.lua y CAPS en phase2.py).
+- Arreglado: evaluar nodos añadidos (addNodes) con ITEM_FAST (nodeAlloc) daba 0. **La fase 3 v3 tenía este fallo
+  en keystones y notables** (sus pares U×K, U×N, K×N no son fiables); los combos nuevos ya usan la aceleración buena.
+- Las builds de la fase 2 guardan ahora las joyas en `items` y el Espíritu en `spirit`; para reconstruirlas hay
+  que llamar a `restoreSpirit` (combos.lua lo hace). Reproducción comprobada: 744.124 = 744.124.
+- Pendiente: frascos y charms; soportes de linaje en los combos; página web de la clasificación final.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).
