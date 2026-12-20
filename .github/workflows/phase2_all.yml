@@ -1,0 +1,71 @@
+# Fase 2 completa (ligera): equipo realista en TODAS las parejas ascensión × habilidad del cribado,
+# presupuesto medio, una vuelta. Se lanza sola al terminar «Cribado fase 1», a mano o al cambiar
+# optimizer/phase2_all.trigger. Resultados en results/phase2_all/.
+name: Fase 2 completa
+on:
+  workflow_run:
+    workflows: ["Cribado fase 1"]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [optimizer/phase2_all.trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      P2_DIR: phase2_all
+      P2_ROUNDS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: Fase 2 completa (trozo ${{ matrix.shard }})
+        run: |
+          rm -f results/phase2_all/raw.jsonl
+          python3 -m optimizer.phase2 --all --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
+          touch results/phase2_all/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase2all-${{ matrix.shard }}
+          path: results/phase2_all/raw.jsonl
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      P2_DIR: phase2_all
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Juntar y generar el informe
+        run: |
+          python3 -m optimizer.phase2 --merge parts
+          python3 -m optimizer.phase2_report
+          python3 -m optimizer.phase2_html
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/phase2_all/raw.jsonl.gz results/phase2_all/ranking.md results/phase2_all/ranking.csv results/phase2_all/index.html
+          git commit -m "Fase 2 completa: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

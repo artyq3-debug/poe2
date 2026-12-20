@@ -27,7 +27,7 @@ local ROLL = { barato = 0.0, medio = 0.5, caro = 0.9 }
 local CAP = { barato = 2, medio = 25, caro = 1e9 }
 local RARE_PRICE = { barato = 0.02, medio = 0.3, caro = 3 }
 
-local SLOTS = { "Weapon 1", "Helmet", "Body Armour", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2" }
+local SLOTS = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2" }
 local SLOT_UNIQUE_TYPE = { Helmet = "helmet", ["Body Armour"] = "body", Gloves = "gloves", Boots = "boots",
   Belt = "belt", Amulet = "amulet", ["Ring 1"] = "ring", ["Ring 2"] = "ring" }
 
@@ -82,9 +82,16 @@ local function resPenalty(out)
   if c < 0 then p = p + (-c) / 100 end
   return p
 end
+-- Espíritu: reservar más del que hay no es una build válida.
+local function spiritPenalty(out)
+  local u = out.SpiritUnreserved
+  if u and u < 0 then return 2 + (-u) / 30 end
+  return 0
+end
 S.HOOK.objective = function(out)
   updateExclude()
   return math.log(S.dpsOf(out) + 1) + S.LAMBDA * math.log(S.poolOf(out) + 1) - attrPenalty(out) - resPenalty(out)
+         - spiritPenalty(out)
 end
 
 local function refreshRequirements()
@@ -243,9 +250,11 @@ local function uniqueOK(it)
   return it and it.title and it.base and (not it.requirements or (it.requirements.level or 0) <= S.LEVEL)
 end
 local function uniquesFor(slot, baseName)
-  local key = slot == "Weapon 1" and ("W|" .. tostring(baseName)) or slot
+  local isW = slot == "Weapon 1" or slot == "Weapon 2"
+  if isW and not baseName then return {} end
+  local key = isW and (slot .. "|" .. tostring(baseName)) or slot
   if uniqueCache[key] then return uniqueCache[key] end
-  local list, wb = {}, slot == "Weapon 1" and findBase(baseName)
+  local list, wb = {}, isW and findBase(baseName)
   for _, it in pairs(main.uniqueDB.list) do
     if uniqueOK(it) then
       if wb then
@@ -258,6 +267,115 @@ local function uniquesFor(slot, baseName)
   table.sort(list, function(a, b) return a.title < b.title end)
   uniqueCache[key] = list
   return list
+end
+
+---------------------------------------------------------------------------
+-- Habilidades de Espíritu (persistentes: heraldos, auras, Berserk, Wind Dancer…) y Blasphemy con
+-- una maldición: grupos aparte elegidos greedy (hasta 3) mientras quepan en el Espíritu.
+---------------------------------------------------------------------------
+local PERSIST, CURSES
+local function persistentLists()
+  if PERSIST then return PERSIST, CURSES end
+  PERSIST, CURSES = {}, {}
+  local seen = {}
+  for _, g in pairs(data.gems) do
+    local ge = g.grantedEffect
+    -- Solo gemas normales (Tier > 0): las de Tier 0 suelen venir de un nodo de ascensión o de un
+    -- objeto (Into the Breach, Virtuous Barrier…) y no se pueden poner sin él.
+    if not ge.support and not ge.fromItem and g.tags and not seen[g.name] and (g.Tier or 0) > 0 then
+      seen[g.name] = true
+      if g.tags.persistent and g.name ~= "Blasphemy" then PERSIST[#PERSIST + 1] = g end
+      if g.tags.curse then CURSES[#CURSES + 1] = g end
+    end
+  end
+  table.sort(PERSIST, function(a, b) return a.name < b.name end)
+  table.sort(CURSES, function(a, b) return a.name < b.name end)
+  return PERSIST, CURSES
+end
+
+local function addGroup(gems)
+  local list = {}
+  for i, g in ipairs(gems) do
+    local e = S.gemEntry(g)
+    e.level, e.quality = g.naturalMaxLevel or 20, 20
+    list[i] = e
+  end
+  local group = { label = "fase2", enabled = true, gemList = list }
+  table.insert(build.skillsTab.socketGroupList, group)
+  build.skillsTab:ProcessSocketGroup(group)
+  return group
+end
+
+local function removeGroup(group)
+  local l = build.skillsTab.socketGroupList
+  for i = #l, 1, -1 do if l[i] == group then table.remove(l, i) end end
+end
+
+local EVAL_FAST = { skipEHP = true }
+local function evalNow()
+  local calc = build.calcsTab:GetMiscCalculator()
+  return S.objective(calc(nil, true, EVAL_FAST))
+end
+
+local spiritGroups = {}
+local function chooseSpirit(maxGroups)
+  for _, g in ipairs(spiritGroups) do removeGroup(g) end
+  spiritGroups = {}
+  local persist, curses = persistentLists()
+  local blas = S.gemByName("Blasphemy")
+  local have = {}
+  local picked = {}
+  for _ = 1, maxGroups do
+    local base = evalNow()
+    local best, bestV
+    local cands = {}
+    for _, g in ipairs(persist) do if not have[g.name] then cands[#cands + 1] = { g } end end
+    if blas and not have["Blasphemy"] then
+      for _, c in ipairs(curses) do cands[#cands + 1] = { blas, c } end
+    end
+    for _, cand in ipairs(cands) do
+      local grp = addGroup(cand)
+      local ok, v = pcall(evalNow)
+      removeGroup(grp)
+      if ok and v > base + 0.005 and (not bestV or v > bestV) then best, bestV = cand, v end
+    end
+    if not best then break end
+    spiritGroups[#spiritGroups + 1] = addGroup(best)
+    for _, g in ipairs(best) do have[g.name] = true end
+    have[best[1].name] = true
+    picked[#picked + 1] = table.concat(S.names(best), " + ")
+  end
+  return picked
+end
+
+---------------------------------------------------------------------------
+-- Mano secundaria: carcaj con arco; escudo, foco o una segunda arma del mismo tipo con armas de
+-- una mano; con armas a dos manos, una segunda igual solo con Giant's Blood (se fuerza el nodo).
+---------------------------------------------------------------------------
+local forcedNodes = {}
+local function nodeByName(name)
+  for id, n in pairs(build.spec.nodes) do if n.dn == name and not n.ascendancyName then return n end end
+end
+
+local function offhandCandidates(mainBaseName)
+  local mb = findBase(mainBaseName)
+  if not mb then return {} end
+  local out = {}
+  local function add(pred, needGB)
+    local b = S.topBase(pred)
+    if b then out[#out + 1] = { base = b.name, gb = needGB } end
+  end
+  if mb.type == "Bow" then
+    add(function(b) return b.type == "Quiver" end)
+  elseif mb.tags and mb.tags.twohand then
+    add(function(b) return b.type == mb.type and b.subType == mb.subType end, true)
+    add(function(b) return b.type == "Shield" end, true)
+  else
+    add(function(b) return b.type == "Shield" end)
+    add(function(b) return b.type == "Focus" end)
+    add(function(b) return b.type == mb.type and b.subType == mb.subType end)
+  end
+  return out
 end
 
 ---------------------------------------------------------------------------
@@ -307,6 +425,8 @@ local function runJob(job)
   local baseNames = {}
   for _, slot in ipairs(SLOTS) do baseNames[slot] = (currentBase(slot)) end
   local log = {}
+  forcedNodes, spiritGroups = {}, {}
+  local spiritPicked = {}
   for round = 1, ROUNDS do
     -- 1) Raros con mods reales
     for _, slot in ipairs(SLOTS) do
@@ -315,6 +435,32 @@ local function runJob(job)
         local it = optimiseRare(slot, budget, baseNames[slot])
         if it then equip(slot, it) end
       end
+    end
+    -- 1b) Mano secundaria (solo en la primera vuelta; en la segunda se re-optimizan sus mods)
+    if round == 1 and baseNames["Weapon 1"] then
+      resetCalc()
+      local bestV, bestC, bestIt = S.objective(calcBase)
+      for _, c in ipairs(offhandCandidates(baseNames["Weapon 1"])) do
+        local gbNode = c.gb and nodeByName("Giant's Blood")
+        if not c.gb or gbNode then
+          if gbNode and not gbNode.alloc then build.spec:AllocNode(gbNode) end
+          resetCalc()
+          local it, v = optimiseRare("Weapon 2", budget, c.base)
+          if it and v and v > bestV + 0.01 then bestV, bestC, bestIt = v, c, it end
+          if gbNode and gbNode.alloc and not forcedNodes[gbNode.id] then build.spec:DeallocNode(gbNode) end
+        end
+      end
+      if bestC then
+        if bestC.gb then
+          local gbNode = nodeByName("Giant's Blood")
+          if not gbNode.alloc then build.spec:AllocNode(gbNode) end
+          forcedNodes[gbNode.id] = true
+        end
+        baseNames["Weapon 2"] = bestC.base
+        equip("Weapon 2", bestIt)
+        log[#log + 1] = "mano secundaria: " .. bestC.base .. (bestC.gb and " (con Giant's Blood)" or "")
+      end
+      resetCalc()
     end
     -- 2) Únicos: cada uno se compara con la pieza actual, dentro del presupuesto
     for _, slot in ipairs(SLOTS) do
@@ -343,6 +489,8 @@ local function runJob(job)
     -- 3) Soportes (con linaje), 4) árbol desde cero con el equipo nuevo, 5) ascensión
     S.fullRecalc()
     local sup = S.chooseSupports()
+    spiritPicked = chooseSpirit(3)
+    S.fullRecalc()
     -- El árbol del cribado ya es greedy para esta habilidad: se rehace desde cero solo en la
     -- última vuelta (con el equipo definitivo) o si el trabajo no trae árbol (maldiciones).
     if round == ROUNDS or #(job.tree or {}) == 0 and round == 1 then
@@ -353,6 +501,10 @@ local function runJob(job)
       end
     end
     build.spec:BuildAllDependsAndPaths()
+    for id in pairs(forcedNodes) do
+      local n = build.spec.nodes[id]
+      if n and not n.alloc then build.spec:AllocNode(n) end
+    end
     S.greedyTree()
     S.greedyAscendancy()
     S.chooseSupports()
@@ -377,7 +529,8 @@ local function runJob(job)
       for i = 2, #S.mainGroup().gemList do l[#l + 1] = S.mainGroup().gemList[i].gemData end
       return l
     end)()), tree = S.allocatedIds(false), ascNodes = S.allocatedIds(true), items = snapshotItems(),
-    seconds = os.clock() - t0, log = log,
+    seconds = os.clock() - t0, log = log, spirit = spiritPicked, offhand = baseNames["Weapon 2"],
+    SpiritUnreserved = out.SpiritUnreserved, Spirit = out.Spirit,
   }
   -- Fallo de PoB 0.26 con Grasping Wounds (Blood Mage): EHP con el tope de iteraciones. Igual que
   -- en el cribado, se recalcula sin ese nodo (ver optimizer/screen.lua, inspectRow).
@@ -398,7 +551,7 @@ local function runJob(job)
     end
   end
   local nr = 0
-  for _, slot in ipairs(SLOTS) do if not uniques[slot] then nr = nr + 1 end end
+  for _, slot in ipairs(SLOTS) do if not uniques[slot] and baseNames[slot] then nr = nr + 1 end end
   r.rarePrice = nr * RARE_PRICE[budget]
   r.lineagePrice = 0
   for _, nm in ipairs(r.supports or {}) do

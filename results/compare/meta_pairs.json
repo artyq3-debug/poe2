@@ -1,0 +1,11 @@
+{
+  "_nota": "Parejas (ascensión, habilidad) del top de poe.ninja (página pública, 20-12-2026) que la fase 2 prueba aunque el cribado las ponga bajas.",
+  "pairs": [
+    ["Deadeye", "Spiral Volley"], ["Acolyte of Chayula", "Poisonburst Arrow"],
+    ["Assassin", "Thunderous Impact"], ["Tactician", "Thunderous Impact"],
+    ["Master at Arms", "Guillotine"], ["Master at Arms", "Eviscerate"], ["Master at Arms", "Sunder"],
+    ["Master at Arms", "Shield Wall"], ["Master at Arms", "Perforate"], ["Master at Arms", "Earthshatter"],
+    ["Master at Arms", "Sandblast"], ["Gemling Legionnaire", "Flameblast"], ["Gemling Legionnaire", "Arc"],
+    ["Martial Artist", "Flicker Strike"]
+  ]
+}

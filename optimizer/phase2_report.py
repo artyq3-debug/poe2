@@ -21,7 +21,7 @@ from optimizer.realistic import adjust
 from optimizer.screen import OUT as SCREEN_OUT
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "phase2"
+OUT = ROOT / "results" / __import__("os").environ.get("P2_DIR", "phase2")
 
 
 def fmt(v):

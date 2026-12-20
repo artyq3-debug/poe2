@@ -33,7 +33,7 @@ from optimizer.realistic import adjust
 from optimizer.screen import LUAJIT, OUT as SCREEN_OUT, SRC, lua_env
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "phase2"
+OUT = ROOT / "results" / os.environ.get("P2_DIR", "phase2")
 PHASE2 = ROOT / "optimizer" / "phase2.lua"
 BUDGETS = ("barato", "medio", "caro")
 TOP_DPS, TOP_ADV = 5, 5
@@ -65,6 +65,14 @@ def candidates() -> list[dict]:
             chosen[row_key(r)] = dict(r, why="dps")
         for r in sorted([r for r in lst if r["DPS"] >= 10000], key=lambda r: -r["adv"])[:TOP_ADV]:
             chosen.setdefault(row_key(r), dict(r, why="ventaja"))
+    # Parejas del top de poe.ninja que el cribado con equipo blanco deja fuera (results/compare/meta_pairs.json)
+    meta = ROOT / "results" / "compare" / "meta_pairs.json"
+    if meta.exists():
+        for asc, gem in json.loads(meta.read_text())["pairs"]:
+            cand = [r for r in by_asc.get(asc, []) if r["gem"] == gem]
+            if cand:
+                r = max(cand, key=lambda r: r["DPS"])
+                chosen.setdefault(row_key(r), dict(r, why="poe.ninja"))
     jobs = [dict(r, budget=b) for r in chosen.values() for b in BUDGETS]
     # Maldiciones × ascensiones
     cat = json.loads((SCREEN_OUT / "catalogo.json").read_text())
@@ -75,6 +83,30 @@ def candidates() -> list[dict]:
                 continue
             for s in curses:
                 for b in ("medio", "caro"):
+                    jobs.append({"classId": c["id"], "class": c["name"], "ascendancy": asc, "gem": s["name"],
+                                 "gemId": s["gemId"], "weaponType": "Staff", "supports": [], "tree": [], "ascNodes": [],
+                                 "budget": b, "why": "maldición"})
+    for j in jobs:
+        j["key"] = f'{row_key(j)}|{j["budget"]}'
+    jobs.sort(key=lambda j: j["key"])
+    return jobs
+
+
+def all_pairs(budgets=("medio",)) -> list[dict]:
+    """Modo completo: todas las parejas (ascensión, habilidad) con daño en el cribado + maldiciones."""
+    rows = [r for r in map(json.loads, gzip.open(SCREEN_OUT / "raw.jsonl.gz", "rt")) if not r.get("error") and r.get("DPS")]
+    best = {}
+    for r in rows:
+        k = (r["ascendancy"], r["gem"])
+        if k not in best or r["DPS"] > best[k]["DPS"]:
+            best[k] = r
+    jobs = [dict(r, budget=b, why="todas") for r in best.values() for b in budgets]
+    cat = json.loads((SCREEN_OUT / "catalogo.json").read_text())
+    curses = [s for s in cat["skills"] if "Curse" in (s.get("tags") or "")]
+    for c in cat["classes"]:
+        for asc in c["ascendancies"]:
+            for s in curses:
+                for b in budgets:
                     jobs.append({"classId": c["id"], "class": c["name"], "ascendancy": asc, "gem": s["name"],
                                  "gemId": s["gemId"], "weaponType": "Staff", "supports": [], "tree": [], "ascNodes": [],
                                  "budget": b, "why": "maldición"})
@@ -136,10 +168,12 @@ def main(argv=None) -> int:
     ap.add_argument("--merge", default="")
     ap.add_argument("--update", action="store_true", help="con --merge: sustituir solo las filas recalculadas")
     ap.add_argument("--gems", default="", help="solo estas habilidades (relanzamiento parcial)")
+    ap.add_argument("--all", action="store_true",
+                    help="todas las parejas ascensión × habilidad, presupuesto medio (usar con P2_ROUNDS=1 y P2_DIR=phase2_all)")
     args = ap.parse_args(argv)
     if args.merge:
         return merge(Path(args.merge), args.update)
-    jobs = candidates()
+    jobs = all_pairs() if args.all else candidates()
     if args.gems:
         want = {g.strip() for g in args.gems.split(",")}
         jobs = [j for j in jobs if j["gem"] in want]

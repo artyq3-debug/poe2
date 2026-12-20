@@ -15,7 +15,7 @@ from optimizer.screen import OUT as SCREEN_OUT
 from optimizer.screen_html import TEMPLATE, WEB
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "phase2"
+OUT = ROOT / "results" / __import__("os").environ.get("P2_DIR", "phase2")
 
 
 def main() -> int:
