@@ -146,6 +146,11 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   Aun con red, los endpoints de builds/personajes/PoB de poe.ninja son internos y no permitidos para terceros
   (docs): no automatizar. Opciones: Hugo pega códigos PoB; pedir permiso a poe.ninja; API oficial de GGG
   (pathofexile.com/developer/docs, requiere registrar una app) para perfiles públicos.
+- 16:11: con «Todos los dominios» en la app la sesión ya llega a poe.ninja, pathofexile.com y pobb.in (sin chat nuevo).
+  Precios descargados directamente (`python3 -m ranking.prices fetch`). API oficial de GGG (docs revisadas): el
+  ladder de PoE2 (`GET /league/<liga>/ladder?realm=poe2`, scope `service:leagues:ladder`) exige un cliente
+  confidencial registrado con GGG y solo da la lista de personajes; equipo y árbol solo de la cuenta propia
+  (`account:characters`, con autorización del usuario). No da las builds del top.
 
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
