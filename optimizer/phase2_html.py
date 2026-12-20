@@ -61,6 +61,7 @@ def main() -> int:
     rep = [
         ("<title>PoE2 · Cribado de builds</title>", "<title>PoE2 · Fase 2: builds con equipo</title>"),
         ("Cribado fase 1 · ascensión × habilidad", "Fase 2 · builds con equipo realista por presupuesto"),
+        ("Ranking interactivo de builds de Path of Exile 2", "Ranking interactivo de builds completas de Path of Exile 2 con equipo por presupuesto"),
         ('<label>Tipo <select id="fType">',
          '<label>Presupuesto <select id="fBud"><option value="">Todos</option><option>barato</option><option>medio</option>'
          '<option>caro</option></select></label>\n<label>Tipo <select id="fType">'),
@@ -77,7 +78,8 @@ def main() -> int:
         assert a in html, a
         html = html.replace(a, b)
     summary = (f"{len(out)} builds (ascensión × habilidad × presupuesto) con equipo raro de mods reales, únicos con precio de "
-               "poe.ninja, resistencias al 75 %, soportes (linaje solo en «caro»), árbol y ascensión re-optimizados. "
+               "poe.ninja, resistencias al 75 %, soportes (los de linaje con su precio de poe.ninja: ≤ 1 div por gema en barato, ≤ 10 en medio), árbol y ascensión re-optimizados. "
+               "Sin habilidades que solo salen al morir un enemigo, con armadura rota por otra fuente o al recibir golpes. "
                "Heurístico (búsqueda por coordenadas). «Mapeo» = índice aproximado (DPS × cobertura de área o proyectiles). "
                "Precio = únicos + estimación de los raros. Pasa el cursor por el DPS o los iconos.")
     html = (html.replace("__SUMMARY__", summary)
