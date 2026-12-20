@@ -129,6 +129,24 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
 - Hay ejecuciones de fase 3 anteriores sobre la v1/v2 en el historial de commits: no valen (la última, run 50559755991,
   es la buena).
 
+## 20-12-2026 (mañana/tarde)
+- Informes visuales: cribado https://claude.ai/artifact/RgZVCZTWQYtD6t5WAGN3Vu, fase 2
+  https://claude.ai/artifact/87nRwjJ1szYym51C4JL1jg, fase 3 https://claude.ai/artifact/BDpAhYWAh6auqJqFM3KRHV
+  (artifacts privados de Hugo; los HTML también están en `results/*/index.html`).
+- `.github/workflows/fetch.yml`: descarga las URLs de `fetch/urls.txt` a `fetch/out/` (para lo que la sesión no
+  alcanza). Hugo autorizó crear workflows así. Usado para 2 builds públicas de Doedre's Undoing (Blood Mage, 0.3):
+  en nuestro motor Dark Consequences da 27,6k (igual con la config del autor); son de otro parche, no comparables.
+- **Doedre's / Dark Consequences frente a poe.ninja (top 7–12M, Infernalist/Blood Mage)**: las builds reales usan
+  Spell Cascade (sobrescribe el suelo maldito → más sapos y dispara Imminent Doom), Blasphemy + Temporal Chains,
+  Controlled Destruction, Execute III, Eldritch Battery/MoM y acumulan Inteligencia (el daño base de Doedre's sale
+  de ahí). Nuestro mejor: ~191k medio / ~250k caro. Pendiente: relanzar la fase 2 de maldiciones forzando Spell
+  Cascade/Blasphemy y Demon Form, o (mejor) comparar con códigos PoB reales.
+- **poe.ninja**: Hugo añadió poe.ninja, pathofexile.com, pobb.in y poe2db.tw a los dominios permitidos, pero esta
+  sesión sigue con 403 (los permisos de red se fijan al abrir la sesión): en un chat nuevo deberían funcionar.
+  Aun con red, los endpoints de builds/personajes/PoB de poe.ninja son internos y no permitidos para terceros
+  (docs): no automatizar. Opciones: Hugo pega códigos PoB; pedir permiso a poe.ninja; API oficial de GGG
+  (pathofexile.com/developer/docs, requiere registrar una app) para perfiles públicos.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).
