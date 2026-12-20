@@ -102,6 +102,15 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   00:00 del 20-12. Cuando PoB saque versión para 1.0.0c: cambiar `POB_TAG` en `setup.sh` (la caché de `vendor` en
   Actions se invalida sola con el hash de setup.sh), relanzar precios, cribado, fase 2 y fase 3.
 
+- **Fase 2 v2 (descartada, hash en STALE)**: al validar el top con `optimizer/validate.lua` salieron dos fallos más de
+  PoB 0.26: (1) en Flameblast, Snap y Living Bomb la entrada de la habilidad en FullDPS es 3–11× su DPS normal
+  (Oracle Flameblast medio 1,54M frente a 133k); (2) Armour Implosion (elegido en 309 builds) y Deadly Resolve se
+  cuentan siempre, aunque necesitan armadura rota por otra fuente o recibir golpes.
+- **Fase 2 v3** (lanzada 00:49): DPS de la habilidad principal acotado a su DPS normal y esos disparos fuera
+  (`DEATH_SUPPORTS` en phase2.lua, con comentario de cada grupo). Lo que ya parecía sólido en la v2: maldiciones con
+  Doedre's Undoing + Imminent Doom + Wasting Hex (Acolyte Despair medio ~191k por ~2,3 div, EHP 12,6k).
+  Relanzamientos parciales: línea `gems: A,B` en `optimizer/phase2.trigger` (el merge solo sustituye esas filas).
+
 ## Siguiente paso
 1. Revisar `results/phase2/ranking.md` cuando termine Actions; validar a mano el top (bugs de PoB, mods raros).
 2. Informe visual de la fase 2 (mismo estilo que el cribado) y precio de los soportes de linaje (ahora solo en «caro»).
