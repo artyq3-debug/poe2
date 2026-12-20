@@ -20,8 +20,15 @@ N = 40
 
 
 def load():
+    from optimizer.phase2_report import ratios
+    rat = ratios()
     rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
-    return [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK")]
+    rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK")]
+    for r in rows:
+        # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
+        f, kind = rat.get((r["ascendancy"], r["gem"]), (1.0, None))
+        r["pobDPS"], r["DPS"], r["kind"] = r["DPS"], r["DPS"] * f, kind
+    return [r for r in rows if r["DPS"] > 0]
 
 
 def best_per_pair(rows, score):
@@ -46,6 +53,8 @@ def main():
     }
     md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
           "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado).",
+          "DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows o que salen tras aturdir se aplica "
+          "su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.",
           "Solo builds con resistencias elementales al 75 %. Precio = únicos + raros (orientativo) + soportes de linaje.", ""]
     out_csv = []
     for b in ("barato", "medio", "caro"):
@@ -57,7 +66,8 @@ def main():
                    "|---|---|---|---|---|---|---|---|---|"]
             for i, r in enumerate(top, 1):
                 uniq = ", ".join(sorted(set((r.get("uniques") or {}).values())))
-                md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]} | {fmt(r["DPS"])} | '
+                cond = f' ({r["kind"]}; PoB {fmt(r["pobDPS"])})' if r.get("kind") else ""
+                md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]} | {fmt(r["DPS"])}{cond} | '
                           f'{round((r.get("Life") or 0) + (r.get("EnergyShield") or 0))} | {fmt(r.get("TotalEHP") or 0)} | '
                           f'{r.get("price", 0):.1f} | {r.get("combo") or "—"} | {uniq} |')
                 out_csv.append({"presupuesto": BUDGET_NAME[b], "lista": title, "puesto": i, "ascension": r["ascendancy"],

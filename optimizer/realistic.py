@@ -35,6 +35,10 @@ SCENARIOS = {
 DEFAULT = "medio"
 
 
+# Habilidades que solo salen tras aturdir fuerte (Heavy Stun) a un raro/único: PoB las usa a su cadencia.
+HEAVY_STUN_TRIGGERED = {"Anchor Drop"}
+
+
 def _glory_uses(d: dict, sc: dict) -> float | None:
     st = d.get("skillStats") or {}
     req = st.get("active_skill_requires_X_glory")
@@ -80,6 +84,10 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
         u = min(s, gu)
         kind = "gloria"
         note = f"Gloria: {u:.3g} usos/s (PoB {s:.3g})"
+    elif d.get("gem") in HEAVY_STUN_TRIGGERED and s > 0:
+        u = min(s, sc["heavyStun"])
+        kind = "aturdimiento"
+        note = f"tras aturdir fuerte: {u:.3g} usos/s (PoB {s:.3g})"
     elif d.get("explodeCorpse") and s > 0:
         u = min(s, sc["corpses"])
         kind = "cadáver"
@@ -96,7 +104,7 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
         kind = "lluvia"
         note = f"lluvia: {real:.3g} golpes/s al jefe (PoB {d['HitSpeed']:.3g}; {frac:.0%} de las flechas)"
         u = s * hit_ratio
-    if kind in ("gloria", "cadáver"):
+    if kind in ("gloria", "cadáver", "aturdimiento"):
         hit_ratio = u / s if s else 0.0
     if kind is None:
         return {"dps": comb, "ratio": 1.0, "kind": None, "note": ""}

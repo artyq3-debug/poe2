@@ -66,11 +66,12 @@ def main() -> int:
         r["main"] = ", ".join(s for s in r.get("groupSkills", []) if s != r["gem"])
     errs = [r for r in rows if r.get("error")]
     L = ["# Fase 2 — búsqueda profunda con equipo realista", "",
-         f"Builds: **{len(ok)}** (errores: {len(errs)}). Presupuestos: barato (mods de tier 5, únicos ≤ 2 div), medio "
-         "(tier 3, únicos ≤ 25 div), caro (tier 1, sin tope); soportes de linaje con precio de poe.ninja (≤ 1 div por gema en barato, ≤ 10 en medio). Raros con mods reales de cada base "
-         "(3 prefijos + 3 sufijos), resistencias elementales al 75 % y requisitos de atributos obligatorios, únicos con "
-         "precio de poe.ninja, soportes, árbol y ascensión re-optimizados (2 vueltas). Heurístico: búsqueda por "
-         "coordenadas, no exhaustiva. «DPS jefe» aplica el uso real de Gloria/cadáveres/lluvia (escenario medio). "
+         f"Builds: **{len(ok)}** (errores: {len(errs)}). Presupuestos: barato 0–10 div (mods de tier 4), medio 10–50 div "
+         "(tier 2), caro más de 50 div (tier 1); soportes de linaje con precio de poe.ninja. Raros con mods reales de cada base "
+         "(3 prefijos + 3 sufijos), joyas raras y únicas en los huecos del árbol, mano secundaria, Espíritu (persistentes y "
+         "Blasphemy + maldición), resistencias elementales al 75 % y requisitos de atributos obligatorios; únicos con "
+         "precio de poe.ninja, soportes, árbol y ascensión re-optimizados. Heurístico: búsqueda por coordenadas, no "
+         "exhaustiva. «DPS jefe» aplica el uso real de Gloria/cadáveres/lluvia/aturdimiento (escenario medio). "
          "«Mapeo» es un índice aproximado (DPS × cobertura del área o de los proyectiles).", ""]
     hdr = "| Ascensión | Habilidad | Presup. | DPS jefe | Mapeo | EHP | DxD | Precio (div) | Únicos | Soportes |\n|---|---|---|---|---|---|---|---|---|---|"
 
@@ -104,7 +105,7 @@ def main() -> int:
                         round(r.get("TotalEHP") or 0), r.get("Life"), r.get("EnergyShield"), round(r["dxd"]),
                         round(r.get("price") or 0, 2), "; ".join(sorted(set((r.get("uniques") or {}).values()))),
                         "; ".join(r.get("supports", [])), "; ".join(r.get("groupSkills", [])), r.get("resOK"), r.get("reqOK")])
-    print(f"results/phase2/ranking.md: {len(ok)} builds")
+    print(f"{OUT}/ranking.md: {len(ok)} builds")
     return 0
 
 

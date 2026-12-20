@@ -1,6 +1,6 @@
 # Fase 2 — búsqueda profunda con equipo realista
 
-Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤ 2 div), medio (tier 3, únicos ≤ 25 div), caro (tier 1, sin tope); soportes de linaje con precio de poe.ninja (≤ 1 div por gema en barato, ≤ 10 en medio). Raros con mods reales de cada base (3 prefijos + 3 sufijos), resistencias elementales al 75 % y requisitos de atributos obligatorios, únicos con precio de poe.ninja, soportes, árbol y ascensión re-optimizados (2 vueltas). Heurístico: búsqueda por coordenadas, no exhaustiva. «DPS jefe» aplica el uso real de Gloria/cadáveres/lluvia (escenario medio). «Mapeo» es un índice aproximado (DPS × cobertura del área o de los proyectiles).
+Builds: **6876** (errores: 0). Presupuestos: barato 0–10 div (mods de tier 4), medio 10–50 div (tier 2), caro más de 50 div (tier 1); soportes de linaje con precio de poe.ninja. Raros con mods reales de cada base (3 prefijos + 3 sufijos), joyas raras y únicas en los huecos del árbol, mano secundaria, Espíritu (persistentes y Blasphemy + maldición), resistencias elementales al 75 % y requisitos de atributos obligatorios; únicos con precio de poe.ninja, soportes, árbol y ascensión re-optimizados. Heurístico: búsqueda por coordenadas, no exhaustiva. «DPS jefe» aplica el uso real de Gloria/cadáveres/lluvia/aturdimiento (escenario medio). «Mapeo» es un índice aproximado (DPS × cobertura del área o de los proyectiles).
 
 ## Barato — top 25 por DPS contra jefe
 
@@ -27,7 +27,6 @@ Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤
 | Titan | Siege of Time (+Halt the Flow, Sand Dash) | medio | 3.355.349 | 3.355.349 | 6.444 | 21.621 | 31.4 | Apron of Emiran, Ryslatha's Coil | Bleed III, Zerphi's Infamy, Brutality II, Inexorable Critical, Poison II |
 | Warbringer | Guillotine | medio | 3.208.219 | 7.218.494 | 5.656 | 18.144 | 25.5 | Apron of Emiran, Ryslatha's Coil | Zerphi's Infamy, Atziri's Impatience, Deep Cuts II, Inexorable Critical, Brutality II |
 | Titan | Arohongui's Bloodmoon (+Ice Fragments) | medio | 3.006.577 | 3.006.577 | 7.116 | 21.396 | 12.1 | Crown of the Victor, The Whispering Ice | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Cold Mastery |
-| Titan | Anchor Drop | medio | 2.900.943 | 7.019.566 | 10.564 | 30.645 | 12.4 | Kaom's Heart, Ryslatha's Coil | Bleed II, Brutality II, Heft, Poison II, Deliberation |
 | Lich | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.899.648 | 2.899.648 | 11.440 | 33.173 | 71.3 | Ingenuity, Kalandra's Touch, Leopold's Applause, The Unborn Lich | Embitter, Inexorable Critical, Elemental Focus, Elemental Penetration, Tul's Stillness |
 | Acolyte of Chayula | Shadow Assault (+Shade Dash) | medio | 2.811.322 | 2.811.322 | 5.403 | 15.190 | 31.6 | Ryslatha's Coil | Poison II, Garukhan's Resolve, Inexorable Critical, Zerphi's Infamy, Overextend |
 | Stormweaver | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.699.359 | 2.699.359 | 9.854 | 26.598 | 10.8 | Ingenuity, Leopold's Applause, The Unborn Lich | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Cold Mastery |
@@ -46,6 +45,7 @@ Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤
 | Gemling Legionnaire | Siege of Time (+Halt the Flow, Sand Dash) | medio | 2.004.833 | 2.004.833 | 6.947 | 13.928 | 31.9 | Ryslatha's Coil | Bleed II, Zerphi's Infamy, Brutality II, Poison II, Inexorable Critical |
 | Acolyte of Chayula | Siege of Time (+Halt the Flow, Sand Dash) | medio | 1.992.892 | 1.992.892 | 6.926 | 13.803 | 31.9 | Ryslatha's Coil | Poison II, Zerphi's Infamy, Bleed III, Inexorable Critical, Brutality II |
 | Smith of Kitava | Arohongui's Bloodmoon (+Ice Fragments) | medio | 1.986.645 | 1.986.645 | 6.145 | 12.207 | 12.0 | Crown of the Victor, The Unborn Lich | Cold Attunement, Elemental Focus, Inexorable Critical, Deliberation, Cold Mastery |
+| Warbringer | Arohongui's Bloodmoon (+Ice Fragments) | medio | 1.986.645 | 1.986.645 | 6.178 | 12.274 | 12.0 | Crown of the Victor, The Unborn Lich | Cold Attunement, Elemental Focus, Inexorable Critical, Deliberation, Cold Mastery |
 
 ## Medio — top 25 por mapeo
 
@@ -56,7 +56,7 @@ Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤
 | Acolyte of Chayula | Rain of Arrows ⚠lluvia | medio | 1.869.516 | 7.508.966 | 6.315 | 11.806 | 23.3 | — | Zerphi's Infamy, Inexorable Critical, Concentrated Area, Hourglass, Ballistics |
 | Warbringer | Guillotine | medio | 3.208.219 | 7.218.494 | 5.656 | 18.144 | 25.5 | Apron of Emiran, Ryslatha's Coil | Zerphi's Infamy, Atziri's Impatience, Deep Cuts II, Inexorable Critical, Brutality II |
 | Oracle | Plasma Blast (+Load Plasma Blast) | medio | 1.793.041 | 7.172.165 | 5.801 | 10.401 | 35.4 | Erian's Cobble, Maligaro's Virtuosity, Ryslatha's Coil | Zerphi's Infamy, Hit and Run, Esh's Radiance, Deliberation, Lightning Attunement |
-| Titan | Anchor Drop | medio | 2.900.943 | 7.019.566 | 10.564 | 30.645 | 12.4 | Kaom's Heart, Ryslatha's Coil | Bleed II, Brutality II, Heft, Poison II, Deliberation |
+| Titan | Anchor Drop ⚠aturdimiento | medio | 255.546 | 7.019.566 | 10.564 | 2.699 | 12.4 | Kaom's Heart, Ryslatha's Coil | Bleed II, Brutality II, Heft, Poison II, Deliberation |
 | Invoker | Rain of Arrows ⚠lluvia | medio | 1.379.511 | 5.540.846 | 6.142 | 8.472 | 21.9 | Ryslatha's Coil | Zerphi's Infamy, Inexorable Critical, Concentrated Area, Hourglass, Ballistics |
 | Amazon | Rain of Arrows ⚠lluvia | medio | 1.345.572 | 5.404.530 | 5.610 | 7.549 | 21.9 | Ryslatha's Coil | Zerphi's Infamy, Inexorable Critical, Concentrated Area, Hourglass, Brutality II |
 | Titan | Rain of Arrows ⚠lluvia | medio | 905.238 | 5.107.239 | 6.492 | 5.877 | 24.0 | Bursting Decay, Ryslatha's Coil, The Coming Calamity | Zerphi's Infamy, Concentrated Area, Hourglass, Inexorable Critical, Fire Attunement |
@@ -73,8 +73,8 @@ Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤
 | Oracle | Rain of Arrows ⚠lluvia | medio | 1.020.880 | 4.100.395 | 6.631 | 6.769 | 21.9 | Ryslatha's Coil | Zerphi's Infamy, Concentrated Area, Hourglass, Inexorable Critical, Brutality II |
 | Titan | Plasma Blast (+Load Plasma Blast) | medio | 1.014.301 | 4.057.202 | 5.743 | 5.825 | 35.4 | Plaguefinger, Ryslatha's Coil, The Coming Calamity | Zerphi's Infamy, Poison II, Inexorable Critical, Hit and Run, Esh's Radiance |
 | Master at Arms | Rain of Arrows ⚠lluvia | medio | 1.009.004 | 4.052.694 | 7.015 | 7.078 | 21.9 | Ryslatha's Coil | Zerphi's Infamy, Concentrated Area, Hourglass, Inexorable Critical, Brutality II |
-| Smith of Kitava | Anchor Drop | medio | 1.659.775 | 4.016.245 | 6.468 | 10.735 | 14.6 | Ryslatha's Coil | Bleed III, Heft, Poison II, Deliberation, Close Combat II |
-| Witchhunter | Anchor Drop | medio | 1.489.053 | 3.865.104 | 6.623 | 9.861 | 13.6 | Ryslatha's Coil | Bleed II, Brutality II, Heft, Deliberation, Close Combat II |
+| Smith of Kitava | Anchor Drop ⚠aturdimiento | medio | 143.242 | 4.016.245 | 6.468 | 926 | 14.6 | Ryslatha's Coil | Bleed III, Heft, Poison II, Deliberation, Close Combat II |
+| Witchhunter | Anchor Drop ⚠aturdimiento | medio | 138.364 | 3.865.104 | 6.623 | 916 | 13.6 | Ryslatha's Coil | Bleed II, Brutality II, Heft, Deliberation, Close Combat II |
 | Amazon | Wind Blast | medio | 960.448 | 3.841.794 | 6.117 | 5.875 | 23.1 | Pillar of the Caged God, Ryslatha's Coil | Bleed II, Zerphi's Infamy, Garukhan's Resolve, Brutality II, Inexorable Critical |
 
 ## Medio — top 25 por daño × defensa
@@ -84,7 +84,6 @@ Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤
 | Titan | Guillotine | medio | 5.207.014 | 11.715.782 | 6.489 | 33.787 | 25.5 | Apron of Emiran, Ryslatha's Coil | Atziri's Impatience, Zerphi's Infamy, Deep Cuts II, Inexorable Critical, Brutality II |
 | Lich | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.899.648 | 2.899.648 | 11.440 | 33.173 | 71.3 | Ingenuity, Kalandra's Touch, Leopold's Applause, The Unborn Lich | Embitter, Inexorable Critical, Elemental Focus, Elemental Penetration, Tul's Stillness |
 | Disciple of Varashta | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.481.029 | 2.481.029 | 12.600 | 31.260 | 10.8 | Ingenuity, Leopold's Applause, The Unborn Lich | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Cold Mastery |
-| Titan | Anchor Drop | medio | 2.900.943 | 7.019.566 | 10.564 | 30.645 | 12.4 | Kaom's Heart, Ryslatha's Coil | Bleed II, Brutality II, Heft, Poison II, Deliberation |
 | Blood Mage | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.436.389 | 2.436.389 | 12.158 | 29.621 | 53.3 | Ingenuity, Kalandra's Touch, Leopold's Applause, The Burden of Shadows | Inexorable Critical, Elemental Penetration, Cold Attunement, Elemental Focus, Deliberation |
 | Stormweaver | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.699.359 | 2.699.359 | 9.854 | 26.598 | 10.8 | Ingenuity, Leopold's Applause, The Unborn Lich | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Cold Mastery |
 | Chronomancer | Arohongui's Bloodmoon (+Ice Fragments) | medio | 2.540.574 | 2.540.574 | 9.854 | 25.034 | 10.8 | Ingenuity, Leopold's Applause, The Unborn Lich | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Cold Mastery |
@@ -106,6 +105,7 @@ Builds: **6876** (errores: 0). Presupuestos: barato (mods de tier 5, únicos ≤
 | Titan | Molten Forge (+Fist of Kalguur, Fiery Explosion, Flesh Chunks) | medio | 2.156.161 | 3.833.175 | 6.489 | 13.991 | 22.1 | Apron of Emiran, Ryslatha's Coil | Bleed III, Fist Of Kalguur, Poison II, Armour Explosion, Dismember I |
 | Gemling Legionnaire | Siege of Time (+Halt the Flow, Sand Dash) | medio | 2.004.833 | 2.004.833 | 6.947 | 13.928 | 31.9 | Ryslatha's Coil | Bleed II, Zerphi's Infamy, Brutality II, Poison II, Inexorable Critical |
 | Acolyte of Chayula | Siege of Time (+Halt the Flow, Sand Dash) | medio | 1.992.892 | 1.992.892 | 6.926 | 13.803 | 31.9 | Ryslatha's Coil | Poison II, Zerphi's Infamy, Bleed III, Inexorable Critical, Brutality II |
+| Acolyte of Chayula | Arohongui's Bloodmoon (+Ice Fragments) | medio | 1.911.972 | 1.911.972 | 7.166 | 13.701 | 28.5 | Atsak's Sight, Ingenuity, The Whispering Ice | Tul's Stillness, Inexorable Critical, Deliberation, Considered Casting, Extraction |
 
 ## Caro — top 25 por DPS contra jefe
 

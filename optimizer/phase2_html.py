@@ -87,7 +87,7 @@ def main() -> int:
             .replace("__ICONS__", json.dumps(icons, separators=(",", ":")))
             .replace("__NODES__", json.dumps(nodes, ensure_ascii=False, separators=(",", ":"))))
     (OUT / "index.html").write_text(html)
-    print(f"results/phase2/index.html: {len(out)} builds, {len(html) // 1024} KB")
+    print(f"{OUT}/index.html: {len(out)} builds, {len(html) // 1024} KB")
     return 0
 
 

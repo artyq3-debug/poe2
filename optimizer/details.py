@@ -31,8 +31,11 @@ def row_key(r: dict) -> str:
     return f'{r.get("classId")}|{r.get("gemId")}|{r.get("ascendancy")}|{r.get("grantedBy") or ""}'
 
 
-def load_rows(only_cond: bool) -> list[dict]:
+def load_rows(only_cond: bool, only_new: bool = False) -> list[dict]:
     cond = json.loads((OUT / "condicionadas.json").read_text()) if only_cond else {}
+    have = set()
+    if only_new and (OUT / "details.jsonl.gz").exists():
+        have = {row_key(json.loads(l)) for l in gzip.open(OUT / "details.jsonl.gz", "rt")}
     rows = []
     with gzip.open(RAW, "rt") as f:
         for l in f:
@@ -40,6 +43,8 @@ def load_rows(only_cond: bool) -> list[dict]:
             if r.get("error") or not r.get("DPS"):
                 continue
             if only_cond and r["gem"] not in cond and "Detonate Dead" not in r["gem"]:
+                continue
+            if only_new and row_key(r) in have:
                 continue
             rows.append(r)
     rows.sort(key=row_key)
@@ -70,9 +75,11 @@ def run_chunk(rows: list[dict], lock: threading.Lock, out, progress: dict) -> No
 
 def merge(folder: Path) -> int:
     seen, n = set(), 0
+    old = gzip.open(OUT / "details.jsonl.gz", "rt").read().splitlines() if (OUT / "details.jsonl.gz").exists() else []
     with gzip.open(OUT / "details.jsonl.gz", "wt") as g:
-        for p in sorted(folder.rglob("details.jsonl")):
-            for l in p.read_text().splitlines():
+        for p in [*sorted(folder.rglob("details.jsonl")), None]:
+            lines = p.read_text().splitlines() if p else old  # lo nuevo primero; lo viejo rellena
+            for l in lines:
                 d = json.loads(l)
                 k = row_key(d)
                 if k not in seen:
@@ -88,12 +95,13 @@ def main(argv=None) -> int:
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--shard", default="")
     ap.add_argument("--only-cond", action="store_true", help="solo habilidades condicionadas y de cadáver")
+    ap.add_argument("--only-new", action="store_true", help="solo filas sin detalles todavía")
     ap.add_argument("--merge", default="")
     args = ap.parse_args(argv)
     if args.merge:
         return merge(Path(args.merge))
 
-    rows = load_rows(args.only_cond)
+    rows = load_rows(args.only_cond, args.only_new)
     if args.shard:
         i, n = (int(x) for x in args.shard.split("/"))
         rows = rows[i::n]
