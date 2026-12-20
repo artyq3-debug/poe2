@@ -152,6 +152,22 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   confidencial registrado con GGG y solo da la lista de personajes; equipo y árbol solo de la cuenta propia
   (`account:characters`, con autorización del usuario). No da las builds del top.
 
+## 20-12-2026 (tarde): contraste con poe.ninja y ampliación
+- Contraste con la página pública de poe.ninja (`results/compare/poeninja_2026-12-20.md`): top 100 por DPS dominado por
+  Dark Consequences (~60), Deadeye Spiral Volley (~25), Acolyte Poisonburst Arrow, Thunderous Impact, Guillotine…
+- Fallos nuestros detectados y corregidos: (1) el catálogo solo cogía gemas Tier > 0 → 125 habilidades nunca cribadas
+  (cribado de las nuevas hecho: 8.434 filas, 6.781 con daño); (2) el cribado con equipo blanco dejaba fuera builds que
+  dependen del equipo → modo `--all` de la fase 2 (todas las parejas, presupuesto medio, 1 vuelta, `P2_DIR=phase2_all`,
+  `.github/workflows/phase2_all.yml`, encadenado al cribado; lanzado a las 16:40, 6.896 trabajos) y parejas de
+  poe.ninja en `results/compare/meta_pairs.json`; (3) fase 2 sin mano secundaria ni Espíritu → añadidos: carcaj/escudo/
+  foco/segunda arma (dos manos con Giant's Blood forzado), hasta 3 habilidades persistentes Tier > 0 y Blasphemy +
+  maldición, con penalización si se pasa del Espíritu. Probado: Master at Arms Eviscerate medio 303k (escudo),
+  Deadeye Spiral Volley medio 123k (carcaj).
+- Diferencia que no es un error: poe.ninja muestra el DPS con la config de PoB de cada jugador (cargas, buffs);
+  nosotros, config fija prudente (Spiral Volley: 0 cargas de frenesí).
+- Pendiente: Thunderous Impact sale 239k con equipo blanco (es «Trigger»): revisar si se puede usar sola. Joyas,
+  frascos/charms. Detalles (`details.jsonl.gz`) de las habilidades nuevas para el DPS realista.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).
