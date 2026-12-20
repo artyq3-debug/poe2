@@ -71,10 +71,11 @@ jobs:
         run: |
           python3 -m optimizer.phase3 --merge parts
           python3 -m optimizer.phase3_report
+          python3 -m optimizer.phase3_html
       - name: Subir resultados
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add results/phase3/raw.jsonl.gz results/phase3/ranking.md
+          git add results/phase3/raw.jsonl.gz results/phase3/ranking.md results/phase3/index.html
           git commit -m "Fase 3: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

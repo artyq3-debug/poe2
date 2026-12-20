@@ -144,6 +144,8 @@ def main() -> int:
             x, y, w, h = x + (w - cw) // 2, y + int(h * 0.12), cw, ch
         return sh.crop((x, y, x + w, y + h))
 
+    # Todos los keystones y notables de ascensión (la fase 3 prueba los que la build no tiene).
+    used_nodes |= {nid for nid, n in a["nodes"].items() if n.get("type") == "Keystone" or n.get("asc")}
     for nid in used_nodes:
         n = a["nodes"].get(nid)
         if n and n.get("icon") and n["icon"] not in icons:
