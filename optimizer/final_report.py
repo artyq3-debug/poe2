@@ -23,7 +23,7 @@ def load():
     from optimizer.phase2_report import ratios
     rat = ratios()
     rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
-    rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK")]
+    rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK") and not r.get("overBudget")]
     for r in rows:
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
         f, kind = rat.get((r["ascendancy"], r["gem"]), (1.0, None))
@@ -55,7 +55,7 @@ def main():
           "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado).",
           "DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows o que salen tras aturdir se aplica "
           "su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.",
-          "Solo builds con resistencias elementales al 75 %. Precio = únicos + raros (orientativo) + soportes de linaje.", ""]
+          "Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.", ""]
     out_csv = []
     for b in ("barato", "medio", "caro"):
         rb = [r for r in rows if r["budget"] == b]

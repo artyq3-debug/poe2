@@ -636,11 +636,17 @@ local function runJob(job)
       if round == 1 then log[#log + 1] = string.format("%s: %d únicos posibles", slot, #list) end
       local bestIt, bestV, bestP
       local freed = uniques[slot] and (prices[uniques[slot]] or 0) or 0
+      -- el tope cuenta también lo que costarán los raros que queden y ~2 joyas raras
+      local nRare = 0
+      for _, sl in ipairs(SLOTS) do
+        if sl ~= slot and not uniques[sl] and baseNames[sl] then nRare = nRare + 1 end
+      end
+      local reserve = nRare * RARE_PRICE[budget] + 2 * RARE_JEWEL_PRICE[budget]
       for _, it in ipairs(list) do
         local p = prices[it.title]
         local cost = p or (budget == "caro" and 0 or nil)  -- sin precio: solo en el presupuesto caro
         local other = (slot == "Ring 1" and uniques["Ring 2"] == it.title) or (slot == "Ring 2" and uniques["Ring 1"] == it.title)
-        if cost and not other and spent - freed + cost <= CAP[budget] then
+        if cost and not other and spent - freed + cost + reserve <= CAP[budget] then
           local v = evalItem(slot, it)
           if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
         end
@@ -736,6 +742,7 @@ local function runJob(job)
     if g and g.tags and g.tags.lineage then r.lineagePrice = r.lineagePrice + ((job.lineagePrices or {})[nm] or 0) end
   end
   r.price = r.uniquesPrice + r.rarePrice + r.lineagePrice
+  r.overBudget = r.price > CAP[budget] * 1.1 or nil   -- margen del 10 % (precios orientativos)
   r.forced = job.forced
   -- Habilidades del grupo (p. ej. las que crea un soporte) con su DPS
   local skills = {}
