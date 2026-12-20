@@ -2,12 +2,12 @@
 -- Piezas: cada único de cada ranura (incluidas joyas únicas en un hueco del árbol), cada keystone
 -- y cada notable de ascensión que la build no tenga.
 --   1) Todas las piezas sueltas: f(pieza) sobre la build terminada de la fase 2.
---   2) Pares entre las piezas candidatas C = las 6 mejores de cada ranura/tipo + las piezas «con
---      mecánica» (el propio PoB dice que tienen condiciones, conversiones, flags, habilidades o
---      cambios de reglas; las de estadísticas planas no crean combos que no se vean ya en el top de
---      su ranura) que solas no hunden la build (f > f0 − 0,3), keystones y notables incluidos.
+--   2) Pares entre las piezas candidatas C = las 4 mejores de cada ranura/tipo + las 5 mejores piezas
+--      «con mecánica» de cada ranura/tipo (el propio PoB dice que tienen condiciones, conversiones,
+--      flags, habilidades o cambios de reglas; las de estadísticas planas no crean combos que no se
+--      vean ya en el top de su ranura) que solas no hunden la build (f > f0 − 0,3).
 --      Cada pieza de un combo tiene que aportar (> 0,005): sin «pasajeros».
---   3) Tríos: los 20 mejores pares (por ganancia y por «extra» sobre su mejor pieza) + cada pieza de C.
+--   3) Tríos: los 15 mejores pares (por ganancia y por «extra» sobre su mejor pieza) + cada pieza de C.
 -- Sin tope de precio: el precio del combo se apunta y la fase de reconstrucción lo asigna a su
 -- presupuesto (0–10, 10–50, 50+ div). Los nodos se suman sin pagar camino (mide el efecto).
 -- f = ln DPS + 0,5·ln(Vida+EE) − penalizaciones (sin EHP completo: va en la reconstrucción).
@@ -20,8 +20,9 @@ PHASE2_LIB = true
 local P = dofile("../../../optimizer/phase2.lua")
 local S = P.S
 local dkjson = require("dkjson")
-local TOPSLOT = tonumber(os.getenv("P4_TOPSLOT") or "6")
-local TOPPAIRS = tonumber(os.getenv("P4_TOPPAIRS") or "20")
+local TOPSLOT = tonumber(os.getenv("P4_TOPSLOT") or "4")
+local SPECIAL = tonumber(os.getenv("P4_SPECIAL") or "5")   -- piezas «con mecánica» por ranura/tipo (las mejores)
+local TOPPAIRS = tonumber(os.getenv("P4_TOPPAIRS") or "15")
 local KEEP = tonumber(os.getenv("P4_KEEP") or "30")
 local MINF = -0.3      -- las piezas «con mecánica» entran en los pares si solas no hunden la build
 local MINC = 0.005     -- cada pieza de un combo tiene que aportar al menos esto
@@ -144,6 +145,8 @@ local function runBase(b)
     local ok, out = pcall(calc0, ov, true, accel(ov))
     if ok then p.f, p.dps, p.pool = S.objective(out), S.dpsOf(out), (out.Life or 0) + (out.EnergyShield or 0) end
   end
+  local function tlog(msg) if os.getenv("P4_TIME") then io.stderr:write(string.format("T %.1f %s\n", os.clock() - t0, msg)) end end
+  tlog("sueltas " .. #pieces)
   -- Candidatas
   local byGroup = {}
   for _, p in ipairs(pieces) do
@@ -152,14 +155,18 @@ local function runBase(b)
   local C, inC = {}, {}
   for g, l in pairs(byGroup) do
     table.sort(l, function(a, c) return a.f > c.f end)
+    local nSpecial = 0
     for i, p in ipairs(l) do
-      if i <= TOPSLOT or (p.special and p.f - f0 > MINF) then
-        if not inC[p] then inC[p] = true; C[#C + 1] = p end
+      local take = i <= TOPSLOT
+      if not take and p.special and p.f - f0 > MINF and nSpecial < SPECIAL then
+        take, nSpecial = true, nSpecial + 1
       end
+      if take and not inC[p] then inC[p] = true; C[#C + 1] = p end
     end
   end
   table.sort(C, function(a, c) return a.group .. a.name < c.group .. c.name end)
 
+  tlog("candidatas " .. #C)
   local combos = {}
   local function record(set, f, dps, pool)
     local names, best = {}, nil
@@ -222,6 +229,7 @@ local function runBase(b)
       build.itemsTab.slots[a.slot]:SetSelItemId(saved); build.itemsTab:PopulateSlots(); S.fullRecalc(); P.refreshRequirements()
     end
   end
+  tlog("pares " .. nEval)
   -- 3) Tríos a partir de los mejores pares (por ganancia y por extra)
   local seeds, seen = {}, {}
   for _, key in ipairs({ "gain", "extra" }) do
@@ -232,26 +240,60 @@ local function runBase(b)
       if not seen[k] and pr.gain > 0 then seen[k] = true; seeds[#seeds + 1] = pr end
     end
   end
+  -- Cada par semilla se monta de verdad una vez (objetos equipados, nodos en addNodes) y la tercera
+  -- pieza se prueba con repSlot/addNodes, igual que en los pares.
   local seenT = {}
   for _, pr in ipairs(seeds) do
+    local saved, used, seedNodes = {}, {}, {}
+    for _, p in ipairs(pr.set) do
+      if p.kind == "U" then
+        local sl = (p.slot == "Ring 1" and used["Ring 1"]) and "Ring 2" or p.slot
+        used[sl] = true
+        saved[#saved + 1] = { slot = sl, id = build.itemsTab.slots[sl].selItemId }
+        P.equip(sl, S.makeItem(p.item.raw))
+      else
+        seedNodes[p.node] = true
+      end
+    end
+    if #saved > 0 then S.fullRecalc(); P.refreshRequirements() end
+    local calcS = S.freshCalc()
     for _, c in ipairs(C) do
       if compatible(pr.set[1], c) and compatible(pr.set[2], c) then
         local names = { pr.pieces[1], pr.pieces[2], c.name }
         table.sort(names)
         local k = table.concat(names, "+")
-        if not seenT[k] then
+        local ov = { addNodes = next(seedNodes) and {} or nil }
+        for n in pairs(seedNodes) do ov.addNodes[n] = true end
+        local okSlot = true
+        if c.kind == "U" then
+          local sl = c.slot
+          if sl == "Ring 1" and used["Ring 1"] then sl = "Ring 2" end
+          if used[sl] then okSlot = false end
+          ov.repSlotName, ov.repItem = sl, c.item
+        else
+          ov.addNodes = ov.addNodes or {}
+          ov.addNodes[c.node] = true
+        end
+        if okSlot and not seenT[k] then
           seenT[k] = true
-          local f, dps, pool = evalSet({ pr.set[1], pr.set[2], c })
+          local ok, out = pcall(calcS, ov, true, accel(ov))
           nEval = nEval + 1
-          if f and f - (pr.gain + f0) > MINC and f - (c.f or -1e9) > MINC then
-            record({ pr.set[1], pr.set[2], c }, f, dps, pool)
-            local r = combos[#combos]
-            r.extra = f - math.max(pr.gain + f0, c.f or -1e9, f0)  -- lo que añade sobre su mejor par/pieza
+          if ok then
+            local f = S.objective(out)
+            if f - (pr.gain + f0) > MINC and f - (c.f or -1e9) > MINC then
+              record({ pr.set[1], pr.set[2], c }, f, S.dpsOf(out), (out.Life or 0) + (out.EnergyShield or 0))
+              combos[#combos].extra = f - math.max(pr.gain + f0, c.f or -1e9, f0)
+            end
           end
         end
       end
     end
+    if #saved > 0 then
+      for _, sv in ipairs(saved) do build.itemsTab.slots[sv.slot]:SetSelItemId(sv.id) end
+      build.itemsTab:PopulateSlots(); S.fullRecalc(); P.refreshRequirements()
+    end
   end
+  tlog("tríos " .. nEval)
   -- Resumen: los mejores por ganancia (DPS+vida), por DPS y por vida, y los de más «extra».
   local function top(key, n, filter)
     local l = {}
