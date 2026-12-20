@@ -35,11 +35,14 @@ jobs:
           key: vendor-${{ hashFiles('setup.sh') }}
       - run: ./setup.sh
       - name: Reconstrucción (trozo ${{ matrix.shard }})
+        timeout-minutes: 320
         run: |
           rm -f results/final/raw.jsonl
+          touch results/final/raw.jsonl
           python3 -m optimizer.phase2 --combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
           touch results/final/raw.jsonl
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: final-${{ matrix.shard }}
           path: results/final/raw.jsonl

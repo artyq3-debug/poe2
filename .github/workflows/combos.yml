@@ -33,11 +33,14 @@ jobs:
           key: vendor-${{ hashFiles('setup.sh') }}
       - run: ./setup.sh
       - name: Combos (trozo ${{ matrix.shard }})
+        timeout-minutes: 320
         run: |
           rm -f results/combos/raw.jsonl
+          touch results/combos/raw.jsonl
           python3 -m optimizer.combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
           touch results/combos/raw.jsonl
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: combos-${{ matrix.shard }}
           path: results/combos/raw.jsonl

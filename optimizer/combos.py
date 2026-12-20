@@ -25,6 +25,11 @@ SRC_P2 = ROOT / "results" / "phase2_all" / "raw.jsonl.gz"
 LUA = ROOT / "optimizer" / "combos.lua"
 
 
+def done_keys() -> set:
+    p = OUT / "raw.jsonl.gz"
+    return {json.loads(l).get("key") for l in gzip.open(p, "rt")} if p.exists() else set()
+
+
 def bases() -> list[dict]:
     rows = [json.loads(l) for l in gzip.open(SRC_P2, "rt")]
     rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("items")]
@@ -63,9 +68,10 @@ def merge(folder: Path) -> int:
         print("sin trozos: no se toca results/combos", file=sys.stderr)
         return 0
     seen, n = set(), 0
+    old = gzip.open(OUT / "raw.jsonl.gz", "rt").read().splitlines() if (OUT / "raw.jsonl.gz").exists() else []
     with gzip.open(OUT / "raw.jsonl.gz", "wt") as g:
-        for p in parts:
-            for l in p.read_text().splitlines():
+        for p in [*parts, None]:
+            for l in (p.read_text().splitlines() if p else old):   # lo nuevo primero; lo ya hecho rellena
                 d = json.loads(l)
                 if d.get("key") not in seen:
                     seen.add(d.get("key"))
@@ -81,10 +87,14 @@ def main(argv=None) -> int:
     ap.add_argument("--shard", default="")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--merge", default="")
+    ap.add_argument("--fresh", action="store_true", help="repetir también las builds ya hechas")
     args = ap.parse_args(argv)
     if args.merge:
         return merge(Path(args.merge))
     bs = bases()
+    if not args.fresh:   # reanudar: lo que ya está en results/combos/raw.jsonl.gz no se repite
+        have = done_keys()
+        bs = [b for b in bs if b["key"] not in have]
     if args.list:
         print(len(bs), "builds")
         return 0
