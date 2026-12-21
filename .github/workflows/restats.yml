@@ -1,0 +1,63 @@
+# Recalcula estadísticas que falten (golpe máximo por tipo, evasión, bloqueo) en results/final y
+# results/final_tank sin re-optimizar, y regenera la clasificación final. A mano o al cambiar
+# optimizer/restats.trigger.
+name: Restats
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [optimizer/restats.trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: Restats (trozo ${{ matrix.shard }})
+        run: |
+          mkdir -p out
+          python3 -m optimizer.restats final final_tank --jobs "$(nproc)" --shard "${{ matrix.shard }}/10" --out out/rs.jsonl
+          touch out/rs.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rs-${{ matrix.shard }}
+          path: out/rs.jsonl
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Aplicar y generar la clasificación
+        run: |
+          python3 -m optimizer.restats final final_tank --apply parts
+          python3 -m optimizer.final_report
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/final/raw.jsonl.gz results/final_tank/raw.jsonl.gz results/final/ranking.md results/final/ranking.csv
+          git commit -m "Restats: golpe máximo por tipo (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

@@ -719,6 +719,9 @@ local function runJob(job)
     Str = out.Str, Dex = out.Dex, Int = out.Int, req = reqCache, reqOK = attrPenalty(out) == 0,
     FireResist = out.FireResist, ColdResist = out.ColdResist, LightningResist = out.LightningResist,
     ChaosResist = out.ChaosResist, resOK = resPenalty(out) == 0,
+    PhysMaxHit = st.PhysMaxHit, FireMaxHit = st.FireMaxHit, ColdMaxHit = st.ColdMaxHit,
+    LightningMaxHit = st.LightningMaxHit, ChaosMaxHit = st.ChaosMaxHit, EvadeChance = st.EvadeChance,
+    BlockChance = st.BlockChance,
     uniquesPrice = spent, rarePrice = 0, uniques = uniques, supports = S.names((function()
       local l = {}
       for i = 2, #S.mainGroup().gemList do l[#l + 1] = S.mainGroup().gemList[i].gemData end
