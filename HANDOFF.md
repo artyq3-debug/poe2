@@ -200,6 +200,18 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   «tanque». (2) Blood Mage Wardbound Minions EHP 208 k: sospechoso (posible tope de iteración de EHP como Grasping
   Wounds), revisar. (3) Frascos/charms y soportes de linaje en combos sin modelar.
 
+## 21-12-2026 (mediodía): pasada «tanque» y lista inmortal por golpe máximo
+- `final_tank.yml` (SCREEN_LAMBDA=2, P2_TANK=1: + evasión, bloqueo, armadura, caos en el objetivo): mismas 5.437
+  builds. Mediana tanque/daño: DPS ×0,59, golpe máximo del peor tipo ×2,75, vida+EE ×1,27.
+- El EHP de PoB se dispara con «parte de la pérdida de vida se previene» (Blood Mage: 208 k de EHP con golpes
+  máximos de 13–15 k) → la lista «inmortal» usa el golpe máximo del peor tipo (PhysMaxHit… ChaosMaxHit, ahora en la
+  salida de phase2.lua; para resultados viejos, `restats.yml` / `optimizer/restats.py`).
+- Las ejecuciones de Actions usan el workflow del commit que las lanzó: un cambio al YAML a mitad de ejecución no
+  cuenta (por eso el paso restats añadido a final_tank no corrió).
+- Resultado: daño y tanque quedan muy separados (daño: 1–16 M con golpe máx. 3–4 k; tanque: 15–18 k con 100–400 k
+  de DPS). La «equilibrada» (ln DPS + ln golpe) la ganan las de daño. Siguiente: pasada intermedia (λ≈1, mitigación
+  a la mitad) o un mínimo de golpe máximo (p. ej. 6 k) como restricción en vez de peso.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).
