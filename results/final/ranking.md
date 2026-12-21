@@ -278,7 +278,7 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 39 | Blood Mage | Siege of Time | 1.81 M | 4524 | 9 k | 30.8 | Atsak's Sight | daño | Atsak's Sight |
 | 40 | Gemling Legionnaire | Earthquake | 2.32 M | 3072 | 7 k | 23.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
 
-## Presupuesto más de 50 div (2082 builds)
+## Presupuesto más de 50 div (2083 builds)
 
 ### DPS
 
@@ -332,34 +332,34 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 1 | Blood Mage | Wardbound Minions | 109 k | 13283 | 208 k | 73.2 | Grand Spectrum | daño | Grand Spectrum, Mahuxotl's Machination |
 | 2 | Lich | Wardbound Minions | 123 k | 12333 | 23 k | 104.0 | Ghostwrithe | daño | Ghostwrithe, Kalandra's Touch, Mahuxotl's Machination |
 | 3 | Abyssal Lich | Wardbound Minions | 139 k | 11973 | 22 k | 120.0 | Mind Over Matter | daño | Demon Stitcher, Kalandra's Touch, Mahuxotl's Machination, Voices |
-| 4 | Disciple of Varashta | Wardbound Minions | 101 k | 10438 | 19 k | 104.0 | Vis Mortis | daño | Kalandra's Touch, Mahuxotl's Machination, Vis Mortis |
-| 5 | Disciple of Varashta | Detonate Dead | 2.10 M (cadáver; PoB 4.03 M) | 6889 | 19 k | 507.1 | Mageblood + Silks of Veneration + Nightscale | daño | Atziri's Rule, Mageblood, Nightscale, Silks of Veneration, Voices |
-| 6 | Oracle | Arohongui's Bloodmoon | 687 k (luna; PoB 6.58 M) | 7502 | 19 k | 475.0 | Mageblood | daño | Ghostwrithe, Mageblood, The Unborn Lich, Voices |
-| 7 | Blood Mage | Skyfall | 3.44 M | 7804 | 18 k | 453.0 | Mageblood + Silks of Veneration + Doedre's Tenure | daño | Doedre's Tenure, Mageblood, Silks of Veneration, The Unborn Lich |
-| 8 | Shaman | Arohongui's Bloodmoon | 307 k (luna; PoB 2.78 M) | 6746 | 18 k | 477.0 | Mageblood | daño | Ghostwrithe, Mageblood, The Unborn Lich |
-| 9 | Disciple of Varashta | Arohongui's Bloodmoon | 443 k (luna; PoB 3.95 M) | 7894 | 18 k | 465.7 | Mageblood + Heart of the Well | daño | Heart of the Well, Mageblood, The Unborn Lich |
-| 10 | Blood Mage | Detonate Dead | 1.69 M (cadáver; PoB 3.82 M) | 7249 | 18 k | 535.8 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Kalandra's Touch, Mageblood, Silks of Veneration, The Burden of Shadows |
-| 11 | Disciple of Varashta | Anchor Drop | 398 k (aturdimiento; PoB 1.02 M) | 8039 | 18 k | 503.0 | Demon Stitcher | daño | Demon Stitcher, Kalandra's Touch, Mageblood |
-| 12 | Stormweaver | Wardbound Minions | 101 k | 9914 | 17 k | 104.0 | Vis Mortis | daño | Kalandra's Touch, Mahuxotl's Machination, Vis Mortis |
-| 13 | Chronomancer | Wardbound Minions | 101 k | 9914 | 17 k | 104.0 | Vis Mortis | daño | Kalandra's Touch, Mahuxotl's Machination, Vis Mortis |
-| 14 | Disciple of Varashta | Guillotine | 2.64 M | 6734 | 16 k | 495.4 | Ghostwrithe | daño | Ghostwrithe, Icefang Orbit, Mageblood, Voices |
-| 15 | Chronomancer | Anchor Drop | 429 k (aturdimiento; PoB 1.13 M) | 8374 | 16 k | 92.1 | Mind Over Matter | daño | Kalandra's Touch, Ryslatha's Coil |
-| 16 | Blood Mage | Arohongui's Bloodmoon | 420 k (luna; PoB 4.27 M) | 6635 | 16 k | 459.7 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Mageblood, Silks of Veneration, The Burden of Shadows |
-| 17 | Lich | Rain of Arrows | 1.68 M (lluvia; PoB 1.68 M) | 7805 | 16 k | 474.0 | Mageblood + Ventor's Gamble + Heart of the Well | daño | Heart of the Well, Mageblood, Ventor's Gamble |
-| 18 | Knight | Hammer of the Gods | 534 k (gloria; PoB 4.93 M) | 2833 | 15 k | 470.7 | Apron of Emiran + Saffell's Frame + Twisted Empyrean | daño | Apron of Emiran, Atsak's Sight, Bursting Decay, Mageblood, Saffell's Frame, Twisted Empyrean, Voices |
-| 19 | Blood Mage | Firestorm | 1.07 M | 6674 | 15 k | 491.6 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Mageblood, Silks of Veneration, The Burden of Shadows |
-| 20 | Disciple of Varashta | Supercharged Slam | 2.43 M | 6106 | 15 k | 469.0 | Ghostwrithe | daño | Ghostwrithe, Mageblood, Venopuncture |
-| 21 | Disciple of Varashta | Hammer of the Gods | 820 k (gloria; PoB 3.36 M) | 6933 | 15 k | 527.3 | Demon Stitcher | daño | Demon Stitcher, Kalandra's Touch, Mageblood, Voices |
-| 22 | Chronomancer | Hammer of the Gods | 1.86 M (gloria; PoB 7.75 M) | 4914 | 15 k | 521.3 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Mageblood, Venopuncture, Voices |
-| 23 | Blood Mage | Anchor Drop | 329 k (aturdimiento; PoB 1.22 M) | 7325 | 15 k | 503.0 | Demon Stitcher | daño | Demon Stitcher, Kalandra's Touch, Mageblood |
-| 24 | Chronomancer | Arohongui's Bloodmoon | 444 k (luna; PoB 4.05 M) | 7263 | 15 k | 465.7 | Mageblood + Heart of the Well | daño | Heart of the Well, Mageblood, The Unborn Lich |
-| 25 | Stormweaver | Arohongui's Bloodmoon | 447 k (luna; PoB 4.31 M) | 7263 | 15 k | 465.7 | Mageblood + Heart of the Well | daño | Heart of the Well, Mageblood, The Unborn Lich |
-| 26 | Lich | Anchor Drop | 719 k (aturdimiento; PoB 2.93 M) | 8249 | 14 k | 108.1 | Ritual Cadence | daño | Kalandra's Touch, Ryslatha's Coil, Voices |
-| 27 | Abyssal Lich | Arohongui's Bloodmoon | 380 k (luna; PoB 3.86 M) | 6001 | 14 k | 459.7 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Mageblood, Silks of Veneration, The Unborn Lich |
-| 28 | Abyssal Lich | Detonate Dead | 1.21 M (cadáver; PoB 2.51 M) | 6308 | 14 k | 529.1 | Mageblood + Silks of Veneration + Nightscale | daño | Atziri's Rule, Kalandra's Touch, Mageblood, Nightscale, Silks of Veneration |
-| 29 | Infernalist | Anchor Drop | 792 k (aturdimiento; PoB 2.96 M) | 8715 | 14 k | 108.1 | Whispers of Doom | daño | Kalandra's Touch, Ryslatha's Coil, Voices |
-| 30 | Lich | Arohongui's Bloodmoon | 596 k (luna; PoB 6.18 M) | 5905 | 14 k | 477.0 | Mageblood + Silks of Veneration | daño | Mageblood, Silks of Veneration, The Burden of Shadows |
-| 31 | Invoker | Detonate Dead | 991 k (cadáver; PoB 2.08 M) | 4342 | 14 k | 459.0 | — | daño | Doedre's Tenure, Mageblood, The Burden of Shadows |
+| 4 | Invoker | Detonate Dead | 644 k (cadáver; PoB 1.35 M) | 5729 | 21 k | 48.3 | Kaom's Heart | tanque | Kaom's Heart, The Unborn Lich |
+| 5 | Disciple of Varashta | Wardbound Minions | 101 k | 10438 | 19 k | 104.0 | Vis Mortis | daño | Kalandra's Touch, Mahuxotl's Machination, Vis Mortis |
+| 6 | Disciple of Varashta | Detonate Dead | 2.10 M (cadáver; PoB 4.03 M) | 6889 | 19 k | 507.1 | Mageblood + Silks of Veneration + Nightscale | daño | Atziri's Rule, Mageblood, Nightscale, Silks of Veneration, Voices |
+| 7 | Oracle | Arohongui's Bloodmoon | 687 k (luna; PoB 6.58 M) | 7502 | 19 k | 475.0 | Mageblood | daño | Ghostwrithe, Mageblood, The Unborn Lich, Voices |
+| 8 | Blood Mage | Skyfall | 3.44 M | 7804 | 18 k | 453.0 | Mageblood + Silks of Veneration + Doedre's Tenure | daño | Doedre's Tenure, Mageblood, Silks of Veneration, The Unborn Lich |
+| 9 | Shaman | Arohongui's Bloodmoon | 307 k (luna; PoB 2.78 M) | 6746 | 18 k | 477.0 | Mageblood | daño | Ghostwrithe, Mageblood, The Unborn Lich |
+| 10 | Disciple of Varashta | Arohongui's Bloodmoon | 443 k (luna; PoB 3.95 M) | 7894 | 18 k | 465.7 | Mageblood + Heart of the Well | daño | Heart of the Well, Mageblood, The Unborn Lich |
+| 11 | Blood Mage | Detonate Dead | 1.69 M (cadáver; PoB 3.82 M) | 7249 | 18 k | 535.8 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Kalandra's Touch, Mageblood, Silks of Veneration, The Burden of Shadows |
+| 12 | Disciple of Varashta | Anchor Drop | 398 k (aturdimiento; PoB 1.02 M) | 8039 | 18 k | 503.0 | Demon Stitcher | daño | Demon Stitcher, Kalandra's Touch, Mageblood |
+| 13 | Stormweaver | Wardbound Minions | 101 k | 9914 | 17 k | 104.0 | Vis Mortis | daño | Kalandra's Touch, Mahuxotl's Machination, Vis Mortis |
+| 14 | Chronomancer | Wardbound Minions | 101 k | 9914 | 17 k | 104.0 | Vis Mortis | daño | Kalandra's Touch, Mahuxotl's Machination, Vis Mortis |
+| 15 | Disciple of Varashta | Guillotine | 2.64 M | 6734 | 16 k | 495.4 | Ghostwrithe | daño | Ghostwrithe, Icefang Orbit, Mageblood, Voices |
+| 16 | Chronomancer | Anchor Drop | 429 k (aturdimiento; PoB 1.13 M) | 8374 | 16 k | 92.1 | Mind Over Matter | daño | Kalandra's Touch, Ryslatha's Coil |
+| 17 | Blood Mage | Arohongui's Bloodmoon | 420 k (luna; PoB 4.27 M) | 6635 | 16 k | 459.7 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Mageblood, Silks of Veneration, The Burden of Shadows |
+| 18 | Lich | Rain of Arrows | 1.68 M (lluvia; PoB 1.68 M) | 7805 | 16 k | 474.0 | Mageblood + Ventor's Gamble + Heart of the Well | daño | Heart of the Well, Mageblood, Ventor's Gamble |
+| 19 | Knight | Hammer of the Gods | 534 k (gloria; PoB 4.93 M) | 2833 | 15 k | 470.7 | Apron of Emiran + Saffell's Frame + Twisted Empyrean | daño | Apron of Emiran, Atsak's Sight, Bursting Decay, Mageblood, Saffell's Frame, Twisted Empyrean, Voices |
+| 20 | Blood Mage | Firestorm | 1.07 M | 6674 | 15 k | 491.6 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Mageblood, Silks of Veneration, The Burden of Shadows |
+| 21 | Disciple of Varashta | Supercharged Slam | 2.43 M | 6106 | 15 k | 469.0 | Ghostwrithe | daño | Ghostwrithe, Mageblood, Venopuncture |
+| 22 | Disciple of Varashta | Hammer of the Gods | 820 k (gloria; PoB 3.36 M) | 6933 | 15 k | 527.3 | Demon Stitcher | daño | Demon Stitcher, Kalandra's Touch, Mageblood, Voices |
+| 23 | Chronomancer | Hammer of the Gods | 1.86 M (gloria; PoB 7.75 M) | 4914 | 15 k | 521.3 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Mageblood, Venopuncture, Voices |
+| 24 | Blood Mage | Anchor Drop | 329 k (aturdimiento; PoB 1.22 M) | 7325 | 15 k | 503.0 | Demon Stitcher | daño | Demon Stitcher, Kalandra's Touch, Mageblood |
+| 25 | Chronomancer | Arohongui's Bloodmoon | 444 k (luna; PoB 4.05 M) | 7263 | 15 k | 465.7 | Mageblood + Heart of the Well | daño | Heart of the Well, Mageblood, The Unborn Lich |
+| 26 | Stormweaver | Arohongui's Bloodmoon | 447 k (luna; PoB 4.31 M) | 7263 | 15 k | 465.7 | Mageblood + Heart of the Well | daño | Heart of the Well, Mageblood, The Unborn Lich |
+| 27 | Lich | Anchor Drop | 719 k (aturdimiento; PoB 2.93 M) | 8249 | 14 k | 108.1 | Ritual Cadence | daño | Kalandra's Touch, Ryslatha's Coil, Voices |
+| 28 | Abyssal Lich | Arohongui's Bloodmoon | 380 k (luna; PoB 3.86 M) | 6001 | 14 k | 459.7 | Mageblood + Silks of Veneration + Heart of the Well | daño | Heart of the Well, Mageblood, Silks of Veneration, The Unborn Lich |
+| 29 | Abyssal Lich | Detonate Dead | 1.21 M (cadáver; PoB 2.51 M) | 6308 | 14 k | 529.1 | Mageblood + Silks of Veneration + Nightscale | daño | Atziri's Rule, Kalandra's Touch, Mageblood, Nightscale, Silks of Veneration |
+| 30 | Infernalist | Anchor Drop | 792 k (aturdimiento; PoB 2.96 M) | 8715 | 14 k | 108.1 | Whispers of Doom | daño | Kalandra's Touch, Ryslatha's Coil, Voices |
+| 31 | Lich | Arohongui's Bloodmoon | 596 k (luna; PoB 6.18 M) | 5905 | 14 k | 477.0 | Mageblood + Silks of Veneration | daño | Mageblood, Silks of Veneration, The Burden of Shadows |
 | 32 | Abyssal Lich | Anchor Drop | 340 k (aturdimiento; PoB 1.26 M) | 6989 | 14 k | 92.1 | Mind Over Matter | daño | Kalandra's Touch, Ryslatha's Coil |
 | 33 | Lich | Detonate Dead | 1.15 M (cadáver; PoB 2.38 M) | 6690 | 14 k | 185.4 | Silks of Veneration + Blackflame Covenant | daño | Bijouborne, Silks of Veneration, Snakebite, The Burden of Shadows, Zaida's Longevity |
 | 34 | Titan | Supercharged Slam | 2.51 M | 4981 | 14 k | 512.3 | Bursting Decay | daño | Bursting Decay, Kalandra's Touch, Kaom's Heart, Mageblood |
