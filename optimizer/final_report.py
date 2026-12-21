@@ -28,6 +28,9 @@ def load():
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
         f, kind = rat.get((r["ascendancy"], r["gem"]), (1.0, None))
         r["pobDPS"], r["DPS"], r["kind"] = r["DPS"], r["DPS"] * f, kind
+        fz = r.get("forced") or {}
+        names = [i["name"] for i in fz.get("items") or []] + list(fz.get("nodes") or [])
+        r["combo"] = " + ".join(names) if names else None
     return [r for r in rows if r["DPS"] > 0]
 
 
