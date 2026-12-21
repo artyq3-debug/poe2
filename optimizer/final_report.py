@@ -21,12 +21,16 @@ N = 40
 
 def load():
     from optimizer.phase2_report import ratios
+    from optimizer.realistic import GROWING_MOON, moon_rate
     rat = ratios()
     rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
     rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK") and not r.get("overBudget")]
     for r in rows:
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
         f, kind = rat.get((r["ascendancy"], r["gem"]), (1.0, None))
+        if r["gem"] in GROWING_MOON and (r.get("Speed") or 0) > 0:
+            # con la cadencia de esta build (la del cribado es otra); el sangrado/congelación siguen al impacto
+            f, kind = moon_rate(r["Speed"]) / r["Speed"], "luna"
         r["pobDPS"], r["DPS"], r["kind"] = r["DPS"], r["DPS"] * f, kind
         fz = r.get("forced") or {}
         names = [i["name"] for i in fz.get("items") or []] + list(fz.get("nodes") or [])
@@ -56,7 +60,7 @@ def main():
     }
     md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
           "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado).",
-          "DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows o que salen tras aturdir se aplica "
+          "DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Arohongui's Bloodmoon o que salen tras aturdir se aplica "
           "su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.",
           "Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.", ""]
     out_csv = []

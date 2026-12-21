@@ -35,6 +35,16 @@ SCENARIOS = {
 DEFAULT = "medio"
 
 
+# Arohongui's Bloodmoon: relanzar hace crecer la misma luna, que sale al acabar su duración (1,3 s base).
+# PoB cuenta cada lanzamiento como un impacto: una luna cada (duración + un lanzamiento).
+GROWING_MOON = {"Arohongui's Bloodmoon"}
+MOON_DURATION = 1.3
+
+
+def moon_rate(casts_per_s: float) -> float:
+    return 1 / (MOON_DURATION + 1 / casts_per_s)
+
+
 # Habilidades que solo salen tras aturdir fuerte (Heavy Stun) a un raro/único: PoB las usa a su cadencia.
 HEAVY_STUN_TRIGGERED = {"Anchor Drop"}
 
@@ -84,6 +94,10 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
         u = min(s, gu)
         kind = "gloria"
         note = f"Gloria: {u:.3g} usos/s (PoB {s:.3g})"
+    elif d.get("gem") in GROWING_MOON and s > 0:
+        u = moon_rate(s)
+        kind = "luna"
+        note = f"una luna cada {1 / u:.2f} s (PoB cuenta cada lanzamiento: {s:.3g}/s)"
     elif d.get("gem") in HEAVY_STUN_TRIGGERED and s > 0:
         u = min(s, sc["heavyStun"])
         kind = "aturdimiento"
@@ -104,7 +118,7 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
         kind = "lluvia"
         note = f"lluvia: {real:.3g} golpes/s al jefe (PoB {d['HitSpeed']:.3g}; {frac:.0%} de las flechas)"
         u = s * hit_ratio
-    if kind in ("gloria", "cadáver", "aturdimiento"):
+    if kind in ("gloria", "cadáver", "aturdimiento", "luna"):
         hit_ratio = u / s if s else 0.0
     if kind is None:
         return {"dps": comb, "ratio": 1.0, "kind": None, "note": ""}

@@ -185,6 +185,21 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   que llamar a `restoreSpirit` (combos.lua lo hace). Reproducción comprobada: 744.124 = 744.124.
 - Pendiente: frascos y charms; soportes de linaje en los combos; página web de la clasificación final.
 
+## 21-12-2026: cadena completa terminada
+- Fase 2 completa (6.896 builds, 0 errores), Combos (6.876, 0 errores, mediana 65 s) y Reconstrucción (5.437 builds,
+  0 errores, 29 fuera de presupuesto) → `results/final/ranking.md|csv|index.html`.
+- 360 de 535 parejas ascensión·habilidad·presupuesto mejoran > 2 % al montar la build alrededor de un combo.
+  Piezas más repetidas: Apron of Emiran (sangrado agravado, ×4–5 en builds de sangrado), Atsak's Sight (críticos
+  envenenan), Heartstopper, Heart of the Well, Mageblood (solo 50+ div), Silks of Veneration, Grand Spectrum.
+- Top DPS (contra jefe): 0–10 div Titan Guillotine 1,7 M (1,8 div); 10–50 Titan Guillotine 5,0 M; 50+ Titan
+  Guillotine 16,2 M. Dominan los golpes lentos de sangrado (Guillotine, Siege of Sands/Time).
+- Arohongui's Bloodmoon: PoB cuenta cada lanzamiento como impacto, pero relanzar solo hace crecer la misma luna,
+  que sale al acabar su duración (1,3 s) → `realistic.py` (GROWING_MOON, moon_rate) la baja a ~1/10.
+- Problemas abiertos: (1) builds muy frágiles (vida+EE ~2.500–3.500, EHP 5–9 k): el objetivo pesa poco la vida
+  (0,5·ln) → la lista «inmortal» sale con DPS bajos; subir el peso o añadir un objetivo EHP para una pasada
+  «tanque». (2) Blood Mage Wardbound Minions EHP 208 k: sospechoso (posible tope de iteración de EHP como Grasping
+  Wounds), revisar. (3) Frascos/charms y soportes de linaje en combos sin modelar.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).
