@@ -416,6 +416,9 @@ local function finalStats()
     Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
     TotalEHP = out.TotalEHP, FireResist = out.FireResist, ColdResist = out.ColdResist,
     LightningResist = out.LightningResist, ChaosResist = out.ChaosResist,
+    PhysMaxHit = out.PhysicalMaximumHitTaken, FireMaxHit = out.FireMaximumHitTaken,
+    ColdMaxHit = out.ColdMaximumHitTaken, LightningMaxHit = out.LightningMaximumHitTaken,
+    ChaosMaxHit = out.ChaosMaximumHitTaken, EvadeChance = out.EvadeChance, BlockChance = out.EffectiveBlockChance,
   }
 end
 

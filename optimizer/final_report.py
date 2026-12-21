@@ -45,6 +45,14 @@ def load():
     return [r for r in rows if r["DPS"] > 0]
 
 
+def worst_hit(r):
+    """El golpe más grande que aguantas del tipo de daño que peor llevas (físico, elementos, caos).
+    Más robusto que el EHP de PoB, que se dispara con «parte de la pérdida de vida se previene»."""
+    hits = [r.get(k) for k in ("PhysMaxHit", "FireMaxHit", "ColdMaxHit", "LightningMaxHit", "ChaosMaxHit")]
+    hits = [h for h in hits if h]
+    return min(hits) if hits else (r.get("TotalEHP") or 0) / 4
+
+
 def best_per_pair(rows, score):
     best = {}
     for r in rows:
@@ -62,8 +70,8 @@ def main():
     rows = load()
     lists = {
         "DPS": lambda r: r["DPS"],
-        "Inmortal (EHP, DPS ≥ 100 k)": lambda r: (r.get("TotalEHP") or 0) if r["DPS"] >= MIN_DPS else -1,
-        "Equilibrada (ln DPS + ln EHP)": lambda r: math.log(r["DPS"]) + math.log(max(r.get("TotalEHP") or 1, 1)),
+        "Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)": lambda r: worst_hit(r) if r["DPS"] >= MIN_DPS else -1,
+        "Equilibrada (ln DPS + ln golpe máximo)": lambda r: math.log(r["DPS"]) + math.log(max(worst_hit(r), 1)),
     }
     md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
           "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado), "
@@ -78,13 +86,14 @@ def main():
         md += [f"## Presupuesto {BUDGET_NAME[b]} ({len(rb)} builds)", ""]
         for title, score in lists.items():
             top = [r for r in best_per_pair(rb, score) if score(r) > 0][:N]
-            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Precio | Combo | Pasada | Únicos |",
-                   "|---|---|---|---|---|---|---|---|---|---|"]
+            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |",
+                   "|---|---|---|---|---|---|---|---|---|---|---|"]
             for i, r in enumerate(top, 1):
                 uniq = ", ".join(sorted(set((r.get("uniques") or {}).values())))
                 cond = f' ({r["kind"]}; PoB {fmt(r["pobDPS"])})' if r.get("kind") else ""
                 md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]} | {fmt(r["DPS"])}{cond} | '
                           f'{round((r.get("Life") or 0) + (r.get("EnergyShield") or 0))} | {fmt(r.get("TotalEHP") or 0)} | '
+                          f'{fmt(worst_hit(r)) if any(r.get(k) for k in ("PhysMaxHit", "ChaosMaxHit")) else "—"} | '
                           f'{r.get("price", 0):.1f} | {r.get("combo") or "—"} | {r["pass"]} | {uniq} |')
                 out_csv.append({"presupuesto": BUDGET_NAME[b], "lista": title, "puesto": i, "ascension": r["ascendancy"],
                                  "habilidad": r["gem"], "DPS": round(r["DPS"]), "EHP": round(r.get("TotalEHP") or 0),
