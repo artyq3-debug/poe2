@@ -39,86 +39,86 @@ presupuesto,lista,puesto,ascension,habilidad,DPS,EHP,vida_ee,precio,combo,pasada
 0–10 div,DPS,38,Martial Artist,Thunderous Impact,669899,5889,2880,3.35,Facebreaker,daño,"Facebreaker, The Unborn Lich"
 0–10 div,DPS,39,Witchhunter,Siege of Time,667633,5338,2363,3.03,Emergency Aid,daño,Ryslatha's Coil
 0–10 div,DPS,40,Amazon,Siege of Time,663288,4573,2246,2.7,Apron of Emiran,daño,Apron of Emiran
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",1,Infernalist,Dagger Stab,114575,13398,5781,2.4,Eternal Youth,daño,
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",2,Acolyte of Chayula,Shadow Extraction,532161,13194,4206,2.61,Kaom's Heart,daño,Kaom's Heart
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",3,Disciple of Varashta,Supercharged Slam,207531,12833,5829,3.39,Ghostwrithe,daño,"Ghostwrithe, Marohi Erqi"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",4,Chronomancer,Guillotine,199245,12795,4837,2.15,Footprints in the Sand,daño,Tidebreaker
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",5,Disciple of Varashta,Guillotine,169140,12763,5740,2.0,Ghostwrithe,daño,"Ghostwrithe, Tidebreaker"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",6,Disciple of Varashta,Detonate Dead,396277,11442,4847,1.62,Snakebite,daño,"Snakebite, The Burden of Shadows"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",7,Knight,Hammer of the Gods,100484,10494,2509,1.79,Apron of Emiran + Saffell's Frame + Twisted Empyrean,daño,"Apron of Emiran, Ryslatha's Coil, Saffell's Frame, Twisted Empyrean"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",8,Lich,Detonate Dead,449723,10292,5172,1.43,Silks of Veneration + Blackflame Covenant,daño,"Ingenuity, Silks of Veneration, The Burden of Shadows"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",9,Disciple of Varashta,Anchor Drop,100227,10115,4959,1.69,,daño,Marohi Erqi
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",10,Blood Mage,Detonate Dead,304820,10023,4871,1.33,,daño,"Ingenuity, Silks of Veneration, The Burden of Shadows, The Unborn Lich"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",11,Chronomancer,Anchor Drop,124518,10004,4882,1.94,Mind Over Matter,daño,Marohi Erqi
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",12,Shaman,Firestorm,249862,9961,4998,1.65,Ghostwrithe,daño,"Dusk Vigil, Ghostwrithe"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",13,Disciple of Varashta,Hammer of the Gods,154473,9738,4435,1.8,Atsak's Sight,daño,Atsak's Sight
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",14,Blood Mage,Skyfall,275396,9535,5258,1.84,,daño,The Whispering Ice
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",15,Lich,Rain of Arrows,275173,9507,5473,1.8,Demon Stitcher,daño,Demon Stitcher
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",16,Blood Mage,Hammer of the Gods,110264,9392,4988,2,Blood Magic,daño,
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",17,Disciple of Varashta,Tear Through Reality,212957,9284,4357,1.94,Demon Stitcher,daño,Demon Stitcher
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",18,Infernalist,Coiling Bolts,200140,9171,5733,1.71,Doedre's Tenure,daño,"Doedre's Tenure, The Unborn Lich"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",19,Infernalist,Bone Cage,278149,9171,5733,1.71,Doedre's Tenure,daño,"Doedre's Tenure, The Unborn Lich"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",20,Martial Artist,Guillotine,157252,9041,3717,1.95,Mind Over Matter,daño,Tidebreaker
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",21,Blood Mage,Siege of Time,225081,8962,4691,2.6,Blackflame Covenant,daño,
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",22,Stormweaver,Anchor Drop,112047,8805,4836,1.62,Ryslatha's Coil,daño,"Marohi Erqi, Ryslatha's Coil"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",23,Blood Mage,Supercharged Slam,280966,8786,4600,3.54,,daño,Marohi Erqi
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",24,Witchhunter,Wind Serpent's Fury,270164,8746,2659,6.9,Bursting Decay,daño,Bursting Decay
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",25,Stormweaver,Detonate Dead,416781,8739,4948,1.81,Cat O' Nine Tails,daño,"Cat O' Nine Tails, The Unborn Lich"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",26,Chronomancer,Detonate Dead,388344,8739,4948,1.81,Cat O' Nine Tails,daño,"Cat O' Nine Tails, The Unborn Lich"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",27,Lich,Hammer of the Gods,108016,8707,4934,1.8,Demon Stitcher,daño,Demon Stitcher
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",28,Stormweaver,Hammer of the Gods,101168,8702,4866,2,,daño,
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",29,Stormweaver,Guillotine,181030,8646,4837,2.15,,daño,Tidebreaker
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",30,Pathfinder,Rake,115759,8626,1734,1.95,Perfidy,daño,"Atziri's Contempt, Crest of Ardura, Meginord's Girdle, Perfidy"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",31,Disciple of Varashta,Siege of Time,319180,8612,3809,2.7,Glancing Blows,daño,
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",32,Invoker,Guillotine,167298,8551,3481,1.95,Mind Over Matter,daño,Tidebreaker
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",33,Lich,Oil Barrage,340650,8497,4746,1.8,,daño,Mahuxotl's Machination
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",34,Knight,Shadow Assault,195775,8472,2166,6.46,Kaom's Heart,daño,"Against the Darkness, Kaom's Heart, The Bringer of Rain"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",35,Infernalist,Anchor Drop,107058,8465,5256,1.94,,daño,Marohi Erqi
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",36,Infernalist,Hammer of the Gods,107129,8457,5278,2,,daño,
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",37,Infiltrator,Siege of Time,374741,8451,2498,2.89,Perfidy,daño,Perfidy
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",38,Assassin,Siege of Time,484332,8427,2498,2.89,Perfidy,daño,Perfidy
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",39,Lich,Supercharged Slam,252603,8420,4431,3.35,Cat O' Nine Tails,daño,"Cat O' Nine Tails, Marohi Erqi"
-0–10 div,"Inmortal (EHP, DPS ≥ 100 k)",40,Tactician,Earthquake,282477,8399,3902,3.11,Kaom's Heart,daño,Kaom's Heart
-0–10 div,Equilibrada (ln DPS + ln EHP),1,Titan,Guillotine,1696204,5341,2540,1.79,Heartstopper,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),2,Acolyte of Chayula,Shadow Extraction,532161,13194,4206,2.61,Kaom's Heart,daño,Kaom's Heart
-0–10 div,Equilibrada (ln DPS + ln EHP),3,Titan,Hammer of the Gods,1135539,5551,2594,1.84,Wildsurge Incantation,daño,"Apron of Emiran, Ryslatha's Coil"
-0–10 div,Equilibrada (ln DPS + ln EHP),4,Disciple of Varashta,Detonate Dead,598325,10285,4010,1.81,Atsak's Sight,daño,"Atsak's Sight, The Burden of Shadows"
-0–10 div,Equilibrada (ln DPS + ln EHP),5,Titan,Supercharged Slam,1050883,5853,2729,3.95,Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil"
-0–10 div,Equilibrada (ln DPS + ln EHP),6,Blood Mage,Detonate Dead,728948,8193,4063,1.52,Atsak's Sight,daño,"Atsak's Sight, Ingenuity, The Burden of Shadows"
-0–10 div,Equilibrada (ln DPS + ln EHP),7,Lich,Detonate Dead,718644,8116,4169,1.71,Atsak's Sight,daño,"Atsak's Sight, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),8,Assassin,Guillotine,1035684,5064,2519,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),9,Titan,Siege of Time,860243,5964,2710,2.8,Atsak's Sight,daño,Atsak's Sight
-0–10 div,Equilibrada (ln DPS + ln EHP),10,Titan,Molten Forge,892247,5646,2628,2.55,,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),11,Titan,Siege of Sands,850574,5704,2697,2.14,,daño,Apron of Emiran
-0–10 div,Equilibrada (ln DPS + ln EHP),12,Infiltrator,Guillotine,916413,5079,2519,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),13,Warbringer,Guillotine,940189,4924,2275,2.09,,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),14,Stormweaver,Detonate Dead,635128,7214,3712,1.81,Atsak's Sight,daño,"Atsak's Sight, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),15,Oracle,Rain of Arrows,706596,6305,3016,2.14,Maligaro's Virtuosity,daño,Maligaro's Virtuosity
-0–10 div,Equilibrada (ln DPS + ln EHP),16,Gemling Legionnaire,Guillotine,817860,5438,2621,2.15,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),17,Invoker,Guillotine,852567,5198,2582,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),18,Assassin,Siege of Time,761913,5779,2761,2.93,Lethal Venom,daño,Ryslatha's Coil
-0–10 div,Equilibrada (ln DPS + ln EHP),19,Master at Arms,Siege of Time,783053,5591,2563,3.13,Trusted Kinship,daño,Ryslatha's Coil
-0–10 div,Equilibrada (ln DPS + ln EHP),20,Titan,Detonate Dead,696765,6207,2614,1.61,Atsak's Sight + Crimson Assault,daño,"Atsak's Sight, Atziri's Rule"
-0–10 div,Equilibrada (ln DPS + ln EHP),21,Chronomancer,Detonate Dead,592655,7214,3712,1.81,Atsak's Sight,daño,"Atsak's Sight, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),22,Gemling Legionnaire,Siege of Time,530614,8049,2307,2.99,Perfidy,daño,Perfidy
-0–10 div,Equilibrada (ln DPS + ln EHP),23,Acolyte of Chayula,Shadow Assault,960458,4340,2100,4.21,Lucid Dreaming,daño,Ingenuity
-0–10 div,Equilibrada (ln DPS + ln EHP),24,Acolyte of Chayula,Oil Barrage,795205,5202,2497,1.74,,daño,"Mahuxotl's Machination, Ryslatha's Coil"
-0–10 div,Equilibrada (ln DPS + ln EHP),25,Abyssal Lich,Detonate Dead,648619,6377,3322,1.81,,daño,"Apron of Emiran, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),26,Oracle,Thunderous Impact,904756,4562,2301,2.97,The Coming Calamity,daño,"Berek's Pass, Berek's Respite, Maligaro's Virtuosity, The Coming Calamity, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),27,Spirit Walker,Siege of Time,896387,4568,2193,2.64,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-0–10 div,Equilibrada (ln DPS + ln EHP),28,Martial Artist,Guillotine,782799,5208,2587,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),29,Amazon,Guillotine,917559,4416,2144,1.94,Byrnabas + Apron of Emiran,daño,"Apron of Emiran, Byrnabas, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),30,Martial Artist,Thunderous Impact,669899,5889,2880,3.35,Facebreaker,daño,"Facebreaker, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),31,Lich,Siege of Time,642395,6097,3166,2.6,Atsak's Sight,daño,Atsak's Sight
-0–10 div,Equilibrada (ln DPS + ln EHP),32,Infernalist,Detonate Dead,600629,6508,4664,1.71,Atsak's Sight,daño,"Atsak's Sight, The Unborn Lich"
-0–10 div,Equilibrada (ln DPS + ln EHP),33,Titan,Forge Hammer,689969,5590,2573,2.55,,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln EHP),34,Disciple of Varashta,Siege of Time,518877,7319,3102,2.6,Atsak's Sight,daño,Atsak's Sight
-0–10 div,Equilibrada (ln DPS + ln EHP),35,Acolyte of Chayula,Rain of Arrows,683536,5481,2480,2.1,,daño,
-0–10 div,Equilibrada (ln DPS + ln EHP),36,Oracle,Plasma Blast,476068,7826,3828,7.46,Kaom's Heart,daño,"Berek's Respite, Kaom's Heart, Maligaro's Virtuosity, Safrin's Resolve, The Last Lament"
-0–10 div,Equilibrada (ln DPS + ln EHP),37,Assassin,Pounce,735558,4950,2456,2.7,Apron of Emiran,daño,Apron of Emiran
-0–10 div,Equilibrada (ln DPS + ln EHP),38,Witchhunter,Siege of Time,667633,5338,2363,3.03,Emergency Aid,daño,Ryslatha's Coil
-0–10 div,Equilibrada (ln DPS + ln EHP),39,Master at Arms,Siege of Sands,686360,5154,2372,2.8,Atsak's Sight,daño,Atsak's Sight
-0–10 div,Equilibrada (ln DPS + ln EHP),40,Blood Mage,Siege of Time,536338,6594,3418,2.6,Atsak's Sight,daño,Atsak's Sight
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",1,Blood Mage,Detonate Dead,135593,208054,10610,1.45,,tanque,"Ghostwrithe, The Burden of Shadows, The Unborn Lich"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",2,Blood Mage,Firestorm,232099,169851,8683,1.41,Cat O' Nine Tails,tanque,"Cat O' Nine Tails, Doedre's Tenure, The Burden of Shadows"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",3,Infernalist,Supercharged Slam,109095,41720,9729,3.7,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",4,Disciple of Varashta,Supercharged Slam,110208,41469,8114,3.5,,tanque,Oaksworn
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",5,Blood Mage,Supercharged Slam,115283,39209,8299,3.5,,tanque,Oaksworn
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",6,Lich,Supercharged Slam,132626,38573,8165,3.5,,tanque,Oaksworn
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",7,Stormweaver,Supercharged Slam,110208,36288,7689,3.5,,tanque,Oaksworn
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",8,Chronomancer,Supercharged Slam,112657,36288,7689,3.5,,tanque,Oaksworn
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",9,Abyssal Lich,Supercharged Slam,111327,36264,7684,3.5,,tanque,Oaksworn
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",10,Disciple of Varashta,Guillotine,130650,33574,7475,2.04,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",11,Lich,Forge Hammer,106586,32187,6948,2.1,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",12,Tactician,Wind Serpent's Fury,161126,30524,2691,1.99,Perfidy,tanque,Perfidy
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",13,Disciple of Varashta,Siege of Time,110927,29340,6645,2.4,Vaal Pact,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",14,Knight,Cull The Weak,127615,29127,2405,1.89,Perfidy,tanque,"Oaksworn, Perfidy"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",15,Chronomancer,Guillotine,136381,28983,7110,2.04,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",16,Stormweaver,Guillotine,130650,28983,7110,2.04,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",17,Witchhunter,Wind Serpent's Fury,169606,28713,2691,1.99,Perfidy,tanque,Perfidy
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",18,Blood Mage,Siege of Time,100056,28188,8471,2.2,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",19,Lich,Rain of Arrows,140432,27712,8675,1.8,,tanque,Rearguard
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",20,Blood Mage,Tear Through Reality,113249,27573,6576,2.15,,tanque,Blackflame
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",21,Abyssal Lich,Forge Hammer,132143,26726,6107,2.0,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",22,Acolyte of Chayula,Shadow Assault,233995,26455,4697,4.1,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",23,Stormweaver,Siege of Time,105063,26412,6627,2.0,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",24,Assassin,Shadow Extraction,118787,26392,5044,3.59,Rathpith Globe,tanque,Rathpith Globe
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",25,Acolyte of Chayula,Supercharged Slam,373140,25208,3880,3.8,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",26,Lich,Detonate Dead,127146,25135,10824,1.45,,tanque,"Ghostwrithe, The Burden of Shadows, The Unborn Lich"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",27,Shaman,Hammer of the Gods,137314,25124,5445,2,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",28,Oracle,Hammer of the Gods,140592,25049,5380,2,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",29,Acolyte of Chayula,Shadow Extraction,372129,24986,4109,2.1,Lucid Dreaming,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",30,Amazon,Boneshatter,109758,24862,2320,3.08,Perfidy + Heart of the Well,tanque,"Crest of Ardura, Heart of the Well, Perfidy, The Hammer of Faith"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",31,Infernalist,Siege of Time,132467,24678,6749,2.1,Apron of Emiran,tanque,Apron of Emiran
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",32,Infiltrator,Siege of Time,281097,24544,3180,2.69,Perfidy,tanque,Perfidy
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",33,Assassin,Siege of Time,312893,24491,3180,2.69,Perfidy,tanque,Perfidy
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",34,Shaman,Fangs of Agnar,122289,24471,4512,2.64,Hyrri's Ire,tanque,"Hyrri's Ire, Prism Guardian"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",35,Invoker,Shadow Extraction,119760,24344,5686,2.4,Elemental Equilibrium,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",36,Spirit Walker,Siege of Time,279115,24205,2341,2.49,Perfidy,tanque,"Oaksworn, Perfidy"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",37,Lich,Siege of Time,131261,23884,7263,2.3,Glancing Blows,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",38,Invoker,Guillotine,114011,23738,4990,2.33,Ritual Cadence,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",39,Disciple of Varashta,Detonate Dead,221667,23700,9006,1.65,,tanque,"Ghostwrithe, The Unborn Lich"
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",40,Invoker,Hammer of the Gods,143597,23063,4030,2.2,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),1,Blood Mage,Firestorm,232099,169851,8683,1.41,Cat O' Nine Tails,tanque,"Cat O' Nine Tails, Doedre's Tenure, The Burden of Shadows"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),2,Blood Mage,Detonate Dead,135593,208054,10610,1.45,,tanque,"Ghostwrithe, The Burden of Shadows, The Unborn Lich"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),3,Acolyte of Chayula,Shadow Extraction,441473,23085,3756,2.26,Ingenuity + Lucid Dreaming,tanque,"Ingenuity, Xoph's Blood"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),4,Acolyte of Chayula,Supercharged Slam,373140,25208,3880,3.8,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),5,Titan,Guillotine,1696204,5341,2540,1.79,Heartstopper,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),6,Acolyte of Chayula,Siege of Time,592802,14830,3029,2.8,Apron of Emiran,tanque,Apron of Emiran
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),7,Assassin,Supercharged Slam,496283,17592,3626,3.6,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),8,Acolyte of Chayula,Shadow Assault,551572,15719,4471,4.51,Kaom's Heart,tanque,Kaom's Heart
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),9,Titan,Siege of Time,556527,15331,2890,2.61,Atsak's Sight,tanque,"Atsak's Sight, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),10,Acolyte of Chayula,Molten Forge,385348,21958,3700,2.8,Lucid Dreaming,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),11,Titan,Hammer of the Gods,493472,16011,2916,2.93,Grand Spectrum,tanque,"Atsak's Sight, Grand Spectrum, Legionstride, Oaksworn, Twisted Empyrean"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),12,Assassin,Guillotine,472689,16475,3465,2.14,Apron of Emiran,tanque,Apron of Emiran
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),13,Assassin,Siege of Time,312893,24491,3180,2.69,Perfidy,tanque,Perfidy
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),14,Gemling Legionnaire,Siege of Time,465912,16273,2687,8.5,Advanced Thaumaturgy + Crimson Assault,tanque,"Oaksworn, Safrin's Resolve"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),15,Master at Arms,Siege of Time,547596,13751,2644,2.74,Weapon Mastery: Bombardment,tanque,"Oaksworn, Ryslatha's Coil"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),16,Warbringer,Siege of Time,387652,19335,2749,2.51,Atsak's Sight,tanque,"Atsak's Sight, Mahuxotl's Machination"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),17,Spirit Walker,Siege of Time,743104,9769,2215,2.44,Apron of Emiran,tanque,"Apron of Emiran, Oaksworn, Ryslatha's Coil"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),18,Acolyte of Chayula,Rain of Arrows,351213,20657,4025,2.0,,tanque,Rearguard
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),19,Invoker,Guillotine,453478,15933,3374,2.24,Apron of Emiran,tanque,Apron of Emiran
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),20,Invoker,Supercharged Slam,362861,19769,3796,3.8,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),21,Pathfinder,Guillotine,497577,14225,2366,1.85,Apron of Emiran,tanque,"Apron of Emiran, Marohi Erqi, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),22,Infiltrator,Siege of Time,281097,24544,3180,2.69,Perfidy,tanque,Perfidy
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),23,Martial Artist,Supercharged Slam,369307,18658,3709,3.6,Atsak's Sight,tanque,Atsak's Sight
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),24,Master at Arms,Siege of Sands,503757,13663,3080,2.22,Atsak's Sight,tanque,"Atsak's Sight, Crest of Ardura, Waveshaper"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),25,Infiltrator,Guillotine,415367,16508,3465,2.14,Apron of Emiran,tanque,Apron of Emiran
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),26,Knight,Siege of Time,635008,10676,2254,2.61,Apron of Emiran,tanque,"Apron of Emiran, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),27,Martial Artist,Guillotine,421653,15775,3380,2.24,Apron of Emiran,tanque,Apron of Emiran
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),28,Amazon,Siege of Time,589826,11245,2282,2.51,Apron of Emiran,tanque,"Apron of Emiran, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),29,Witchhunter,Siege of Time,633080,10353,2355,2.61,Apron of Emiran,tanque,"Apron of Emiran, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),30,Infiltrator,Supercharged Slam,349824,18391,2524,3.82,The Bringer of Rain,tanque,The Bringer of Rain
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),31,Titan,Siege of Sands,360440,17833,3173,2.51,Atsak's Sight,tanque,"Atsak's Sight, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),32,Tactician,Siege of Time,475112,13518,2369,2.64,Crimson Assault,tanque,"Oaksworn, Ryslatha's Coil"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),33,Deadeye,Guillotine,497577,12834,2366,1.85,Apron of Emiran,tanque,"Apron of Emiran, Marohi Erqi, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),34,Deadeye,Siege of Time,511148,12361,2277,2.51,Apron of Emiran,tanque,"Apron of Emiran, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),35,Amazon,Siege of Sands,501005,12388,2457,2.51,Atsak's Sight,tanque,"Atsak's Sight, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),36,Smith of Kitava,Siege of Time,310637,19932,2333,2.59,Perfidy,tanque,"Oaksworn, Perfidy"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),37,Disciple of Varashta,Detonate Dead,598325,10285,4010,1.81,Atsak's Sight,daño,"Atsak's Sight, The Burden of Shadows"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),38,Titan,Supercharged Slam,1050883,5853,2729,3.95,Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),39,Pathfinder,Siege of Time,623293,9726,2282,2.51,Apron of Emiran,tanque,"Apron of Emiran, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),40,Lich,Detonate Dead,718644,8116,4169,1.71,Atsak's Sight,daño,"Atsak's Sight, The Unborn Lich"
 10–50 div,DPS,1,Titan,Guillotine,4979120,6570,3105,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
 10–50 div,DPS,2,Titan,Siege of Sands,4142822,6513,3077,23.46,,daño,"Apron of Emiran, Ryslatha's Coil"
 10–50 div,DPS,3,Titan,Siege of Time,4028588,6383,3013,30.43,Scarred Faith,daño,"Apron of Emiran, Ryslatha's Coil"
@@ -159,86 +159,86 @@ presupuesto,lista,puesto,ascension,habilidad,DPS,EHP,vida_ee,precio,combo,pasada
 10–50 div,DPS,38,Assassin,Pounce,2637249,5935,2893,22.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
 10–50 div,DPS,39,Gemling Legionnaire,Supercharged Slam,2628951,7183,3168,25.3,Heart of the Well,daño,"Heart of the Well, Ryslatha's Coil"
 10–50 div,DPS,40,Gemling Legionnaire,Pounce,2554865,5953,2790,21.64,Apron of Emiran,daño,"Apron of Emiran, Hysseg's Claw, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",1,Disciple of Varashta,Supercharged Slam,768005,15806,7407,20.47,Ghostwrithe,daño,"Ghostwrithe, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",2,Disciple of Varashta,Guillotine,584894,15746,7378,23.5,Ghostwrithe,daño,"Ghostwrithe, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",3,Disciple of Varashta,Arohongui's Bloodmoon,204805,15236,6684,9.06,Demon Stitcher,daño,"Demon Stitcher, Ghostwrithe, Ingenuity, The Unborn Lich"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",4,Chronomancer,Guillotine,618912,15143,5947,24.96,Footprints in the Sand,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",5,Chronomancer,Anchor Drop,290945,14210,7310,13.63,Mind Over Matter,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",6,Knight,Hammer of the Gods,136160,13859,2977,23.65,Apron of Emiran + Saffell's Frame + Twisted Empyrean,daño,"Apron of Emiran, Bursting Decay, Saffell's Frame, Twisted Empyrean"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",7,Abyssal Lich,Anchor Drop,229649,13754,6901,13.63,Mind Over Matter,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",8,Disciple of Varashta,Anchor Drop,363358,13540,6831,13.14,Demon Stitcher,daño,"Demon Stitcher, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",9,Disciple of Varashta,Hammer of the Gods,329114,13507,6825,21.43,Demon Stitcher,daño,"Demon Stitcher, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",10,Blood Mage,Anchor Drop,242174,13205,7384,13.14,Demon Stitcher,daño,"Demon Stitcher, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",11,Infernalist,Anchor Drop,275803,13107,8045,14.63,Pyromantic Pact,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",12,Lich,Detonate Dead,811558,12979,6445,10.53,Silks of Veneration + Blackflame Covenant,daño,"Ingenuity, Silks of Veneration, The Burden of Shadows"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",13,Disciple of Varashta,Detonate Dead,792905,12933,5973,12.53,Snakebite,daño,"Ingenuity, Snakebite, The Burden of Shadows"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",14,Blood Mage,Hammer of the Gods,334209,12844,7069,21.92,Blood Magic,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",15,Lich,Anchor Drop,275872,12489,6963,14.63,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",16,Infernalist,Coiling Bolts,616506,11843,7396,13.01,Doedre's Tenure,daño,"Doedre's Tenure, The Unborn Lich"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",17,Chronomancer,Arohongui's Bloodmoon,201320,11811,6425,10.52,Demon Stitcher,daño,"Demon Stitcher, Ingenuity, The Unborn Lich"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",18,Stormweaver,Arohongui's Bloodmoon,202519,11811,6425,10.52,Demon Stitcher,daño,"Demon Stitcher, Ingenuity, The Unborn Lich"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",19,Blood Mage,Detonate Dead,1101597,11720,6251,12.02,,daño,"Ingenuity, The Burden of Shadows"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",20,Lich,Hammer of the Gods,371931,11715,6486,21.92,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",21,Lich,Rain of Arrows,870211,11692,6602,20.43,Demon Stitcher,daño,"Demon Stitcher, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",22,Chronomancer,Detonate Dead,746072,11534,6185,12.53,Snakebite,daño,"Ingenuity, Snakebite, The Burden of Shadows"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",23,Blood Mage,Supercharged Slam,964679,11473,6361,24.62,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",24,Blood Mage,Skyfall,1171990,11402,6324,12.06,,daño,"Ingenuity, The Whispering Ice"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",25,Infernalist,Bone Cage,724871,11337,6896,10.52,Doedre's Tenure,daño,"Doedre's Tenure, Ingenuity, The Unborn Lich"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",26,Blood Mage,Siege of Time,970979,11269,5981,28.92,Blackflame Covenant,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",27,Infernalist,Hammer of the Gods,359301,11032,6674,21.92,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",28,Lich,Supercharged Slam,1086071,11005,6119,24.62,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",29,Abyssal Lich,Hammer of the Gods,327229,10811,5497,23.1,Kaom's Heart,daño,Kaom's Heart
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",30,Disciple of Varashta,Siege of Time,1050328,10753,4854,27.92,Glancing Blows,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",31,Lich,Arohongui's Bloodmoon,308122,10732,5978,29.99,Cat O' Nine Tails,daño,"Cat O' Nine Tails, The Burden of Shadows"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",32,Stormweaver,Anchor Drop,406217,10701,5962,14.63,Ryslatha's Coil,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",33,Chronomancer,Hammer of the Gods,392782,10690,5956,22.92,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",34,Stormweaver,Hammer of the Gods,390460,10690,5956,22.92,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",35,Infernalist,Supercharged Slam,943215,10670,6492,23.62,,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",36,Stormweaver,Guillotine,660817,10662,5942,25.96,Heavy Snows,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",37,Infernalist,Detonate Dead,973080,10544,6790,13.0,The Deepest Tower,daño,"The Deepest Tower, The Unborn Lich"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",38,Martial Artist,Guillotine,525122,10428,4092,22.96,Mind Over Matter,daño,Ryslatha's Coil
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",39,Pathfinder,Supercharged Slam,1333739,10420,4297,22.44,Kaom's Heart,daño,"Kaom's Heart, Ryslatha's Coil"
-10–50 div,"Inmortal (EHP, DPS ≥ 100 k)",40,Abyssal Lich,Siege of Time,922092,10391,5656,29.92,Blackflame Covenant,daño,Ryslatha's Coil
-10–50 div,Equilibrada (ln DPS + ln EHP),1,Titan,Guillotine,4979120,6570,3105,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),2,Titan,Siege of Sands,4142822,6513,3077,23.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),3,Titan,Siege of Time,4028588,6383,3013,30.43,Scarred Faith,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),4,Gemling Legionnaire,Siege of Time,2509697,9561,2700,31.51,Perfidy,daño,"Perfidy, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),5,Gemling Legionnaire,Guillotine,3656431,6201,2923,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),6,Assassin,Guillotine,3450135,6221,2997,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),7,Assassin,Siege of Time,2121803,9955,2854,30.51,Perfidy,daño,"Perfidy, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),8,Titan,Supercharged Slam,3104744,6801,3203,21.43,Blood Magic,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),9,Witchhunter,Guillotine,3610090,5819,2679,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),10,Acolyte of Chayula,Siege of Time,2158579,9032,4127,30.74,Kaom's Heart,daño,"Kaom's Heart, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),11,Acolyte of Chayula,Shadow Extraction,3273028,5934,2478,26.31,Ingenuity + Lucid Dreaming,daño,"Atsak's Sight, Ingenuity"
-10–50 div,Equilibrada (ln DPS + ln EHP),12,Master at Arms,Siege of Time,3249384,5901,2804,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),13,Tactician,Guillotine,3465412,5521,2679,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),14,Titan,Hammer of the Gods,2946741,6478,3060,21.1,Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),15,Infiltrator,Guillotine,3055803,6236,2997,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),16,Gemling Legionnaire,Supercharged Slam,2628951,7183,3168,25.3,Heart of the Well,daño,"Heart of the Well, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),17,Master at Arms,Guillotine,3107596,6058,2890,26.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),18,Invoker,Guillotine,2888815,6365,3054,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),19,Witchhunter,Siege of Time,3324877,5414,2582,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),20,Warbringer,Guillotine,3107438,5723,2689,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),21,Amazon,Siege of Time,3276268,5378,2611,30.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),22,Disciple of Varashta,Guillotine,2080168,8352,3615,29.46,Atsak's Sight,daño,"Atsak's Sight, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),23,Warbringer,Siege of Time,3118117,5570,2614,30.43,Scarred Faith,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),24,Infiltrator,Siege of Time,1740010,9979,2854,30.51,Perfidy,daño,"Perfidy, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),25,Smith of Kitava,Guillotine,2982747,5820,2750,25.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),26,Amazon,Guillotine,3149633,5445,2643,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),27,Tactician,Siege of Time,3154420,5414,2582,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),28,Oracle,Plasma Blast,3358521,5069,2197,18.38,Alpha's Howl + Heart of the Well,daño,"Alpha's Howl, Heart of the Well, Ingenuity, Maligaro's Virtuosity, The Coming Calamity"
-10–50 div,Equilibrada (ln DPS + ln EHP),29,Knight,Siege of Time,3124859,5424,2582,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),30,Ritualist,Guillotine,3096821,5460,2650,25.83,Apron of Emiran,daño,Apron of Emiran
-10–50 div,Equilibrada (ln DPS + ln EHP),31,Blood Mage,Pounce,2089039,7847,4052,19.64,Atsak's Sight,daño,"Atsak's Sight, Hysseg's Claw, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),32,Smith of Kitava,Siege of Time,2961163,5514,2599,30.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),33,Disciple of Varashta,Pounce,1846579,8832,3858,19.68,Atsak's Sight,daño,"Atsak's Sight, Fury of the King, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),34,Acolyte of Chayula,Shadow Assault,3719083,4372,2079,28.05,Lucid Dreaming,daño,"Ingenuity, The Coming Calamity"
-10–50 div,Equilibrada (ln DPS + ln EHP),35,Master at Arms,Siege of Sands,2693507,6003,2729,31.43,Atsak's Sight,daño,"Atsak's Sight, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),36,Knight,Guillotine,2858447,5609,2668,26.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),37,Assassin,Supercharged Slam,2376122,6734,3194,22.13,Atsak's Sight,daño,"Atsak's Sight, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),38,Titan,Forge Hammer,2344784,6812,3139,22.14,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln EHP),39,Blood Mage,Siege of Time,1812646,8779,4524,30.79,Atsak's Sight,daño,Atsak's Sight
-10–50 div,Equilibrada (ln DPS + ln EHP),40,Gemling Legionnaire,Earthquake,2320939,6814,3072,23.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",1,Blood Mage,Anchor Drop,112782,233530,11738,13.63,Ancestral Bond,tanque,Ryslatha's Coil
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",2,Blood Mage,Supercharged Slam,328000,233530,11826,24.99,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",3,Blood Mage,Hammer of the Gods,149462,233530,11965,21.92,Blood Magic,tanque,Ryslatha's Coil
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",4,Blood Mage,Arohongui's Bloodmoon,139251,216723,11359,31.48,,tanque,The Unborn Lich
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",5,Blood Mage,Skyfall,886604,208054,10458,13.54,,tanque,The Whispering Ice
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",6,Blood Mage,Detonate Dead,554604,208054,11202,13.5,,tanque,The Burden of Shadows
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",7,Blood Mage,Pounce,335329,208054,10554,15.5,Dominion of Blood,tanque,Oaksworn
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",8,Blood Mage,Firestorm,595233,208054,10921,12.02,,tanque,"Ingenuity, The Burden of Shadows"
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",9,Chronomancer,Guillotine,187118,73972,11113,23.32,Footprints in the Sand,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",10,Disciple of Varashta,Guillotine,144905,69968,14322,24.32,Blackflame Covenant,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",11,Chronomancer,Anchor Drop,110116,68590,13924,15,Mind Over Matter,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",12,Disciple of Varashta,Supercharged Slam,291480,64802,13209,23.53,Ghostwrithe,tanque,Ghostwrithe
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",13,Infernalist,Dagger Stab,135732,63171,11707,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",14,Disciple of Varashta,Anchor Drop,141729,61198,11716,15,Barya of Ruzhan,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",15,Infernalist,Anchor Drop,102773,60840,13664,13.63,Whispers of Doom,tanque,Ryslatha's Coil
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",16,Infernalist,Supercharged Slam,309799,59434,12446,24.99,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",17,Infernalist,Hammer of the Gods,123130,58369,12860,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",18,Martial Artist,Guillotine,161311,58049,9059,24.32,Mind Over Matter,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",19,Disciple of Varashta,Hammer of the Gods,131569,58030,11726,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",20,Lich,Anchor Drop,101520,57808,11782,15,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",21,Chronomancer,Supercharged Slam,286089,55772,11138,24.99,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",22,Stormweaver,Supercharged Slam,279291,55772,11138,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",23,Tactician,Wind Serpent's Fury,383740,55710,3423,22.88,Perfidy,tanque,Perfidy
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",24,Invoker,Guillotine,164449,55209,8527,24.32,Mind Over Matter,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",25,Stormweaver,Anchor Drop,141729,54489,11117,15,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",26,Lich,Hammer of the Gods,126144,54247,11669,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",27,Lich,Supercharged Slam,382825,54124,11643,24.99,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",28,Disciple of Varashta,Siege of Time,243943,53771,9264,25.29,Sacred Rituals,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",29,Disciple of Varashta,Earthquake,172862,52912,10724,18,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",30,Lich,Siege of Time,332095,52529,9950,27.29,Eternal Life,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",31,Witchhunter,Wind Serpent's Fury,403937,52387,3423,22.88,Perfidy,tanque,Perfidy
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",32,Pathfinder,Rake,118691,52350,2832,14.11,Hyrri's Ire,tanque,"Crest of Ardura, Hyrri's Ire"
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",33,Stormweaver,Guillotine,223994,52313,10948,24.32,Bulwark,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",34,Chronomancer,Hammer of the Gods,133774,52094,11127,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",35,Stormweaver,Hammer of the Gods,131569,52094,11127,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",36,Abyssal Lich,Hammer of the Gods,118833,51522,11006,23.29,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",37,Abyssal Lich,Supercharged Slam,315962,51403,10981,24.99,,tanque,
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",38,Abyssal Lich,Siege of Time,242363,50355,11062,23.92,Blackflame Covenant,tanque,Ryslatha's Coil
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",39,Blood Mage,Siege of Time,285254,49037,10675,23.92,,tanque,Ryslatha's Coil
+10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",40,Abyssal Lich,Anchor Drop,122062,47937,10591,13.63,,tanque,Ryslatha's Coil
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),1,Blood Mage,Skyfall,886604,208054,10458,13.54,,tanque,The Whispering Ice
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),2,Blood Mage,Firestorm,595233,208054,10921,12.02,,tanque,"Ingenuity, The Burden of Shadows"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),3,Blood Mage,Detonate Dead,555665,208054,10903,12.01,Ming's Heart,tanque,"Ming's Heart, The Burden of Shadows"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),4,Blood Mage,Supercharged Slam,328000,233530,11826,24.99,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),5,Blood Mage,Pounce,335329,208054,10554,15.5,Dominion of Blood,tanque,Oaksworn
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),6,Acolyte of Chayula,Shadow Assault,1449511,35737,5278,29.99,Lucid Dreaming,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),7,Acolyte of Chayula,Supercharged Slam,1085859,42160,4924,25.99,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),8,Acolyte of Chayula,Shadow Extraction,1201174,32582,4095,24.31,Ingenuity + Lucid Dreaming,tanque,"Ingenuity, Legionstride"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),9,Titan,Siege of Time,2002789,18985,3282,28.93,Atsak's Sight,tanque,"Atsak's Sight, Oaksworn, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),10,Titan,Siege of Sands,2360304,15472,3091,21.81,Heartstopper,tanque,"Apron of Emiran, Prism Guardian, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),11,Titan,Hammer of the Gods,1802374,20229,3349,19.93,Atsak's Sight,tanque,"Atsak's Sight, Oaksworn, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),12,Assassin,Supercharged Slam,1147398,31400,3510,24.71,The Bringer of Rain,tanque,The Bringer of Rain
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),13,Acolyte of Chayula,Molten Forge,1157132,30959,4531,21,Lucid Dreaming,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),14,Gemling Legionnaire,Supercharged Slam,1061127,32906,3645,25.18,Heart of the Well + Advanced Thaumaturgy,tanque,"Crest of Ardura, Heart of the Well"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),15,Blood Mage,Hammer of the Gods,149462,233530,11965,21.92,Blood Magic,tanque,Ryslatha's Coil
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),16,Acolyte of Chayula,Siege of Time,1210260,28782,4294,32.29,Lucid Dreaming,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),17,Assassin,Siege of Time,1857966,18182,3569,28.43,Apron of Emiran,tanque,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),18,Assassin,Guillotine,1444267,23015,4321,24.83,Apron of Emiran,tanque,Apron of Emiran
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),19,Master at Arms,Siege of Time,2182958,15225,2947,28.94,Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),20,Invoker,Supercharged Slam,1225700,26728,3284,24.71,The Bringer of Rain,tanque,The Bringer of Rain
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),21,Titan,Guillotine,4979120,6570,3105,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),22,Warbringer,Siege of Time,1236348,25312,3241,30.3,Atsak's Sight,tanque,"Atsak's Sight, Mahuxotl's Machination"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),23,Infiltrator,Guillotine,1530748,20345,3982,23.46,Apron of Emiran,tanque,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),24,Pathfinder,Supercharged Slam,882064,35103,2569,23.22,The Bringer of Rain,tanque,"Oaksworn, The Bringer of Rain"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),25,Invoker,Guillotine,1387213,22125,4205,25.83,Apron of Emiran,tanque,Apron of Emiran
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),26,Martial Artist,Supercharged Slam,953288,32189,3486,24.71,The Bringer of Rain,tanque,The Bringer of Rain
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),27,Acolyte of Chayula,Rain of Arrows,1274230,23968,5426,27.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),28,Blood Mage,Arohongui's Bloodmoon,139251,216723,11359,31.48,,tanque,The Unborn Lich
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),29,Invoker,Siege of Time,1555938,19230,3640,28.43,Apron of Emiran,tanque,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),30,Knight,Siege of Time,1339443,21823,3037,29.43,Crimson Assault,tanque,"Oaksworn, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),31,Pathfinder,Siege of Time,1073258,26778,2994,29.43,,tanque,"Oaksworn, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),32,Infiltrator,Supercharged Slam,914336,30298,3377,24.71,The Bringer of Rain,tanque,The Bringer of Rain
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),33,Infiltrator,Siege of Time,1501932,18217,3569,28.43,Apron of Emiran,tanque,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),34,Gemling Legionnaire,Siege of Time,1196854,22717,2864,41.9,Perfidy,tanque,"Crest of Ardura, Eshtera's Path, Perfidy"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),35,Martial Artist,Siege of Time,1467378,18473,3646,28.43,Apron of Emiran,tanque,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),36,Master at Arms,Siege of Sands,1126230,23577,3104,23.44,Vaal Pact,tanque,"Crest of Ardura, Ryslatha's Coil"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),37,Martial Artist,Guillotine,1131921,23354,4209,25.83,Apron of Emiran,tanque,Apron of Emiran
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),38,Blood Mage,Anchor Drop,112782,233530,11738,13.63,Ancestral Bond,tanque,Ryslatha's Coil
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),39,Tactician,Supercharged Slam,1141314,22956,2604,23.23,The Bringer of Rain,tanque,"Crest of Ardura, The Bringer of Rain"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),40,Master at Arms,Supercharged Slam,961682,27068,3337,24.51,,tanque,Crest of Ardura
 más de 50 div,DPS,1,Titan,Guillotine,16207825,7280,3443,126.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
 más de 50 div,DPS,2,Gemling Legionnaire,Siege of Sands,13537809,5738,2840,106.43,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices"
 más de 50 div,DPS,3,Titan,Siege of Time,13316041,6797,3163,108.43,,daño,"Apron of Emiran, Ryslatha's Coil, Voices"
@@ -279,83 +279,83 @@ más de 50 div,DPS,37,Warbringer,Siege of Time,9405488,5997,2816,104.43,Scarred 
 más de 50 div,DPS,38,Master at Arms,Siege of Sands,9368764,6707,2986,100.46,Atsak's Sight,daño,"Atsak's Sight, Ryslatha's Coil, Voices"
 más de 50 div,DPS,39,Spirit Walker,Siege of Time,9357350,5884,2827,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
 más de 50 div,DPS,40,Infiltrator,Siege of Time,9320108,6608,3171,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",1,Blood Mage,Wardbound Minions,109405,208054,13283,73.24,Grand Spectrum,daño,"Grand Spectrum, Mahuxotl's Machination"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",2,Lich,Wardbound Minions,123439,23440,12333,104.03,Ghostwrithe,daño,"Ghostwrithe, Kalandra's Touch, Mahuxotl's Machination"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",3,Abyssal Lich,Wardbound Minions,138602,21940,11973,119.99,Mind Over Matter,daño,"Demon Stitcher, Kalandra's Touch, Mahuxotl's Machination, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",4,Invoker,Detonate Dead,643883,21159,5729,48.32,Kaom's Heart,tanque,"Kaom's Heart, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",5,Disciple of Varashta,Wardbound Minions,101233,19312,10438,103.99,Vis Mortis,daño,"Kalandra's Touch, Mahuxotl's Machination, Vis Mortis"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",6,Disciple of Varashta,Detonate Dead,2100631,18677,6889,507.1,Mageblood + Silks of Veneration + Nightscale,daño,"Atziri's Rule, Mageblood, Nightscale, Silks of Veneration, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",7,Oracle,Arohongui's Bloodmoon,686884,18564,7502,475.05,Mageblood,daño,"Ghostwrithe, Mageblood, The Unborn Lich, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",8,Blood Mage,Skyfall,3444637,18141,7804,453.02,Mageblood + Silks of Veneration + Doedre's Tenure,daño,"Doedre's Tenure, Mageblood, Silks of Veneration, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",9,Shaman,Arohongui's Bloodmoon,307187,18106,6746,477.03,Mageblood,daño,"Ghostwrithe, Mageblood, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",10,Disciple of Varashta,Arohongui's Bloodmoon,442688,17998,7894,465.68,Mageblood + Heart of the Well,daño,"Heart of the Well, Mageblood, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",11,Blood Mage,Detonate Dead,1687366,17849,7249,535.77,Mageblood + Silks of Veneration + Heart of the Well,daño,"Heart of the Well, Kalandra's Touch, Mageblood, Silks of Veneration, The Burden of Shadows"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",12,Disciple of Varashta,Anchor Drop,398060,17563,8039,503.0,Demon Stitcher,daño,"Demon Stitcher, Kalandra's Touch, Mageblood"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",13,Stormweaver,Wardbound Minions,101233,17308,9914,103.99,Vis Mortis,daño,"Kalandra's Touch, Mahuxotl's Machination, Vis Mortis"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",14,Chronomancer,Wardbound Minions,101233,17308,9914,103.99,Vis Mortis,daño,"Kalandra's Touch, Mahuxotl's Machination, Vis Mortis"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",15,Disciple of Varashta,Guillotine,2643169,16488,6734,495.37,Ghostwrithe,daño,"Ghostwrithe, Icefang Orbit, Mageblood, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",16,Chronomancer,Anchor Drop,429291,16082,8374,92.13,Mind Over Matter,daño,"Kalandra's Touch, Ryslatha's Coil"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",17,Blood Mage,Arohongui's Bloodmoon,419757,15866,6635,459.69,Mageblood + Silks of Veneration + Heart of the Well,daño,"Heart of the Well, Mageblood, Silks of Veneration, The Burden of Shadows"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",18,Lich,Rain of Arrows,1679688,15852,7805,473.97,Mageblood + Ventor's Gamble + Heart of the Well,daño,"Heart of the Well, Mageblood, Ventor's Gamble"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",19,Knight,Hammer of the Gods,533925,15430,2833,470.65,Apron of Emiran + Saffell's Frame + Twisted Empyrean,daño,"Apron of Emiran, Atsak's Sight, Bursting Decay, Mageblood, Saffell's Frame, Twisted Empyrean, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",20,Blood Mage,Firestorm,1070677,15349,6674,491.61,Mageblood + Silks of Veneration + Heart of the Well,daño,"Heart of the Well, Mageblood, Silks of Veneration, The Burden of Shadows"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",21,Disciple of Varashta,Supercharged Slam,2431987,15223,6106,469.04,Ghostwrithe,daño,"Ghostwrithe, Mageblood, Venopuncture"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",22,Disciple of Varashta,Hammer of the Gods,820231,15212,6933,527.29,Demon Stitcher,daño,"Demon Stitcher, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",23,Chronomancer,Hammer of the Gods,1864620,15096,4914,521.3,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Venopuncture, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",24,Blood Mage,Anchor Drop,329344,14756,7325,503.0,Demon Stitcher,daño,"Demon Stitcher, Kalandra's Touch, Mageblood"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",25,Chronomancer,Arohongui's Bloodmoon,443881,14648,7263,465.68,Mageblood + Heart of the Well,daño,"Heart of the Well, Mageblood, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",26,Stormweaver,Arohongui's Bloodmoon,446827,14648,7263,465.68,Mageblood + Heart of the Well,daño,"Heart of the Well, Mageblood, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",27,Lich,Anchor Drop,719090,14407,8249,108.13,Ritual Cadence,daño,"Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",28,Abyssal Lich,Arohongui's Bloodmoon,379738,14315,6001,459.69,Mageblood + Silks of Veneration + Heart of the Well,daño,"Heart of the Well, Mageblood, Silks of Veneration, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",29,Abyssal Lich,Detonate Dead,1209545,14225,6308,529.1,Mageblood + Silks of Veneration + Nightscale,daño,"Atziri's Rule, Kalandra's Touch, Mageblood, Nightscale, Silks of Veneration"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",30,Infernalist,Anchor Drop,791836,14191,8715,108.13,Whispers of Doom,daño,"Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",31,Lich,Arohongui's Bloodmoon,596246,14190,5905,476.99,Mageblood + Silks of Veneration,daño,"Mageblood, Silks of Veneration, The Burden of Shadows"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",32,Abyssal Lich,Anchor Drop,340374,13870,6989,92.13,Mind Over Matter,daño,"Kalandra's Touch, Ryslatha's Coil"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",33,Lich,Detonate Dead,1148355,13793,6690,185.36,Silks of Veneration + Blackflame Covenant,daño,"Bijouborne, Silks of Veneration, Snakebite, The Burden of Shadows, Zaida's Longevity"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",34,Titan,Supercharged Slam,2512641,13778,4981,512.3,Bursting Decay,daño,"Bursting Decay, Kalandra's Touch, Kaom's Heart, Mageblood"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",35,Oracle,Skyfall,3347484,13527,5295,459.01,Mageblood + Silks of Veneration,daño,"Mageblood, Silks of Veneration, The Unborn Lich"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",36,Stormweaver,Hammer of the Gods,1160315,13513,5585,488.6,Kaom's Heart,daño,"Bursting Decay, Kaom's Heart, Mageblood, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",37,Oracle,Detonate Dead,1956299,13342,5462,665.13,Mageblood + Silks of Veneration,daño,"Kalandra's Touch, Mageblood, Scold's Bridle, Silks of Veneration, The Burden of Shadows, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",38,Blood Mage,Pounce,3427149,13341,5721,552,Primal Hunger,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",39,Lich,Hammer of the Gods,838820,13169,6688,527.29,Demon Stitcher,daño,"Demon Stitcher, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,"Inmortal (EHP, DPS ≥ 100 k)",40,Stormweaver,Anchor Drop,517541,13101,7382,92.13,,daño,"Kalandra's Touch, Ryslatha's Coil"
-más de 50 div,Equilibrada (ln DPS + ln EHP),1,Titan,Guillotine,16207825,7280,3443,126.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),2,Acolyte of Chayula,Shadow Extraction,11688555,8596,3014,505.6,Lucid Dreaming,daño,"Mageblood, Original Sin, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),3,Gemling Legionnaire,Guillotine,11742245,8202,3228,533.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),4,Gemling Legionnaire,Supercharged Slam,11436318,8297,3265,491.67,Heart of the Well + Advanced Thaumaturgy,daño,"Atsak's Sight, Heart of the Well, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),5,Master at Arms,Guillotine,12476780,7286,2934,525.04,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),6,Titan,Siege of Time,13316041,6797,3163,108.43,,daño,"Apron of Emiran, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),7,Acolyte of Chayula,Siege of Time,11579443,7443,3184,567.29,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),8,Disciple of Varashta,Guillotine,6977784,12104,5117,499.33,Apron of Emiran,daño,"Apron of Emiran, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),9,Chronomancer,Guillotine,7389648,11369,3607,519.33,Footprints in the Sand,daño,"Atsak's Sight, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),10,Gemling Legionnaire,Siege of Time,8133892,10254,2899,150.51,Perfidy,daño,"Kalandra's Touch, Perfidy, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),11,Assassin,Guillotine,11496875,6977,3281,108.46,,daño,"Atsak's Sight, Ryslatha's Coil, Safrin's Resolve, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),12,Smith of Kitava,Guillotine,10881055,7299,3019,513.33,Apron of Emiran,daño,"Apron of Emiran, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),13,Gemling Legionnaire,Siege of Sands,13537809,5738,2840,106.43,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),14,Titan,Siege of Sands,11031200,7039,3325,114.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),15,Amazon,Siege of Time,11933268,6378,2746,563.29,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),16,Assassin,Siege of Time,7023191,10835,3135,142.51,Perfidy,daño,"Kalandra's Touch, Perfidy, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),17,Titan,Supercharged Slam,10533716,7216,3280,71.43,Blood Magic,daño,"Apron of Emiran, Bursting Decay, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),18,Assassin,Pounce,9157058,8275,3412,671.1,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),19,Witchhunter,Guillotine,9923756,7612,2890,533.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),20,Master at Arms,Siege of Time,11788813,6362,3024,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),21,Witchhunter,Siege of Sands,13249193,5653,2578,507.33,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),22,Shaman,Guillotine,12898813,5689,2663,513.33,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),23,Martial Artist,Guillotine,8557999,8552,3272,524.33,,daño,"Atsak's Sight, Bursting Decay, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),24,Disciple of Varashta,Pounce,7246380,9717,3800,703.11,Mageblood,daño,"Apron of Emiran, Hysseg's Claw, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),25,Knight,Guillotine,9635297,7295,2890,533.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),26,Amazon,Guillotine,9809408,7055,2888,525.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),27,Ritualist,Shadow Assault,10503866,6584,2860,518.99,Mageblood + Geofri's Sanctuary + Mystic Attunement,daño,"Geofri's Sanctuary, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),28,Invoker,Guillotine,8801003,7857,3319,529.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),29,Ritualist,Guillotine,9467378,7240,2974,525.33,Mageblood,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),30,Acolyte of Chayula,Pounce,8750221,7830,3333,543.47,Mageblood + Nightscale + Crimson Assault,daño,"Mageblood, Nightscale, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),31,Stormweaver,Guillotine,6977784,9789,4702,499.33,Apron of Emiran,daño,"Apron of Emiran, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),32,Warbringer,Guillotine,10677940,6333,2980,126.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),33,Tactician,Guillotine,9487529,7060,2890,533.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),34,Blood Mage,Skyfall,3812120,17232,7450,453.33,Mageblood + Silks of Veneration + Leopold's Applause,daño,"Leopold's Applause, Mageblood, Silks of Veneration, The Unborn Lich"
-más de 50 div,Equilibrada (ln DPS + ln EHP),35,Infiltrator,Guillotine,9387269,6993,3281,100.17,,daño,"Atsak's Sight, Ryslatha's Coil, Safrin's Resolve, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),36,Acolyte of Chayula,Shadow Assault,11021407,5948,2717,102.32,Lucid Dreaming,daño,"Ingenuity, Original Sin, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),37,Witchhunter,Siege of Time,11162982,5865,2798,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),38,Knight,Siege of Time,10640530,5968,2798,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),39,Spirit Walker,Guillotine,8840942,7146,2925,525.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln EHP),40,Acolyte of Chayula,Molten Forge,8401053,7498,3135,587.47,,daño,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",1,Blood Mage,Siege of Time,574632,246268,14042,92.29,Blackflame Covenant,tanque,Voices
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",2,Blood Mage,Anchor Drop,161386,246268,13432,508,,tanque,"Bursting Decay, Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",3,Blood Mage,Supercharged Slam,820661,246268,12870,473.99,,tanque,"Bursting Decay, Icefang Orbit, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",4,Blood Mage,Hammer of the Gods,326477,233530,12035,554.37,Blood Magic,tanque,"Bursting Decay, Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",5,Blood Mage,Wardbound Minions,104727,232413,13833,111.24,Grand Spectrum,tanque,"Grand Spectrum, Kalandra's Touch, Mahuxotl's Machination"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",6,Blood Mage,Arohongui's Bloodmoon,300269,219004,13238,110.06,,tanque,The Burden of Shadows
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",7,Blood Mage,Pounce,1261922,212300,11246,222.11,Atsak's Sight,tanque,"Atsak's Sight, Oaksworn, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",8,Blood Mage,Firestorm,658572,208054,10960,497.6,Mageblood + Heart of the Well,tanque,"Heart of the Well, Mageblood, The Burden of Shadows"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",9,Blood Mage,Skyfall,2337630,208054,11979,54.0,,tanque,The Unborn Lich
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",10,Blood Mage,Detonate Dead,1498274,208054,11171,541.08,,tanque,"Kalandra's Touch, Mageblood, The Burden of Shadows"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",11,Chronomancer,Guillotine,429015,86604,11953,472.33,Footprints in the Sand,tanque,"Bursting Decay, Icefang Orbit, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",12,Disciple of Varashta,Supercharged Slam,547831,78381,14538,212.14,Ghostwrithe,tanque,"Ghostwrithe, Icefang Orbit"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",13,Martial Artist,Guillotine,446371,76739,12415,78.33,Mind Over Matter,tanque,"Atziri's Disdain, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",14,Disciple of Varashta,Guillotine,641263,76671,15650,488.33,Blackflame Covenant,tanque,"Bursting Decay, Icefang Orbit, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",15,Infernalist,Anchor Drop,179476,76419,15124,509,,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",16,Infernalist,Dagger Stab,330497,74600,14203,62.42,,tanque,Ryslatha's Coil
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",17,Disciple of Varashta,Hammer of the Gods,248480,74310,13422,517.29,Kelari's Judgement,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",18,Chronomancer,Anchor Drop,189720,73477,15126,509,Mind Over Matter,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",19,Abyssal Lich,Anchor Drop,158059,73298,13972,509,Mind Over Matter,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",20,Infernalist,Supercharged Slam,904375,72111,14053,629.09,,tanque,"Icefang Orbit, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",21,Disciple of Varashta,Siege of Time,768923,69668,11531,100.29,Sacred Rituals,tanque,Voices
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",22,Lich,Anchor Drop,197254,69531,13635,509,,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",23,Disciple of Varashta,Anchor Drop,253991,69471,13031,509,,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",24,Infernalist,Hammer of the Gods,258804,68672,14348,517.29,Infernal Covenant,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",25,Stormweaver,Guillotine,845582,67041,12664,488.33,Bulwark,tanque,"Bursting Decay, Icefang Orbit, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",26,Lich,Hammer of the Gods,280225,66156,13073,517.29,,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",27,Tactician,Wind Serpent's Fury,550257,66144,3891,100.38,Perfidy,tanque,"Kalandra's Touch, Perfidy"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",28,Abyssal Lich,Siege of Time,558136,65053,14058,96.29,Blackflame Covenant,tanque,Voices
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",29,Shaman,Guillotine,847540,64859,7825,483.37,Mageblood + Nightscale + Skin of the Loyal,tanque,"Mageblood, Nightscale, Skin of the Loyal, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",30,Lich,Supercharged Slam,1214426,64081,12670,628.09,,tanque,"Bursting Decay, Icefang Orbit, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",31,Stormweaver,Hammer of the Gods,254808,62738,12368,517.29,Heavy Snows,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",32,Chronomancer,Hammer of the Gods,256921,62738,12368,517.29,,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",33,Stormweaver,Anchor Drop,253991,62707,12362,509,,tanque,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",34,Disciple of Varashta,Earthquake,756052,61043,11955,529,,tanque,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",35,Lich,Siege of Time,993716,60967,11718,100.29,Eternal Life,tanque,Voices
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",36,Infernalist,Siege of Time,804935,60786,12671,96.29,Loyal Hellhound,tanque,Voices
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",37,Pathfinder,Rake,285153,60719,2981,114.11,Hyrri's Ire,tanque,"Crest of Ardura, Hyrri's Ire, Kalandra's Touch, Voices"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",38,Stormweaver,Supercharged Slam,887093,60653,11963,628.09,,tanque,"Bursting Decay, Icefang Orbit, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",39,Chronomancer,Supercharged Slam,895362,60653,11963,628.09,,tanque,"Bursting Decay, Icefang Orbit, Mageblood"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",40,Witchhunter,Wind Serpent's Fury,579218,60622,3891,100.38,Perfidy,tanque,"Kalandra's Touch, Perfidy"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),1,Blood Mage,Skyfall,3092868,186840,10303,453.33,Mageblood + Silks of Veneration + Leopold's Applause,tanque,"Leopold's Applause, Mageblood, Silks of Veneration, The Unborn Lich"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),2,Blood Mage,Pounce,1575049,208054,10971,274.1,,tanque,"Kalandra's Touch, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),3,Blood Mage,Detonate Dead,1498274,208054,11171,541.08,,tanque,"Kalandra's Touch, Mageblood, The Burden of Shadows"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),4,Blood Mage,Supercharged Slam,820661,246268,12870,473.99,,tanque,"Bursting Decay, Icefang Orbit, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),5,Acolyte of Chayula,Supercharged Slam,4026063,49220,5427,534.99,,tanque,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),6,Gemling Legionnaire,Siege of Time,5840519,32658,3551,559.29,Advanced Thaumaturgy + Crimson Assault,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),7,Assassin,Supercharged Slam,4365386,42391,5427,534.99,,tanque,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),8,Acolyte of Chayula,Shadow Extraction,4062948,41353,5390,545.29,Lucid Dreaming,tanque,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),9,Titan,Siege of Time,7229032,22893,3505,557.3,Atsak's Sight,tanque,"Atsak's Sight, Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),10,Titan,Guillotine,6179231,25397,3990,563.33,Atsak's Sight,tanque,"Atsak's Sight, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),11,Amazon,Siege of Time,4859232,31639,3256,559.29,Crimson Assault,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),12,Acolyte of Chayula,Molten Forge,4996543,30665,4420,583.47,Lucid Dreaming,tanque,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),13,Acolyte of Chayula,Siege of Time,3864677,39502,4863,154.29,Lucid Dreaming + Crimson Assault,tanque,"Kalandra's Touch, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),14,Master at Arms,Guillotine,7849203,19277,3108,503.34,Mageblood + Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),15,Pathfinder,Guillotine,6943696,21702,2820,499.34,Mageblood + Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),16,Tactician,Guillotine,7124215,20903,3091,499.34,Mageblood + Apron of Emiran + Primal Hunger,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),17,Master at Arms,Supercharged Slam,5345005,27635,3211,528.99,Warband: Mastery,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),18,Knight,Guillotine,7150380,20381,2966,499.34,Mageblood + Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),19,Ritualist,Supercharged Slam,3725223,39120,2780,485.76,Mageblood + Perfidy + Heart of the Well,tanque,"Heart of the Well, Mageblood, Oaksworn, Perfidy, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),20,Blood Mage,Siege of Time,574632,246268,14042,92.29,Blackflame Covenant,tanque,Voices
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),21,Blood Mage,Firestorm,678913,208054,12353,85.92,,tanque,The Burden of Shadows
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),22,Assassin,Siege of Time,3125418,44698,4281,144.38,Perfidy,tanque,"Kalandra's Touch, Perfidy, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),23,Knight,Supercharged Slam,5356897,25777,3164,528.99,,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),24,Invoker,Supercharged Slam,3923900,34687,5246,534.99,,tanque,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),25,Tactician,Supercharged Slam,3649576,37150,3262,528.99,,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),26,Amazon,Guillotine,8225046,16461,2857,495.31,Mageblood + Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),27,Tactician,Siege of Time,4907424,27521,3190,559.29,Crimson Assault,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),28,Witchhunter,Siege of Time,5176904,25958,3190,559.29,Crimson Assault,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),29,Pathfinder,Supercharged Slam,3204178,41346,3211,490.99,Mageblood + Nightscale,tanque,"Mageblood, Nightscale, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),30,Assassin,Guillotine,5023949,26249,4684,122.46,Apron of Emiran,tanque,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),31,Infiltrator,Siege of Time,3480955,37759,3856,559.38,Perfidy,tanque,"Kalandra's Touch, Mageblood, Perfidy, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),32,Witchhunter,Supercharged Slam,3841659,34187,3262,528.99,,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),33,Witchhunter,Guillotine,6402550,20513,3166,499.34,Mageblood + Apron of Emiran + Primal Hunger,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),34,Deadeye,Guillotine,6943696,18901,2820,499.34,Mageblood + Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),35,Titan,Supercharged Slam,3424266,38224,5108,488.32,Blood Magic,tanque,"Bursting Decay, Crest of Ardura, Kaom's Heart, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),36,Warbringer,Guillotine,5715215,22845,2749,488.19,,tanque,"Apron of Emiran, Mageblood, Prism Guardian, Veilpiercer, Venopuncture, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),37,Spirit Walker,Guillotine,6963106,18101,2857,495.34,Mageblood + Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),38,Gemling Legionnaire,Siege of Sands,8055729,15619,3468,104.34,Apron of Emiran,tanque,"Apron of Emiran, Crest of Ardura, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),39,Acolyte of Chayula,Shadow Assault,2779362,44842,6030,139.99,Lucid Dreaming,tanque,"Kalandra's Touch, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),40,Knight,Siege of Time,4779951,26037,3196,559.29,Crimson Assault,tanque,"Kalandra's Touch, Mageblood, Oaksworn, Voices"
