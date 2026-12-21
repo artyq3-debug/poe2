@@ -44,6 +44,7 @@ jobs:
           key: vendor-${{ hashFiles('setup.sh') }}
       - run: ./setup.sh
       - name: Cribado (trozo ${{ matrix.shard }})
+        timeout-minutes: 280
         run: |
           rm -f results/screen/raw.jsonl results/screen/done.txt
           # Con una línea "mode: new" en optimizer/screen.trigger solo se criban las habilidades que aún no
@@ -56,6 +57,7 @@ jobs:
           fi
           touch results/screen/raw.jsonl
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: screen-${{ matrix.shard }}
           path: |
@@ -76,6 +78,7 @@ jobs:
         run: |
           mkdir -p results/screen
           cp parts/screen-0/catalogo.json parts/screen-0/concedidas.json results/screen/ 2>/dev/null || true
+          if grep -q '^mode: fresh' optimizer/screen.trigger; then export SCREEN_FRESH=1; fi
           python3 -m optimizer.screen_merge parts results/screen/raw.jsonl
           python3 -m optimizer.screen_report
       - name: Subir resultados
@@ -85,4 +88,32 @@ jobs:
           git add results/screen/ranking.md results/screen/ranking.csv results/screen/raw.jsonl.gz \
                   results/screen/catalogo.json results/screen/concedidas.json
           git commit -m "Cribado fase 1: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+
+  details:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: Detalles de cada fila (tipos de daño, cadencia) para el DPS realista
+        run: |
+          if grep -q '^mode: fresh' optimizer/screen.trigger; then rm -f results/screen/details.jsonl.gz; fi
+          rm -f results/screen/details.jsonl
+          python3 -m optimizer.details --only-new --jobs "$(nproc)"
+          mkdir -p dparts && touch results/screen/details.jsonl && mv results/screen/details.jsonl dparts/
+          python3 -m optimizer.details --merge dparts
+      - name: Subir detalles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/screen/details.jsonl.gz
+          git commit -m "Cribado: detalles (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

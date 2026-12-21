@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 VENDOR="$ROOT/vendor"
-POB_TAG="${POB_TAG:-v0.26.0}"
+POB_TAG="${POB_TAG:-v0.27.0}"
 LUAJIT_COMMIT="2460b3ff93a1c955de3d62cfc825de7d68dc272e"   # el mismo que usa la CI de PoB
 
 mkdir -p "$VENDOR"

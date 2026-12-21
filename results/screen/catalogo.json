@@ -78,6 +78,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemAnchorDrop",
    "gemType": "Attack",
+   "grantedItem": "Tidebreaker",
    "name": "Anchor Drop",
    "tags": "Trigger, Melee, Slam, AoE, Duration",
    "tier": 0,
@@ -168,6 +169,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemArcticCyclone",
    "gemType": "Attack",
+   "grantedItem": "Shiversting",
    "name": "Arctic Cyclone",
    "tags": "Sword, Melee, Strike, AoE, Sustained, Duration, Channelling, Wind",
    "tier": 0,
@@ -188,6 +190,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemArcticTomb",
    "gemType": "Buff",
+   "grantedItem": "Icetomb",
    "name": "Arctic Tomb",
    "tags": "Spell, Persistent, Trigger, AoE, Cold, Staged",
    "tier": 0,
@@ -249,6 +252,15 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemAzmerianSwarm",
+   "gemType": "Buff",
+   "grantedItem": "Periphery",
+   "name": "Azmerian Swarms",
+   "tags": "Minion, Persistent, Physical, Lightning, Cold, Fire, Duration",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemBallLightning",
    "gemType": "Spell",
    "name": "Ball Lightning",
@@ -286,6 +298,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBastionOfLight",
    "gemType": "Buff",
+   "grantedItem": "Obern's Bastion",
    "name": "Bastion of Light",
    "tags": "Persistent, AoE, Duration",
    "tier": 0,
@@ -294,6 +307,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBatwingBrume",
    "gemType": "Attack",
+   "grantedItem": "Belmund's Bane",
    "name": "Batwing Brume",
    "tags": "Melee, AoE, Sustained, Physical, Duration, Storm",
    "tier": 0,
@@ -304,6 +318,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBeetleSwarm",
    "gemType": "Minion",
+   "grantedItem": "Beetlebite",
    "name": "Beetle Swarm",
    "tags": "Persistent, Command, Duration",
    "tier": 0,
@@ -322,6 +337,15 @@
    "gemType": "Spell",
    "name": "Bitter Dead",
    "tags": "AoE, Cold, Duration, Repeatable",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemBlackPowderBlitzReservation",
+   "gemType": "Buff",
+   "grantedItem": "Shankgonne",
+   "name": "Black Powder Blitz",
+   "tags": "Persistent, AoE, Physical, Fire, Detonator, Travel",
    "tier": 0,
    "weaponTypes": []
   },
@@ -370,7 +394,7 @@
    "gemId": "Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar",
    "gemType": "Attack",
    "name": "Blades of the Blackguard",
-   "tags": "Trigger, Melee, Sustained, Duration",
+   "tags": "Trigger, Melee, AoE, Sustained, Duration",
    "tier": 0,
    "weaponTypes": [
     "Bow",
@@ -401,6 +425,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBlazingGlare",
    "gemType": "Spell",
+   "grantedItem": "Solerai's Radiance",
    "name": "Blazing Glare",
    "tags": "Trigger, AoE, Fire, Nova",
    "tier": 0,
@@ -409,6 +434,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBlazingVortex",
    "gemType": "Attack",
+   "grantedItem": "The Flame of Hope",
    "name": "Blazing Vortex",
    "tags": "Projectile, AoE, Physical, Duration, Repeatable, Wind",
    "tier": 0,
@@ -429,6 +455,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBlessingOfLunaris",
    "gemType": "Spell",
+   "grantedItem": "The Everlasting Gaze",
    "name": "Blessing of Lunaris",
    "tags": "Buff, Trigger, AoE, Cold, Duration",
    "tier": 0,
@@ -461,22 +488,6 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask",
-   "gemType": "Attack",
-   "name": "Blood Nova",
-   "tags": "Trigger, AoE, Physical, Duration",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredSandDiskBloodGround",
-   "gemType": "Trigger",
-   "name": "Blood Pool",
-   "tags": "AoE, Physical, Duration",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemBloodRage",
    "gemType": "Buff",
    "name": "Blood Rage",
@@ -495,6 +506,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBloodSacrifice",
    "gemType": "Buff",
+   "grantedItem": "Viper's Pledge",
    "name": "Blood Sacrifice",
    "tags": "Duration",
    "tier": 0,
@@ -526,14 +538,6 @@
     "One Hand Sword",
     "Two Hand Sword"
    ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredBloodMoonCrystal",
-   "gemType": "Spell",
-   "name": "Bloodmoon Crystals",
-   "tags": "Trigger, Projectile, AoE, Physical, Fragment",
-   "tier": 0,
-   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemAscendancyBloodstalker",
@@ -597,6 +601,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBonespearField",
    "gemType": "Attack",
+   "grantedItem": "The Infinite Pursuit",
    "name": "Bonespear Field",
    "tags": "Melee, AoE, Sustained, Physical, Duration, Hazard, Bone",
    "tier": 0,
@@ -637,43 +642,25 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBunkerbuster",
    "gemType": "Spell",
+   "grantedItem": "Siegebreaker",
    "name": "Bunkerbuster",
    "tags": "AoE, Physical, Fire",
    "tier": 0,
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge",
+   "gemId": "Metadata/Items/Gems/SkillGemExplodingPoisonToad",
    "gemType": "Attack",
-   "name": "Buried Blade",
-   "tags": "Trigger, Melee, Sustained, Duration",
-   "tier": 0,
-   "weaponTypes": [
-    "Claw",
-    "Dagger",
-    "Flail",
-    "One Hand Axe",
-    "One Hand Mace",
-    "One Hand Sword",
-    "Spear",
-    "Staff",
-    "Talisman",
-    "Two Hand Axe",
-    "Two Hand Mace",
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemFlameEffigy",
-   "gemType": "Totem",
-   "name": "Burning Effigy",
-   "tags": "Spell, Projectile, AoE, Fire, Duration",
+   "grantedItem": "Murkshaft",
+   "name": "Bursting Fen Toad",
+   "tags": "Trigger, AoE, Physical, Chaos",
    "tier": 0,
    "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemHyenaCackle",
    "gemType": "Minion",
+   "grantedItem": "Hysseg's Claw",
    "name": "Cackling Companions",
    "tags": "Companion, Persistent, Physical, Pack",
    "tier": 0,
@@ -698,8 +685,27 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemCandlemakersIncinerate",
    "gemType": "Spell",
+   "grantedItem": "Candlemaker",
    "name": "Candlemaker's Incinerate",
    "tags": "AoE, Sustained, Fire, Duration, Channelling",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCastOnBlock",
+   "gemType": "Buff",
+   "grantedItem": "Svalinn",
+   "name": "Cast on Block",
+   "tags": "Persistent, Trigger, Meta",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCastOnCharmUse",
+   "gemType": "Buff",
+   "grantedItem": "Bijouborne",
+   "name": "Cast on Charm Use",
+   "tags": "Persistent, Trigger, Meta",
    "tier": 0,
    "weaponTypes": []
   },
@@ -736,6 +742,15 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemChaosSpearTriggerChaosSurge",
+   "gemType": "Attack",
+   "grantedItem": "Spire of Ire",
+   "name": "Chaotic Surge",
+   "tags": "Trigger, AoE, Chaos, Duration",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemChargeRegulation",
    "gemType": "Buff",
    "name": "Charge Regulation",
@@ -765,16 +780,9 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemBlueflameBracersChargedflame",
-   "gemType": "Attack",
-   "name": "Chargedflame",
-   "tags": "Buff, Persistent, Trigger, AoE, Lightning, Fire",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemChayulasGrasp",
    "gemType": "Spell",
+   "grantedItem": "Dreamer's Benediction",
    "name": "Chayula's Grasp",
    "tags": "AoE, Physical, Chaos, Duration, Hazard, Repeatable",
    "tier": 0,
@@ -817,14 +825,6 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemCoilingBolts",
-   "gemType": "Spell",
-   "name": "Coiling Bolts",
-   "tags": "Projectile, Physical, Chaos, Repeatable",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemCombatFrenzy",
    "gemType": "Buff",
    "name": "Combat Frenzy",
@@ -853,14 +853,6 @@
    "gemType": "Attack",
    "name": "Conductive Runes",
    "tags": "AoE, Lightning, Duration, Hazard",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemTrapConduit",
-   "gemType": "Attack",
-   "name": "Conduit",
-   "tags": "Trigger, AoE, Lightning, Chaining",
    "tier": 0,
    "weaponTypes": []
   },
@@ -933,6 +925,17 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemCracklingPalm",
+   "gemType": "Buff",
+   "grantedItem": "Thunderfist",
+   "name": "Crackling Palm",
+   "tags": "Attack, Persistent, AoE, Lightning",
+   "tier": 0,
+   "weaponTypes": [
+    "None"
+   ]
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemWolfCrossSlash",
    "gemType": "Attack",
    "name": "Cross Slash",
@@ -943,12 +946,15 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemCrushingEarth",
-   "gemType": "Spell",
-   "name": "Crushing Earth",
-   "tags": "Projectile, AoE, Physical, Duration, Channelling, Staged",
+   "gemId": "Metadata/Items/Gems/SkillGemCrushingFear",
+   "gemType": "Attack",
+   "grantedItem": "Horror's Flight",
+   "name": "Crushing Fear",
+   "tags": "Melee, Strike, AoE, Physical, Chaos",
    "tier": 0,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Staff"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemCullTheWeak",
@@ -963,6 +969,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemCurtainCall",
    "gemType": "Spell",
+   "grantedItem": "Fidelio",
    "name": "Curtain Call",
    "tags": "Trigger, AoE, Duration",
    "tier": 0,
@@ -980,28 +987,9 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemPlayerDefaultDaggerDagger",
-   "gemType": "Attack",
-   "name": "Dagger Stab",
-   "tags": "Melee, Strike, AoE",
-   "tier": 0,
-   "weaponTypes": [
-    "Dagger"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemPlayerDefaultDagger",
-   "gemType": "Attack",
-   "name": "Dagger Stab",
-   "tags": "Melee, Strike, AoE",
-   "tier": 0,
-   "weaponTypes": [
-    "Dagger"
-   ]
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemDancingMirages",
    "gemType": "Spell",
+   "grantedItem": "Vow of Naoma",
    "name": "Dancing Mirages",
    "tags": "Buff, Persistent",
    "tier": 0,
@@ -1028,6 +1016,15 @@
    "gemType": "Minion",
    "name": "Dead Ringer",
    "tags": "Companion, Persistent, Undead, Meta",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud",
+   "gemType": "Spell",
+   "grantedItem": "Corpsewade",
+   "name": "Decompose",
+   "tags": "Trigger, AoE, Fire, Chaos, Duration",
    "tier": 0,
    "weaponTypes": []
   },
@@ -1324,6 +1321,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemEmpoweredMedallion",
    "gemType": "Buff",
+   "grantedItem": "Rondel of Fragility",
    "name": "Empower Medallion",
    "tags": "Spell, Duration, Channelling, Staged",
    "tier": 0,
@@ -1340,6 +1338,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemEnduringLegacyReservation",
    "gemType": "Buff",
+   "grantedItem": "The Fallen Formation",
    "name": "Enduring Legacy",
    "tags": "Persistent, Meta",
    "tier": 0,
@@ -1361,30 +1360,6 @@
    "tier": 1,
    "weaponTypes": [
     "One Hand Sword",
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemEngulfInDarknessFromHitWithChaosSkillsPlayer",
-   "gemType": "Attack",
-   "name": "Engulf in Darkness",
-   "tags": "Trigger, AoE, Duration, Remnant",
-   "tier": 0,
-   "weaponTypes": [
-    "Bow",
-    "Claw",
-    "Crossbow",
-    "Dagger",
-    "Flail",
-    "None",
-    "One Hand Axe",
-    "One Hand Mace",
-    "One Hand Sword",
-    "Spear",
-    "Staff",
-    "Talisman",
-    "Two Hand Axe",
-    "Two Hand Mace",
     "Two Hand Sword"
    ]
   },
@@ -1428,14 +1403,6 @@
    "name": "Eternal Rage",
    "tags": "Persistent",
    "tier": 14,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemEternalScreams",
-   "gemType": "Spell",
-   "name": "Eternal Screams",
-   "tags": "Trigger, Physical, Duration",
-   "tier": 0,
    "weaponTypes": []
   },
   {
@@ -1536,6 +1503,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemFangsOfAgnar",
    "gemType": "Attack",
+   "grantedItem": "Agnar",
    "name": "Fangs of Agnar",
    "tags": "Sword, Melee, Slam, AoE, Cold, Duration",
    "tier": 0,
@@ -1556,6 +1524,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBloodHarvestReservation",
    "gemType": "Buff",
+   "grantedItem": "Sable Edge",
    "name": "Feasting Blade",
    "tags": "Persistent, Physical, Duration",
    "tier": 0,
@@ -1650,6 +1619,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemFlamewalker",
    "gemType": "Buff",
+   "grantedItem": "Birth of Fury",
    "name": "Flamewalker",
    "tags": "Persistent, AoE, Fire",
    "tier": 0,
@@ -1664,14 +1634,6 @@
    "weaponTypes": [
     "Crossbow"
    ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredFleshChunksOnKill",
-   "gemType": "Attack",
-   "name": "Flesh Chunks",
-   "tags": "Trigger, Projectile, AoE, Physical, Fragment",
-   "tier": 0,
-   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemFlickerStrike",
@@ -1698,7 +1660,7 @@
    "gemId": "Metadata/Items/Gems/SkillGemRedbladeForge",
    "gemType": "Attack",
    "name": "Forge of the Molten One",
-   "tags": "Trigger, AoE, Fire, Duration",
+   "tags": "Trigger, Melee, AoE, Fire, Duration",
    "tier": 0,
    "weaponTypes": [
     "Claw",
@@ -1817,6 +1779,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBlueflameBracersFrostfire",
    "gemType": "Spell",
+   "grantedItem": "Blueflame Bracers",
    "name": "Frostflame",
    "tags": "Buff, Persistent, Trigger, Cold, Fire, Duration",
    "tier": 0,
@@ -1851,14 +1814,6 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemFungalTerrain",
-   "gemType": "Spell",
-   "name": "Fungal Terrain",
-   "tags": "AoE, Physical, Duration, Hazard",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemFuriousSlam",
    "gemType": "Attack",
    "name": "Furious Slam",
@@ -1877,6 +1832,15 @@
    "weaponTypes": [
     "Talisman"
    ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemFuturePast",
+   "gemType": "Buff",
+   "grantedItem": "Hinekora's Will",
+   "name": "Future-Past",
+   "tags": "Persistent, Duration",
+   "tier": 0,
+   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemGalvanicRounds",
@@ -1919,8 +1883,18 @@
    ]
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemGeminiSurge",
+   "gemType": "Attack",
+   "grantedItem": "Double Vision",
+   "name": "Gemini Surge",
+   "tags": "Trigger, AoE, Cold, Fire, Duration",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemGeyser",
    "gemType": "Spell",
+   "grantedItem": "Keelhaul",
    "name": "Geyser",
    "tags": "Trigger, AoE, Sustained, Cold, Duration",
    "tier": 0,
@@ -1978,6 +1952,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemGravenStakes",
    "gemType": "Attack",
+   "grantedItem": "Penance",
    "name": "Graven Stakes",
    "tags": "Ammunition, Projectile, AoE, Physical",
    "tier": 0,
@@ -2012,6 +1987,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemGuillotineDrop",
    "gemType": "Attack",
+   "grantedItem": "Apron of Emiran",
    "name": "Guillotine",
    "tags": "Melee, Slam, AoE, Physical, Duration",
    "tier": 0,
@@ -2073,6 +2049,24 @@
    "weaponTypes": [
     "Staff"
    ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHarbingerOfMadness",
+   "gemType": "Buff",
+   "grantedItem": "Sadist's Mercy",
+   "name": "Harbinger of Madness",
+   "tags": "Persistent, AoE, Physical",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemHeartOfIce",
+   "gemType": "Spell",
+   "grantedItem": "The Pandemonius",
+   "name": "Heart of Ice",
+   "tags": "Buff, Persistent, Aura, Cold",
+   "tier": 0,
+   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemHeraldOfAsh",
@@ -2213,6 +2207,15 @@
    ]
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemUniqueAtziriHerald",
+   "gemType": "Buff",
+   "grantedItem": "Atziri's Acuity",
+   "name": "Herald of the Royal Queen",
+   "tags": "Attack, Persistent, AoE, Physical, Herald, Payoff",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemHexblast",
    "gemType": "Spell",
    "name": "Hexblast",
@@ -2303,6 +2306,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemHolyflameLink",
    "gemType": "Link",
+   "grantedItem": "The Hallowed Monarch",
    "name": "Holyflame Link",
    "tags": "Spell, Buff, Fire, Duration",
    "tier": 0,
@@ -2368,16 +2372,18 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemIdleHands",
    "gemType": "Buff",
+   "grantedItem": "Idle Hands",
    "name": "Idle Hands",
    "tags": "Persistent",
    "tier": 0,
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun",
-   "gemType": "Attack",
-   "name": "Impaling Blade",
-   "tags": "Trigger, Melee, AoE",
+   "gemId": "Metadata/Items/Gems/SkillGemImpurity",
+   "gemType": "Buff",
+   "grantedItem": "Duskblight",
+   "name": "Impurity",
+   "tags": "Persistent, Aura, Chaos",
    "tier": 0,
    "weaponTypes": []
   },
@@ -2418,6 +2424,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemInfernalStep",
    "gemType": "Attack",
+   "grantedItem": "Oro's Sacrifice",
    "name": "Infernal Step",
    "tags": "Sword, Melee, Strike, AoE, Fire",
    "tier": 0,
@@ -2537,16 +2544,6 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemKineticOverload",
-   "gemType": "Attack",
-   "name": "Kinetic Overload",
-   "tags": "Melee, AoE, Physical, Channelling",
-   "tier": 0,
-   "weaponTypes": [
-    "Crossbow"
-   ]
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemLeapSlam",
    "gemType": "Attack",
    "name": "Leap Slam",
@@ -2582,14 +2579,6 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemLightlessStalker",
-   "gemType": "Spell",
-   "name": "Lightless Stalker",
-   "tags": "Minion, Persistent, Trigger, Duration",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemLightningArrow",
    "gemType": "Attack",
    "name": "Lightning Arrow",
@@ -2598,6 +2587,15 @@
    "weaponTypes": [
     "Bow"
    ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemUniqueBreachLightningBolt",
+   "gemType": "Spell",
+   "grantedItem": "Choir of the Storm",
+   "name": "Lightning Bolt",
+   "tags": "Trigger, AoE, Lightning, Repeatable",
+   "tier": 0,
+   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemLightningConduit",
@@ -2690,37 +2688,6 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemMaligarosPerfection",
-   "gemType": "Attack",
-   "name": "Maligaro's Extraction",
-   "tags": "Projectile, AoE, Physical, Channelling",
-   "tier": 0,
-   "weaponTypes": [
-    "Bow",
-    "Claw",
-    "Crossbow",
-    "Dagger",
-    "Flail",
-    "One Hand Axe",
-    "One Hand Mace",
-    "One Hand Sword",
-    "Spear",
-    "Staff",
-    "Talisman",
-    "Two Hand Axe",
-    "Two Hand Mace",
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemEternalManaTempest",
-   "gemType": "Spell",
-   "name": "Mana Battery",
-   "tags": "Buff, Trigger, Lightning, Storm",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemManaRemnants",
    "gemType": "Buff",
    "name": "Mana Remnants",
@@ -2776,10 +2743,30 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemBearMaul",
+   "gemType": "Attack",
+   "grantedItem": "Dreadroar",
+   "name": "Maul",
+   "tags": "Shapeshift, Bear, Melee, Strike, AoE",
+   "tier": 0,
+   "weaponTypes": [
+    "Talisman"
+   ]
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemAscendancyMeditate",
    "gemType": "Spell",
    "name": "Meditate",
    "tags": "Channelling",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMidnightStar",
+   "gemType": "Buff",
+   "grantedItem": "Eventide Petals",
+   "name": "Midnight Zenith",
+   "tags": "Persistent, AoE, Cold, Duration",
    "tier": 0,
    "weaponTypes": []
   },
@@ -2796,6 +2783,15 @@
    ]
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemMistRaven",
+   "gemType": "Minion",
+   "grantedItem": "The Auspex",
+   "name": "Mist Raven",
+   "tags": "Companion, Persistent, Physical, Chaos",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemMoltenBlast",
    "gemType": "Attack",
    "name": "Molten Blast",
@@ -2804,6 +2800,17 @@
    "weaponTypes": [
     "One Hand Mace",
     "Two Hand Mace"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenCrash",
+   "gemType": "Attack",
+   "grantedItem": "Fury of the King",
+   "name": "Molten Crash",
+   "tags": "Shapeshift, Bear, Melee, Slam, AoE, Fire, Duration, Travel",
+   "tier": 0,
+   "weaponTypes": [
+    "Talisman"
    ]
   },
   {
@@ -2818,18 +2825,19 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemAscendancyMomentOfVulnerability",
-   "gemType": "Spell",
-   "name": "Moment of Vulnerability",
-   "tags": "AoE, Nova",
+   "gemId": "Metadata/Items/Gems/SkillGemMoltenShower",
+   "gemType": "Attack",
+   "grantedItem": "Brutus' Lead Sprinkler",
+   "name": "Molten Shower",
+   "tags": "Trigger, Projectile, AoE, Fire",
    "tier": 0,
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge",
-   "gemType": "Attack",
-   "name": "Moonbeams",
-   "tags": "Trigger, AoE, Cold",
+   "gemId": "Metadata/Items/Gems/SkillGemAscendancyMomentOfVulnerability",
+   "gemType": "Spell",
+   "name": "Moment of Vulnerability",
+   "tags": "AoE, Nova",
    "tier": 0,
    "weaponTypes": []
   },
@@ -2846,6 +2854,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemMountainsWake",
    "gemType": "Attack",
+   "grantedItem": "Kaom's Roots",
    "name": "Mountain's Wake",
    "tags": "Trigger, Melee, Slam, AoE, Physical",
    "tier": 0,
@@ -2880,6 +2889,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemOakswornFlame",
    "gemType": "Buff",
+   "grantedItem": "Ashrend",
    "name": "Oaksworn Flame",
    "tags": "Persistent, AoE, Fire",
    "tier": 0,
@@ -2930,27 +2940,6 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemParrySwordTwoHand",
-   "gemType": "Blocking",
-   "name": "Parry",
-   "tags": "Attack, Sword, Melee, AoE, Physical, Duration, Channelling",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword",
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemParryDagger",
-   "gemType": "Blocking",
-   "name": "Parry",
-   "tags": "Attack, Melee, AoE, Physical, Duration, Channelling",
-   "tier": 0,
-   "weaponTypes": [
-    "Dagger"
-   ]
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemParry",
    "gemType": "Blocking",
    "name": "Parry",
@@ -2959,19 +2948,9 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemParrySword",
-   "gemType": "Blocking",
-   "name": "Parry",
-   "tags": "Attack, Sword, Melee, AoE, Physical, Duration, Channelling",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword",
-    "Two Hand Sword"
-   ]
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemPerfectDraw",
    "gemType": "Attack",
+   "grantedItem": "Makoto",
    "name": "Perfect Draw",
    "tags": "Sword, Melee, AoE, Chaos, Channelling, Travel",
    "tier": 0,
@@ -2983,6 +2962,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemPerfectSquall",
    "gemType": "Attack",
+   "grantedItem": "Windripper",
    "name": "Perfect Squall",
    "tags": "Projectile, AoE, Sustained, Duration, Channelling, Repeatable, Wind",
    "tier": 0,
@@ -3030,6 +3010,17 @@
    "tier": 3,
    "weaponTypes": [
     "Dagger"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemPhantasmalArrowPlayer",
+   "gemType": "Attack",
+   "grantedItem": "Fairgraves' Curse",
+   "name": "Phantasmal Arrow",
+   "tags": "Projectile, AoE, Fire, Duration, Repeatable",
+   "tier": 0,
+   "weaponTypes": [
+    "Bow"
    ]
   },
   {
@@ -3081,6 +3072,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemPowertread",
    "gemType": "Buff",
+   "grantedItem": "Powertread",
    "name": "Power Leylines",
    "tags": "Persistent, AoE",
    "tier": 0,
@@ -3143,6 +3135,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemRadiance",
    "gemType": "Buff",
+   "grantedItem": "Radiant Grief",
    "name": "Radiance",
    "tags": "Persistent, AoE, Fire",
    "tier": 0,
@@ -3199,14 +3192,6 @@
     "One Hand Sword",
     "Two Hand Sword"
    ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemRaiseHusk",
-   "gemType": "Minion",
-   "name": "Raise Husk",
-   "tags": "Trigger, Physical, Duration, Undead",
-   "tier": 0,
-   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemRaiseZombie",
@@ -3281,39 +3266,10 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemRedirection",
-   "gemType": "Blocking",
-   "name": "Redirection",
-   "tags": "Attack, Melee, AoE, Physical, Duration, Channelling",
-   "tier": 0,
-   "weaponTypes": [
-    "Staff"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemReflection",
-   "gemType": "Spell",
-   "name": "Reflection",
-   "tags": "Sword",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword",
-    "Two Hand Sword"
-   ]
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemRefutation",
    "gemType": "Buff",
    "name": "Refutation",
    "tags": "Spell, Duration, Repeatable",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemReleaseToxins",
-   "gemType": "Attack",
-   "name": "Release Toxins",
-   "tags": "Trigger, AoE, Fire, Chaos, Duration",
    "tier": 0,
    "weaponTypes": []
   },
@@ -3328,6 +3284,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemWyvernRend",
    "gemType": "Attack",
+   "grantedItem": "Fellflight",
    "name": "Rend",
    "tags": "Shapeshift, Wyvern, Melee, Strike, AoE, Duration",
    "tier": 0,
@@ -3355,6 +3312,17 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemCrossbowRequiem",
+   "gemType": "Attack",
+   "grantedItem": "The Last Lament",
+   "name": "Requiem",
+   "tags": "Ammunition, Projectile, AoE, Cold, Conditional",
+   "tier": 0,
+   "weaponTypes": [
+    "Crossbow"
+   ]
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemResonatingShield",
    "gemType": "Blocking",
    "name": "Resonating Shield",
@@ -3368,6 +3336,24 @@
    "name": "Rhoa Mount",
    "tags": "Buff, Companion, Persistent",
    "tier": 14,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemRighteousDescent",
+   "gemType": "Attack",
+   "grantedItem": "The Ordained",
+   "name": "Righteous Descent",
+   "tags": "Melee, Slam, AoE, Physical, Lightning, Travel",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSigilOfLife",
+   "gemType": "Spell",
+   "grantedItem": "Reverie",
+   "name": "Rite of Restoration",
+   "tags": "AoE, Duration, Staged",
+   "tier": 0,
    "weaponTypes": []
   },
   {
@@ -3408,6 +3394,15 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemRunicTempering",
+   "gemType": "Channelling",
+   "grantedItem": "Serle's Grit",
+   "name": "Runic Tempering",
+   "tags": "",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemAscendancySummonFireDjinn",
    "gemType": "Minion",
    "name": "Ruzhan, the Blazing Sword",
@@ -3426,6 +3421,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemBlinkSandPlayer",
    "gemType": "Buff",
+   "grantedItem": "Sands of Silk",
    "name": "Sand Blink",
    "tags": "Spell, Travel",
    "tier": 0,
@@ -3460,6 +3456,15 @@
     "One Hand Sword",
     "Two Hand Sword"
    ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemSanguineRevelry",
+   "gemType": "Buff",
+   "grantedItem": "Spiteful Floret",
+   "name": "Sanguine Revelry",
+   "tags": "Persistent, Remnant",
+   "tier": 0,
+   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemSavageFury",
@@ -3515,6 +3520,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemLiguriumSelfSacrifice",
    "gemType": "Buff",
+   "grantedItem": "Ligurium Talisman",
    "name": "Self Sacrifice",
    "tags": "",
    "tier": 0,
@@ -3523,6 +3529,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemSerpentBearer",
    "gemType": "Buff",
+   "grantedItem": "Quatl's Molt",
    "name": "Serpent Bearer",
    "tags": "Persistent, Trigger, AoE, Physical, Chaos, Nova",
    "tier": 0,
@@ -3551,6 +3558,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemShadowIllusion",
    "gemType": "Attack",
+   "grantedItem": "Gloomform",
    "name": "Shadow Illusion",
    "tags": "Buff, Persistent, Trigger, AoE, Duration",
    "tier": 0,
@@ -3575,6 +3583,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemShadowstepReservation",
    "gemType": "Buff",
+   "grantedItem": "Nightwalker",
    "name": "Shadowstep",
    "tags": "Spell, Duration, Travel",
    "tier": 0,
@@ -3589,14 +3598,6 @@
    "weaponTypes": [
     "Crossbow"
    ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemShardOfWinter",
-   "gemType": "Spell",
-   "name": "Shard of Winter",
-   "tags": "Trigger, Projectile, AoE, Cold, Duration, Repeatable, Fragment",
-   "tier": 0,
-   "weaponTypes": []
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemAscendancyShatteringConcoction",
@@ -3616,6 +3617,17 @@
    "tier": 11,
    "weaponTypes": [
     "Staff"
+   ]
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemShatteringSpite",
+   "gemType": "Attack",
+   "grantedItem": "Atziri's Contempt",
+   "name": "Shattering Spite",
+   "tags": "AoE, Physical, Lightning, Fire",
+   "tier": 0,
+   "weaponTypes": [
+    "Spear"
    ]
   },
   {
@@ -3697,12 +3709,15 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemShrapnelTrap",
+   "gemId": "Metadata/Items/Gems/SkillGemWolfShred",
    "gemType": "Attack",
-   "name": "Shrapnel Trap",
-   "tags": "Trigger, Trap, AoE, Hazard",
+   "grantedItem": "Nighthowl",
+   "name": "Shred",
+   "tags": "Shapeshift, Werewolf, Trigger, Melee, Strike, Projectile, AoE, Cold, Payoff, Fragment",
    "tier": 0,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Talisman"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemShroud",
@@ -3737,19 +3752,9 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemSiegeOfSands",
    "gemType": "Attack",
+   "grantedItem": "Elysium",
    "name": "Siege of Sands",
    "tags": "Sword, Melee, AoE, Channelling, Staged",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword",
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemSiegeOfTime",
-   "gemType": "Spell",
-   "name": "Siege of Time",
-   "tags": "Attack, Sword, Trigger, Melee, AoE, Duration, Channelling, Staged",
    "tier": 0,
    "weaponTypes": [
     "One Hand Sword",
@@ -3777,6 +3782,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemSirensScales",
    "gemType": "Buff",
+   "grantedItem": "Nightscale",
    "name": "Siren's Scales",
    "tags": "Persistent, Physical, Cold",
    "tier": 0,
@@ -3850,14 +3856,6 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam",
-   "gemType": "Minion",
-   "name": "Skittering Stone",
-   "tags": "Trigger, Duration",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemSkyfall",
    "gemType": "Spell",
    "name": "Skyfall",
@@ -3903,10 +3901,11 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemSolarOrb",
-   "gemType": "Spell",
-   "name": "Solar Orb",
-   "tags": "AoE, Sustained, Fire, Duration, Orb, Repeatable",
+   "gemId": "Metadata/Items/Gems/SkillGemNightfallShieldThrow",
+   "gemType": "Attack",
+   "grantedItem": "Nightfall",
+   "name": "Soaring Midnight",
+   "tags": "Melee, Slam, Projectile, AoE, Physical, Cold, Travel",
    "tier": 0,
    "weaponTypes": []
   },
@@ -3989,10 +3988,11 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemSummonSpiritOfNgamahu",
-   "gemType": "Spell",
-   "name": "Spirit of Ngamahu",
-   "tags": "Buff, Persistent, AoE, Fire, Duration",
+   "gemId": "Metadata/Items/Gems/SkillGemSpiritVessel",
+   "gemType": "Minion",
+   "grantedItem": "Forgotten Warden",
+   "name": "Spirit Vessel",
+   "tags": "Companion, Persistent, Meta",
    "tier": 0,
    "weaponTypes": []
   },
@@ -4026,8 +4026,20 @@
    ]
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemStarbornOnslaught",
+   "gemType": "Attack",
+   "grantedItem": "Twisted Empyrean",
+   "name": "Starborn Onslaught",
+   "tags": "Melee, Slam, AoE, Physical, Cold, Duration, Conditional",
+   "tier": 0,
+   "weaponTypes": [
+    "Two Hand Mace"
+   ]
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemStoneWard",
    "gemType": "Buff",
+   "grantedItem": "Titanrot Cataphract",
    "name": "Stone Ward",
    "tags": "Persistent",
    "tier": 0,
@@ -4036,16 +4048,9 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemByrnabasTornadoLightning",
    "gemType": "Buff",
+   "grantedItem": "Byrnabas",
    "name": "Storm Caster",
    "tags": "Spell, Persistent, Trigger, AoE, Sustained, Lightning, Duration, Storm",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemByrnabasTornadoCold",
-   "gemType": "Buff",
-   "name": "Storm Caster",
-   "tags": "Spell, Persistent, Trigger, AoE, Sustained, Cold, Duration, Storm",
    "tier": 0,
    "weaponTypes": []
   },
@@ -4087,16 +4092,6 @@
    "tier": 3,
    "weaponTypes": [
     "Bow"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemStormhunt",
-   "gemType": "Attack",
-   "name": "Stormhunt",
-   "tags": "Werewolf, Trigger, Melee, Strike, AoE, Sustained, Lightning, Duration, Channelling, Storm",
-   "tier": 0,
-   "weaponTypes": [
-    "Talisman"
    ]
   },
   {
@@ -4163,55 +4158,6 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemSuspendInTime",
-   "gemType": "Trigger",
-   "name": "Suspend in Time",
-   "tags": "AoE, Duration",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemPlayerDefaultSwordSword",
-   "gemType": "Attack",
-   "name": "Sword Slash",
-   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword",
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemPlayerDefault2HSword",
-   "gemType": "Attack",
-   "name": "Sword Slash",
-   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration",
-   "tier": 0,
-   "weaponTypes": [
-    "Two Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemPlayerDefault1HSword",
-   "gemType": "Attack",
-   "name": "Sword Slash",
-   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword"
-   ]
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemPlayerDefaultSwordShield",
-   "gemType": "Attack",
-   "name": "Sword Slash",
-   "tags": "Sword, Melee, Strike, AoE, Sustained, Duration",
-   "tier": 0,
-   "weaponTypes": [
-    "One Hand Sword"
-   ]
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemTameBeast",
    "gemType": "Minion",
    "name": "Tame Beast",
@@ -4230,6 +4176,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemTasaliosCharge",
    "gemType": "Attack",
+   "grantedItem": "Riptide",
    "name": "Tasalio's Charge",
    "tags": "Melee, Strike, AoE, Physical, Cold, Payoff",
    "tier": 0,
@@ -4240,6 +4187,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemTearThroughReality",
    "gemType": "Attack",
+   "grantedItem": "Benevolence",
    "name": "Tear Through Reality",
    "tags": "Sword, Melee, AoE, Fire, Chaos, Duration",
    "tier": 0,
@@ -4333,8 +4281,18 @@
    "weaponTypes": []
   },
   {
+   "gemId": "Metadata/Items/Gems/SkillGemCastLightningSpellOnHit",
+   "gemType": "Buff",
+   "grantedItem": "Mjolner",
+   "name": "Thundergod's Wrath",
+   "tags": "Persistent, Trigger, Lightning, Meta",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
    "gemId": "Metadata/Items/Gems/SkillGemThunderousImpact",
    "gemType": "Attack",
+   "grantedItem": "Thunderstep",
    "name": "Thunderous Impact",
    "tags": "Trigger, Melee, Slam, AoE, Lightning, Duration",
    "tier": 0,
@@ -4423,27 +4381,11 @@
    ]
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison",
-   "gemType": "Attack",
-   "name": "Toxic Pustules",
-   "tags": "Buff, Trigger, AoE, Physical, Chaos, Duration, Plant",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemTrailOfCaltrops",
    "gemType": "Attack",
    "name": "Trail of Caltrops",
    "tags": "Buff, Persistent, Trigger, Projectile, AoE, Physical, Duration, Hazard",
    "tier": 8,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemTransience",
-   "gemType": "Buff",
-   "name": "Transience",
-   "tags": "Persistent, Aura",
-   "tier": 0,
    "weaponTypes": []
   },
   {
@@ -4493,6 +4435,15 @@
    "gemType": "Spell",
    "name": "Vaal Standard",
    "tags": "Buff, Persistent, Trigger, AoE, Physical, Duration",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemValakosCharge",
+   "gemType": "Spell",
+   "grantedItem": "Lightning Coil",
+   "name": "Valako's Charge",
+   "tags": "Trigger, AoE, Lightning, Chaining",
    "tier": 0,
    "weaponTypes": []
   },
@@ -4696,6 +4647,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemWarmth",
    "gemType": "Buff",
+   "grantedItem": "Igniferis",
    "name": "Warmth",
    "tags": "Persistent, Aura",
    "tier": 0,
@@ -4722,6 +4674,7 @@
   {
    "gemId": "Metadata/Items/Gems/SkillGemWerewolfPack",
    "gemType": "Minion",
+   "grantedItem": "Alpha's Howl",
    "name": "Werewolf Pack",
    "tags": "Companion, Persistent, Physical, Pack",
    "tier": 0,
@@ -4780,6 +4733,15 @@
    "gemType": "Minion",
    "name": "Wild Protector",
    "tags": "Companion, Persistent, Physical",
+   "tier": 0,
+   "weaponTypes": []
+  },
+  {
+   "gemId": "Metadata/Items/Gems/SkillGemAncientGifts",
+   "gemType": "Buff",
+   "grantedItem": "The Hollow Mask",
+   "name": "Wildwood's Gifts",
+   "tags": "Persistent, Remnant",
    "tier": 0,
    "weaponTypes": []
   },

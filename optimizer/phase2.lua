@@ -31,6 +31,8 @@ local RARE_PRICE = { barato = 0.2, medio = 1.5, caro = 6 }
 local RARE_JEWEL_PRICE = { barato = 0.1, medio = 1, caro = 4 }
 
 local SLOTS = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2" }
+-- Frascos y charms: solo únicos, activos (se asume que se mantienen activos, como en la config de poe.ninja).
+local EXTRA_SLOTS = { "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
 local SLOT_UNIQUE_TYPE = { Helmet = "helmet", ["Body Armour"] = "body", Gloves = "gloves", Boots = "boots",
   Belt = "belt", Amulet = "amulet", ["Ring 1"] = "ring", ["Ring 2"] = "ring" }
 
@@ -198,9 +200,17 @@ local ITEM_FAST = { nodeAlloc = true, requirementsGems = true, skipEHP = true }
 local function evalItem(slot, item)
   return S.objective(calc({ repSlotName = slot, repItem = item }, true, ITEM_FAST))
 end
+local function setActive(slot)
+  local s = build.itemsTab.slots[slot]
+  if s and (slot:match("^Flask") or slot:match("^Charm")) then
+    s.active = true
+    if build.itemsTab.activeItemSet[slot] then build.itemsTab.activeItemSet[slot].active = true end
+  end
+end
 local function equip(slot, item)
   local id = build.itemsTab:AddItem(item, true)
   build.itemsTab.slots[slot]:SetSelItemId(item.id)
+  setActive(slot)
   build.itemsTab:PopulateSlots()
 end
 
@@ -263,7 +273,8 @@ end
 ---------------------------------------------------------------------------
 -- PoB ya trae los únicos parseados en main.uniqueDB (443 en 0.26).
 local SLOT_TYPE = { Helmet = "Helmet", ["Body Armour"] = "Body Armour", Gloves = "Gloves", Boots = "Boots",
-  Belt = "Belt", Amulet = "Amulet", ["Ring 1"] = "Ring", ["Ring 2"] = "Ring" }
+  Belt = "Belt", Amulet = "Amulet", ["Ring 1"] = "Ring", ["Ring 2"] = "Ring",
+  ["Flask 1"] = "Flask", ["Flask 2"] = "Flask", ["Charm 1"] = "Charm", ["Charm 2"] = "Charm", ["Charm 3"] = "Charm" }
 local uniqueCache = {}
 local function uniqueOK(it)
   return it and it.title and it.base and (not it.requirements or (it.requirements.level or 0) <= S.LEVEL)
@@ -506,7 +517,10 @@ end
 ---------------------------------------------------------------------------
 local function snapshotItems()
   local t = {}
-  for _, slot in ipairs(SLOTS) do
+  local all = {}
+  for _, sl in ipairs(SLOTS) do all[#all + 1] = sl end
+  for _, sl in ipairs(EXTRA_SLOTS) do all[#all + 1] = sl end
+  for _, slot in ipairs(all) do
     local s = build.itemsTab.slots[slot]
     local it = s and build.itemsTab.items[s.selItemId]
     if it then t[slot] = { name = it.title or it.name, base = it.baseName, rarity = it.rarity, raw = it.raw } end
@@ -558,6 +572,14 @@ local function runJob(job)
   -- Combo forzado (fase 4): únicos fijos en su ranura (no se cambian) y nodos siempre asignados.
   local locked, forcedJewels = {}, {}
   local forced = job.forced or {}
+  -- Si la habilidad la da un único, ese único va fijo en su ranura (forzado).
+  local gr = S.grantFor(data.gems[job.gemId])
+  if gr then
+    forced = { items = { { slot = gr.slot, name = gr.title } }, nodes = forced.nodes }
+    for _, f in ipairs((job.forced or {}).items or {}) do
+      if f.slot ~= gr.slot then table.insert(forced.items, f) end
+    end
+  end
   for _, f in ipairs(forced.items or {}) do
     local it
     for _, u in pairs(main.uniqueDB.list) do if u.title == f.name then it = u break end end
@@ -616,7 +638,7 @@ local function runJob(job)
       end
     end
     -- 1b) Mano secundaria (solo en la primera vuelta; en la segunda se re-optimizan sus mods)
-    if round == 1 and baseNames["Weapon 1"] then
+    if round == 1 and baseNames["Weapon 1"] and not locked["Weapon 2"] then
       resetCalc()
       local bestV, bestC, bestIt = S.objective(calcBase)
       for _, c in ipairs(offhandCandidates(baseNames["Weapon 1"])) do
@@ -641,8 +663,11 @@ local function runJob(job)
       end
       resetCalc()
     end
-    -- 2) Únicos: cada uno se compara con la pieza actual, dentro del presupuesto
-    for _, slot in ipairs(SLOTS) do
+    -- 2) Únicos: cada uno se compara con la pieza actual, dentro del presupuesto (también frascos y charms)
+    local uSlots = {}
+    for _, sl in ipairs(SLOTS) do uSlots[#uSlots + 1] = sl end
+    for _, sl in ipairs(EXTRA_SLOTS) do if build.itemsTab.slots[sl] then setActive(sl); uSlots[#uSlots + 1] = sl end end
+    for _, slot in ipairs(uSlots) do
       if not locked[slot] then
       resetCalc()
       local cur = S.objective(calcBase)
@@ -660,6 +685,7 @@ local function runJob(job)
         local p = prices[it.title]
         local cost = p or (budget == "caro" and 0 or nil)  -- sin precio: solo en el presupuesto caro
         local other = (slot == "Ring 1" and uniques["Ring 2"] == it.title) or (slot == "Ring 2" and uniques["Ring 1"] == it.title)
+        for _, sl in ipairs(EXTRA_SLOTS) do if sl ~= slot and uniques[sl] == it.title then other = true end end
         if cost and not other and spent - freed + cost + reserve <= CAP[budget] then
           local v = evalItem(slot, it)
           if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
@@ -774,7 +800,7 @@ if PHASE2_LIB then
   -- Modo librería (optimizer/phase3.lua)
   return { S = S, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, uniquesFor = uniquesFor, findBase = findBase,
            resPenalty = resPenalty, attrPenalty = attrPenalty, refreshRequirements = refreshRequirements,
-           snapshotItems = snapshotItems, updateExclude = updateExclude, socketNodes = socketNodes,
+           snapshotItems = snapshotItems, EXTRA_SLOTS = EXTRA_SLOTS, updateExclude = updateExclude, socketNodes = socketNodes,
            uniqueJewelList = uniqueJewelList, uniqueOK = uniqueOK, CAP = CAP, restoreSpirit = function(list)
              for _, entry in ipairs(list or {}) do
                local gems = {}

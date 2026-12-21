@@ -19,7 +19,8 @@ local ARGS = { unpack(arg or {}) }
 if not SCREEN_LIB_NOLOAD then dofile("HeadlessWrapper.lua") end
 local dkjson = require("dkjson")
 
-local LEVEL = tonumber(os.getenv("SCREEN_LEVEL") or "90")
+local LEVEL = tonumber(os.getenv("SCREEN_LEVEL") or "95")
+local CHARGES = os.getenv("SCREEN_CHARGES") ~= "0"
 local LAMBDA = tonumber(os.getenv("SCREEN_LAMBDA") or "0.5")
 local N_SUPPORTS = tonumber(os.getenv("SCREEN_SUPPORTS") or "5")
 local BOSS = os.getenv("POE2_BOSS") or "Pinnacle"
@@ -385,14 +386,56 @@ end
 ---------------------------------------------------------------------------
 -- Construcción de una build
 ---------------------------------------------------------------------------
+-- Habilidades que da un único (en PoB 0.27 marcadas fromItem: Guillotine → Apron of Emiran, Siege of Sands →
+-- Elysium, Anchor Drop → Tidebreaker…): se lleva ese único en su ranura y la gema al nivel que da el objeto.
+local GRANT
+local GRANT_SLOT = { Helmet = "Helmet", ["Body Armour"] = "Body Armour", Gloves = "Gloves", Boots = "Boots",
+  Belt = "Belt", Amulet = "Amulet", Ring = "Ring 1", Shield = "Weapon 2", Quiver = "Weapon 2", Focus = "Weapon 2",
+  Buckler = "Weapon 2" }
+local function grantSlot(it)
+  if it.base.weapon then return "Weapon 1" end
+  return GRANT_SLOT[it.base.type]
+end
+local function grantFor(gem)
+  if not (gem and gem.grantedEffect and gem.grantedEffect.fromItem) then return nil end
+  if not GRANT then
+    GRANT = {}
+    local list = {}
+    for _, it in pairs(main.uniqueDB.list) do if it.title and it.base then list[#list + 1] = it end end
+    table.sort(list, function(a, b) return a.title < b.title end)
+    for _, it in ipairs(list) do
+      for _, gs in ipairs(it.grantedSkills or {}) do
+        if gs.skillId and not GRANT[gs.skillId] and grantSlot(it) then
+          GRANT[gs.skillId] = { item = it, level = gs.level, slot = grantSlot(it), title = it.title }
+        end
+      end
+    end
+  end
+  return GRANT[gem.grantedEffect.id]
+end
+
 local function newBase(classId, gem, weaponBase)
   newBuild()
   build.spec:SelectClass(classId)
   build.characterLevel = LEVEL
   build.characterLevelAutoMode = false
   build.configTab.input.enemyIsBoss = BOSS
+  if CHARGES then
+    -- Cargas de frenesí, poder y aguante al máximo: lo normal en endgame y como mide poe.ninja.
+    build.configTab.input.useFrenzyCharges = true
+    build.configTab.input.usePowerCharges = true
+    build.configTab.input.useEnduranceCharges = true
+  end
   build.configTab:BuildModList()
+  local gr = grantFor(gem)
+  if gr and gr.slot == "Weapon 1" then weaponBase = gr.item.baseName end
   equipStandardGear(build.spec.curClassName, weaponBase)
+  if gr then
+    local it = makeItem(gr.item.raw)
+    build.itemsTab:AddItem(it, true)
+    build.itemsTab.slots[gr.slot]:SetSelItemId(it.id)
+    build.itemsTab:PopulateSlots()
+  end
   -- Atributo de los nodos de atributo: el principal de la gema.
   local attr = 1
   if (gem.reqDex or 0) > (gem.reqStr or 0) and (gem.reqDex or 0) >= (gem.reqInt or 0) then attr = 2
@@ -401,6 +444,7 @@ local function newBase(classId, gem, weaponBase)
   -- Grupo creado a mano (pegarlo como texto falla con nombres con comas, p. ej. los djinn).
   local e = gemEntry(gem)
   e.level, e.quality = gem.naturalMaxLevel or 20, 20
+  if gr then e.level, e.quality = gr.level or e.level, 0 end
   local group = { label = "", enabled = true, gemList = { e } }
   table.insert(build.skillsTab.socketGroupList, group)
   build.skillsTab:ProcessSocketGroup(group)
@@ -451,6 +495,8 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
   -- 1) Arma: la base que más objetivo da sin árbol ni soportes.
   local bestW, bestObj
   local wbases = weaponBasesFor(gem.grantedEffect)
+  local gr = grantFor(gem)
+  if gr and gr.slot == "Weapon 1" then wbases = { gr.item.baseName } end
   if #wbases == 0 then wbases = { false } end
   for _, wb in ipairs(wbases) do
     newBase(classId, gem, wb or nil)
@@ -675,7 +721,7 @@ end
 ---------------------------------------------------------------------------
 if SCREEN_LIB then
   -- Modo librería (optimizer/phase2.lua): se exportan las funciones sin ejecutar ningún modo.
-  return { CAND = CAND,
+  return { grantFor = grantFor, CAND = CAND,
     newBase = newBase, equipStandardGear = equipStandardGear, makeItem = makeItem, topBase = topBase,
     fullRecalc = fullRecalc, dpsOf = dpsOf, poolOf = poolOf, objective = objective, freshCalc = freshCalc,
     mainGroup = mainGroup, mainActiveSkill = mainActiveSkill, allSupports = allSupports, family = family,
@@ -720,7 +766,8 @@ elseif ARGS[1] == "--skills" then
     local ge = g.grantedEffect
     -- Antes solo Tier > 0; las 205 activas con Tier 0 (muchas de 1.0: Guillotine, Thunderous Impact,
     -- Blazing Vortex, Coiling Bolts…) quedaban fuera (contraste con poe.ninja, 20-12-2026).
-    if not ge.support and not ge.fromItem then list[#list + 1] = g end
+    -- Las que da un único entran solo si sabemos qué único (se lleva puesto en su ranura).
+    if not ge.support and (not ge.fromItem or grantFor(g)) then list[#list + 1] = g end
   end
   table.sort(list, function(a, b) return a.name < b.name end)
   for _, g in ipairs(list) do
@@ -728,7 +775,8 @@ elseif ARGS[1] == "--skills" then
     for k in pairs(g.grantedEffect.weaponTypes or {}) do wt[#wt + 1] = k end
     table.sort(wt)
     io.stdout:write("@@SKILL@@", dkjson.encode({ gemId = g.id, name = g.name, tags = g.tagString,
-      gemType = g.gemType, weaponTypes = wt, tier = g.Tier or 0 }), "\n")
+      gemType = g.gemType, weaponTypes = wt, tier = g.Tier or 0,
+      grantedItem = grantFor(g) and grantFor(g).title or nil }), "\n")
   end
   local cls = {}
   for id, c in pairs(build.spec.tree.classes) do

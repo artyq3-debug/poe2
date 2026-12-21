@@ -79,8 +79,13 @@ local function runBase(b)
   local function addU(slot, it, group)
     pieces[#pieces + 1] = { kind = "U", slot = slot, item = it, name = it.title, group = group, special = special(it) }
   end
+  -- ranuras fijas: la del único que da la habilidad y las de objetos forzados
+  local fixed = {}
+  local gr = S.grantFor(data.gems[b.gemId])
+  if gr then fixed[gr.slot] = true end
+  for _, f in ipairs((b.forced or {}).items or {}) do fixed[f.slot] = true end
   for _, slot in ipairs(P.SLOTS) do
-    if slot ~= "Ring 2" then
+    if slot ~= "Ring 2" and not fixed[slot] then
       local base = slot == "Weapon 1" and wb or slot == "Weapon 2" and ob or nil
       if (slot ~= "Weapon 1" and slot ~= "Weapon 2") or base then
         for _, it in ipairs(P.uniquesFor(slot, base)) do addU(slot, it, slot) end

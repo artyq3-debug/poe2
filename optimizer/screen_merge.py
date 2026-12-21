@@ -5,6 +5,7 @@ Uso: python3 -m optimizer.screen_merge <carpeta_con_trozos> <salida.jsonl>
 from __future__ import annotations
 
 import gzip
+import os
 import json
 import sys
 from pathlib import Path
@@ -23,7 +24,9 @@ def main(argv=None) -> int:
     sources = sorted(parts.rglob("raw.jsonl"))
     old = ROOT / "results" / "screen" / "raw.jsonl.gz"
     texts = [p.read_text() for p in sources]
-    if old.exists():
+    # SCREEN_FRESH=1 (trigger «mode: fresh»): cribado completo nuevo, sin mezclar con el anterior
+    # (p. ej. al cambiar de versión de PoB).
+    if old.exists() and os.environ.get("SCREEN_FRESH") != "1":
         texts.append(gzip.open(old, "rt").read())
     for text in texts:
         for l in text.splitlines():

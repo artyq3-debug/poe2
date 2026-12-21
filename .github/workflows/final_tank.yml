@@ -3,6 +3,9 @@
 # optimizer/final_tank.trigger. Resultados en results/final_tank/; la clasificación final junta las dos pasadas.
 name: Reconstrucción tanque
 on:
+  workflow_run:
+    workflows: ["Combos"]
+    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
