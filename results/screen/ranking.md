@@ -1,6 +1,6 @@
 # Fase 1 — cribado: clase de ascensión × habilidad principal
 
-Trabajos hechos: **4198 de 5031** (clase × habilidad; cada uno da una fila por ascensión). Filas con daño: 6532. Habilidades sin daño propio (auras, buffs, etc.): 188.
+Trabajos hechos: **4894 de 4951** (clase × habilidad; cada uno da una fila por ascensión). Filas con daño: 5912. Habilidades sin daño propio (auras, buffs, etc.): 229.
 
 **Qué cubre cada número.** Heurístico, no exhaustivo: árbol greedy (objetivo ln DPS + 0,5·ln(Vida+ES)), 5 soportes greedy (sin soportes de linaje), 8 puntos de ascensión greedy, nivel 90, equipo estándar igual para todos (arma blanca de la mejor base con calidad 20; resto raros con +60 vida y +17% a todas las resistencias elementales; base de armadura según los atributos de la clase), sin únicos, sin joyas, sin auras ni buffs extra, configuración de PoB por defecto con jefe pinnacle. Sirve para **cribar**: qué combinaciones merecen la búsqueda profunda (fase 2). Los DPS entre arquetipos (ataque/hechizo/minion) no son del todo comparables con equipo blanco.
 
@@ -12,61 +12,61 @@ Detonate Dead sale primera en todas las ascensiones (~200.000–340.000 DPS) por
 
 | Ascensión | Habilidad | DPS | EHP | Vida | ES | Arma | Soportes |  |
 |---|---|---|---|---|---|---|---|---|
-| Acolyte of Chayula | Thunderous Impact | 239.225 | 4.835 | 1985 | 102 | Permafrost Staff | Close Combat II, Lightning Mastery, Poison II, Elemental Penetration, Lightning Attunement |  |
-| Assassin | Hammer of the Gods | 201.033 | 4.371 | 1890 | 186 | Ruination Maul | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Titan | Hammer of the Gods | 191.147 | 5.496 | 2422 | 0 | Ruination Maul | Bleed III, Inexorable Critical, Brutality II, Concentrated Area, Heavy Swing |  cond. |
-| Invoker | Thunderous Impact | 181.118 | 4.864 | 1985 | 130 | Permafrost Staff | Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Titan | Anchor Drop | 179.923 | 5.576 | 2461 | 0 | Ruination Maul | Bleed III, Brutality II, Cooldown Recovery II, Deliberation, Close Combat II |  |
-| Amazon | Thunderous Impact | 176.186 | 4.322 | 1964 | 0 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Assassin | Thunderous Impact | 171.466 | 4.835 | 1985 | 102 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Close Combat II, Lightning Mastery, Elemental Armament II |  |
-| Titan | Arohongui's Bloodmoon | 171.125 | 5.005 | 2058 | 0 | Permafrost Staff | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Heavy Projectiles II |  |
-| Amazon | Hammer of the Gods | 170.416 | 4.013 | 1890 | 0 | Ruination Maul | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Assassin | Arohongui's Bloodmoon | 169.663 | 4.018 | 1691 | 242 | Permafrost Staff | Inexorable Critical, Elemental Focus, Cold Attunement, Deliberation, Considered Casting |  |
-| Spirit Walker | Hammer of the Gods | 168.742 | 4.013 | 1890 | 0 | Ruination Maul | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Spirit Walker | Thunderous Impact | 168.205 | 4.322 | 1964 | 0 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Ritualist | Hammer of the Gods | 167.230 | 4.124 | 1944 | 0 | Ruination Maul | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Gemling Legionnaire | Thunderous Impact | 165.777 | 5.119 | 2230 | 0 | Permafrost Staff | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Ritualist | Thunderous Impact | 163.785 | 4.439 | 2019 | 0 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Pathfinder | Hammer of the Gods | 161.417 | 4.147 | 1911 | 0 | Ruination Maul | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Master at Arms | Thunderous Impact | 159.810 | 5.162 | 2213 | 0 | Permafrost Staff | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Pathfinder | Thunderous Impact | 156.491 | 4.671 | 2006 | 0 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Infiltrator | Hammer of the Gods | 156.188 | 4.385 | 1890 | 186 | Ruination Maul | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Deadeye | Hammer of the Gods | 155.022 | 3.981 | 1911 | 0 | Ruination Maul | Bleed II, Poison II, Concentrated Area, Heavy Swing, Brutality II |  cond. |
-| Deadeye | Thunderous Impact | 153.213 | 4.390 | 2006 | 0 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Acolyte of Chayula | Hammer of the Gods | 152.710 | 4.922 | 1985 | 186 | Ruination Maul | Poison II, Concentrated Area, Inexorable Critical, Bleed II, Deliberation |  cond. |
-| Witchhunter | Thunderous Impact | 152.619 | 5.079 | 2003 | 0 | Permafrost Staff | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Knight | Thunderous Impact | 152.520 | 4.760 | 2003 | 0 | Permafrost Staff | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Oracle | Arohongui's Bloodmoon | 150.545 | 4.623 | 1634 | 480 | Permafrost Staff | Elemental Focus, Inexorable Critical, Cold Attunement, Deliberation, Considered Casting |  |
-| Martial Artist | Thunderous Impact | 148.876 | 4.887 | 1995 | 130 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Tactician | Thunderous Impact | 144.988 | 4.613 | 2003 | 0 | Permafrost Staff | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Lich | Thunderous Impact | 142.506 | 5.732 | 2128 | 674 | Permafrost Staff | Close Combat II, Lightning Mastery, Lightning Attunement, Elemental Penetration, Elemental Armament II |  |
-| Gemling Legionnaire | Hammer of the Gods | 142.499 | 5.002 | 2230 | 0 | Ruination Maul | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Infiltrator | Thunderous Impact | 142.052 | 4.850 | 1985 | 102 | Permafrost Staff | Elemental Penetration, Lightning Attunement, Close Combat II, Elemental Armament II, Elemental Focus |  |
-| Acolyte of Chayula | Arohongui's Bloodmoon | 141.683 | 4.118 | 1718 | 242 | Permafrost Staff | Inexorable Critical, Deliberation, Extraction, Heavy Projectiles II, Considered Casting |  |
-| Shaman | Arohongui's Bloodmoon | 140.119 | 4.603 | 1634 | 503 | Permafrost Staff | Elemental Focus, Deliberation, Inexorable Critical, Cold Attunement, Considered Casting |  |
-| Master at Arms | Hammer of the Gods | 139.151 | 4.514 | 2003 | 0 | Ruination Maul | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Infiltrator | Arohongui's Bloodmoon | 138.369 | 4.033 | 1691 | 242 | Permafrost Staff | Inexorable Critical, Elemental Focus, Cold Attunement, Deliberation, Considered Casting |  |
-| Knight | Hammer of the Gods | 135.788 | 4.493 | 1961 | 0 | Ruination Maul | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Witchhunter | Hammer of the Gods | 132.158 | 4.888 | 2003 | 0 | Ruination Maul | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Acolyte of Chayula | Anchor Drop | 130.636 | 4.343 | 1964 | 102 | Ruination Maul | Poison II, Bleed II, Deliberation, Brutality II, Close Combat II |  |
-| Stormweaver | Arohongui's Bloodmoon | 130.206 | 6.227 | 1606 | 1549 | Permafrost Staff | Elemental Focus, Cold Attunement, Deliberation, Inexorable Critical, Heavy Projectiles II |  |
-| Gemling Legionnaire | Anchor Drop | 127.771 | 5.002 | 2230 | 0 | Ruination Maul | Bleed II, Brutality II, Heft, Deliberation, Close Combat II |  |
-| Witchhunter | Anchor Drop | 127.695 | 4.445 | 2003 | 0 | Ruination Maul | Bleed II, Brutality II, Deliberation, Close Combat II, Heft |  |
+| Acolyte of Chayula | Acidic Concoction | 760.846 | 5.060 | 2145 | 186 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Deliberation |  |
+| Deadeye | Acidic Concoction | 553.471 | 4.963 | 2123 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Pathfinder | Acidic Concoction | 501.683 | 4.963 | 2123 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Pathfinder | Acidic Concoction | 501.683 | 5.305 | 2123 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Assassin | Acidic Concoction | 485.889 | 4.896 | 2145 | 186 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Spirit Walker | Acidic Concoction | 425.181 | 4.788 | 2090 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Amazon | Acidic Concoction | 420.428 | 4.788 | 2090 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Martial Artist | Acidic Concoction | 416.153 | 5.170 | 2156 | 214 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Invoker | Acidic Concoction | 409.221 | 5.147 | 2145 | 214 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Ritualist | Acidic Concoction | 406.629 | 4.483 | 2148 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Infiltrator | Acidic Concoction | 390.379 | 4.910 | 2145 | 186 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Master at Arms | Acidic Concoction | 371.249 | 5.611 | 2341 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Acolyte of Chayula | Explosive Concoction | 369.978 | 5.397 | 2145 | 186 | ninguna | Ferocity, Hit and Run, Fire Penetration II, Concentrated Area, Deliberation |  |
+| Knight | Acidic Concoction | 353.230 | 5.157 | 2121 | 0 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Acolyte of Chayula | Arohongui's Bloodmoon | 326.947 | 4.375 | 1815 | 242 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Deliberation, Elemental Focus |  |
+| Infernalist | Arohongui's Bloodmoon | 315.449 | 6.497 | 1865 | 1880 | Permafrost Staff | Ferocity, Concentrated Area, Elemental Focus, Inexorable Critical, Cold Attunement |  |
+| Chronomancer | Acidic Concoction | 306.077 | 5.340 | 2178 | 539 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Stormweaver | Acidic Concoction | 298.767 | 5.340 | 2178 | 539 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Disciple of Varashta | Acidic Concoction | 298.767 | 6.454 | 2178 | 674 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Invoker | Arohongui's Bloodmoon | 288.683 | 4.375 | 1815 | 242 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Elemental Focus, Deliberation |  |
+| Assassin | Arohongui's Bloodmoon | 271.392 | 4.375 | 1815 | 242 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Cold Attunement, Elemental Focus |  |
+| Stormweaver | Arohongui's Bloodmoon | 253.750 | 5.801 | 1724 | 1216 | Permafrost Staff | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Cold Attunement |  |
+| Acolyte of Chayula | Shattering Concoction | 249.316 | 5.321 | 2112 | 186 | ninguna | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Deliberation |  |
+| Assassin | Hammer of the Gods | 246.843 | 4.692 | 2046 | 186 | Ruination Maul | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Deadeye | Explosive Concoction | 245.048 | 5.707 | 2156 | 0 | ninguna | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Lich | Arohongui's Bloodmoon | 243.395 | 6.449 | 1771 | 1496 | Permafrost Staff | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Deliberation |  |
+| Titan | Arohongui's Bloodmoon | 238.512 | 5.100 | 2219 | 0 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Elemental Focus, Elemental Penetration |  |
+| Invoker | Explosive Concoction | 237.358 | 5.397 | 2145 | 186 | ninguna | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Assassin | Explosive Concoction | 235.721 | 5.397 | 2145 | 186 | ninguna | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Chronomancer | Arohongui's Bloodmoon | 232.466 | 5.801 | 1724 | 1216 | Permafrost Staff | Ferocity, Concentrated Area, Elemental Focus, Inexorable Critical, Cold Attunement |  |
+| Acolyte of Chayula | Fulminating Concoction | 232.005 | 5.321 | 2112 | 186 | ninguna | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Deliberation |  |
+| Gemling Legionnaire | Explosive Concoction | 226.983 | 5.803 | 2473 | 0 | ninguna | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Disciple of Varashta | Arohongui's Bloodmoon | 224.886 | 7.723 | 1724 | 1376 | Permafrost Staff | Ferocity, Concentrated Area, Elemental Focus, Inexorable Critical, Cold Attunement |  |
+| Oracle | Arohongui's Bloodmoon | 224.717 | 4.686 | 1835 | 198 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Extraction, Elemental Penetration |  |
+| Blood Mage | Arohongui's Bloodmoon | 223.553 | 208054 | 1987 | 1236 | Permafrost Staff | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Cold Attunement |  EHP? |
+| Infiltrator | Arohongui's Bloodmoon | 222.413 | 4.390 | 1815 | 242 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Cold Attunement, Elemental Focus |  |
+| Lich | Acidic Concoction | 219.137 | 5.609 | 2317 | 539 | ninguna | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Titan | Explosive Concoction | 219.121 | 6.071 | 2689 | 0 | ninguna | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Martial Artist | Arohongui's Bloodmoon | 217.186 | 4.476 | 1826 | 270 | Permafrost Staff | Ferocity, Inexorable Critical, Concentrated Area, Elemental Focus, Cold Attunement |  |
+| Pathfinder | Explosive Concoction | 215.792 | 6.061 | 2156 | 0 | ninguna | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
 
 ## Habilidades de cadáver (DPS optimista: supone cadáveres siempre disponibles)
 
 | Ascensión | Habilidad | DPS | EHP | Soportes |  |
 |---|---|---|---|---|---|
-| Gemling Legionnaire | Detonate Dead | 341.067 | 3.994 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Titan | Detonate Dead | 329.128 | 4.728 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Considered Casting |  |
-| Acolyte of Chayula | Detonate Dead | 326.636 | 4.225 | Concentrated Area, Inexorable Critical, Bleed III, Deliberation, Brutality II |  |
-| Infernalist | Detonate Dead | 317.829 | 6.132 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Considered Casting |  |
-| Witchhunter | Detonate Dead | 310.278 | 4.318 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Spirit Walker | Detonate Dead | 298.896 | 3.730 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Pathfinder | Detonate Dead | 296.257 | 3.861 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Amazon | Detonate Dead | 296.257 | 3.730 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Ritualist | Detonate Dead | 295.770 | 3.832 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Master at Arms | Detonate Dead | 294.764 | 3.938 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
+| Deadeye | Detonate Dead | 393.192 | 4.052 | Bleed III, Concentrated Area, Ferocity, Brutality II, Inexorable Critical |  |
+| Acolyte of Chayula | Detonate Dead | 391.387 | 4.632 | Ferocity, Concentrated Area, Inexorable Critical, Deliberation, Poison II |  |
+| Titan | Detonate Dead | 379.007 | 5.209 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Amazon | Detonate Dead | 368.484 | 4.083 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Pathfinder | Detonate Dead | 368.426 | 4.240 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Spirit Walker | Detonate Dead | 366.636 | 4.083 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Ritualist | Detonate Dead | 365.834 | 3.826 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Gemling Legionnaire | Detonate Dead | 354.318 | 4.321 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
+| Infernalist | Detonate Dead | 342.818 | 7.203 | Ferocity, Bleed III, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Witchhunter | Detonate Dead | 322.159 | 4.629 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
 
 ## Top 40 global por daño × defensa (DPS × EHP / 10⁶)
 
@@ -74,77 +74,77 @@ Sin las filas con EHP no fiable (más de 5× la mediana; ver «EHP?») ni las de
 
 | Ascensión | Habilidad | DxD | DPS | EHP |  |
 |---|---|---|---|---|---|
-| Acolyte of Chayula | Thunderous Impact | 1.157 | 239.225 | 4.835 |  |
-| Titan | Hammer of the Gods | 1.051 | 191.147 | 5.496 |  cond. |
-| Titan | Anchor Drop | 1.003 | 179.923 | 5.576 |  |
-| Disciple of Varashta | Arohongui's Bloodmoon | 981 | 122.972 | 7.979 |  |
-| Invoker | Thunderous Impact | 881 | 181.118 | 4.864 |  |
-| Assassin | Hammer of the Gods | 879 | 201.033 | 4.371 |  cond. |
-| Titan | Arohongui's Bloodmoon | 857 | 171.125 | 5.005 |  |
-| Gemling Legionnaire | Thunderous Impact | 849 | 165.777 | 5.119 |  |
-| Assassin | Thunderous Impact | 829 | 171.466 | 4.835 |  |
-| Master at Arms | Thunderous Impact | 825 | 159.810 | 5.162 |  |
-| Lich | Thunderous Impact | 817 | 142.506 | 5.732 |  |
-| Stormweaver | Arohongui's Bloodmoon | 811 | 130.206 | 6.227 |  |
-| Chronomancer | Arohongui's Bloodmoon | 790 | 126.918 | 6.227 |  |
-| Witchhunter | Thunderous Impact | 775 | 152.619 | 5.079 |  |
-| Amazon | Thunderous Impact | 761 | 176.186 | 4.322 |  |
-| Acolyte of Chayula | Hammer of the Gods | 752 | 152.710 | 4.922 |  cond. |
-| Pathfinder | Thunderous Impact | 731 | 156.491 | 4.671 |  |
-| Martial Artist | Thunderous Impact | 728 | 148.876 | 4.887 |  |
-| Ritualist | Thunderous Impact | 727 | 163.785 | 4.439 |  |
-| Spirit Walker | Thunderous Impact | 727 | 168.205 | 4.322 |  |
-| Knight | Thunderous Impact | 726 | 152.520 | 4.760 |  |
-| Titan | Thunderous Impact | 716 | 126.473 | 5.660 |  |
-| Gemling Legionnaire | Hammer of the Gods | 713 | 142.499 | 5.002 |  cond. |
-| Disciple of Varashta | Thunderous Impact | 707 | 115.417 | 6.125 |  |
-| Oracle | Arohongui's Bloodmoon | 696 | 150.545 | 4.623 |  |
-| Ritualist | Hammer of the Gods | 690 | 167.230 | 4.124 |  cond. |
-| Infiltrator | Thunderous Impact | 689 | 142.052 | 4.850 |  |
-| Infiltrator | Hammer of the Gods | 685 | 156.188 | 4.385 |  cond. |
-| Amazon | Hammer of the Gods | 684 | 170.416 | 4.013 |  cond. |
-| Assassin | Arohongui's Bloodmoon | 682 | 169.663 | 4.018 |  |
-| Spirit Walker | Hammer of the Gods | 677 | 168.742 | 4.013 |  cond. |
-| Deadeye | Thunderous Impact | 673 | 153.213 | 4.390 |  |
-| Pathfinder | Hammer of the Gods | 669 | 161.417 | 4.147 |  cond. |
-| Tactician | Thunderous Impact | 669 | 144.988 | 4.613 |  |
-| Chronomancer | Thunderous Impact | 648 | 117.926 | 5.499 |  |
-| Infernalist | Thunderous Impact | 648 | 122.592 | 5.284 |  |
-| Witchhunter | Hammer of the Gods | 646 | 132.158 | 4.888 |  cond. |
-| Shaman | Arohongui's Bloodmoon | 645 | 140.119 | 4.603 |  |
-| Gemling Legionnaire | Anchor Drop | 639 | 127.771 | 5.002 |  |
-| Stormweaver | Thunderous Impact | 635 | 115.417 | 5.499 |  |
+| Acolyte of Chayula | Acidic Concoction | 3.850 | 760.846 | 5.060 |  |
+| Deadeye | Acidic Concoction | 2.747 | 553.471 | 4.963 |  |
+| Pathfinder | Acidic Concoction | 2.662 | 501.683 | 5.305 |  |
+| Pathfinder | Acidic Concoction | 2.490 | 501.683 | 4.963 |  |
+| Assassin | Acidic Concoction | 2.379 | 485.889 | 4.896 |  |
+| Martial Artist | Acidic Concoction | 2.152 | 416.153 | 5.170 |  |
+| Invoker | Acidic Concoction | 2.106 | 409.221 | 5.147 |  |
+| Master at Arms | Acidic Concoction | 2.083 | 371.249 | 5.611 |  |
+| Infernalist | Arohongui's Bloodmoon | 2.049 | 315.449 | 6.497 |  |
+| Spirit Walker | Acidic Concoction | 2.036 | 425.181 | 4.788 |  |
+| Amazon | Acidic Concoction | 2.013 | 420.428 | 4.788 |  |
+| Acolyte of Chayula | Explosive Concoction | 1.997 | 369.978 | 5.397 |  |
+| Disciple of Varashta | Acidic Concoction | 1.928 | 298.767 | 6.454 |  |
+| Infiltrator | Acidic Concoction | 1.917 | 390.379 | 4.910 |  |
+| Ritualist | Acidic Concoction | 1.823 | 406.629 | 4.483 |  |
+| Knight | Acidic Concoction | 1.822 | 353.230 | 5.157 |  |
+| Disciple of Varashta | Arohongui's Bloodmoon | 1.737 | 224.886 | 7.723 |  |
+| Chronomancer | Acidic Concoction | 1.635 | 306.077 | 5.340 |  |
+| Stormweaver | Acidic Concoction | 1.596 | 298.767 | 5.340 |  |
+| Lich | Arohongui's Bloodmoon | 1.570 | 243.395 | 6.449 |  |
+| Stormweaver | Arohongui's Bloodmoon | 1.472 | 253.750 | 5.801 |  |
+| Acolyte of Chayula | Arohongui's Bloodmoon | 1.430 | 326.947 | 4.375 |  |
+| Deadeye | Explosive Concoction | 1.398 | 245.048 | 5.707 |  |
+| Chronomancer | Arohongui's Bloodmoon | 1.349 | 232.466 | 5.801 |  |
+| Titan | Explosive Concoction | 1.330 | 219.121 | 6.071 |  |
+| Acolyte of Chayula | Shattering Concoction | 1.327 | 249.316 | 5.321 |  |
+| Gemling Legionnaire | Explosive Concoction | 1.317 | 226.983 | 5.803 |  |
+| Pathfinder | Explosive Concoction | 1.308 | 215.792 | 6.061 |  |
+| Pathfinder | Explosive Concoction | 1.308 | 215.792 | 6.061 |  |
+| Master at Arms | Explosive Concoction | 1.297 | 206.397 | 6.282 |  |
+| Invoker | Explosive Concoction | 1.281 | 237.358 | 5.397 |  |
+| Assassin | Explosive Concoction | 1.272 | 235.721 | 5.397 |  |
+| Invoker | Arohongui's Bloodmoon | 1.263 | 288.683 | 4.375 |  |
+| Acolyte of Chayula | Fulminating Concoction | 1.235 | 232.005 | 5.321 |  |
+| Lich | Acidic Concoction | 1.229 | 219.137 | 5.609 |  |
+| Titan | Arohongui's Bloodmoon | 1.216 | 238.512 | 5.100 |  |
+| Titan | Hammer of the Gods | 1.201 | 198.404 | 6.053 |  cond. |
+| Lich | Explosive Concoction | 1.200 | 207.688 | 5.776 |  |
+| Assassin | Arohongui's Bloodmoon | 1.187 | 271.392 | 4.375 |  |
+| Witchhunter | Explosive Concoction | 1.172 | 211.808 | 5.535 |  |
 
 ## Resumen por clase de ascensión
 
 | Ascensión | Filas | Mejor DPS | Habilidad | Mejor DPS sin cadáveres | Habilidad | Mejor DxD | Habilidad |
 |---|---|---|---|---|---|---|---|
-| Gemling Legionnaire | 251 | 341.067 | Detonate Dead | 165.777 | Thunderous Impact | 1.362 | Detonate Dead |
-| Titan | 250 | 329.128 | Detonate Dead | 191.147 | Hammer of the Gods | 1.556 | Detonate Dead |
-| Acolyte of Chayula | 255 | 326.636 | Detonate Dead | 239.225 | Thunderous Impact | 1.380 | Detonate Dead |
-| Infernalist | 251 | 317.829 | Detonate Dead | 122.592 | Thunderous Impact | 1.949 | Detonate Dead |
-| Witchhunter | 251 | 310.278 | Detonate Dead | 152.619 | Thunderous Impact | 1.340 | Detonate Dead |
-| Spirit Walker | 253 | 298.896 | Detonate Dead | 168.742 | Hammer of the Gods | 1.115 | Detonate Dead |
-| Pathfinder | 254 | 296.257 | Detonate Dead | 161.417 | Hammer of the Gods | 1.144 | Detonate Dead |
-| Amazon | 251 | 296.257 | Detonate Dead | 176.186 | Thunderous Impact | 1.105 | Detonate Dead |
-| Ritualist | 252 | 295.770 | Detonate Dead | 167.230 | Hammer of the Gods | 1.133 | Detonate Dead |
-| Tactician | 251 | 294.764 | Detonate Dead | 144.988 | Thunderous Impact | 1.137 | Detonate Dead |
-| Master at Arms | 254 | 294.764 | Detonate Dead | 159.810 | Thunderous Impact | 1.161 | Detonate Dead |
-| Knight | 250 | 294.764 | Detonate Dead | 152.520 | Thunderous Impact | 1.173 | Detonate Dead |
-| Deadeye | 251 | 292.039 | Detonate Dead | 155.022 | Hammer of the Gods | 1.078 | Detonate Dead |
-| Blood Mage | 251 | 274.692 | Detonate Dead | 120.690 | Thunderous Impact | — (EHP no fiable) |  |
-| Assassin | 247 | 258.017 | Detonate Dead | 201.033 | Hammer of the Gods | 1.090 | Detonate Dead |
-| Oracle | 250 | 237.701 | Detonate Dead | 150.545 | Arohongui's Bloodmoon | 1.058 | Detonate Dead |
-| Shaman | 249 | 230.921 | Detonate Dead | 140.119 | Arohongui's Bloodmoon | 1.025 | Detonate Dead |
-| Invoker | 253 | 229.690 | Detonate Dead | 181.118 | Thunderous Impact | 988 | Detonate Dead |
-| Warbringer | 252 | 222.312 | Detonate Dead | 116.495 | Arohongui's Bloodmoon | 926 | Detonate Dead |
-| Smith of Kitava | 253 | 222.312 | Detonate Dead | 118.739 | Hammer of the Gods | 923 | Detonate Dead |
-| Infiltrator | 249 | 210.443 | Detonate Dead | 156.188 | Hammer of the Gods | 892 | Detonate Dead |
-| Lich | 249 | 209.293 | Detonate Dead | 142.506 | Thunderous Impact | 1.233 | Detonate Dead |
-| Martial Artist | 253 | 209.238 | Detonate Dead | 148.876 | Thunderous Impact | 905 | Detonate Dead |
-| Stormweaver | 249 | 205.438 | Detonate Dead | 130.206 | Arohongui's Bloodmoon | 1.121 | Detonate Dead |
-| Chronomancer | 252 | 191.067 | Detonate Dead | 126.918 | Arohongui's Bloodmoon | 1.043 | Detonate Dead |
-| Disciple of Varashta | 251 | 186.065 | Detonate Dead | 122.972 | Arohongui's Bloodmoon | 1.337 | Detonate Dead |
+| Acolyte of Chayula | 229 | 760.846 | Acidic Concoction | 760.846 | Acidic Concoction | 3.850 | Acidic Concoction |
+| Deadeye | 229 | 553.471 | Acidic Concoction | 553.471 | Acidic Concoction | 2.747 | Acidic Concoction |
+| Pathfinder | 234 | 501.683 | Acidic Concoction | 501.683 | Acidic Concoction | 2.662 | Acidic Concoction |
+| Assassin | 229 | 485.889 | Acidic Concoction | 485.889 | Acidic Concoction | 2.379 | Acidic Concoction |
+| Spirit Walker | 231 | 425.181 | Acidic Concoction | 425.181 | Acidic Concoction | 2.036 | Acidic Concoction |
+| Amazon | 230 | 420.428 | Acidic Concoction | 420.428 | Acidic Concoction | 2.013 | Acidic Concoction |
+| Martial Artist | 230 | 416.153 | Acidic Concoction | 416.153 | Acidic Concoction | 2.152 | Acidic Concoction |
+| Invoker | 229 | 409.221 | Acidic Concoction | 409.221 | Acidic Concoction | 2.106 | Acidic Concoction |
+| Ritualist | 229 | 406.629 | Acidic Concoction | 406.629 | Acidic Concoction | 1.823 | Acidic Concoction |
+| Infiltrator | 231 | 390.379 | Acidic Concoction | 390.379 | Acidic Concoction | 1.917 | Acidic Concoction |
+| Titan | 229 | 379.007 | Detonate Dead | 238.512 | Arohongui's Bloodmoon | 1.974 | Detonate Dead |
+| Master at Arms | 166 | 371.249 | Acidic Concoction | 371.249 | Acidic Concoction | 2.083 | Acidic Concoction |
+| Gemling Legionnaire | 229 | 354.318 | Detonate Dead | 226.983 | Explosive Concoction | 1.531 | Detonate Dead |
+| Knight | 230 | 353.230 | Acidic Concoction | 353.230 | Acidic Concoction | 1.822 | Acidic Concoction |
+| Infernalist | 230 | 342.818 | Detonate Dead | 315.449 | Arohongui's Bloodmoon | 2.469 | Detonate Dead |
+| Witchhunter | 229 | 322.159 | Detonate Dead | 211.808 | Explosive Concoction | 1.491 | Detonate Dead |
+| Chronomancer | 229 | 306.077 | Acidic Concoction | 306.077 | Acidic Concoction | 1.635 | Acidic Concoction |
+| Tactician | 230 | 306.051 | Detonate Dead | 201.217 | Explosive Concoction | 1.279 | Detonate Dead |
+| Stormweaver | 229 | 298.767 | Acidic Concoction | 298.767 | Acidic Concoction | 1.596 | Acidic Concoction |
+| Disciple of Varashta | 232 | 298.767 | Acidic Concoction | 298.767 | Acidic Concoction | 1.928 | Acidic Concoction |
+| Blood Mage | 230 | 297.681 | Detonate Dead | 223.553 | Arohongui's Bloodmoon | — (EHP no fiable) |  |
+| Oracle | 230 | 281.790 | Detonate Dead | 224.717 | Arohongui's Bloodmoon | 1.320 | Detonate Dead |
+| Shaman | 229 | 275.553 | Detonate Dead | 212.717 | Arohongui's Bloodmoon | 1.288 | Detonate Dead |
+| Lich | 229 | 265.162 | Detonate Dead | 243.395 | Arohongui's Bloodmoon | 1.760 | Detonate Dead |
+| Smith of Kitava | 230 | 256.701 | Detonate Dead | 160.423 | Explosive Concoction | 1.214 | Detonate Dead |
+| Warbringer | 230 | 256.621 | Detonate Dead | 159.151 | Arohongui's Bloodmoon | 1.176 | Detonate Dead |
 
 ## Dónde rinde más cada habilidad (ventaja de la ascensión)
 
@@ -152,46 +152,46 @@ Con equipo blanco y árbol greedy, el DPS bruto depende sobre todo de la habilid
 
 | Ascensión | Habilidad | Ventaja | DPS | EHP | Soportes |
 |---|---|---|---|---|---|
-| Ritualist | Explosive Grenade | 2,93 | 21.457 | 4.672 | Bleed III, Concentrated Area, Fire Attunement, Elemental Armament II, Deliberation |
-| Acolyte of Chayula | Herald of Blood | 2,91 | 17.240 | 4.321 | Poison II, Deadly Herald, Close Combat II, Brutality II, Bleed II |
-| Acolyte of Chayula | Poisonburst Arrow | 2,83 | 61.477 | 3.792 | Poison II, Inexorable Critical, Hit and Run, Deliberation, Close Combat II |
-| Acolyte of Chayula | Bonespear Field | 2,81 | 14.494 | 3.874 | Poison II, Inexorable Critical, Hit and Run, Close Combat II, Delayed Reaction |
-| Acolyte of Chayula | Gas Arrow | 2,70 | 21.107 | 3.792 | Poison II, Inexorable Critical, Concentrated Area, Hit and Run, Deliberation |
-| Acolyte of Chayula | Tempest Flurry | 2,67 | 24.643 | 3.917 | Hit and Run, Inexorable Critical, Concentrated Area, Close Combat II, Elemental Penetration |
-| Acolyte of Chayula | Freezing Salvo | 2,66 | 21.316 | 4.412 | Hit and Run, Concentrated Area, Deliberation, Close Combat II, Heavy Projectiles II |
-| Acolyte of Chayula | Magnetic Salvo | 2,62 | 11.530 | 4.092 | Poison II, Hit and Run, Ballistics, Inexorable Critical, Close Combat II |
-| Acolyte of Chayula | Glacial Cascade | 2,53 | 13.481 | 4.224 | Hit and Run, Inexorable Critical, Concentrated Area, Deliberation, Close Combat II |
-| Lich | Wardbound Minions | 2,47 | 13.527 | 7.208 | Elemental Penetration, Feeding Frenzy II, Concentrated Area, Deliberation, Cold Attunement |
-| Acolyte of Chayula | Cyclone | 2,45 | 13.591 | 5.100 | Hit and Run, Deliberation, Close Combat II, Inexorable Critical, Chaos Attunement |
-| Acolyte of Chayula | Lightning Rod | 2,42 | 15.294 | 4.412 | Hit and Run, Concentrated Area, Deliberation, Close Combat II, Heavy Projectiles II |
-| Assassin | Herald of Blood | 2,39 | 14.144 | 4.278 | Poison II, Deadly Herald, Brutality II, Bleed II, Close Combat II |
-| Acolyte of Chayula | Toxic Growth | 2,33 | 12.330 | 3.960 | Poison II, Inexorable Critical, Concentrated Area, Hit and Run, Close Combat II |
-| Acolyte of Chayula | Storm Wave | 2,33 | 32.362 | 4.092 | Hit and Run, Concentrated Area, Inexorable Critical, Deliberation, Close Combat II |
-| Acolyte of Chayula | Spiral Volley | 2,30 | 30.737 | 3.792 | Poison II, Inexorable Critical, Hit and Run, Close Combat II, Ballistics |
-| Acolyte of Chayula | Vine Arrow | 2,28 | 38.796 | 4.092 | Poison II, Inexorable Critical, Hit and Run, Ballistics, Deliberation |
-| Acolyte of Chayula | Ice Shot | 2,28 | 34.897 | 4.412 | Hit and Run, Deliberation, Close Combat II, Heavy Projectiles II, Inexorable Critical |
-| Acolyte of Chayula | Shard of Winter | 2,28 | 41.297 | 4.295 | Embitter, Elemental Focus, Controlled Destruction, Deliberation, Extraction |
-| Acolyte of Chayula | Shadow Assault | 2,25 | 17.257 | 3.792 | Poison II, Inexorable Critical, Runic Infusion, Close Combat II, Brutality II |
-| Acolyte of Chayula | Blade of Night | 2,22 | 19.639 | 4.181 | Poison II, Inexorable Critical, Runic Infusion, Close Combat II, Hit and Run |
-| Acolyte of Chayula | Falling Thunder | 2,22 | 32.553 | 3.834 | Hit and Run, Inexorable Critical, Concentrated Area, Close Combat II, Poison II |
-| Acolyte of Chayula | Shockchain Arrow | 2,17 | 18.555 | 4.412 | Hit and Run, Deliberation, Poison II, Close Combat II, Inexorable Critical |
-| Acolyte of Chayula | Ice Strike | 2,17 | 34.828 | 4.455 | Hit and Run, Concentrated Area, Inexorable Critical, Close Combat II, Overextend |
-| Acolyte of Chayula | Escape Shot | 2,16 | 13.474 | 4.007 | Concentrated Area, Inexorable Critical, Close Combat II, Ballistics, Chaos Attunement |
-| Acolyte of Chayula | Engulf in Darkness | 2,16 | 11.923 | 4.363 | Poison II, Close Combat II, Brutality II, Bleed II, Rapid Attacks II |
-| Acolyte of Chayula | Lightning Arrow | 2,15 | 27.564 | 4.412 | Hit and Run, Deliberation, Close Combat II, Heavy Projectiles II, Chaos Attunement |
-| Acolyte of Chayula | Blood Hunt | 2,13 | 26.209 | 3.960 | Poison II, Concentrated Area, Hit and Run, Inexorable Critical, Close Combat II |
-| Acolyte of Chayula | Tear Through Reality | 2,12 | 24.692 | 4.630 | Poison II, Cooldown Recovery II, Close Combat II, Inexorable Critical, Chaos Attunement |
-| Assassin | Bonespear Field | 2,11 | 10.907 | 3.792 | Poison II, Inexorable Critical, Brutality II, Hit and Run, Bleed II |
-| Assassin | Nightmare | 2,11 | 10.586 | 3.792 | Bleed II, Poison II, Inexorable Critical, Brutality II, Heft |
-| Acolyte of Chayula | Nightmare | 2,11 | 10.574 | 3.840 | Poison II, Bleed II, Inexorable Critical, Overextend, Runic Infusion |
-| Acolyte of Chayula | Electrocuting Arrow | 2,10 | 34.338 | 4.412 | Hit and Run, Deliberation, Close Combat II, Heavy Projectiles II, Inexorable Critical |
-| Acolyte of Chayula | Cobra Lash | 2,10 | 24.232 | 3.877 | Poison II, Inexorable Critical, Deliberation, Runic Infusion, Brutality II |
-| Acolyte of Chayula | Rain of Arrows | 2,09 | 102.328 | 3.943 | Concentrated Area, Hourglass, Deliberation, Inexorable Critical, Close Combat II |
-| Acolyte of Chayula | Rapid Shot | 2,09 | 36.808 | 5.410 | Hit and Run, Fire Penetration II, Deliberation, Close Combat II, Heavy Projectiles II |
-| Acolyte of Chayula | Molten Blast | 2,08 | 25.448 | 4.818 | Hit and Run, Concentrated Area, Inexorable Critical, Close Combat II, Fire Penetration II |
-| Ritualist | Detonating Arrow | 2,06 | 18.972 | 3.956 | Bleed III, Hit and Run, Ballistics, Close Combat II, Fire Penetration II |
-| Acolyte of Chayula | Perfect Squall | 2,05 | 33.888 | 4.405 | Poison II, Inexorable Critical, Hit and Run, Close Combat II, Heavy Projectiles II |
-| Lich | Skeletal Brute | 2,04 | 14.446 | 7.125 | Bleed III, Feeding Frenzy II, Brutality II, Poison II, Heavy Swing |
+| Ritualist | Explosive Grenade | 3,14 | 28.020 | 4.483 | Bleed III, Concentrated Area, Fire Attunement, Deliberation, Close Combat II |
+| Ritualist | Voltaic Grenade | 3,11 | 10.453 | 4.483 | Bleed III, Concentrated Area, Deliberation, Elemental Armament II, Elemental Focus |
+| Ritualist | Sulphite Grenade | 3,04 | 12.892 | 4.483 | Bleed III, Concentrated Area, Deliberation, Elemental Armament II, Elemental Focus |
+| Acolyte of Chayula | Tempest Flurry | 2,83 | 35.461 | 4.504 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Close Combat II |
+| Titan | Fury of the Mountain | 2,76 | 22.454 | 6.273 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Fire Attunement |
+| Acolyte of Chayula | Cyclone | 2,72 | 27.327 | 5.405 | Ferocity, Hit and Run, Concentrated Area, Deliberation, Close Combat II |
+| Acolyte of Chayula | Fragments Of The Past | 2,69 | 29.776 | 4.911 | Poison II, Inexorable Critical, Ferocity, Hit and Run, Deliberation |
+| Acolyte of Chayula | Storm Wave | 2,64 | 47.175 | 4.175 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Deliberation |
+| Acolyte of Chayula | Falling Thunder | 2,63 | 57.949 | 4.129 | Ferocity, Hit and Run, Inexorable Critical, Aftershock II, Concentrated Area |
+| Acolyte of Chayula | Magnetic Salvo | 2,52 | 12.798 | 4.700 | Poison II, Ferocity, Hit and Run, Inexorable Critical, Close Combat II |
+| Acolyte of Chayula | Glacial Cascade | 2,50 | 17.637 | 4.504 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Deliberation |
+| Acolyte of Chayula | Acidic Concoction | 2,49 | 760.846 | 5.060 | Poison II, Ferocity, Hit and Run, Concentrated Area, Deliberation |
+| Acolyte of Chayula | Armour Piercing Rounds | 2,48 | 90.089 | 5.635 | Fresh Clip, Ferocity, Hit and Run, Deliberation, Close Combat II |
+| Acolyte of Chayula | Ice Strike | 2,47 | 52.881 | 4.243 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Close Combat II |
+| Acolyte of Chayula | Freezing Salvo | 2,41 | 27.703 | 4.700 | Ferocity, Hit and Run, Concentrated Area, Deliberation, Close Combat II |
+| Acolyte of Chayula | Haemorrhage | 2,38 | 14.908 | 5.397 | Ferocity, Hit and Run, Concentrated Area, Close Combat II, Chaos Attunement |
+| Lich | Wardbound Minions | 2,37 | 13.527 | 8.304 | Elemental Penetration, Feeding Frenzy II, Concentrated Area, Deliberation, Cold Attunement |
+| Acolyte of Chayula | Shattering Concoction | 2,35 | 249.316 | 5.321 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Deliberation |
+| Titan | Volcanic Fissure | 2,35 | 34.759 | 5.980 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |
+| Acolyte of Chayula | Cobra Lash | 2,31 | 120.661 | 4.087 | Poison II, Ferocity, Hit and Run, Inexorable Critical, Runic Infusion |
+| Acolyte of Chayula | Wave of Frost | 2,27 | 27.430 | 4.504 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Close Combat II |
+| Acolyte of Chayula | Escape Shot | 2,27 | 15.988 | 4.267 | Concentrated Area, Inexorable Critical, Close Combat II, Charge Inhibitor, Heavy Projectiles II |
+| Acolyte of Chayula | Glacial Bolt | 2,27 | 12.369 | 5.346 | Ferocity, Hit and Run, Fresh Clip, Deliberation, Close Combat II |
+| Acolyte of Chayula | Poisonburst Arrow | 2,26 | 61.059 | 4.355 | Poison II, Inexorable Critical, Ferocity, Hit and Run, Bleed II |
+| Acolyte of Chayula | Voltaic Barrier | 2,24 | 11.252 | 5.421 | Ferocity, Hit and Run, Concentrated Area, Runic Infusion, Close Combat II |
+| Acolyte of Chayula | Ice Shot | 2,24 | 50.256 | 4.700 | Ferocity, Hit and Run, Deliberation, Close Combat II, Heavy Projectiles II |
+| Acolyte of Chayula | Vine Arrow | 2,21 | 45.332 | 4.309 | Poison II, Inexorable Critical, Ferocity, Hit and Run, Deliberation |
+| Acolyte of Chayula | Lightning Arrow | 2,21 | 40.954 | 4.700 | Ferocity, Hit and Run, Deliberation, Close Combat II, Heavy Projectiles II |
+| Acolyte of Chayula | Rain of Arrows | 2,21 | 116.112 | 4.198 | Concentrated Area, Hourglass, Inexorable Critical, Deliberation, Close Combat II |
+| Acolyte of Chayula | Lightning Rod | 2,17 | 21.131 | 4.700 | Ferocity, Hit and Run, Concentrated Area, Deliberation, Close Combat II |
+| Lich | Wild Protector | 2,15 | 70.819 | 8.393 | Feeding Frenzy II, Bleed III, Brutality II, Heavy Swing, Heft |
+| Acolyte of Chayula | Fangs of Frost | 2,13 | 31.679 | 4.769 | Ferocity, Hit and Run, Concentrated Area, Close Combat II, Elemental Armament II |
+| Acolyte of Chayula | Tornado Shot | 2,13 | 35.538 | 4.309 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Deliberation |
+| Acolyte of Chayula | Hailstorm Rounds | 2,12 | 15.404 | 5.397 | Ferocity, Hit and Run, Concentrated Area, Deliberation, Close Combat II |
+| Acolyte of Chayula | Gas Arrow | 2,11 | 20.866 | 4.261 | Poison II, Concentrated Area, Inexorable Critical, Bleed II, Ferocity |
+| Acolyte of Chayula | Toxic Growth | 2,11 | 13.817 | 4.261 | Poison II, Inexorable Critical, Concentrated Area, Bleed II, Ferocity |
+| Acolyte of Chayula | Electrocuting Arrow | 2,08 | 48.381 | 4.700 | Ferocity, Hit and Run, Deliberation, Close Combat II, Inexorable Critical |
+| Acolyte of Chayula | Fulminating Concoction | 2,06 | 232.005 | 5.321 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Deliberation |
+| Acolyte of Chayula | Essence Drain | 2,05 | 22.560 | 4.918 | Ferocity, Controlled Destruction, Deliberation, Extraction, Considered Casting |
+| Acolyte of Chayula | Primal Strikes | 2,05 | 28.588 | 4.603 | Ferocity, Hit and Run, Concentrated Area, Close Combat II, Inexorable Critical |
 
 ## Top 10 por clase de ascensión (por DPS)
 
@@ -199,389 +199,389 @@ Con equipo blanco y árbol greedy, el DPS bruto depende sobre todo de la habilid
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 326.636 | 1,15 | 4.225 | 1.380 | Concentrated Area, Inexorable Critical, Bleed III, Deliberation, Brutality II |  |
-| Thunderous Impact | 239.225 | 1,63 | 4.835 | 1.157 | Close Combat II, Lightning Mastery, Poison II, Elemental Penetration, Lightning Attunement |  |
-| Hammer of the Gods | 152.710 | 1,19 | 4.922 | 752 | Poison II, Concentrated Area, Inexorable Critical, Bleed II, Deliberation |  cond. |
-| Arohongui's Bloodmoon | 141.683 | 1,60 | 4.118 | 583 | Inexorable Critical, Deliberation, Extraction, Heavy Projectiles II, Considered Casting |  |
-| Anchor Drop | 130.636 | 1,21 | 4.343 | 567 | Poison II, Bleed II, Deliberation, Brutality II, Close Combat II |  |
-| Rain of Arrows | 102.328 | 2,09 | 3.943 | 403 | Concentrated Area, Hourglass, Deliberation, Inexorable Critical, Close Combat II |  cond. |
-| Oil Barrage | 92.428 | 1,63 | 4.740 | 438 | Bleed III, Concentrated Area, Hit and Run, Inexorable Critical, Brutality II |  cond. |
-| Skyfall | 80.076 | 1,73 | 5.046 | 404 | Inexorable Critical, Considered Casting, Concentrated Area, Extraction, Cold Mastery |  cond. |
-| Poisonburst Arrow | 61.477 | 2,83 | 3.792 | 233 | Poison II, Inexorable Critical, Hit and Run, Deliberation, Close Combat II |  |
-| Supercharged Slam | 55.730 | 1,06 | 4.504 | 251 | Bleed III, Concentrated Area, Inexorable Critical, Heavy Swing, Brutality II |  |
+| Acidic Concoction | 760.846 | 2,49 | 5.060 | 3.850 | Poison II, Ferocity, Hit and Run, Concentrated Area, Deliberation |  |
+| Detonate Dead | 391.387 | 1,30 | 4.632 | 1.813 | Ferocity, Concentrated Area, Inexorable Critical, Deliberation, Poison II |  |
+| Explosive Concoction | 369.978 | 1,79 | 5.397 | 1.997 | Ferocity, Hit and Run, Fire Penetration II, Concentrated Area, Deliberation |  |
+| Arohongui's Bloodmoon | 326.947 | 1,52 | 4.375 | 1.430 | Ferocity, Inexorable Critical, Concentrated Area, Deliberation, Elemental Focus |  |
+| Shattering Concoction | 249.316 | 2,35 | 5.321 | 1.327 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Deliberation |  |
+| Fulminating Concoction | 232.005 | 2,06 | 5.321 | 1.235 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Deliberation |  |
+| Hammer of the Gods | 215.088 | 1,34 | 4.783 | 1.029 | Poison II, Bleed II, Concentrated Area, Deliberation, Brutality II |  cond. |
+| Bleeding Concoction | 204.092 | 1,50 | 5.506 | 1.124 | Ferocity, Hit and Run, Concentrated Area, Deliberation, Inexorable Critical |  |
+| Eviscerate | 158.293 | 1,91 | 5.533 | 876 | Close Combat II, Heightened Charges, Brutality II, Runic Infusion, Heft |  cond. |
+| Spiral Volley | 152.371 | 1,52 | 4.174 | 636 | Hit and Run, Heightened Charges, Bleed II, Brutality II, Inexorable Critical |  cond. |
 
 ### Amazon
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 296.257 | 1,05 | 3.730 | 1.105 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Thunderous Impact | 176.186 | 1,20 | 4.322 | 761 | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Hammer of the Gods | 170.416 | 1,32 | 4.013 | 684 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Anchor Drop | 119.360 | 1,10 | 4.187 | 500 | Bleed II, Poison II, Brutality II, Deliberation, Close Combat II |  |
-| Arohongui's Bloodmoon | 70.556 | 0,80 | 3.647 | 257 | Inexorable Critical, Elemental Focus, Elemental Penetration, Deliberation, Cold Attunement |  |
-| Supercharged Slam | 64.555 | 1,23 | 4.187 | 270 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Rain of Arrows | 62.156 | 1,27 | 3.625 | 225 | Concentrated Area, Hourglass, Brutality II, Inexorable Critical, Deliberation |  cond. |
-| Oil Barrage | 57.308 | 1,01 | 4.382 | 251 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Crushing Earth | 44.911 | 1,39 | 3.647 | 164 | Poison II, Bleed II, Inexorable Critical, Brutality II, Considered Casting |  |
-| Devour | 41.911 | 1,32 | 4.079 | 171 | Bleed III, Concentrated Area, Pure Brutality, Heavy Swing, Inexorable Critical |  |
+| Acidic Concoction | 420.428 | 1,37 | 4.788 | 2.013 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 368.484 | 1,22 | 4.083 | 1.504 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Explosive Concoction | 211.381 | 1,02 | 5.453 | 1.153 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 189.895 | 1,18 | 4.401 | 836 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
+| Bleeding Concoction | 160.462 | 1,18 | 4.612 | 740 | Concentrated Area, Brutality II, Heft, Ferocity, Hit and Run |  |
+| Spiral Volley | 136.898 | 1,36 | 3.859 | 528 | Bleed III, Brutality II, Heightened Charges, Inexorable Critical, Hit and Run |  cond. |
+| Arohongui's Bloodmoon | 136.785 | 0,64 | 3.927 | 537 | Ferocity, Extraction, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Fulminating Concoction | 120.910 | 1,07 | 5.406 | 654 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Shattering Concoction | 113.272 | 1,07 | 5.426 | 615 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Eviscerate | 109.118 | 1,32 | 4.976 | 543 | Brutality II, Heavy Swing, Heft, Close Combat II, Inexorable Critical |  cond. |
 
 ### Assassin
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 258.017 | 0,91 | 4.225 | 1.090 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Considered Casting |  |
-| Hammer of the Gods | 201.033 | 1,56 | 4.371 | 879 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Thunderous Impact | 171.466 | 1,17 | 4.835 | 829 | Elemental Penetration, Lightning Attunement, Close Combat II, Lightning Mastery, Elemental Armament II |  |
-| Arohongui's Bloodmoon | 169.663 | 1,92 | 4.018 | 682 | Inexorable Critical, Elemental Focus, Cold Attunement, Deliberation, Considered Casting |  |
-| Anchor Drop | 126.919 | 1,17 | 4.300 | 546 | Bleed II, Pure Brutality, Deliberation, Close Combat II, Heft |  |
-| Oil Barrage | 85.048 | 1,50 | 4.696 | 399 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Heft |  cond. |
-| Rain of Arrows | 68.215 | 1,39 | 3.943 | 269 | Concentrated Area, Hourglass, Brutality II, Inexorable Critical, Deliberation |  cond. |
-| Supercharged Slam | 58.403 | 1,11 | 4.405 | 257 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Skyfall | 52.672 | 1,14 | 5.046 | 266 | Extraction, Inexorable Critical, Considered Casting, Concentrated Area, Chaos Attunement |  cond. |
-| Wind Serpent's Fury | 51.283 | 1,57 | 4.093 | 210 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
+| Acidic Concoction | 485.889 | 1,59 | 4.896 | 2.379 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 294.669 | 0,98 | 4.493 | 1.324 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 271.392 | 1,26 | 4.375 | 1.187 | Ferocity, Inexorable Critical, Concentrated Area, Cold Attunement, Elemental Focus |  |
+| Hammer of the Gods | 246.843 | 1,54 | 4.692 | 1.158 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Explosive Concoction | 235.721 | 1,14 | 5.397 | 1.272 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Bleeding Concoction | 154.697 | 1,14 | 5.372 | 831 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  |
+| Shattering Concoction | 140.861 | 1,33 | 5.321 | 750 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Cold Attunement |  |
+| Fulminating Concoction | 137.498 | 1,22 | 5.321 | 732 | Ferocity, Hit and Run, Elemental Penetration, Inexorable Critical, Concentrated Area |  |
+| Spiral Volley | 122.267 | 1,22 | 4.174 | 510 | Bleed II, Brutality II, Heightened Charges, Inexorable Critical, Hit and Run |  cond. |
+| Eviscerate | 114.223 | 1,38 | 5.482 | 626 | Brutality II, Heavy Swing, Close Combat II, Heft, Heightened Charges |  cond. |
 
 ### Blood Mage
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 274.692 | 0,97 | 208054 | 57.151 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Deliberation |  EHP? |
-| Thunderous Impact | 120.690 | 0,82 | 208054 | 25.110 | Lightning Attunement, Elemental Penetration, Close Combat II, Lightning Mastery, Elemental Armament II |  EHP? |
-| Hammer of the Gods | 87.613 | 0,68 | 208054 | 18.228 | Poison II, Bleed III, Concentrated Area, Heavy Swing, Brutality II |  EHP? cond. |
-| Arohongui's Bloodmoon | 82.503 | 0,93 | 208054 | 17.165 | Extraction, Inexorable Critical, Elemental Penetration, Deliberation, Cold Attunement |  EHP? |
-| Anchor Drop | 64.610 | 0,60 | 208054 | 13.442 | Poison II, Bleed II, Brutality II, Heft, Cooldown Recovery II |  EHP? |
-| Skyfall | 52.650 | 1,14 | 208054 | 10.954 | Extraction, Considered Casting, Inexorable Critical, Concentrated Area, Chaos Attunement |  EHP? cond. |
-| Firestorm | 46.442 | 1,52 | 208054 | 9.663 | Considered Casting, Extraction, Concentrated Area, Inexorable Critical, Hourglass |  EHP? |
-| Oil Barrage | 45.438 | 0,80 | 208054 | 9.454 | Hit and Run, Concentrated Area, Pure Brutality, Bleed III, Heft |  EHP? cond. |
-| Rain of Arrows | 39.646 | 0,81 | 208054 | 8.248 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  EHP? cond. |
-| Supercharged Slam | 37.459 | 0,71 | 208054 | 7.794 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  EHP? |
+| Detonate Dead | 297.681 | 0,99 | 208054 | 61.934 | Bleed III, Concentrated Area, Ferocity, Inexorable Critical, Brutality II |  EHP? |
+| Arohongui's Bloodmoon | 223.553 | 1,04 | 208054 | 46.511 | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Cold Attunement |  EHP? |
+| Acidic Concoction | 189.691 | 0,62 | 208054 | 39.466 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  EHP? |
+| Explosive Concoction | 169.591 | 0,82 | 208054 | 35.284 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  EHP? |
+| Bleeding Concoction | 105.553 | 0,78 | 208054 | 21.961 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  EHP? |
+| Hammer of the Gods | 105.552 | 0,66 | 208054 | 21.960 | Poison II, Bleed II, Concentrated Area, Heavy Swing, Inexorable Critical |  EHP? cond. |
+| Decompose | 94.580 | 1,43 | 114.644 | 10.843 | Deadly Poison II, Swift Affliction I, Concentrated Area, Controlled Destruction, Deliberation |  EHP? |
+| Fulminating Concoction | 89.157 | 0,79 | 208054 | 18.549 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  EHP? |
+| Shattering Concoction | 88.562 | 0,84 | 208054 | 18.426 | Ferocity, Hit and Run, Inexorable Critical, Elemental Penetration, Concentrated Area |  EHP? |
+| Supporting Fire | 83.088 | 1,70 | 208054 | 17.287 | Commandment, Bidding II, Bleed III, Concentrated Area, Brutality II |  EHP? |
 
 ### Chronomancer
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 191.067 | 0,67 | 5.457 | 1.043 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Considered Casting |  |
-| Arohongui's Bloodmoon | 126.918 | 1,44 | 6.227 | 790 | Elemental Focus, Cold Attunement, Deliberation, Inexorable Critical, Heavy Projectiles II |  |
-| Thunderous Impact | 117.926 | 0,80 | 5.499 | 648 | Lightning Attunement, Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Hammer of the Gods | 87.042 | 0,68 | 4.967 | 432 | Poison II, Bleed II, Concentrated Area, Heavy Swing, Brutality II |  cond. |
-| Anchor Drop | 69.162 | 0,64 | 4.861 | 336 | Bleed II, Poison II, Brutality II, Heft, Cooldown Recovery II |  |
-| Skyfall | 50.506 | 1,09 | 6.047 | 305 | Extraction, Considered Casting, Inexorable Critical, Concentrated Area, Cold Attunement |  cond. |
-| Oil Barrage | 45.938 | 0,81 | 5.410 | 249 | Hit and Run, Concentrated Area, Pure Brutality, Inexorable Critical, Heft |  cond. |
-| Supercharged Slam | 39.089 | 0,74 | 4.943 | 193 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Rain of Arrows | 35.555 | 0,73 | 4.844 | 172 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 30.776 | 1,01 | 5.887 | 181 | Fire Penetration II, Considered Casting, Concentrated Area, Fire Attunement, Hourglass |  |
+| Acidic Concoction | 306.077 | 1,00 | 5.340 | 1.635 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Arohongui's Bloodmoon | 232.466 | 1,08 | 5.801 | 1.349 | Ferocity, Concentrated Area, Elemental Focus, Inexorable Critical, Cold Attunement |  |
+| Detonate Dead | 232.327 | 0,77 | 5.704 | 1.325 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Explosive Concoction | 156.658 | 0,76 | 5.753 | 901 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 137.794 | 0,86 | 5.213 | 718 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Bleeding Concoction | 120.065 | 0,88 | 5.234 | 628 | Concentrated Area, Brutality II, Ferocity, Hit and Run, Heft |  |
+| Decompose | 90.186 | 1,36 | 4.202 | 379 | Deadly Poison II, Swift Affliction I, Concentrated Area, Controlled Destruction, Deliberation |  |
+| Fulminating Concoction | 87.609 | 0,78 | 5.707 | 500 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Inexorable Critical |  |
+| Spiral Volley | 86.693 | 0,86 | 4.492 | 389 | Bleed III, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
+| Shattering Concoction | 85.922 | 0,81 | 5.585 | 480 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
 
 ### Deadeye
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 292.039 | 1,03 | 3.690 | 1.078 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Hammer of the Gods | 155.022 | 1,20 | 3.981 | 617 | Bleed II, Poison II, Concentrated Area, Heavy Swing, Brutality II |  cond. |
-| Thunderous Impact | 153.213 | 1,04 | 4.390 | 673 | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Anchor Drop | 88.750 | 0,82 | 4.199 | 373 | Bleed II, Poison II, Brutality II, Heft, Deliberation |  |
-| Arohongui's Bloodmoon | 64.490 | 0,73 | 3.566 | 230 | Inexorable Critical, Elemental Focus, Elemental Penetration, Deliberation, Cold Attunement |  |
-| Oil Barrage | 61.849 | 1,09 | 4.256 | 263 | Bleed III, Concentrated Area, Pure Brutality, Heft, Hit and Run |  cond. |
-| Supercharged Slam | 58.172 | 1,11 | 4.156 | 242 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Rain of Arrows | 47.970 | 0,98 | 3.836 | 184 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Crushing Earth | 44.037 | 1,36 | 3.566 | 157 | Poison II, Bleed II, Inexorable Critical, Brutality II, Considered Casting |  |
-| Boneshatter | 37.105 | 1,04 | 4.419 | 164 | Bleed III, Poison II, Heavy Swing, Concentrated Area, Brutality II |  |
+| Acidic Concoction | 553.471 | 1,81 | 4.963 | 2.747 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 393.192 | 1,30 | 4.052 | 1.593 | Bleed III, Concentrated Area, Ferocity, Brutality II, Inexorable Critical |  |
+| Explosive Concoction | 245.048 | 1,19 | 5.707 | 1.398 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 191.499 | 1,19 | 4.354 | 834 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Arohongui's Bloodmoon | 188.704 | 0,88 | 3.912 | 738 | Ferocity, Inexorable Critical, Extraction, Concentrated Area, Deliberation |  |
+| Spiral Volley | 160.979 | 1,60 | 4.167 | 671 | Bleed II, Brutality II, Heightened Charges, Ballistics, Close Combat II |  cond. |
+| Bleeding Concoction | 156.164 | 1,15 | 5.047 | 788 | Ferocity, Concentrated Area, Hit and Run, Brutality II, Heft |  |
+| Fulminating Concoction | 144.517 | 1,28 | 5.596 | 809 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Shattering Concoction | 124.209 | 1,17 | 4.916 | 611 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Armament II |  |
+| Eviscerate | 121.568 | 1,47 | 5.303 | 645 | Brutality II, Heavy Swing, Heft, Close Combat II, Inexorable Critical |  cond. |
 
 ### Disciple of Varashta
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 186.065 | 0,66 | 7.184 | 1.337 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Considered Casting |  |
-| Arohongui's Bloodmoon | 122.972 | 1,39 | 7.979 | 981 | Elemental Focus, Cold Attunement, Deliberation, Inexorable Critical, Heavy Projectiles II |  |
-| Thunderous Impact | 115.417 | 0,79 | 6.125 | 707 | Lightning Attunement, Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Hammer of the Gods | 85.524 | 0,66 | 6.038 | 516 | Poison II, Bleed II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Anchor Drop | 65.200 | 0,60 | 5.932 | 387 | Bleed II, Poison II, Brutality II, Heft, Cooldown Recovery II |  |
-| Skyfall | 50.506 | 1,09 | 7.354 | 371 | Extraction, Considered Casting, Inexorable Critical, Concentrated Area, Cold Attunement |  cond. |
-| Oil Barrage | 44.813 | 0,79 | 6.139 | 275 | Hit and Run, Concentrated Area, Pure Brutality, Inexorable Critical, Heft |  cond. |
-| Supercharged Slam | 39.089 | 0,74 | 6.013 | 235 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Rain of Arrows | 35.555 | 0,73 | 6.009 | 214 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 30.750 | 1,00 | 7.448 | 229 | Fire Penetration II, Considered Casting, Concentrated Area, Fire Attunement, Hourglass |  |
+| Acidic Concoction | 298.767 | 0,98 | 6.454 | 1.928 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 225.317 | 0,75 | 7.517 | 1.694 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 224.886 | 1,05 | 7.723 | 1.737 | Ferocity, Concentrated Area, Elemental Focus, Inexorable Critical, Cold Attunement |  |
+| Explosive Concoction | 153.397 | 0,74 | 6.398 | 981 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 135.032 | 0,84 | 6.326 | 854 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Bleeding Concoction | 117.812 | 0,87 | 6.348 | 748 | Concentrated Area, Brutality II, Ferocity, Hit and Run, Heft |  |
+| Decompose | 90.186 | 1,36 | 5.045 | 455 | Deadly Poison II, Swift Affliction I, Concentrated Area, Controlled Destruction, Deliberation |  |
+| Fulminating Concoction | 85.589 | 0,76 | 6.355 | 544 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Inexorable Critical |  |
+| Spiral Volley | 85.223 | 0,85 | 5.605 | 478 | Bleed III, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
+| Shattering Concoction | 83.975 | 0,79 | 6.357 | 534 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
 
 ### Gemling Legionnaire
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 341.067 | 1,20 | 3.994 | 1.362 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Thunderous Impact | 165.777 | 1,13 | 5.119 | 849 | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Hammer of the Gods | 142.499 | 1,11 | 5.002 | 713 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Anchor Drop | 127.771 | 1,18 | 5.002 | 639 | Bleed II, Brutality II, Heft, Deliberation, Close Combat II |  |
-| Arohongui's Bloodmoon | 71.339 | 0,81 | 3.797 | 271 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Elemental Penetration |  |
-| Supercharged Slam | 65.821 | 1,25 | 5.047 | 332 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  |
-| Oil Barrage | 65.210 | 1,15 | 4.741 | 309 | Bleed III, Concentrated Area, Brutality II, Heft, Hit and Run |  cond. |
-| Rain of Arrows | 64.917 | 1,32 | 4.151 | 269 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Boneshatter | 46.419 | 1,31 | 4.752 | 221 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  |
-| Bone Cage | 43.717 | 1,37 | 3.922 | 171 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Heft |  |
+| Detonate Dead | 354.318 | 1,17 | 4.321 | 1.531 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
+| Explosive Concoction | 226.983 | 1,10 | 5.803 | 1.317 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Arohongui's Bloodmoon | 160.848 | 0,75 | 4.025 | 647 | Extraction, Ferocity, Concentrated Area, Inexorable Critical, Elemental Penetration |  |
+| Bleeding Concoction | 158.212 | 1,16 | 5.144 | 814 | Brutality II, Concentrated Area, Heft, Ferocity, Hit and Run |  |
+| Hammer of the Gods | 155.330 | 0,97 | 5.531 | 859 | Bleed II, Heavy Swing, Brutality II, Concentrated Area, Deliberation |  cond. |
+| Acidic Concoction | 136.069 | 0,44 | 5.731 | 780 | Poison II, Ferocity, Hit and Run, Brutality II, Concentrated Area |  |
+| Fulminating Concoction | 125.670 | 1,12 | 5.578 | 701 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Spiral Volley | 124.337 | 1,24 | 4.486 | 558 | Bleed II, Brutality II, Heightened Charges, Close Combat II, Hit and Run |  cond. |
+| Shattering Concoction | 117.190 | 1,11 | 5.443 | 638 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Focus |  |
+| Eviscerate | 84.356 | 1,02 | 5.616 | 474 | Brutality II, Heavy Swing, Heft, Close Combat II, Heightened Charges |  cond. |
 
 ### Infernalist
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 317.829 | 1,12 | 6.132 | 1.949 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Considered Casting |  |
-| Thunderous Impact | 122.592 | 0,83 | 5.284 | 648 | Lightning Attunement, Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Hammer of the Gods | 85.488 | 0,66 | 4.825 | 413 | Poison II, Bleed III, Concentrated Area, Heavy Swing, Brutality II |  cond. |
-| Arohongui's Bloodmoon | 78.792 | 0,89 | 5.039 | 397 | Extraction, Inexorable Critical, Elemental Penetration, Deliberation, Elemental Focus |  |
-| Skyfall | 66.430 | 1,43 | 7.702 | 512 | Extraction, Considered Casting, Inexorable Critical, Concentrated Area, Chaos Attunement |  cond. |
-| Anchor Drop | 64.672 | 0,60 | 4.673 | 302 | Poison II, Bleed II, Brutality II, Heft, Cooldown Recovery II |  |
-| Firestorm | 50.068 | 1,64 | 7.243 | 363 | Considered Casting, Extraction, Concentrated Area, Deliberation, Hourglass |  |
-| Oil Barrage | 44.393 | 0,78 | 4.378 | 194 | Hit and Run, Concentrated Area, Pure Brutality, Bleed III, Heft |  cond. |
-| Bone Cage | 42.173 | 1,32 | 5.996 | 253 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Heft |  |
-| Rain of Arrows | 39.149 | 0,80 | 4.695 | 184 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
+| Detonate Dead | 342.818 | 1,14 | 7.203 | 2.469 | Ferocity, Bleed III, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 315.449 | 1,47 | 6.497 | 2.049 | Ferocity, Concentrated Area, Elemental Focus, Inexorable Critical, Cold Attunement |  |
+| Acidic Concoction | 184.892 | 0,60 | 4.680 | 865 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Explosive Concoction | 177.910 | 0,86 | 5.295 | 942 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Bleeding Concoction | 103.672 | 0,76 | 5.159 | 535 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  |
+| Hammer of the Gods | 103.414 | 0,64 | 5.055 | 523 | Poison II, Bleed II, Concentrated Area, Heavy Swing, Inexorable Critical |  cond. |
+| Decompose | 96.004 | 1,45 | 4.171 | 400 | Deadly Poison II, Swift Affliction I, Concentrated Area, Controlled Destruction, Deliberation |  |
+| Fulminating Concoction | 92.288 | 0,82 | 5.537 | 511 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Shattering Concoction | 91.954 | 0,87 | 5.492 | 505 | Ferocity, Hit and Run, Inexorable Critical, Elemental Penetration, Concentrated Area |  |
+| Supporting Fire | 81.586 | 1,67 | 9.106 | 743 | Commandment, Bidding II, Bleed III, Concentrated Area, Brutality II |  |
 
 ### Infiltrator
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 210.443 | 0,74 | 4.240 | 892 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Considered Casting |  |
-| Hammer of the Gods | 156.188 | 1,21 | 4.385 | 685 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Thunderous Impact | 142.052 | 0,97 | 4.850 | 689 | Elemental Penetration, Lightning Attunement, Close Combat II, Elemental Armament II, Elemental Focus |  |
-| Arohongui's Bloodmoon | 138.369 | 1,57 | 4.033 | 558 | Inexorable Critical, Elemental Focus, Cold Attunement, Deliberation, Considered Casting |  |
-| Anchor Drop | 121.304 | 1,12 | 4.315 | 523 | Bleed II, Pure Brutality, Deliberation, Close Combat II, Heft |  |
-| Oil Barrage | 68.621 | 1,21 | 4.710 | 323 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Heft |  cond. |
-| Rain of Arrows | 56.086 | 1,14 | 3.957 | 222 | Concentrated Area, Hourglass, Brutality II, Inexorable Critical, Deliberation |  cond. |
-| Supercharged Slam | 47.947 | 0,91 | 4.419 | 212 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Skyfall | 42.904 | 0,93 | 5.061 | 217 | Extraction, Inexorable Critical, Considered Casting, Concentrated Area, Chaos Attunement |  cond. |
-| Wind Serpent's Fury | 40.152 | 1,23 | 4.108 | 165 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
+| Acidic Concoction | 390.379 | 1,28 | 4.910 | 1.917 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 240.831 | 0,80 | 4.508 | 1.086 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 222.413 | 1,03 | 4.390 | 976 | Ferocity, Inexorable Critical, Concentrated Area, Cold Attunement, Elemental Focus |  |
+| Explosive Concoction | 195.831 | 0,95 | 5.411 | 1.060 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 193.246 | 1,20 | 4.706 | 910 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Bleeding Concoction | 127.664 | 0,94 | 5.386 | 688 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  |
+| Shattering Concoction | 114.949 | 1,08 | 5.336 | 613 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Cold Attunement |  |
+| Fulminating Concoction | 112.643 | 1,00 | 5.336 | 601 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Inexorable Critical |  |
+| Spiral Volley | 100.324 | 1,00 | 4.189 | 420 | Bleed II, Brutality II, Heightened Charges, Inexorable Critical, Hit and Run |  cond. |
+| Eviscerate | 94.656 | 1,14 | 5.512 | 522 | Brutality II, Heavy Swing, Close Combat II, Heft, Runic Infusion |  cond. |
 
 ### Invoker
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 229.690 | 0,81 | 4.301 | 988 | Bleed III, Concentrated Area, Inexorable Critical, Deliberation, Considered Casting |  |
-| Thunderous Impact | 181.118 | 1,23 | 4.864 | 881 | Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Arohongui's Bloodmoon | 115.430 | 1,31 | 4.118 | 475 | Inexorable Critical, Elemental Focus, Deliberation, Extraction, Heavy Projectiles II |  |
-| Hammer of the Gods | 108.901 | 0,85 | 5.005 | 545 | Poison II, Bleed II, Inexorable Critical, Concentrated Area, Heavy Swing |  cond. |
-| Anchor Drop | 107.078 | 0,99 | 4.418 | 473 | Bleed II, Poison II, Brutality II, Heft, Deliberation |  |
-| Oil Barrage | 69.402 | 1,23 | 4.824 | 335 | Bleed III, Inexorable Critical, Concentrated Area, Hit and Run, Brutality II |  cond. |
-| Rain of Arrows | 63.646 | 1,30 | 4.015 | 256 | Concentrated Area, Hourglass, Inexorable Critical, Deliberation, Close Combat II |  cond. |
-| Skyfall | 54.702 | 1,18 | 5.046 | 276 | Inexorable Critical, Considered Casting, Concentrated Area, Extraction, Cold Mastery |  cond. |
-| Supercharged Slam | 48.551 | 0,92 | 4.524 | 220 | Bleed III, Heavy Swing, Concentrated Area, Inexorable Critical, Pure Brutality |  |
-| Firestorm | 37.737 | 1,23 | 4.441 | 168 | Fire Penetration II, Considered Casting, Concentrated Area, Inexorable Critical, Hourglass |  |
+| Acidic Concoction | 409.221 | 1,34 | 5.147 | 2.106 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Arohongui's Bloodmoon | 288.683 | 1,34 | 4.375 | 1.263 | Ferocity, Inexorable Critical, Concentrated Area, Elemental Focus, Deliberation |  |
+| Detonate Dead | 263.458 | 0,87 | 4.713 | 1.242 | Ferocity, Inexorable Critical, Concentrated Area, Bleed III, Deliberation |  |
+| Explosive Concoction | 237.358 | 1,15 | 5.397 | 1.281 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Shattering Concoction | 175.599 | 1,66 | 5.321 | 934 | Inexorable Critical, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Hammer of the Gods | 172.836 | 1,08 | 4.864 | 841 | Bleed II, Poison II, Concentrated Area, Heavy Swing, Brutality II |  cond. |
+| Fulminating Concoction | 167.900 | 1,49 | 5.321 | 893 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Elemental Armament II |  |
+| Bleeding Concoction | 134.838 | 0,99 | 5.598 | 755 | Concentrated Area, Ferocity, Hit and Run, Inexorable Critical, Deliberation |  |
+| Spiral Volley | 108.618 | 1,08 | 4.250 | 462 | Bleed II, Heightened Charges, Hit and Run, Brutality II, Inexorable Critical |  cond. |
+| Eviscerate | 92.338 | 1,11 | 5.626 | 519 | Close Combat II, Chaos Attunement, Inexorable Critical, Heightened Charges, Runic Infusion |  cond. |
 
 ### Knight
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 294.764 | 1,04 | 3.980 | 1.173 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Thunderous Impact | 152.520 | 1,04 | 4.760 | 726 | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Hammer of the Gods | 135.788 | 1,05 | 4.493 | 610 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Anchor Drop | 104.280 | 0,96 | 4.586 | 478 | Bleed III, Brutality II, Deliberation, Close Combat II, Heft |  |
-| Supercharged Slam | 61.098 | 1,16 | 4.517 | 276 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Arohongui's Bloodmoon | 56.999 | 0,65 | 3.822 | 218 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Elemental Penetration |  |
-| Oil Barrage | 56.092 | 0,99 | 4.449 | 250 | Bleed II, Brutality II, Concentrated Area, Heft, Hit and Run |  cond. |
-| Rain of Arrows | 45.008 | 0,92 | 4.151 | 187 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Rend | 39.215 | 1,15 | 4.517 | 177 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  cond. |
-| Wind Serpent's Fury | 38.043 | 1,17 | 4.005 | 152 | Bleed I, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  cond. |
+| Acidic Concoction | 353.230 | 1,15 | 5.157 | 1.822 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 306.051 | 1,01 | 4.311 | 1.319 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
+| Explosive Concoction | 198.467 | 0,96 | 5.826 | 1.156 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 165.444 | 1,03 | 4.921 | 814 | Bleed III, Brutality II, Concentrated Area, Heavy Swing, Deliberation |  cond. |
+| Bleeding Concoction | 139.895 | 1,03 | 4.804 | 672 | Brutality II, Concentrated Area, Heft, Deliberation, Ferocity |  |
+| Arohongui's Bloodmoon | 117.677 | 0,55 | 4.114 | 484 | Extraction, Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Spiral Volley | 117.248 | 1,17 | 4.067 | 477 | Bleed II, Brutality II, Heightened Charges, Ballistics, Close Combat II |  cond. |
+| Fulminating Concoction | 108.248 | 0,96 | 5.227 | 566 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Shattering Concoction | 101.914 | 0,96 | 5.050 | 515 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Armament II |  |
+| Eviscerate | 81.490 | 0,98 | 5.019 | 409 | Brutality II, Heavy Swing, Heft, Close Combat II, Heightened Charges |  cond. |
 
 ### Lich
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 209.293 | 0,74 | 5.893 | 1.233 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Deliberation |  |
-| Thunderous Impact | 142.506 | 0,97 | 5.732 | 817 | Close Combat II, Lightning Mastery, Lightning Attunement, Elemental Penetration, Elemental Armament II |  |
-| Hammer of the Gods | 93.856 | 0,73 | 5.185 | 487 | Poison II, Bleed III, Concentrated Area, Inexorable Critical, Brutality II |  cond. |
-| Arohongui's Bloodmoon | 92.600 | 1,05 | 4.898 | 454 | Inexorable Critical, Extraction, Deliberation, Elemental Penetration, Heavy Projectiles II |  |
-| Anchor Drop | 69.729 | 0,65 | 5.193 | 362 | Poison II, Bleed II, Brutality II, Cooldown Recovery II, Deliberation |  |
-| Skyfall | 62.513 | 1,35 | 7.116 | 445 | Considered Casting, Inexorable Critical, Concentrated Area, Extraction, Cold Mastery |  cond. |
-| Rain of Arrows | 48.834 | 1,00 | 4.821 | 235 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 47.776 | 1,56 | 6.370 | 304 | Considered Casting, Concentrated Area, Extraction, Deliberation, Hourglass |  |
-| Oil Barrage | 44.393 | 0,78 | 5.235 | 232 | Hit and Run, Concentrated Area, Pure Brutality, Bleed III, Heft |  cond. |
-| Supercharged Slam | 36.675 | 0,70 | 5.584 | 205 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  |
+| Detonate Dead | 265.162 | 0,88 | 6.638 | 1.760 | Ferocity, Concentrated Area, Bleed III, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 243.395 | 1,13 | 6.449 | 1.570 | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Deliberation |  |
+| Acidic Concoction | 219.137 | 0,72 | 5.609 | 1.229 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Explosive Concoction | 207.688 | 1,01 | 5.776 | 1.200 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Deliberation |  |
+| Decompose | 126.380 | 1,91 | 4.430 | 560 | Deadly Poison II, Concentrated Area, Swift Affliction I, Controlled Destruction, Deliberation |  |
+| Bleeding Concoction | 116.559 | 0,86 | 5.640 | 657 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Deliberation |  |
+| Shattering Concoction | 115.968 | 1,09 | 6.059 | 703 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Hammer of the Gods | 115.712 | 0,72 | 5.530 | 640 | Poison II, Bleed II, Concentrated Area, Inexorable Critical, Heavy Swing |  cond. |
+| Fulminating Concoction | 113.095 | 1,00 | 6.108 | 691 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Elemental Penetration |  |
+| Supporting Fire | 80.079 | 1,64 | 8.535 | 684 | Commandment, Bidding II, Bleed III, Concentrated Area, Brutality II |  |
 
 ### Martial Artist
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 209.238 | 0,74 | 4.325 | 905 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Considered Casting |  |
-| Thunderous Impact | 148.876 | 1,01 | 4.887 | 728 | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Hammer of the Gods | 102.484 | 0,80 | 5.027 | 515 | Poison II, Bleed II, Concentrated Area, Inexorable Critical, Brutality II |  cond. |
-| Anchor Drop | 101.570 | 0,94 | 4.438 | 451 | Bleed II, Poison II, Brutality II, Heft, Deliberation |  |
-| Arohongui's Bloodmoon | 84.001 | 0,95 | 4.213 | 354 | Inexorable Critical, Extraction, Elemental Penetration, Deliberation, Elemental Focus |  |
-| Oil Barrage | 67.686 | 1,20 | 4.847 | 328 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Hit and Run |  cond. |
-| Rain of Arrows | 53.010 | 1,08 | 4.036 | 214 | Concentrated Area, Hourglass, Brutality II, Deliberation, Inexorable Critical |  cond. |
-| Supercharged Slam | 46.520 | 0,88 | 4.546 | 211 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Skyfall | 41.493 | 0,90 | 5.157 | 214 | Extraction, Inexorable Critical, Considered Casting, Concentrated Area, Chaos Attunement |  cond. |
-| Poisonburst Arrow | 32.045 | 1,47 | 3.882 | 124 | Poison II, Inexorable Critical, Brutality II, Hit and Run, Deliberation |  |
+| Acidic Concoction | 416.153 | 1,36 | 5.170 | 2.152 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 235.781 | 0,78 | 4.737 | 1.117 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 217.186 | 1,01 | 4.476 | 972 | Ferocity, Inexorable Critical, Concentrated Area, Elemental Focus, Cold Attunement |  |
+| Explosive Concoction | 200.920 | 0,97 | 5.512 | 1.108 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Hammer of the Gods | 170.598 | 1,06 | 4.887 | 834 | Bleed II, Poison II, Concentrated Area, Heavy Swing, Brutality II |  cond. |
+| Bleeding Concoction | 129.453 | 0,95 | 5.624 | 728 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  |
+| Shattering Concoction | 119.049 | 1,12 | 5.436 | 647 | Ferocity, Hit and Run, Inexorable Critical, Concentrated Area, Elemental Armament II |  |
+| Fulminating Concoction | 118.869 | 1,06 | 5.436 | 646 | Elemental Penetration, Ferocity, Hit and Run, Concentrated Area, Inexorable Critical |  |
+| Spiral Volley | 102.100 | 1,02 | 4.273 | 436 | Bleed II, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
+| Eviscerate | 95.286 | 1,15 | 5.652 | 539 | Brutality II, Heavy Swing, Close Combat II, Heft, Runic Infusion |  cond. |
 
 ### Master at Arms
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 294.764 | 1,04 | 3.938 | 1.161 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Thunderous Impact | 159.810 | 1,09 | 5.162 | 825 | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Hammer of the Gods | 139.151 | 1,08 | 4.514 | 628 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Anchor Drop | 118.760 | 1,10 | 4.621 | 549 | Bleed III, Brutality II, Deliberation, Close Combat II, Heft |  |
-| Oil Barrage | 62.894 | 1,11 | 4.459 | 280 | Bleed II, Brutality II, Concentrated Area, Heft, Hit and Run |  cond. |
-| Supercharged Slam | 62.639 | 1,19 | 4.543 | 285 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Arohongui's Bloodmoon | 57.337 | 0,65 | 3.785 | 217 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Elemental Penetration |  |
-| Rain of Arrows | 49.231 | 1,00 | 4.571 | 225 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Rend | 40.824 | 1,20 | 4.905 | 200 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  cond. |
-| Wind Serpent's Fury | 40.020 | 1,23 | 3.964 | 159 | Bleed I, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  cond. |
+| Acidic Concoction | 371.249 | 1,21 | 5.611 | 2.083 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 306.051 | 1,01 | 4.263 | 1.305 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
+| Explosive Concoction | 206.397 | 1,00 | 6.282 | 1.297 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 172.527 | 1,08 | 5.325 | 919 | Bleed III, Heavy Swing, Brutality II, Concentrated Area, Deliberation |  cond. |
+| Spiral Volley | 121.135 | 1,21 | 4.464 | 541 | Bleed II, Brutality II, Heightened Charges, Ballistics, Close Combat II |  cond. |
+| Arohongui's Bloodmoon | 117.677 | 0,55 | 4.070 | 479 | Extraction, Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Fulminating Concoction | 112.562 | 1,00 | 5.654 | 636 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Shattering Concoction | 105.982 | 1,00 | 5.465 | 579 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Armament II |  |
+| Supercharged Slam | 70.655 | 1,16 | 4.905 | 347 | Bleed II, Heavy Swing, Brutality II, Concentrated Area, Heft |  |
+| Decompose | 62.397 | 0,94 | 4.377 | 273 | Deadly Poison II, Brutality II, Concentrated Area, Swift Affliction I, Controlled Destruction |  |
 
 ### Oracle
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 237.701 | 0,84 | 4.449 | 1.058 | Bleed III, Concentrated Area, Brutality II, Deliberation, Considered Casting |  |
-| Arohongui's Bloodmoon | 150.545 | 1,70 | 4.623 | 696 | Elemental Focus, Inexorable Critical, Cold Attunement, Deliberation, Considered Casting |  |
-| Thunderous Impact | 113.727 | 0,77 | 4.888 | 556 | Lightning Attunement, Elemental Penetration, Close Combat II, Elemental Armament II, Elemental Focus |  |
-| Hammer of the Gods | 97.557 | 0,76 | 5.056 | 493 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Heavy Swing |  cond. |
-| Skyfall | 60.203 | 1,30 | 4.965 | 299 | Considered Casting, Inexorable Critical, Extraction, Concentrated Area, Cold Attunement |  cond. |
-| Oil Barrage | 55.610 | 0,98 | 4.809 | 267 | Hit and Run, Concentrated Area, Pure Brutality, Heft, Close Combat II |  cond. |
-| Rain of Arrows | 52.237 | 1,07 | 4.478 | 234 | Concentrated Area, Hourglass, Brutality II, Deliberation, Inexorable Critical |  cond. |
-| Firestorm | 44.760 | 1,46 | 4.518 | 202 | Considered Casting, Concentrated Area, Hourglass, Elemental Penetration, Elemental Focus |  |
-| Anchor Drop | 33.610 | 0,31 | 7.036 | 236 | Bleed III, Pure Brutality, Cooldown Recovery II, Runic Infusion, Heft |  |
-| Snap | 32.667 | 1,56 | 4.624 | 151 | Considered Casting, Inexorable Critical, Concentrated Area, Elemental Focus, Cold Attunement |  |
+| Detonate Dead | 281.790 | 0,93 | 4.686 | 1.320 | Ferocity, Concentrated Area, Brutality II, Bleed III, Deliberation |  |
+| Arohongui's Bloodmoon | 224.717 | 1,05 | 4.686 | 1.053 | Ferocity, Inexorable Critical, Concentrated Area, Extraction, Elemental Penetration |  |
+| Explosive Concoction | 193.060 | 0,94 | 5.212 | 1.006 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Hammer of the Gods | 119.568 | 0,75 | 5.377 | 643 | Bleed III, Concentrated Area, Brutality II, Ferocity, Heavy Swing |  cond. |
+| Shattering Concoction | 100.336 | 0,95 | 5.190 | 521 | Ferocity, Hit and Run, Concentrated Area, Inexorable Critical, Elemental Armament II |  |
+| Fulminating Concoction | 98.956 | 0,88 | 5.256 | 520 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Armament II |  |
+| Eviscerate | 81.666 | 0,99 | 5.268 | 430 | Fire Penetration II, Fire Attunement, Runic Infusion, Close Combat II, Elemental Armament II |  cond. |
+| Acidic Concoction | 76.409 | 0,25 | 5.410 | 413 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Bleeding Concoction | 75.469 | 0,56 | 5.472 | 413 | Ferocity, Hit and Run, Concentrated Area, Brutality II, Heft |  |
+| Oil Barrage | 69.936 | 0,98 | 5.176 | 362 | Ferocity, Hit and Run, Concentrated Area, Brutality II, Heft |  cond. |
 
 ### Pathfinder
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 296.257 | 1,05 | 3.861 | 1.144 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Hammer of the Gods | 161.417 | 1,25 | 4.147 | 669 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
-| Thunderous Impact | 156.491 | 1,07 | 4.671 | 731 | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Anchor Drop | 90.463 | 0,84 | 4.375 | 396 | Bleed II, Poison II, Brutality II, Heft, Deliberation |  |
-| Arohongui's Bloodmoon | 66.332 | 0,75 | 3.715 | 246 | Inexorable Critical, Elemental Focus, Elemental Penetration, Deliberation, Cold Attunement |  |
-| Oil Barrage | 61.954 | 1,10 | 4.491 | 278 | Bleed III, Concentrated Area, Pure Brutality, Heft, Hit and Run |  cond. |
-| Supercharged Slam | 58.172 | 1,11 | 4.330 | 252 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Rain of Arrows | 47.240 | 0,96 | 4.081 | 193 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Crushing Earth | 45.980 | 1,42 | 3.715 | 171 | Poison II, Bleed II, Inexorable Critical, Brutality II, Considered Casting |  |
-| Boneshatter | 38.033 | 1,07 | 4.663 | 177 | Bleed III, Poison II, Heavy Swing, Concentrated Area, Brutality II |  |
+| Acidic Concoction | 501.683 | 1,64 | 4.963 | 2.490 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Acidic Concoction | 501.683 | 1,64 | 5.305 | 2.662 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 368.426 | 1,22 | 4.240 | 1.562 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Explosive Concoction | 215.792 | 1,05 | 6.061 | 1.308 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Explosive Concoction | 215.792 | 1,05 | 6.061 | 1.308 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 198.035 | 1,23 | 4.536 | 898 | Bleed II, Poison II, Concentrated Area, Heavy Swing, Brutality II |  cond. |
+| Arohongui's Bloodmoon | 165.943 | 0,77 | 4.093 | 679 | Inexorable Critical, Ferocity, Extraction, Concentrated Area, Deliberation |  |
+| Bleeding Concoction | 140.451 | 1,03 | 5.364 | 753 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  |
+| Bleeding Concoction | 140.451 | 1,03 | 5.364 | 753 | Concentrated Area, Ferocity, Hit and Run, Brutality II, Heft |  |
+| Fulminating Concoction | 126.800 | 1,13 | 5.991 | 760 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
 
 ### Ritualist
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 295.770 | 1,04 | 3.832 | 1.133 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Hammer of the Gods | 167.230 | 1,30 | 4.124 | 690 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Thunderous Impact | 163.785 | 1,11 | 4.439 | 727 | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Anchor Drop | 122.898 | 1,14 | 4.257 | 523 | Bleed II, Poison II, Brutality II, Deliberation, Close Combat II |  |
-| Supercharged Slam | 64.216 | 1,22 | 4.257 | 273 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Arohongui's Bloodmoon | 62.647 | 0,71 | 3.748 | 235 | Inexorable Critical, Elemental Focus, Elemental Penetration, Deliberation, Cold Attunement |  |
-| Oil Barrage | 54.579 | 0,96 | 4.503 | 246 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Rain of Arrows | 54.450 | 1,11 | 3.721 | 203 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Crushing Earth | 44.894 | 1,39 | 3.748 | 168 | Poison II, Bleed II, Inexorable Critical, Brutality II, Considered Casting |  |
-| Devour | 40.257 | 1,27 | 4.192 | 169 | Bleed III, Concentrated Area, Pure Brutality, Heavy Swing, Inexorable Critical |  |
+| Acidic Concoction | 406.629 | 1,33 | 4.483 | 1.823 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 365.834 | 1,21 | 3.826 | 1.400 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Explosive Concoction | 195.208 | 0,95 | 5.092 | 994 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 190.642 | 1,19 | 4.126 | 787 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
+| Bleeding Concoction | 154.648 | 1,14 | 4.327 | 669 | Concentrated Area, Brutality II, Heft, Ferocity, Hit and Run |  |
+| Arohongui's Bloodmoon | 125.427 | 0,58 | 3.682 | 462 | Extraction, Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Spiral Volley | 115.990 | 1,15 | 3.616 | 419 | Bleed III, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
+| Fulminating Concoction | 110.976 | 0,99 | 5.051 | 561 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Eviscerate | 104.457 | 1,26 | 4.663 | 487 | Brutality II, Heavy Swing, Heft, Close Combat II, Heightened Charges |  cond. |
+| Shattering Concoction | 103.262 | 0,97 | 5.068 | 523 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
 
 ### Shaman
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 230.921 | 0,81 | 4.439 | 1.025 | Bleed III, Concentrated Area, Brutality II, Deliberation, Considered Casting |  |
-| Arohongui's Bloodmoon | 140.119 | 1,59 | 4.603 | 645 | Elemental Focus, Deliberation, Inexorable Critical, Cold Attunement, Considered Casting |  |
-| Thunderous Impact | 117.479 | 0,80 | 4.856 | 570 | Close Combat II, Lightning Mastery, Elemental Armament II, Lightning Attunement, Elemental Focus |  |
-| Hammer of the Gods | 95.741 | 0,74 | 5.022 | 481 | Bleed III, Inexorable Critical, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Skyfall | 53.192 | 1,15 | 4.950 | 263 | Considered Casting, Concentrated Area, Inexorable Critical, Extraction, Cold Attunement |  cond. |
-| Oil Barrage | 51.467 | 0,91 | 4.756 | 245 | Hit and Run, Concentrated Area, Brutality II, Heft, Close Combat II |  cond. |
-| Rain of Arrows | 48.026 | 0,98 | 4.429 | 213 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 47.577 | 1,55 | 4.514 | 215 | Considered Casting, Concentrated Area, Hourglass, Elemental Focus, Deliberation |  |
-| Anchor Drop | 32.642 | 0,30 | 7.027 | 229 | Bleed III, Pure Brutality, Cooldown Recovery II, Runic Infusion, Heft |  |
-| Snap | 30.718 | 1,46 | 4.619 | 142 | Considered Casting, Concentrated Area, Inexorable Critical, Elemental Focus, Deliberation |  |
+| Detonate Dead | 275.553 | 0,91 | 4.673 | 1.288 | Ferocity, Concentrated Area, Bleed III, Brutality II, Deliberation |  |
+| Arohongui's Bloodmoon | 212.717 | 0,99 | 4.673 | 994 | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Deliberation |  |
+| Explosive Concoction | 208.778 | 1,01 | 5.177 | 1.081 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Hammer of the Gods | 117.576 | 0,73 | 5.340 | 628 | Bleed III, Concentrated Area, Ferocity, Brutality II, Heavy Swing |  cond. |
+| Fulminating Concoction | 107.871 | 0,96 | 5.221 | 563 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Shattering Concoction | 103.533 | 0,98 | 5.155 | 534 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Eviscerate | 82.862 | 1,00 | 5.233 | 434 | Runic Infusion, Close Combat II, Chaos Attunement, Heightened Charges, Elemental Penetration |  cond. |
+| Bleeding Concoction | 74.888 | 0,55 | 5.445 | 408 | Ferocity, Hit and Run, Concentrated Area, Brutality II, Heft |  |
+| Acidic Concoction | 72.690 | 0,24 | 5.373 | 391 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Flame Breath | 70.968 | 1,26 | 5.096 | 362 | Ferocity, Concentrated Area, Elemental Armament II, Elemental Focus, Elemental Penetration |  cond. |
 
 ### Smith of Kitava
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 222.312 | 0,78 | 4.154 | 923 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Deliberation |  |
-| Hammer of the Gods | 118.739 | 0,92 | 4.807 | 571 | Bleed III, Inexorable Critical, Brutality II, Concentrated Area, Heavy Swing |  cond. |
-| Arohongui's Bloodmoon | 116.495 | 1,32 | 4.382 | 510 | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Considered Casting |  |
-| Anchor Drop | 109.110 | 1,01 | 4.870 | 531 | Bleed III, Cooldown Recovery II, Brutality II, Deliberation, Close Combat II |  |
-| Thunderous Impact | 90.385 | 0,62 | 4.939 | 446 | Lightning Attunement, Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Supercharged Slam | 49.451 | 0,94 | 4.691 | 232 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Skyfall | 46.303 | 1,00 | 5.027 | 233 | Inexorable Critical, Considered Casting, Concentrated Area, Extraction, Cold Attunement |  cond. |
-| Oil Barrage | 45.959 | 0,81 | 4.781 | 220 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Rain of Arrows | 44.800 | 0,91 | 4.190 | 188 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 37.009 | 1,21 | 4.111 | 152 | Fire Penetration II, Considered Casting, Concentrated Area, Fire Attunement, Hourglass |  |
+| Detonate Dead | 256.701 | 0,85 | 4.730 | 1.214 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Explosive Concoction | 160.423 | 0,78 | 5.429 | 871 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Arohongui's Bloodmoon | 159.773 | 0,74 | 4.628 | 739 | Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration, Elemental Focus |  |
+| Hammer of the Gods | 120.439 | 0,75 | 5.437 | 655 | Bleed III, Brutality II, Concentrated Area, Heavy Swing, Ferocity |  cond. |
+| Acidic Concoction | 114.127 | 0,37 | 5.528 | 631 | Poison II, Ferocity, Hit and Run, Brutality II, Concentrated Area |  |
+| Bleeding Concoction | 110.643 | 0,81 | 5.221 | 578 | Brutality II, Concentrated Area, Heft, Deliberation, Ferocity |  |
+| Eviscerate | 76.102 | 0,92 | 5.380 | 409 | Fire Penetration II, Fire Attunement, Close Combat II, Runic Infusion, Inexorable Critical |  cond. |
+| Shattering Concoction | 61.501 | 0,58 | 5.406 | 332 | Elemental Penetration, Ferocity, Hit and Run, Concentrated Area, Inexorable Critical |  |
+| Fulminating Concoction | 60.924 | 0,54 | 5.406 | 329 | Elemental Penetration, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Supercharged Slam | 58.974 | 0,97 | 5.376 | 317 | Bleed III, Heavy Swing, Brutality II, Concentrated Area, Heft |  |
 
 ### Spirit Walker
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 298.896 | 1,05 | 3.730 | 1.115 | Bleed III, Concentrated Area, Pure Brutality, Considered Casting, Inexorable Critical |  |
-| Hammer of the Gods | 168.742 | 1,31 | 4.013 | 677 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Thunderous Impact | 168.205 | 1,14 | 4.322 | 727 | Elemental Penetration, Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Anchor Drop | 124.077 | 1,15 | 4.142 | 514 | Bleed II, Poison II, Brutality II, Deliberation, Close Combat II |  |
-| Arohongui's Bloodmoon | 65.975 | 0,75 | 3.647 | 241 | Inexorable Critical, Elemental Focus, Elemental Penetration, Cold Attunement, Deliberation |  |
-| Supercharged Slam | 64.772 | 1,23 | 4.142 | 268 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Oil Barrage | 57.064 | 1,01 | 4.382 | 250 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Rain of Arrows | 56.851 | 1,16 | 3.625 | 206 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Crushing Earth | 45.537 | 1,41 | 3.647 | 166 | Poison II, Bleed II, Inexorable Critical, Brutality II, Considered Casting |  |
-| Devour | 40.618 | 1,28 | 4.079 | 166 | Bleed III, Concentrated Area, Pure Brutality, Heavy Swing, Inexorable Critical |  |
+| Acidic Concoction | 425.181 | 1,39 | 4.788 | 2.036 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Detonate Dead | 366.636 | 1,21 | 4.083 | 1.497 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Ferocity |  |
+| Explosive Concoction | 207.330 | 1,00 | 5.453 | 1.130 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 192.049 | 1,20 | 4.401 | 845 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  cond. |
+| Bleeding Concoction | 160.773 | 1,18 | 4.612 | 741 | Concentrated Area, Brutality II, Heft, Ferocity, Hit and Run |  |
+| Arohongui's Bloodmoon | 133.073 | 0,62 | 3.927 | 523 | Extraction, Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Spiral Volley | 122.080 | 1,22 | 3.859 | 471 | Bleed III, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
+| Fulminating Concoction | 117.674 | 1,05 | 5.406 | 636 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Shattering Concoction | 110.008 | 1,04 | 5.426 | 597 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
+| Eviscerate | 105.415 | 1,27 | 4.976 | 525 | Brutality II, Heavy Swing, Heft, Close Combat II, Heightened Charges |  cond. |
 
 ### Stormweaver
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 205.438 | 0,72 | 5.457 | 1.121 | Bleed III, Concentrated Area, Brutality II, Inexorable Critical, Considered Casting |  |
-| Arohongui's Bloodmoon | 130.206 | 1,47 | 6.227 | 811 | Elemental Focus, Cold Attunement, Deliberation, Inexorable Critical, Heavy Projectiles II |  |
-| Thunderous Impact | 115.417 | 0,79 | 5.499 | 635 | Lightning Attunement, Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Hammer of the Gods | 85.524 | 0,66 | 4.967 | 425 | Poison II, Bleed II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
-| Anchor Drop | 65.200 | 0,60 | 4.861 | 317 | Bleed II, Poison II, Brutality II, Heft, Cooldown Recovery II |  |
-| Skyfall | 53.287 | 1,15 | 6.047 | 322 | Extraction, Inexorable Critical, Considered Casting, Concentrated Area, Cold Attunement |  cond. |
-| Oil Barrage | 44.813 | 0,79 | 5.410 | 242 | Hit and Run, Concentrated Area, Pure Brutality, Inexorable Critical, Heft |  cond. |
-| Supercharged Slam | 39.089 | 0,74 | 4.943 | 193 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Rain of Arrows | 35.555 | 0,73 | 4.844 | 172 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 31.452 | 1,03 | 5.887 | 185 | Fire Penetration II, Considered Casting, Concentrated Area, Fire Attunement, Hourglass |  |
+| Acidic Concoction | 298.767 | 0,98 | 5.340 | 1.596 | Poison II, Ferocity, Hit and Run, Concentrated Area, Brutality II |  |
+| Arohongui's Bloodmoon | 253.750 | 1,18 | 5.801 | 1.472 | Ferocity, Concentrated Area, Inexorable Critical, Elemental Focus, Cold Attunement |  |
+| Detonate Dead | 249.653 | 0,83 | 5.704 | 1.424 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Explosive Concoction | 153.397 | 0,74 | 5.753 | 883 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Hammer of the Gods | 135.032 | 0,84 | 5.213 | 704 | Bleed II, Poison II, Concentrated Area, Brutality II, Heavy Swing |  cond. |
+| Bleeding Concoction | 117.812 | 0,87 | 5.234 | 617 | Concentrated Area, Brutality II, Ferocity, Hit and Run, Heft |  |
+| Decompose | 90.186 | 1,36 | 4.202 | 379 | Deadly Poison II, Swift Affliction I, Concentrated Area, Controlled Destruction, Deliberation |  |
+| Fulminating Concoction | 85.589 | 0,76 | 5.707 | 488 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Inexorable Critical |  |
+| Spiral Volley | 85.223 | 0,85 | 4.492 | 383 | Bleed III, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
+| Shattering Concoction | 83.975 | 0,79 | 5.585 | 469 | Ferocity, Hit and Run, Elemental Penetration, Concentrated Area, Elemental Armament II |  |
 
 ### Tactician
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 294.764 | 1,04 | 3.858 | 1.137 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Thunderous Impact | 144.988 | 0,99 | 4.613 | 669 | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Hammer of the Gods | 125.550 | 0,97 | 4.445 | 558 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Anchor Drop | 115.273 | 1,07 | 4.445 | 512 | Bleed II, Brutality II, Deliberation, Close Combat II, Heft |  |
-| Arohongui's Bloodmoon | 56.999 | 0,65 | 3.707 | 211 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Elemental Penetration |  |
-| Supercharged Slam | 56.481 | 1,07 | 4.468 | 252 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  |
-| Oil Barrage | 55.977 | 0,99 | 4.311 | 241 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Rain of Arrows | 47.490 | 0,97 | 3.812 | 181 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Boneshatter | 37.980 | 1,07 | 4.225 | 160 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  |
-| Rend | 36.921 | 1,09 | 4.468 | 165 | Bleed II, Brutality II, Concentrated Area, Heavy Swing, Heft |  cond. |
+| Detonate Dead | 306.051 | 1,01 | 4.178 | 1.279 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
+| Explosive Concoction | 201.217 | 0,97 | 5.105 | 1.027 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Bleeding Concoction | 136.898 | 1,01 | 4.654 | 637 | Brutality II, Concentrated Area, Heft, Deliberation, Ferocity |  |
+| Hammer of the Gods | 136.280 | 0,85 | 4.864 | 663 | Bleed II, Heavy Swing, Brutality II, Concentrated Area, Deliberation |  cond. |
+| Arohongui's Bloodmoon | 128.464 | 0,60 | 3.945 | 507 | Extraction, Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Acidic Concoction | 117.038 | 0,38 | 5.081 | 595 | Poison II, Ferocity, Hit and Run, Brutality II, Concentrated Area |  |
+| Fulminating Concoction | 110.536 | 0,98 | 5.037 | 557 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Shattering Concoction | 101.534 | 0,96 | 4.895 | 497 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Armament II |  |
+| Spiral Volley | 98.380 | 0,98 | 4.131 | 406 | Bleed II, Brutality II, Heightened Charges, Close Combat II, Hit and Run |  cond. |
+| Eviscerate | 72.529 | 0,88 | 4.911 | 356 | Brutality II, Heavy Swing, Heft, Close Combat II, Heightened Charges |  cond. |
 
 ### Titan
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 329.128 | 1,16 | 4.728 | 1.556 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Considered Casting |  |
-| Hammer of the Gods | 191.147 | 1,48 | 5.496 | 1.051 | Bleed III, Inexorable Critical, Brutality II, Concentrated Area, Heavy Swing |  cond. |
-| Anchor Drop | 179.923 | 1,66 | 5.576 | 1.003 | Bleed III, Brutality II, Cooldown Recovery II, Deliberation, Close Combat II |  |
-| Arohongui's Bloodmoon | 171.125 | 1,94 | 5.005 | 857 | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Heavy Projectiles II |  |
-| Thunderous Impact | 126.473 | 0,86 | 5.660 | 716 | Lightning Attunement, Close Combat II, Elemental Armament II, Elemental Focus, Lightning Mastery |  |
-| Supercharged Slam | 75.971 | 1,44 | 5.364 | 407 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Oil Barrage | 71.006 | 1,26 | 5.498 | 390 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Skyfall | 68.169 | 1,47 | 5.761 | 393 | Inexorable Critical, Considered Casting, Concentrated Area, Extraction, Cold Attunement |  cond. |
-| Rain of Arrows | 58.553 | 1,19 | 4.814 | 282 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Guillotine | 57.549 | 1,83 | 5.443 | 313 | Deep Cuts II, Brutality II, Deliberation, Swift Affliction II, Close Combat II |  |
+| Detonate Dead | 379.007 | 1,26 | 5.209 | 1.974 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 238.512 | 1,11 | 5.100 | 1.216 | Ferocity, Inexorable Critical, Concentrated Area, Elemental Focus, Elemental Penetration |  |
+| Explosive Concoction | 219.121 | 1,06 | 6.071 | 1.330 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Hammer of the Gods | 198.404 | 1,24 | 6.053 | 1.201 | Bleed III, Brutality II, Concentrated Area, Heavy Swing, Ferocity |  cond. |
+| Bleeding Concoction | 176.419 | 1,30 | 5.806 | 1.024 | Brutality II, Concentrated Area, Heft, Deep Cuts II, Swift Affliction II |  |
+| Acidic Concoction | 169.580 | 0,55 | 6.186 | 1.049 | Poison II, Ferocity, Hit and Run, Brutality II, Concentrated Area |  |
+| Eviscerate | 103.284 | 1,25 | 6.018 | 622 | Fire Penetration II, Fire Attunement, Close Combat II, Runic Infusion, Inexorable Critical |  cond. |
+| Oil Barrage | 99.736 | 1,40 | 5.755 | 574 | Bleed III, Brutality II, Concentrated Area, Inexorable Critical, Heft |  cond. |
+| Supercharged Slam | 99.005 | 1,62 | 5.953 | 589 | Bleed III, Heavy Swing, Brutality II, Concentrated Area, Heft |  |
+| Spiral Volley | 93.345 | 0,93 | 5.257 | 491 | Bleed III, Brutality II, Heightened Charges, Inexorable Critical, Poison II |  cond. |
 
 ### Warbringer
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 222.312 | 0,78 | 4.163 | 926 | Bleed III, Concentrated Area, Pure Brutality, Inexorable Critical, Deliberation |  |
-| Arohongui's Bloodmoon | 116.495 | 1,32 | 4.409 | 514 | Inexorable Critical, Cold Attunement, Elemental Focus, Deliberation, Considered Casting |  |
-| Hammer of the Gods | 115.470 | 0,90 | 4.787 | 553 | Bleed III, Inexorable Critical, Brutality II, Concentrated Area, Heavy Swing |  cond. |
-| Anchor Drop | 109.110 | 1,01 | 4.850 | 529 | Bleed III, Cooldown Recovery II, Brutality II, Deliberation, Close Combat II |  |
-| Thunderous Impact | 90.385 | 0,62 | 4.916 | 444 | Lightning Attunement, Elemental Penetration, Elemental Armament II, Elemental Focus, Close Combat II |  |
-| Supercharged Slam | 48.139 | 0,92 | 4.679 | 225 | Bleed III, Heavy Swing, Pure Brutality, Concentrated Area, Inexorable Critical |  |
-| Skyfall | 46.303 | 1,00 | 4.998 | 231 | Inexorable Critical, Considered Casting, Concentrated Area, Extraction, Cold Attunement |  cond. |
-| Oil Barrage | 45.959 | 0,81 | 4.787 | 220 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Rain of Arrows | 44.781 | 0,91 | 4.218 | 189 | Concentrated Area, Hourglass, Brutality II, Deliberation, Close Combat II |  cond. |
-| Firestorm | 36.102 | 1,18 | 4.120 | 149 | Fire Penetration II, Considered Casting, Concentrated Area, Fire Attunement, Hourglass |  |
+| Detonate Dead | 256.621 | 0,85 | 4.584 | 1.176 | Bleed III, Ferocity, Concentrated Area, Brutality II, Inexorable Critical |  |
+| Arohongui's Bloodmoon | 159.151 | 0,74 | 4.489 | 714 | Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration, Elemental Focus |  |
+| Explosive Concoction | 155.929 | 0,76 | 5.251 | 819 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Hammer of the Gods | 117.236 | 0,73 | 5.261 | 617 | Bleed III, Brutality II, Concentrated Area, Heavy Swing, Ferocity |  cond. |
+| Acidic Concoction | 114.127 | 0,37 | 5.342 | 610 | Poison II, Ferocity, Hit and Run, Brutality II, Concentrated Area |  |
+| Bleeding Concoction | 110.643 | 0,81 | 5.058 | 560 | Brutality II, Concentrated Area, Heft, Deliberation, Ferocity |  |
+| Eviscerate | 72.590 | 0,88 | 5.204 | 378 | Fire Penetration II, Fire Attunement, Close Combat II, Runic Infusion, Inexorable Critical |  cond. |
+| Shattering Concoction | 61.210 | 0,58 | 5.229 | 320 | Elemental Penetration, Ferocity, Hit and Run, Concentrated Area, Inexorable Critical |  |
+| Fulminating Concoction | 60.627 | 0,54 | 5.229 | 317 | Elemental Penetration, Ferocity, Hit and Run, Concentrated Area, Elemental Armament II |  |
+| Spiral Volley | 58.950 | 0,59 | 4.597 | 271 | Bleed III, Brutality II, Heightened Charges, Hit and Run, Inexorable Critical |  cond. |
 
 ### Witchhunter
 
 | Habilidad | DPS | Ventaja | EHP | DxD | Soportes |  |
 |---|---|---|---|---|---|---|
-| Detonate Dead | 310.278 | 1,09 | 4.318 | 1.340 | Bleed II, Brutality II, Concentrated Area, Considered Casting, Deliberation |  |
-| Thunderous Impact | 152.619 | 1,04 | 5.079 | 775 | Lightning Attunement, Elemental Armament II, Elemental Focus, Close Combat II, Lightning Mastery |  |
-| Hammer of the Gods | 132.158 | 1,03 | 4.888 | 646 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Deliberation |  cond. |
-| Anchor Drop | 127.695 | 1,18 | 4.445 | 568 | Bleed II, Brutality II, Deliberation, Close Combat II, Heft |  |
-| Arohongui's Bloodmoon | 59.999 | 0,68 | 4.020 | 241 | Inexorable Critical, Extraction, Deliberation, Elemental Focus, Elemental Penetration |  |
-| Supercharged Slam | 59.453 | 1,13 | 4.904 | 292 | Bleed II, Heavy Swing, Pure Brutality, Concentrated Area, Heft |  |
-| Oil Barrage | 58.923 | 1,04 | 4.748 | 280 | Bleed III, Brutality II, Concentrated Area, Hit and Run, Heft |  cond. |
-| Rain of Arrows | 49.989 | 1,02 | 4.268 | 213 | Brutality II, Concentrated Area, Hourglass, Deliberation, Close Combat II |  cond. |
-| Boneshatter | 39.979 | 1,12 | 4.524 | 181 | Bleed II, Poison II, Heavy Swing, Concentrated Area, Brutality II |  |
-| Rend | 38.864 | 1,14 | 4.904 | 191 | Bleed II, Brutality II, Concentrated Area, Heavy Swing, Heft |  cond. |
+| Detonate Dead | 322.159 | 1,07 | 4.629 | 1.491 | Bleed II, Brutality II, Concentrated Area, Deliberation, Ferocity |  |
+| Explosive Concoction | 211.808 | 1,03 | 5.535 | 1.172 | Fire Penetration II, Ferocity, Hit and Run, Concentrated Area, Fire Attunement |  |
+| Bleeding Concoction | 144.103 | 1,06 | 5.077 | 732 | Brutality II, Concentrated Area, Heft, Deliberation, Ferocity |  |
+| Hammer of the Gods | 143.453 | 0,89 | 5.294 | 759 | Bleed II, Heavy Swing, Brutality II, Concentrated Area, Deliberation |  cond. |
+| Arohongui's Bloodmoon | 135.225 | 0,63 | 4.248 | 575 | Extraction, Ferocity, Inexorable Critical, Concentrated Area, Elemental Penetration |  |
+| Acidic Concoction | 123.198 | 0,40 | 5.573 | 687 | Poison II, Ferocity, Hit and Run, Brutality II, Concentrated Area |  |
+| Fulminating Concoction | 116.353 | 1,03 | 5.520 | 642 | Ferocity, Hit and Run, Concentrated Area, Elemental Armament II, Elemental Focus |  |
+| Shattering Concoction | 106.878 | 1,01 | 5.319 | 569 | Ferocity, Hit and Run, Concentrated Area, Elemental Penetration, Elemental Armament II |  |
+| Spiral Volley | 103.557 | 1,03 | 4.577 | 474 | Bleed II, Brutality II, Heightened Charges, Close Combat II, Hit and Run |  cond. |
+| Eviscerate | 76.346 | 0,92 | 5.334 | 407 | Brutality II, Heavy Swing, Heft, Close Combat II, Heightened Charges |  cond. |
 

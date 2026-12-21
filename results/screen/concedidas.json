@@ -462,19 +462,19 @@
   "ascId": 2,
   "ascendancy": "Chronomancer",
   "classId": 7,
-  "gemId": "Metadata/Items/Gems/SkillGemTemporalRift",
-  "name": "Temporal Rift",
-  "node": "Footprints in the Sand",
-  "nodeId": 26638
+  "gemId": "Metadata/Items/Gems/SkillGemInevitableAgony",
+  "name": "Inevitable Agony",
+  "node": "Inevitability",
+  "nodeId": 42035
  },
  {
   "ascId": 2,
   "ascendancy": "Chronomancer",
   "classId": 7,
-  "gemId": "Metadata/Items/Gems/SkillGemInevitableAgony",
-  "name": "Inevitable Agony",
-  "node": "Inevitability",
-  "nodeId": 42035
+  "gemId": "Metadata/Items/Gems/SkillGemTemporalRift",
+  "name": "Temporal Rift",
+  "node": "Footprints in the Sand",
+  "nodeId": 26638
  },
  {
   "ascId": 3,
@@ -534,19 +534,19 @@
   "ascId": 2,
   "ascendancy": "Spirit Walker",
   "classId": 8,
-  "gemId": "Metadata/Items/Gems/SkillGemWildProtector",
-  "name": "Wild Protector",
-  "node": "Wild Protector",
-  "nodeId": 62743
+  "gemId": "Metadata/Items/Gems/SkillGemPrimalBounty",
+  "name": "Primal Bounty",
+  "node": "Primal Bounty",
+  "nodeId": 46070
  },
  {
   "ascId": 2,
   "ascendancy": "Spirit Walker",
   "classId": 8,
-  "gemId": "Metadata/Items/Gems/SkillGemPrimalBounty",
-  "name": "Primal Bounty",
-  "node": "Primal Bounty",
-  "nodeId": 46070
+  "gemId": "Metadata/Items/Gems/SkillGemWildProtector",
+  "name": "Wild Protector",
+  "node": "Wild Protector",
+  "nodeId": 62743
  },
  {
   "ascId": 3,
@@ -660,6 +660,15 @@
   "ascId": 3,
   "ascendancy": "Acolyte of Chayula",
   "classId": 10,
+  "gemId": "Metadata/Items/Gems/SkillGemArchonOfChayula",
+  "name": "Archon of Chayula",
+  "node": "Archon of Chayula",
+  "nodeId": 34567
+ },
+ {
+  "ascId": 3,
+  "ascendancy": "Acolyte of Chayula",
+  "classId": 10,
   "gemId": "Metadata/Items/Gems/SkillGemIntoTheBreach",
   "name": "Into the Breach",
   "node": "Waking Dream",
@@ -682,15 +691,6 @@
   "name": "Dreamer's Path",
   "node": "Shared Teachings",
   "nodeId": 41076
- },
- {
-  "ascId": 3,
-  "ascendancy": "Acolyte of Chayula",
-  "classId": 10,
-  "gemId": "Metadata/Items/Gems/SkillGemArchonOfChayula",
-  "name": "Archon of Chayula",
-  "node": "Archon of Chayula",
-  "nodeId": 34567
  },
  {
   "ascId": 3,
