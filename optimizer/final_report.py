@@ -23,7 +23,14 @@ def load():
     from optimizer.phase2_report import ratios
     from optimizer.realistic import GROWING_MOON, moon_rate
     rat = ratios()
-    rows = [json.loads(l) for l in gzip.open(OUT / "raw.jsonl.gz", "rt")]
+    rows = []
+    # dos pasadas: «daño» (results/final, λ = 0,5) y «tanque» (results/final_tank, λ = 2 + mitigación)
+    for tag, path in (("daño", OUT / "raw.jsonl.gz"), ("tanque", OUT.parent / "final_tank" / "raw.jsonl.gz")):
+        if path.exists():
+            for l in gzip.open(path, "rt"):
+                r = json.loads(l)
+                r["pass"] = tag
+                rows.append(r)
     rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK") and not r.get("overBudget")]
     for r in rows:
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
@@ -59,7 +66,9 @@ def main():
         "Equilibrada (ln DPS + ln EHP)": lambda r: math.log(r["DPS"]) + math.log(max(r.get("TotalEHP") or 1, 1)),
     }
     md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
-          "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado).",
+          "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con o sin combo forzado), "
+          "de cualquiera de las dos pasadas: «daño» (vida con peso 0,5) y «tanque» (vida con peso 2 + evasión, "
+          "bloqueo, armadura y caos).",
           "DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Arohongui's Bloodmoon o que salen tras aturdir se aplica "
           "su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.",
           "Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.", ""]
@@ -69,18 +78,19 @@ def main():
         md += [f"## Presupuesto {BUDGET_NAME[b]} ({len(rb)} builds)", ""]
         for title, score in lists.items():
             top = [r for r in best_per_pair(rb, score) if score(r) > 0][:N]
-            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Precio | Combo | Únicos |",
-                   "|---|---|---|---|---|---|---|---|---|"]
+            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Precio | Combo | Pasada | Únicos |",
+                   "|---|---|---|---|---|---|---|---|---|---|"]
             for i, r in enumerate(top, 1):
                 uniq = ", ".join(sorted(set((r.get("uniques") or {}).values())))
                 cond = f' ({r["kind"]}; PoB {fmt(r["pobDPS"])})' if r.get("kind") else ""
                 md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]} | {fmt(r["DPS"])}{cond} | '
                           f'{round((r.get("Life") or 0) + (r.get("EnergyShield") or 0))} | {fmt(r.get("TotalEHP") or 0)} | '
-                          f'{r.get("price", 0):.1f} | {r.get("combo") or "—"} | {uniq} |')
+                          f'{r.get("price", 0):.1f} | {r.get("combo") or "—"} | {r["pass"]} | {uniq} |')
                 out_csv.append({"presupuesto": BUDGET_NAME[b], "lista": title, "puesto": i, "ascension": r["ascendancy"],
                                  "habilidad": r["gem"], "DPS": round(r["DPS"]), "EHP": round(r.get("TotalEHP") or 0),
                                  "vida_ee": round((r.get("Life") or 0) + (r.get("EnergyShield") or 0)),
-                                 "precio": round(r.get("price", 0), 2), "combo": r.get("combo") or "", "unicos": uniq})
+                                 "precio": round(r.get("price", 0), 2), "combo": r.get("combo") or "", "pasada": r["pass"],
+                                 "unicos": uniq})
             md.append("")
     (OUT / "ranking.md").write_text("\n".join(md))
     with open(OUT / "ranking.csv", "w", newline="") as f:

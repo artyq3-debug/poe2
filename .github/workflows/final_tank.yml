@@ -1,0 +1,76 @@
+# Fase 5 «tanque»: las mismas builds y combos que la reconstrucción, optimizando con más peso a la vida
+# (λ = 2) y premiando la mitigación (evasión, bloqueo, armadura, caos). Se lanza a mano o al cambiar
+# optimizer/final_tank.trigger. Resultados en results/final_tank/; la clasificación final junta las dos pasadas.
+name: Reconstrucción tanque
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [optimizer/final_tank.trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      P2_DIR: final_tank
+      SCREEN_LAMBDA: "2"
+      P2_TANK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: Tanque (trozo ${{ matrix.shard }})
+        timeout-minutes: 320
+        run: |
+          mkdir -p results/final_tank && rm -f results/final_tank/raw.jsonl
+          touch results/final_tank/raw.jsonl
+          python3 -m optimizer.phase2 --combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
+          touch results/final_tank/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tank-${{ matrix.shard }}
+          path: results/final_tank/raw.jsonl
+
+  merge:
+    needs: shard
+    if: always() && needs.shard.result != 'skipped'
+    runs-on: ubuntu-latest
+    env:
+      P2_DIR: final_tank
+      SCREEN_LAMBDA: "2"
+      P2_TANK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Juntar y generar el informe
+        run: |
+          python3 -m optimizer.phase2 --merge parts
+          python3 -m optimizer.phase2_report || true
+          python3 -m optimizer.phase2_html || true
+          python3 -m optimizer.final_report
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/final/ranking.md results/final/ranking.csv results/final_tank/raw.jsonl.gz results/final_tank/ranking.md results/final_tank/ranking.csv results/final_tank/index.html
+          git commit -m "Reconstrucción tanque: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

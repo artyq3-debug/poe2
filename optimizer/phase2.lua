@@ -91,10 +91,24 @@ local function spiritPenalty(out)
   if u and u < 0 then return 2 + (-u) / 30 end
   return 0
 end
+-- Pasada «tanque» (P2_TANK=1, con SCREEN_LAMBDA=2): además de más peso a la vida, premia la mitigación.
+-- Supervivencia ≈ −ln(daño que entra): evasión (solo ataques, peso 0,5), bloqueo, armadura frente a un golpe
+-- de referencia de 1.500 (peso 0,5) y resistencia al caos (peso 0,25).
+local TANK = os.getenv("P2_TANK") == "1"
+local function survival(out)
+  local function m(x) return -math.log(1 - math.min(math.max(x, 0), 0.9)) end
+  local ev = (out.EvadeChance or 0) / 100
+  local blk = (out.EffectiveBlockChance or out.BlockChance or 0) / 100
+  local a = out.Armour or 0
+  local dr = a / (a + 10 * 1500)
+  local chaos = (out.ChaosResist or 0) / 100
+  local chaosTerm = chaos >= 0 and m(chaos) or -m(-chaos)
+  return 0.5 * m(ev) + m(blk) + 0.5 * m(dr) + 0.25 * chaosTerm
+end
 S.HOOK.objective = function(out)
   updateExclude()
   return math.log(S.dpsOf(out) + 1) + S.LAMBDA * math.log(S.poolOf(out) + 1) - attrPenalty(out) - resPenalty(out)
-         - spiritPenalty(out)
+         - spiritPenalty(out) + (TANK and survival(out) or 0)
 end
 
 local function refreshRequirements()
