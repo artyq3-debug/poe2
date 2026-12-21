@@ -38,7 +38,7 @@ jobs:
       - name: Fase 2 completa (trozo ${{ matrix.shard }})
         timeout-minutes: 320
         run: |
-          rm -f results/phase2_all/raw.jsonl
+          mkdir -p results/phase2_all && rm -f results/phase2_all/raw.jsonl
           touch results/phase2_all/raw.jsonl
           python3 -m optimizer.phase2 --all --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
           touch results/phase2_all/raw.jsonl

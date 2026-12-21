@@ -35,7 +35,7 @@ jobs:
       - name: Combos (trozo ${{ matrix.shard }})
         timeout-minutes: 320
         run: |
-          rm -f results/combos/raw.jsonl
+          mkdir -p results/combos && rm -f results/combos/raw.jsonl
           touch results/combos/raw.jsonl
           python3 -m optimizer.combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
           touch results/combos/raw.jsonl

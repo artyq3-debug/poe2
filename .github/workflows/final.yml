@@ -37,7 +37,7 @@ jobs:
       - name: Reconstrucción (trozo ${{ matrix.shard }})
         timeout-minutes: 320
         run: |
-          rm -f results/final/raw.jsonl
+          mkdir -p results/final && rm -f results/final/raw.jsonl
           touch results/final/raw.jsonl
           python3 -m optimizer.phase2 --combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/20"
           touch results/final/raw.jsonl
