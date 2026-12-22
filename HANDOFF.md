@@ -212,6 +212,20 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
   de DPS). La «equilibrada» (ln DPS + ln golpe) la ganan las de daño. Siguiente: pasada intermedia (λ≈1, mitigación
   a la mitad) o un mínimo de golpe máximo (p. ej. 6 k) como restricción en vez de peso.
 
+## 22-12-2026: cadena completa con PoB 0.27.0 (soporte 1.0)
+- Cambios: PoB 0.27.0, cargas de frenesí/poder/aguante al máximo, nivel 95, frascos y charms únicos, habilidades
+  que da un único con ese único puesto y su nivel (Guillotine → Apron of Emiran, nivel 11…). Los resultados con
+  0.26 (commit 288bd54) no valen: Guillotine/Siege/Anchor Drop/Thunderous Impact se usaban gratis a nivel 20.
+- Cribado 8.789 filas, fase 2 completa 6.366, combos 6.366, reconstrucción 4.472 × 2 pasadas, 0 errores.
+- Top DPS: 0–10 div Acolyte Cobra Lash 3,6 M / Eviscerate 2,8 M; 10–50 Acolyte Cobra Lash 9,8 M, Invoker Cobra Lash
+  7,8 M, Acolyte Eviscerate 7,4 M; 50+ Acolyte Cobra Lash 29,6 M, Invoker Cobra Lash 25,5 M, Acolyte Shadow
+  Extraction 20,9 M, Acolyte Eviscerate 17,6 M. poe.ninja (21-12): Eviscerate 13–51 M → ya mismo orden.
+- Cobra Lash: casi todo es «Necrotic Poison DPS» (6,75 M de 9,77 M); no aparece en el top 100 de poe.ninja →
+  comprobar cómo apila PoB el veneno. Reproducción con restats.lua exacta (9.768.946). validate.lua no restaura
+  Espíritu ni joyas (sale más bajo): usar restats.lua.
+- Dark Consequences sigue bajo (≤ 0,2 M): falta modelar Whispers of Doom / varias maldiciones / Withering
+  Disintegration como en poe.ninja.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).
