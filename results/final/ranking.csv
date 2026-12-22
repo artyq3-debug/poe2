@@ -1,44 +1,44 @@
 presupuesto,lista,puesto,ascension,habilidad,DPS,EHP,vida_ee,precio,combo,pasada,unicos
-0–10 div,DPS,1,Acolyte of Chayula,Cobra Lash,1725836,14712,4493,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,DPS,2,Titan,Guillotine,1696204,5341,2540,1.79,Heartstopper,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,DPS,3,Acolyte of Chayula,Eviscerate,1651596,27019,4478,6.36,Benevolence + Heart of the Well + Lucid Dreaming,tanque,"Benevolence, Heart of the Well"
-0–10 div,DPS,4,Titan,Anchor Drop,1419632,5905,2782,2.16,Apron of Emiran + Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi"
-0–10 div,DPS,5,Deadeye,Acidic Concoction,1222887,6163,2393,2.56,Ming's Heart,tanque,"Ming's Heart, The Hallowed Monarch"
-0–10 div,DPS,6,Amazon,Anchor Drop,1212170,4634,2275,1.72,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,DPS,7,Deadeye,Cobra Lash,1200702,12531,2236,3.13,The Bringer of Rain,tanque,"Blood of the Warrior, Prism Guardian, The Bringer of Rain"
-0–10 div,DPS,8,Pathfinder,Acidic Concoction,1161882,6938,2411,2.66,Ming's Heart,tanque,"Ming's Heart, The Hallowed Monarch"
-0–10 div,DPS,9,Pathfinder,Cobra Lash,1161812,11853,2261,3.13,The Bringer of Rain,tanque,"Blood of the Warrior, Prism Guardian, The Bringer of Rain"
-0–10 div,DPS,10,Amazon,Cobra Lash,1088629,14067,2425,2.72,The Bringer of Rain,tanque,"Blood of the Warrior, The Bringer of Rain"
-0–10 div,DPS,11,Assassin,Anchor Drop,1082403,5283,2624,1.65,Apron of Emiran,daño,"Apron of Emiran, Marohi Erqi"
-0–10 div,DPS,12,Titan,Supercharged Slam,1050883,5853,2729,3.95,Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil"
-0–10 div,DPS,13,Invoker,Cobra Lash,1041004,16079,4404,2.06,Plaguefinger,tanque,"Blood of the Warrior, Plaguefinger, Vestige of Darkness"
-0–10 div,DPS,14,Assassin,Guillotine,1035684,5064,2519,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,DPS,15,Deadeye,Spiral Volley,1008722,11768,2460,1.61,Darkray Vectors,tanque,"Darkray Vectors, Rearguard"
-0–10 div,DPS,16,Acolyte of Chayula,Spiral Volley,1003443,18319,3500,1.8,,tanque,Rearguard
-0–10 div,DPS,17,Warbringer,Anchor Drop,993069,5083,2341,2.2,Apron of Emiran + Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil"
-0–10 div,DPS,18,Acolyte of Chayula,Shadow Assault,983356,3792,1796,4.05,The Coming Calamity,daño,"Atsak's Sight, The Coming Calamity"
-0–10 div,DPS,19,Warbringer,Guillotine,982476,4683,2202,1.79,Heartstopper,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,DPS,20,Martial Artist,Acidic Concoction,977364,9077,3859,2.29,Facebreaker,tanque,"Facebreaker, The Hallowed Monarch, Veilpiercer"
-0–10 div,DPS,21,Assassin,Cobra Lash,962498,12902,2631,6.83,The Bringer of Rain,tanque,"Blood of the Warrior, Prism Guardian, Safrin's Resolve, The Bringer of Rain"
-0–10 div,DPS,22,Spirit Walker,Cobra Lash,937417,11433,2368,2.72,The Bringer of Rain,tanque,"Blood of the Warrior, The Bringer of Rain"
-0–10 div,DPS,23,Spirit Walker,Acidic Concoction,932633,8396,2744,1.84,,tanque,"Blood of the Warrior, Facebreaker"
-0–10 div,DPS,24,Assassin,Acidic Concoction,924995,9653,3801,1.91,Facebreaker,tanque,"Berek's Respite, Facebreaker"
-0–10 div,DPS,25,Amazon,Guillotine,917559,4416,2144,1.94,Byrnabas + Apron of Emiran,daño,"Apron of Emiran, Byrnabas, Tidebreaker"
-0–10 div,DPS,26,Infiltrator,Guillotine,916413,5079,2519,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,DPS,27,Oracle,Thunderous Impact,904756,4562,2301,2.97,The Coming Calamity,daño,"Berek's Pass, Berek's Respite, Maligaro's Virtuosity, The Coming Calamity, The Unborn Lich"
-0–10 div,DPS,28,Spirit Walker,Siege of Time,896387,4568,2193,2.64,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-0–10 div,DPS,29,Titan,Molten Forge,892247,5646,2628,2.55,,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,DPS,30,Master at Arms,Siege of Time,863669,5053,2463,2.9,Apron of Emiran,daño,Apron of Emiran
-0–10 div,DPS,31,Titan,Siege of Time,860243,5964,2710,2.8,Atsak's Sight,daño,Atsak's Sight
-0–10 div,DPS,32,Titan,Siege of Sands,859666,5577,2672,1.94,Heartstopper,daño,Apron of Emiran
-0–10 div,DPS,33,Witchhunter,Anchor Drop,855962,4995,2393,1.62,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,DPS,34,Infiltrator,Anchor Drop,854761,5245,2599,1.49,Apron of Emiran,daño,"Apron of Emiran, Marohi Erqi"
-0–10 div,DPS,35,Invoker,Guillotine,852567,5198,2582,2.05,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-0–10 div,DPS,36,Acolyte of Chayula,Shadow Extraction,848812,4712,2121,2.21,Ingenuity + Lucid Dreaming,daño,Ingenuity
-0–10 div,DPS,37,Titan,Hammer of the Gods,830557,5551,2594,1.84,Wildsurge Incantation,daño,"Apron of Emiran, Ryslatha's Coil"
-0–10 div,DPS,38,Smith of Kitava,Anchor Drop,829501,5148,2424,1.49,Apron of Emiran,daño,"Apron of Emiran, Marohi Erqi"
-0–10 div,DPS,39,Pathfinder,Spiral Volley,824850,9649,2294,2.63,Darkray Vectors,tanque,"Darkray Vectors, Rearguard"
-0–10 div,DPS,40,Gemling Legionnaire,Guillotine,817860,5438,2621,2.15,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
+0–10 div,DPS,1,Acolyte of Chayula,Cobra Lash,3596274,4461,2221,2.9,Lucid Dreaming,daño,
+0–10 div,DPS,2,Acolyte of Chayula,Eviscerate,2785087,9767,3272,6.36,Benevolence + Heart of the Well + Lucid Dreaming,daño,"Benevolence, Heart of the Well"
+0–10 div,DPS,3,Acolyte of Chayula,Spiral Volley,2008261,4773,2271,2,Lucid Dreaming,daño,
+0–10 div,DPS,4,Acolyte of Chayula,Shadow Assault,1813137,5618,2635,3.32,Lucid Dreaming,daño,
+0–10 div,DPS,5,Invoker,Cobra Lash,1767882,8185,2943,2.35,Plaguefinger,daño,"Plaguefinger, Vestige of Darkness"
+0–10 div,DPS,6,Acolyte of Chayula,Shadow Extraction,1749888,5771,2642,3.42,,daño,
+0–10 div,DPS,7,Amazon,Spiral Volley,1671839,5030,2385,3.12,,daño,
+0–10 div,DPS,8,Deadeye,Spiral Volley,1654804,4925,2269,1.81,Darkray Vectors,daño,Darkray Vectors
+0–10 div,DPS,9,Oracle,Oil Barrage,1551223,4609,2031,3.36,Maligaro's Virtuosity,daño,"Alpha's Howl, Astramentis, Berek's Respite, Fury of the King, Maligaro's Virtuosity, Prism Guardian, The Coming Calamity, Zaida's Longevity"
+0–10 div,DPS,10,Witchhunter,Cobra Lash,1519488,5111,2157,2.54,Plaguefinger,daño,Plaguefinger
+0–10 div,DPS,11,Deadeye,Acidic Concoction,1466274,4340,2049,2.56,Ming's Heart,daño,"Ming's Heart, The Hallowed Monarch"
+0–10 div,DPS,12,Deadeye,Cobra Lash,1459332,4573,2184,2.6,,daño,
+0–10 div,DPS,13,Knight,Cobra Lash,1436853,4654,2061,2.54,Plaguefinger,daño,Plaguefinger
+0–10 div,DPS,14,Assassin,Acidic Concoction,1432955,6066,2837,5.61,Facebreaker,daño,"Berek's Respite, Facebreaker, Safrin's Resolve"
+0–10 div,DPS,15,Gemling Legionnaire,Cobra Lash,1418547,4925,2201,2.8,Advanced Thaumaturgy,daño,
+0–10 div,DPS,16,Amazon,Eviscerate,1413840,6692,2036,5.25,Kaom's Heart,daño,"Benevolence, Crest of Ardura, Doedre's Damning, Kaom's Heart, The Bringer of Rain"
+0–10 div,DPS,17,Assassin,Cobra Lash,1404165,5073,2499,2.7,Soul Collector,daño,
+0–10 div,DPS,18,Pathfinder,Acidic Concoction,1368804,4658,2049,2.56,Ming's Heart,daño,"Ming's Heart, The Hallowed Monarch"
+0–10 div,DPS,19,Spirit Walker,Acidic Concoction,1358968,6278,2579,1.93,Facebreaker,daño,Facebreaker
+0–10 div,DPS,20,Martial Artist,Eviscerate,1318549,11398,3472,5.74,,daño,Benevolence
+0–10 div,DPS,21,Pathfinder,Cobra Lash,1313572,4859,2184,2.6,,daño,
+0–10 div,DPS,22,Tactician,Cobra Lash,1272737,4512,2061,2.44,Plaguefinger,daño,Plaguefinger
+0–10 div,DPS,23,Amazon,Cobra Lash,1260009,5067,2286,2.6,,daño,
+0–10 div,DPS,24,Acolyte of Chayula,Oil Barrage,1253218,5985,2589,1.64,,daño,"Hinekora's Sight, Mahuxotl's Machination"
+0–10 div,DPS,25,Pathfinder,Spiral Volley,1239026,5257,2269,2.83,Darkray Vectors,daño,Darkray Vectors
+0–10 div,DPS,26,Spirit Walker,Cobra Lash,1224572,4966,2266,2.8,,daño,
+0–10 div,DPS,27,Martial Artist,Acidic Concoction,1197871,6267,2951,2.29,Facebreaker,daño,"Facebreaker, The Hallowed Monarch, Veilpiercer"
+0–10 div,DPS,28,Lich,Acidic Concoction,1175932,7328,3859,3.48,Facebreaker,daño,"Facebreaker, The Hallowed Monarch, Zaida's Longevity"
+0–10 div,DPS,29,Ritualist,Cobra Lash,1166851,6010,2063,2.6,The Bringer of Rain,daño,The Bringer of Rain
+0–10 div,DPS,30,Ritualist,Spiral Volley,1144649,4739,2245,2,,daño,
+0–10 div,DPS,31,Infiltrator,Acidic Concoction,1137957,6009,2814,5.61,Facebreaker,daño,"Berek's Respite, Facebreaker, Safrin's Resolve"
+0–10 div,DPS,32,Assassin,Spiral Volley,1133378,5193,2545,3.12,,daño,
+0–10 div,DPS,33,Martial Artist,Cobra Lash,1125199,5347,2606,2.7,,daño,
+0–10 div,DPS,34,Lich,Cobra Lash,1108826,8236,4453,2.6,Crimson Assault,daño,
+0–10 div,DPS,35,Invoker,Eviscerate,1093528,8351,2411,2.0,The Bringer of Rain,daño,The Bringer of Rain
+0–10 div,DPS,36,Infiltrator,Cobra Lash,1089577,5162,2490,2.7,,daño,
+0–10 div,DPS,37,Titan,Spiral Volley,1076897,6563,2934,3.02,,daño,
+0–10 div,DPS,38,Master at Arms,Spiral Volley,1072096,5654,2602,3.02,,daño,
+0–10 div,DPS,39,Martial Artist,Spiral Volley,1056944,4494,2255,3.48,Apron of Emiran,daño,"Apron of Emiran, The Hallowed Monarch"
+0–10 div,DPS,40,Invoker,Shadow Assault,1054869,5425,2664,3.22,,daño,
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",1,Infernalist,Eviscerate,324562,43538,11782,2.62,Heart of the Well,tanque,Heart of the Well
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",2,Blood Mage,Eviscerate,330525,35931,10794,2.42,Heart of the Well,tanque,"Atziri's Disdain, Heart of the Well"
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",3,Blood Mage,Firestorm,248412,208054,10892,1.8,,tanque,The Unborn Lich
@@ -74,91 +74,91 @@ presupuesto,lista,puesto,ascension,habilidad,DPS,EHP,vida_ee,precio,combo,pasada
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",33,Abyssal Lich,Molten Forge,129003,37333,9024,2.1,,tanque,
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",34,Lich,Acidic Concoction,231024,19780,9106,1.9,Soulless Form,tanque,
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",35,Abyssal Lich,Hammer of the Gods,104453,31267,8778,2,Crimson Assault,tanque,
-0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",36,Stormweaver,Supercharged Slam,183312,31773,8723,3.02,,tanque,
-0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",37,Chronomancer,Supercharged Slam,183312,31773,8723,3.02,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",36,Chronomancer,Supercharged Slam,183312,31773,8723,3.02,,tanque,
+0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",37,Stormweaver,Supercharged Slam,183312,31773,8723,3.02,,tanque,
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",38,Chronomancer,Molten Forge,146883,35505,8721,2.1,,tanque,
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",39,Stormweaver,Molten Forge,142874,35505,8721,2.1,,tanque,
 0–10 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",40,Infernalist,Cobra Lash,286598,31515,9453,2.2,Arcane Archery,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),1,Acolyte of Chayula,Eviscerate,1651596,27019,4478,6.36,Benevolence + Heart of the Well + Lucid Dreaming,tanque,"Benevolence, Heart of the Well"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),1,Acolyte of Chayula,Eviscerate,2785087,9767,3272,6.36,Benevolence + Heart of the Well + Lucid Dreaming,daño,"Benevolence, Heart of the Well"
 0–10 div,Equilibrada (ln DPS + ln golpe máximo),2,Acolyte of Chayula,Cobra Lash,1725836,14712,4493,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),3,Titan,Guillotine,1696204,5341,2540,1.79,Heartstopper,daño,"Apron of Emiran, Ryslatha's Coil, Tidebreaker"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),4,Invoker,Cobra Lash,1041004,16079,4404,2.06,Plaguefinger,tanque,"Blood of the Warrior, Plaguefinger, Vestige of Darkness"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),5,Lich,Eviscerate,452854,34253,9654,2,,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),6,Oracle,Oil Barrage,794849,12196,5232,1.64,Maligaro's Virtuosity,tanque,"Maligaro's Virtuosity, Oaksworn"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),7,Acolyte of Chayula,Spiral Volley,1003443,18319,3500,1.8,,tanque,Rearguard
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),8,Infernalist,Eviscerate,324562,43538,11782,2.62,Heart of the Well,tanque,Heart of the Well
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),9,Blood Mage,Eviscerate,330525,35931,10794,2.42,Heart of the Well,tanque,"Atziri's Disdain, Heart of the Well"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),10,Assassin,Cobra Lash,904113,14223,4665,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),11,Titan,Anchor Drop,1419632,5905,2782,2.16,Apron of Emiran + Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),12,Disciple of Varashta,Eviscerate,412875,36462,9206,2.1,,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),13,Acolyte of Chayula,Oil Barrage,756317,16186,4221,1.9,,tanque,Oaksworn
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),14,Chronomancer,Eviscerate,413358,32594,8770,2.1,,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),15,Stormweaver,Eviscerate,404529,32594,8770,2.1,,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),16,Acolyte of Chayula,Shadow Assault,787341,14984,4616,3.41,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),17,Martial Artist,Cobra Lash,715001,15139,4772,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),18,Assassin,Acidic Concoction,814687,12057,4017,2.4,Trusted Kinship,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),19,Acolyte of Chayula,Shadow Extraction,714126,15111,4691,3.21,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),20,Infiltrator,Cobra Lash,730766,14742,4665,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),21,Abyssal Lich,Eviscerate,309602,33921,10071,2.42,Heart of the Well,tanque,"Atziri's Disdain, Heart of the Well"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),22,Martial Artist,Acidic Concoction,977364,9077,3859,2.29,Facebreaker,tanque,"Facebreaker, The Hallowed Monarch, Veilpiercer"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),23,Deadeye,Acidic Concoction,1134594,11209,2805,2.1,Called Shots,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),24,Ritualist,Cobra Lash,729768,12830,4235,2.99,Kaom's Heart,tanque,"Blood of the Warrior, Forsaken Bangle, Kaom's Heart, Prism Guardian"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),25,Lich,Cobra Lash,374633,28576,8067,2.3,Crimson Assault,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),26,Infiltrator,Acidic Concoction,766885,11685,3931,2.1,,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),27,Blood Mage,Detonate Dead,285201,20647,9938,2.42,Heart of the Well,tanque,"Heart of the Well, Screamcatcher"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),28,Acolyte of Chayula,Supercharged Slam,609840,26207,4158,3.12,,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),29,Amazon,Cobra Lash,963424,15310,2862,2.59,,tanque,"Blood of the Warrior, Skin of the Loyal"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),30,Lich,Detonate Dead,317468,21487,9091,1.8,,tanque,The Unborn Lich
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),31,Lich,Shadow Assault,316432,30994,9145,3.12,Trusted Kinship,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),32,Titan,Supercharged Slam,1050883,5853,2729,3.95,Heart of the Well,daño,"Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),33,Blood Mage,Firestorm,248412,208054,10892,1.8,,tanque,The Unborn Lich
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),34,Pathfinder,Acidic Concoction,1029706,11717,2816,2.2,Path Seeker,tanque,
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),35,Assassin,Eviscerate,438459,35225,6220,4.82,,tanque,Against the Darkness
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),36,Spirit Walker,Acidic Concoction,932633,8396,2744,1.84,,tanque,"Blood of the Warrior, Facebreaker"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),37,Titan,Eviscerate,555815,24764,3894,1.8,,tanque,Oaksworn
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),38,Assassin,Anchor Drop,1082403,5283,2624,1.65,Apron of Emiran,daño,"Apron of Emiran, Marohi Erqi"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),39,Titan,Oil Barrage,647029,8819,3251,3.44,Heart of the Well,tanque,"Heart of the Well, Oaksworn"
-0–10 div,Equilibrada (ln DPS + ln golpe máximo),40,Amazon,Anchor Drop,1212170,4634,2275,1.72,Apron of Emiran,daño,"Apron of Emiran, Tidebreaker"
-10–50 div,DPS,1,Titan,Anchor Drop,6179156,6503,3072,12.14,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,2,Acolyte of Chayula,Cobra Lash,5281065,32487,4920,22.01,Lucid Dreaming,tanque,Blood of the Warrior
-10–50 div,DPS,3,Titan,Guillotine,4979120,6570,3105,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,4,Titan,Siege of Sands,4142822,6513,3077,23.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,5,Amazon,Anchor Drop,4056869,5378,2611,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,6,Titan,Siege of Time,4028588,6383,3013,30.43,Scarred Faith,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,7,Amazon,Spiral Volley,3845269,11990,2500,21.7,Kaom's Heart,tanque,"Eshtera's Path, Kaom's Heart, The Bringer of Rain"
-10–50 div,DPS,8,Assassin,Anchor Drop,3829504,6164,2970,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,9,Spirit Walker,Anchor Drop,3826022,5399,2621,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,10,Acolyte of Chayula,Shadow Assault,3719083,4372,2079,28.05,Lucid Dreaming,daño,"Ingenuity, The Coming Calamity"
-10–50 div,DPS,11,Gemling Legionnaire,Siege of Time,3712569,5824,2743,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,12,Gemling Legionnaire,Guillotine,3656431,6201,2923,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,13,Infiltrator,Anchor Drop,3634153,6166,2964,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,14,Witchhunter,Guillotine,3610090,5819,2679,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,15,Witchhunter,Anchor Drop,3530881,5605,2671,12.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,16,Tactician,Guillotine,3465412,5521,2679,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,17,Assassin,Guillotine,3450135,6221,2997,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,18,Warbringer,Anchor Drop,3384008,5690,2673,12.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,19,Gemling Legionnaire,Anchor Drop,3359678,6060,2852,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,20,Oracle,Plasma Blast,3358521,5069,2197,18.38,Alpha's Howl + Heart of the Well,daño,"Alpha's Howl, Heart of the Well, Ingenuity, Maligaro's Virtuosity, The Coming Calamity"
-10–50 div,DPS,21,Witchhunter,Siege of Time,3324877,5414,2582,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,22,Invoker,Anchor Drop,3304938,6306,3027,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,23,Amazon,Siege of Time,3276268,5378,2611,30.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,24,Acolyte of Chayula,Shadow Extraction,3273028,5934,2478,26.31,Ingenuity + Lucid Dreaming,daño,"Atsak's Sight, Ingenuity"
-10–50 div,DPS,25,Master at Arms,Siege of Time,3249384,5901,2804,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,26,Ritualist,Anchor Drop,3193795,5068,2464,13.5,Apron of Emiran,daño,Apron of Emiran
-10–50 div,DPS,27,Master at Arms,Anchor Drop,3182073,6065,2893,12.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,28,Tactician,Siege of Time,3154420,5414,2582,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,29,Amazon,Guillotine,3149633,5445,2643,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,30,Knight,Siege of Time,3124859,5424,2582,31.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,31,Warbringer,Siege of Time,3118117,5570,2614,30.43,Scarred Faith,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,32,Master at Arms,Guillotine,3107596,6058,2890,26.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,33,Warbringer,Guillotine,3107438,5723,2689,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,34,Titan,Supercharged Slam,3104744,6801,3203,21.43,Blood Magic,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,35,Ritualist,Guillotine,3096821,5460,2650,25.83,Apron of Emiran,daño,Apron of Emiran
-10–50 div,DPS,36,Acolyte of Chayula,Siege of Time,3059293,5572,2663,30.43,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,37,Infiltrator,Guillotine,3055803,6236,2997,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,38,Martial Artist,Anchor Drop,3029201,6319,3033,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,39,Smith of Kitava,Anchor Drop,3027013,5785,2733,12.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,DPS,40,Martial Artist,Acidic Concoction,3023988,19645,4311,19.37,Maligaro's Virtuosity,tanque,"Hinekora's Sight, Maligaro's Virtuosity"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),3,Invoker,Cobra Lash,1041004,16079,4404,2.06,Plaguefinger,tanque,"Blood of the Warrior, Plaguefinger, Vestige of Darkness"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),4,Lich,Eviscerate,452854,34253,9654,2,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),5,Acolyte of Chayula,Shadow Assault,1813137,5618,2635,3.32,Lucid Dreaming,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),6,Martial Artist,Eviscerate,1318549,11398,3472,5.74,,daño,Benevolence
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),7,Acolyte of Chayula,Spiral Volley,2008261,4773,2271,2,Lucid Dreaming,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),8,Oracle,Oil Barrage,794849,12196,5232,1.64,Maligaro's Virtuosity,tanque,"Maligaro's Virtuosity, Oaksworn"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),9,Acolyte of Chayula,Shadow Extraction,1749888,5771,2642,3.42,,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),10,Infernalist,Eviscerate,324562,43538,11782,2.62,Heart of the Well,tanque,Heart of the Well
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),11,Blood Mage,Eviscerate,330525,35931,10794,2.42,Heart of the Well,tanque,"Atziri's Disdain, Heart of the Well"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),12,Assassin,Cobra Lash,904113,14223,4665,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),13,Amazon,Spiral Volley,1671839,5030,2385,3.12,,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),14,Disciple of Varashta,Eviscerate,412875,36462,9206,2.1,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),15,Acolyte of Chayula,Oil Barrage,756317,16186,4221,1.9,,tanque,Oaksworn
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),16,Chronomancer,Eviscerate,413358,32594,8770,2.1,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),17,Deadeye,Spiral Volley,1633153,5093,2312,1.92,Ryslatha's Coil,daño,Ryslatha's Coil
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),18,Lich,Cobra Lash,1108826,8236,4453,2.6,Crimson Assault,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),19,Stormweaver,Eviscerate,404529,32594,8770,2.1,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),20,Witchhunter,Cobra Lash,1519488,5111,2157,2.54,Plaguefinger,daño,Plaguefinger
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),21,Spirit Walker,Acidic Concoction,1340624,6458,2654,1.93,,daño,Facebreaker
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),22,Martial Artist,Cobra Lash,715001,15139,4772,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),23,Lich,Acidic Concoction,1175932,7328,3859,3.48,Facebreaker,daño,"Facebreaker, The Hallowed Monarch, Zaida's Longevity"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),24,Deadeye,Acidic Concoction,1357029,6878,2686,2.2,Called Shots,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),25,Disciple of Varashta,Cobra Lash,1053928,12729,4473,2.54,Plaguefinger,daño,Plaguefinger
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),26,Blood Mage,Cobra Lash,845151,7877,4150,2.6,Crimson Assault,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),27,Assassin,Acidic Concoction,814687,12057,4017,2.4,Trusted Kinship,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),28,Titan,Spiral Volley,1076897,6563,2934,3.02,,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),29,Titan,Supercharged Slam,686417,10111,4699,2.74,Kaom's Heart,daño,"Kaom's Heart, Marohi Erqi"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),30,Infiltrator,Cobra Lash,730766,14742,4665,2.49,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),31,Pathfinder,Acidic Concoction,1279143,6818,2663,2.2,Path Seeker,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),32,Abyssal Lich,Eviscerate,309602,33921,10071,2.42,Heart of the Well,tanque,"Atziri's Disdain, Heart of the Well"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),33,Martial Artist,Acidic Concoction,977364,9077,3859,2.29,Facebreaker,tanque,"Facebreaker, The Hallowed Monarch, Veilpiercer"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),34,Chronomancer,Cobra Lash,1049808,9854,4017,2.54,Plaguefinger,daño,Plaguefinger
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),35,Stormweaver,Cobra Lash,1024587,9854,4017,2.54,Plaguefinger,daño,Plaguefinger
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),36,Ritualist,Cobra Lash,729768,12830,4235,2.99,Kaom's Heart,tanque,"Blood of the Warrior, Forsaken Bangle, Kaom's Heart, Prism Guardian"
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),37,Infiltrator,Acidic Concoction,766885,11685,3931,2.1,,tanque,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),38,Deadeye,Cobra Lash,1459332,4573,2184,2.6,,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),39,Gemling Legionnaire,Cobra Lash,1418547,4925,2201,2.8,Advanced Thaumaturgy,daño,
+0–10 div,Equilibrada (ln DPS + ln golpe máximo),40,Blood Mage,Acidic Concoction,749128,7741,4065,3.38,Facebreaker,daño,"Facebreaker, The Hallowed Monarch, Zaida's Longevity"
+10–50 div,DPS,1,Acolyte of Chayula,Cobra Lash,9768946,5818,2873,24,Lucid Dreaming,daño,
+10–50 div,DPS,2,Invoker,Cobra Lash,7827753,6246,3084,19.54,Plaguefinger,daño,Plaguefinger
+10–50 div,DPS,3,Acolyte of Chayula,Eviscerate,7442492,7708,3421,22.73,,daño,Benevolence
+10–50 div,DPS,4,Acolyte of Chayula,Spiral Volley,6852029,5182,2550,13.51,Lucid Dreaming,daño,Darkray Vectors
+10–50 div,DPS,5,Acolyte of Chayula,Shadow Assault,5644466,4044,1793,20.64,Lucid Dreaming,daño,"Alpha's Howl, Ligurium Talisman, The Coming Calamity, Wondertrap"
+10–50 div,DPS,6,Acolyte of Chayula,Shadow Extraction,5515472,5328,2516,22.36,,daño,"Kaom's Roots, The Coming Calamity"
+10–50 div,DPS,7,Amazon,Spiral Volley,5195003,6174,2922,15.53,,daño,Darkray Vectors
+10–50 div,DPS,8,Disciple of Varashta,Cobra Lash,4597257,11148,5653,20.54,Plaguefinger,daño,Plaguefinger
+10–50 div,DPS,9,Martial Artist,Acidic Concoction,4547788,8309,3166,20.37,Maligaro's Virtuosity,daño,"Hinekora's Sight, Maligaro's Virtuosity"
+10–50 div,DPS,10,Amazon,Eviscerate,4509243,6234,2855,18.8,,daño,Darkray Vectors
+10–50 div,DPS,11,Deadeye,Spiral Volley,4471805,6508,2991,14.53,,daño,Darkray Vectors
+10–50 div,DPS,12,Chronomancer,Cobra Lash,4440111,8326,4661,21.54,Plaguefinger,daño,Plaguefinger
+10–50 div,DPS,13,Stormweaver,Cobra Lash,4330478,8326,4661,21.54,Plaguefinger,daño,Plaguefinger
+10–50 div,DPS,14,Assassin,Cobra Lash,4186748,5796,2291,26.68,Kaom's Heart,daño,"Eshtera's Path, Kaom's Heart, The Bringer of Rain"
+10–50 div,DPS,15,Deadeye,Cobra Lash,4083994,5528,2461,20.7,The Bringer of Rain,daño,The Bringer of Rain
+10–50 div,DPS,16,Assassin,Acidic Concoction,3934198,7002,3310,23.82,Facebreaker,daño,Facebreaker
+10–50 div,DPS,17,Invoker,Eviscerate,3810052,8352,3695,20.29,,daño,
+10–50 div,DPS,18,Deadeye,Eviscerate,3785220,6345,2884,18.8,,daño,Darkray Vectors
+10–50 div,DPS,19,Assassin,Eviscerate,3767710,8061,3393,18.91,Ryslatha's Coil,daño,Ryslatha's Coil
+10–50 div,DPS,20,Pathfinder,Cobra Lash,3685680,6002,2461,20.7,The Bringer of Rain,daño,The Bringer of Rain
+10–50 div,DPS,21,Spirit Walker,Cobra Lash,3642981,5790,2445,21.7,The Bringer of Rain,daño,The Bringer of Rain
+10–50 div,DPS,22,Ritualist,Cobra Lash,3618019,7106,3166,25.01,,daño,"Bursting Decay, Kaom's Roots"
+10–50 div,DPS,23,Invoker,Spiral Volley,3570305,5705,2821,15.53,Apron of Emiran,daño,Apron of Emiran
+10–50 div,DPS,24,Deadeye,Acidic Concoction,3560556,8235,3059,21.82,Facebreaker,daño,Facebreaker
+10–50 div,DPS,25,Invoker,Shadow Assault,3554938,6347,3093,21.82,,daño,Kaom's Roots
+10–50 div,DPS,26,Assassin,Spiral Volley,3542586,5920,2903,14.53,,daño,Darkray Vectors
+10–50 div,DPS,27,Titan,Oil Barrage,3499319,7711,2928,19.52,The Bringer of Rain,daño,"Mahuxotl's Machination, The Bringer of Rain"
+10–50 div,DPS,28,Amazon,Cobra Lash,3397063,6099,2533,21.7,The Bringer of Rain,daño,The Bringer of Rain
+10–50 div,DPS,29,Pathfinder,Acidic Concoction,3380412,10267,3059,21.82,Facebreaker,daño,Facebreaker
+10–50 div,DPS,30,Gemling Legionnaire,Cobra Lash,3353013,6528,2895,22,Advanced Thaumaturgy,daño,
+10–50 div,DPS,31,Witchhunter,Molten Forge,3331905,6155,2947,25.51,Apron of Emiran,daño,Apron of Emiran
+10–50 div,DPS,32,Acolyte of Chayula,Supercharged Slam,3311488,5756,2241,17.1,Kaom's Heart,daño,"Kaom's Heart, Nighthowl, The Bringer of Rain"
+10–50 div,DPS,33,Ritualist,Spiral Volley,3262864,5373,2563,13.51,,daño,Darkray Vectors
+10–50 div,DPS,34,Martial Artist,Eviscerate,3231710,7265,3157,18.8,,daño,Darkray Vectors
+10–50 div,DPS,35,Oracle,Oil Barrage,3195157,7546,3521,17.33,Maligaro's Virtuosity,daño,"Mahuxotl's Machination, Maligaro's Virtuosity"
+10–50 div,DPS,36,Titan,Shadow Extraction,3162227,7197,2648,26.01,The Bringer of Rain,daño,The Bringer of Rain
+10–50 div,DPS,37,Spirit Walker,Spiral Volley,3161242,6226,2972,14.51,,daño,Darkray Vectors
+10–50 div,DPS,38,Acolyte of Chayula,Oil Barrage,3147824,7150,3349,18.79,,daño,Mahuxotl's Machination
+10–50 div,DPS,39,Infiltrator,Acidic Concoction,3117379,7058,3320,24.82,Facebreaker,daño,Facebreaker
+10–50 div,DPS,40,Pathfinder,Spiral Volley,3100835,6816,2923,14.53,Darkray Vectors,daño,Darkray Vectors
 10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",1,Infernalist,Cobra Lash,236749,77091,15870,19,,tanque,
 10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",2,Disciple of Varashta,Detonate Dead,317460,41740,16303,12.02,,tanque,"Ghostwrithe, Screamcatcher"
 10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",3,Infernalist,Eviscerate,973019,64938,15119,20.91,Heart of the Well,tanque,Heart of the Well
@@ -200,85 +200,85 @@ presupuesto,lista,puesto,ascension,habilidad,DPS,EHP,vida_ee,precio,combo,pasada
 10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",39,Chronomancer,Eviscerate,903631,67865,12513,20.91,Heart of the Well,tanque,Heart of the Well
 10–50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",40,Stormweaver,Eviscerate,882919,67865,12513,20.91,Heart of the Well,tanque,Heart of the Well
 10–50 div,Equilibrada (ln DPS + ln golpe máximo),1,Acolyte of Chayula,Cobra Lash,5281065,32487,4920,22.01,Lucid Dreaming,tanque,Blood of the Warrior
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),2,Titan,Anchor Drop,6179156,6503,3072,12.14,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),3,Acolyte of Chayula,Eviscerate,2663857,43535,6096,23.34,Benevolence + Heart of the Well + Lucid Dreaming,tanque,"Benevolence, Heart of the Well"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),4,Lich,Eviscerate,1331685,61660,12768,20.29,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),5,Titan,Guillotine,4979120,6570,3105,25.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),6,Infernalist,Eviscerate,973019,64938,15119,20.91,Heart of the Well,tanque,Heart of the Well
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),7,Blood Mage,Eviscerate,1110469,55208,12395,20.29,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),8,Invoker,Cobra Lash,2964043,27013,4816,20.55,Plaguefinger,tanque,"Blood of the Warrior, Plaguefinger"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),9,Acolyte of Chayula,Spiral Volley,2524874,18451,4513,15,Lucid Dreaming,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),10,Disciple of Varashta,Eviscerate,1034953,72936,12442,21.29,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),11,Titan,Siege of Sands,4142822,6513,3077,23.46,,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),12,Acolyte of Chayula,Shadow Assault,1929607,26253,5644,24.9,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),13,Oracle,Oil Barrage,1888104,17678,6261,17.33,Maligaro's Virtuosity,tanque,"Maligaro's Virtuosity, Oaksworn"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),14,Martial Artist,Acidic Concoction,3023988,19645,4311,19.37,Maligaro's Virtuosity,tanque,"Hinekora's Sight, Maligaro's Virtuosity"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),15,Chronomancer,Eviscerate,1069483,63565,11848,21.29,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),16,Abyssal Lich,Eviscerate,1081743,51932,11667,20.29,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),17,Titan,Siege of Time,4028588,6383,3013,30.43,Scarred Faith,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),18,Acolyte of Chayula,Shadow Extraction,1877458,25701,5578,24.9,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),19,Stormweaver,Eviscerate,1034953,65141,11762,21.29,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),20,Amazon,Spiral Volley,3470621,12043,3296,17.02,,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),21,Assassin,Eviscerate,1760681,47435,6201,19.91,Ryslatha's Coil,tanque,Ryslatha's Coil
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),22,Assassin,Cobra Lash,2215333,28906,4945,22.01,Lethal Venom,tanque,Blood of the Warrior
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),23,Titan,Oil Barrage,1917658,14075,5383,20.0,Kaom's Heart,tanque,"Kaom's Heart, Prism Guardian"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),24,Acolyte of Chayula,Oil Barrage,1944480,18876,4731,18.79,,tanque,Mahuxotl's Machination
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),25,Assassin,Anchor Drop,3829504,6164,2970,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),26,Titan,Eviscerate,1497428,39672,6014,17.37,,tanque,"Kaom's Heart, Oaksworn"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),27,Gemling Legionnaire,Guillotine,3656431,6201,2923,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),28,Infiltrator,Anchor Drop,3634153,6166,2964,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),29,Amazon,Anchor Drop,4056869,5378,2611,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),30,Titan,Supercharged Slam,3104744,6801,3203,21.43,Blood Magic,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),31,Witchhunter,Guillotine,3610090,5819,2679,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),32,Lich,Shadow Assault,793738,55883,12470,22.31,Trusted Kinship,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),33,Shaman,Eviscerate,906315,57973,10285,21.29,Furious Wellspring,tanque,
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),34,Assassin,Guillotine,3450135,6221,2997,24.46,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),35,Lich,Oil Barrage,854968,25940,11394,18.79,,tanque,Mahuxotl's Machination
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),36,Gemling Legionnaire,Siege of Time,2286133,9901,4438,31.74,Kaom's Heart,daño,"Kaom's Heart, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),37,Assassin,Acidic Concoction,2002672,19136,4895,20.82,Facebreaker,tanque,Facebreaker
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),38,Blood Mage,Pounce,2089039,7847,4052,19.64,Atsak's Sight,daño,"Atsak's Sight, Hysseg's Claw, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),39,Spirit Walker,Anchor Drop,3826022,5399,2621,13.14,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil"
-10–50 div,Equilibrada (ln DPS + ln golpe máximo),40,Infiltrator,Cobra Lash,1713934,22787,5403,19.59,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
-más de 50 div,DPS,1,Titan,Guillotine,16207825,7280,3443,126.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,2,Acolyte of Chayula,Cobra Lash,14479745,38930,4829,499.2,Lucid Dreaming,tanque,"Blood of the Warrior, Mageblood, Original Sin, Voices"
-más de 50 div,DPS,3,Gemling Legionnaire,Siege of Sands,13537809,5738,2840,106.43,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices"
-más de 50 div,DPS,4,Titan,Siege of Time,13316041,6797,3163,108.43,,daño,"Apron of Emiran, Ryslatha's Coil, Voices"
-más de 50 div,DPS,5,Witchhunter,Siege of Sands,13249193,5653,2578,507.33,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Mageblood, Voices"
-más de 50 div,DPS,6,Shaman,Guillotine,12898813,5689,2663,513.33,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices"
-más de 50 div,DPS,7,Deadeye,Spiral Volley,12801343,11053,3009,478.03,Mageblood + The Fallen Formation,tanque,"Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices"
-más de 50 div,DPS,8,Deadeye,Cobra Lash,12659126,23228,3709,688.32,Mageblood,tanque,"Blood of the Warrior, Kaom's Roots, Mageblood, Voices"
-más de 50 div,DPS,9,Master at Arms,Guillotine,12476780,7286,2934,525.04,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,DPS,10,Witchhunter,Anchor Drop,12215621,5885,2632,475.68,Mageblood + Apron of Emiran + Heart of the Well,daño,"Apron of Emiran, Atsak's Sight, Heart of the Well, Mageblood, Voices"
-más de 50 div,DPS,11,Gemling Legionnaire,Siege of Time,12022781,6272,2942,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,12,Tactician,Siege of Sands,12008713,5226,2631,98.43,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices"
-más de 50 div,DPS,13,Assassin,Guillotine,11946620,6244,2788,533.33,Mageblood + Atsak's Sight,daño,"Apron of Emiran, Atsak's Sight, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,DPS,14,Amazon,Siege of Time,11933268,6378,2746,563.29,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,DPS,15,Infiltrator,Anchor Drop,11931109,6058,2931,58.14,Atsak's Sight,daño,"Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices"
-más de 50 div,DPS,16,Master at Arms,Siege of Time,11788813,6362,3024,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,17,Gemling Legionnaire,Guillotine,11742245,8202,3228,533.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,DPS,18,Acolyte of Chayula,Shadow Extraction,11688555,8596,3014,505.6,Lucid Dreaming,daño,"Mageblood, Original Sin, Voices"
-más de 50 div,DPS,19,Acolyte of Chayula,Siege of Time,11579443,7443,3184,567.29,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,DPS,20,Gemling Legionnaire,Supercharged Slam,11436318,8297,3265,491.67,Heart of the Well + Advanced Thaumaturgy,daño,"Atsak's Sight, Heart of the Well, Mageblood, Voices"
-más de 50 div,DPS,21,Master at Arms,Anchor Drop,11430677,6527,2916,476.27,Mageblood + Apron of Emiran + Grand Spectrum,daño,"Apron of Emiran, Atsak's Sight, Grand Spectrum, Mageblood, Voices"
-más de 50 div,DPS,22,Amazon,Spiral Volley,11379563,18183,4826,537.5,Kaom's Heart,tanque,"Kalandra's Touch, Kaom's Heart, Mageblood, Voices"
-más de 50 div,DPS,23,Pathfinder,Cobra Lash,11375564,26347,3709,688.32,Mageblood,tanque,"Blood of the Warrior, Kaom's Roots, Mageblood, Voices"
-más de 50 div,DPS,24,Assassin,Siege of Time,11202685,6593,3171,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,25,Witchhunter,Siege of Time,11162982,5865,2798,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,26,Invoker,Cobra Lash,11105385,32377,4924,498.95,Plaguefinger,tanque,"Blood of the Warrior, Mageblood, Plaguefinger, Voices"
-más de 50 div,DPS,27,Titan,Siege of Sands,11031200,7039,3325,114.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,28,Acolyte of Chayula,Shadow Assault,11021407,5948,2717,102.32,Lucid Dreaming,daño,"Ingenuity, Original Sin, Voices"
-más de 50 div,DPS,29,Invoker,Guillotine,10936045,6166,2740,489.33,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices"
-más de 50 div,DPS,30,Smith of Kitava,Guillotine,10881055,7299,3019,513.33,Apron of Emiran,daño,"Apron of Emiran, Mageblood, Voices"
-más de 50 div,DPS,31,Ritualist,Molten Forge,10862197,5600,2375,555.0,Mageblood + Mystic Attunement,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,DPS,32,Knight,Anchor Drop,10823409,6054,2684,476.27,Mageblood + Apron of Emiran + Grand Spectrum,daño,"Apron of Emiran, Atsak's Sight, Grand Spectrum, Mageblood, Voices"
-más de 50 div,DPS,33,Warbringer,Guillotine,10677940,6333,2980,126.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,34,Knight,Siege of Time,10640530,5968,2798,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,35,Tactician,Siege of Time,10592287,5865,2798,150.43,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,36,Titan,Supercharged Slam,10533716,7216,3280,71.43,Blood Magic,daño,"Apron of Emiran, Bursting Decay, Ryslatha's Coil, Voices"
-más de 50 div,DPS,37,Ritualist,Shadow Assault,10503866,6584,2860,518.99,Mageblood + Geofri's Sanctuary + Mystic Attunement,daño,"Geofri's Sanctuary, Mageblood, Voices"
-más de 50 div,DPS,38,Acolyte of Chayula,Pounce,10471693,6231,3114,1709.47,,daño,"Temporalis, Voices"
-más de 50 div,DPS,39,Assassin,Pounce,10107471,6467,3141,138.14,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,DPS,40,Witchhunter,Guillotine,10099904,5131,2511,72.47,Apron of Emiran,daño,"Apron of Emiran, Erian's Cobble, Ryslatha's Coil, Venopuncture, Voices"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),2,Acolyte of Chayula,Eviscerate,7442492,7708,3421,22.73,,daño,Benevolence
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),3,Invoker,Cobra Lash,7827753,6246,3084,19.54,Plaguefinger,daño,Plaguefinger
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),4,Disciple of Varashta,Cobra Lash,4597257,11148,5653,20.54,Plaguefinger,daño,Plaguefinger
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),5,Lich,Eviscerate,1331685,61660,12768,20.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),6,Acolyte of Chayula,Spiral Volley,6852029,5182,2550,13.51,Lucid Dreaming,daño,Darkray Vectors
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),7,Infernalist,Eviscerate,973019,64938,15119,20.91,Heart of the Well,tanque,Heart of the Well
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),8,Blood Mage,Eviscerate,1110469,55208,12395,20.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),9,Amazon,Spiral Volley,5195003,6174,2922,15.53,,daño,Darkray Vectors
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),10,Chronomancer,Cobra Lash,4440111,8326,4661,21.54,Plaguefinger,daño,Plaguefinger
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),11,Stormweaver,Cobra Lash,4330478,8326,4661,21.54,Plaguefinger,daño,Plaguefinger
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),12,Acolyte of Chayula,Shadow Extraction,5515472,5328,2516,22.36,,daño,"Kaom's Roots, The Coming Calamity"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),13,Titan,Eviscerate,2534028,11767,5440,18.87,,daño,Kaom's Heart
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),14,Disciple of Varashta,Eviscerate,1034953,72936,12442,21.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),15,Acolyte of Chayula,Shadow Assault,1929607,26253,5644,24.9,Kaom's Heart,tanque,"Blood of the Warrior, Kaom's Heart"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),16,Oracle,Oil Barrage,1888104,17678,6261,17.33,Maligaro's Virtuosity,tanque,"Maligaro's Virtuosity, Oaksworn"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),17,Deadeye,Spiral Volley,4471805,6508,2991,14.53,,daño,Darkray Vectors
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),18,Martial Artist,Acidic Concoction,3023988,19645,4311,19.37,Maligaro's Virtuosity,tanque,"Hinekora's Sight, Maligaro's Virtuosity"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),19,Chronomancer,Eviscerate,1069483,63565,11848,21.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),20,Assassin,Eviscerate,3653099,8383,3585,20.29,,daño,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),21,Amazon,Eviscerate,4509243,6234,2855,18.8,,daño,Darkray Vectors
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),22,Abyssal Lich,Eviscerate,1081743,51932,11667,20.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),23,Invoker,Eviscerate,3810052,8352,3695,20.29,,daño,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),24,Stormweaver,Eviscerate,1034953,65141,11762,21.29,,tanque,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),25,Ritualist,Cobra Lash,3618019,7106,3166,25.01,,daño,"Bursting Decay, Kaom's Roots"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),26,Titan,Supercharged Slam,2260559,11201,5399,17.9,Kaom's Heart,daño,"Gifts from Above, Kaom's Heart, Kaom's Roots"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),27,Lich,Cobra Lash,2834609,10165,5724,21,Crimson Assault,daño,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),28,Deadeye,Cobra Lash,2922926,8178,4000,20.58,Kaom's Heart,daño,Kaom's Heart
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),29,Assassin,Cobra Lash,2215333,28906,4945,22.01,Lethal Venom,tanque,Blood of the Warrior
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),30,Titan,Oil Barrage,1917658,14075,5383,20.0,Kaom's Heart,tanque,"Kaom's Heart, Prism Guardian"
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),31,Martial Artist,Eviscerate,3220359,8382,3478,18.91,Ryslatha's Coil,daño,Ryslatha's Coil
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),32,Acolyte of Chayula,Oil Barrage,1944480,18876,4731,18.79,,tanque,Mahuxotl's Machination
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),33,Blood Mage,Cobra Lash,2216869,9813,5315,21,Crimson Assault,daño,
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),34,Titan,Molten Forge,2918377,7796,3538,24.62,Ryslatha's Coil,daño,Ryslatha's Coil
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),35,Assassin,Acidic Concoction,3934198,7002,3310,23.82,Facebreaker,daño,Facebreaker
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),36,Invoker,Shadow Assault,3554938,6347,3093,21.82,,daño,Kaom's Roots
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),37,Deadeye,Eviscerate,3785220,6345,2884,18.8,,daño,Darkray Vectors
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),38,Infiltrator,Eviscerate,3077561,8078,3393,18.91,Ryslatha's Coil,daño,Ryslatha's Coil
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),39,Deadeye,Acidic Concoction,3560556,8235,3059,21.82,Facebreaker,daño,Facebreaker
+10–50 div,Equilibrada (ln DPS + ln golpe máximo),40,Pathfinder,Cobra Lash,2640749,8486,4000,20.58,Kaom's Heart,daño,Kaom's Heart
+más de 50 div,DPS,1,Acolyte of Chayula,Cobra Lash,29561016,7215,2874,505.2,,daño,"Mageblood, Original Sin, Silks of Veneration, Voices"
+más de 50 div,DPS,2,Invoker,Cobra Lash,25474541,6661,2947,560.44,Mageblood,daño,"Kalandra's Touch, Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,3,Acolyte of Chayula,Shadow Extraction,20861055,7036,3082,511.21,Mageblood + Lucid Dreaming,daño,"Mageblood, Voices"
+más de 50 div,DPS,4,Acolyte of Chayula,Eviscerate,17602823,8087,3266,526.31,Mageblood + Heart of the Well + Lucid Dreaming,daño,"Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood"
+más de 50 div,DPS,5,Master at Arms,Spiral Volley,17597200,8443,3294,490.71,Mageblood + Heart of the Well + Weapon Mastery: Conviction,daño,"Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices"
+más de 50 div,DPS,6,Amazon,Cobra Lash,17504776,8190,2934,745.8,Heartstopper,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,DPS,7,Witchhunter,Cobra Lash,17357940,8166,2905,510.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,8,Acolyte of Chayula,Shadow Assault,16162971,8324,3272,503.21,Mageblood + Lucid Dreaming,daño,"Mageblood, Voices"
+más de 50 div,DPS,9,Chronomancer,Cobra Lash,16107547,10079,4953,502.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,10,Knight,Cobra Lash,15881470,7724,2905,510.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,11,Stormweaver,Cobra Lash,15709829,10079,4953,502.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,12,Disciple of Varashta,Cobra Lash,15709829,12821,5553,502.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,13,Invoker,Eviscerate,15258962,8336,3135,537.15,Mageblood + Pale Sovereign's Demand,daño,"Darkray Vectors, Mageblood, Pale Sovereign's Demand, Voices"
+más de 50 div,DPS,14,Acolyte of Chayula,Spiral Volley,15257926,6045,2698,462.91,Mageblood + Lucid Dreaming,daño,"Darkray Vectors, Mageblood"
+más de 50 div,DPS,15,Tactician,Cobra Lash,15153416,6488,2353,504.98,Plaguefinger,daño,"Hyrri's Ire, Mageblood, Plaguefinger, Voices"
+más de 50 div,DPS,16,Spirit Walker,Cobra Lash,15054244,8123,2910,753.8,,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,DPS,17,Gemling Legionnaire,Cobra Lash,14512261,8887,3081,749.8,Advanced Thaumaturgy,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,DPS,18,Deadeye,Cobra Lash,14225823,6772,2722,745.8,,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,DPS,19,Amazon,Spiral Volley,13910758,6180,2255,531.7,Kaom's Heart,daño,"Kalandra's Touch, Kaom's Heart, Mageblood, The Bringer of Rain, Voices"
+más de 50 div,DPS,20,Pathfinder,Cobra Lash,13633353,8575,3402,692.31,Mageblood,daño,"Kaom's Roots, Mageblood, Voices"
+más de 50 div,DPS,21,Martial Artist,Cobra Lash,13335854,7375,2859,507.19,Martial Master,daño,"Mageblood, Original Sin, Voices"
+más de 50 div,DPS,22,Ritualist,Spiral Volley,13202717,6014,2849,64.13,Ryslatha's Coil,daño,"Darkray Vectors, Ryslatha's Coil, Voices"
+más de 50 div,DPS,23,Infiltrator,Cobra Lash,12947809,6782,2363,738.0,The Bringer of Rain,daño,"Kalandra's Touch, Mageblood, The Bringer of Rain, Voices"
+más de 50 div,DPS,24,Deadeye,Spiral Volley,12801343,11053,3009,478.03,Mageblood + The Fallen Formation,tanque,"Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices"
+más de 50 div,DPS,25,Martial Artist,Spiral Volley,12789736,6384,2794,472.92,Mageblood + Apron of Emiran,daño,"Apron of Emiran, Darkray Vectors, Mageblood, Voices"
+más de 50 div,DPS,26,Amazon,Eviscerate,12695383,8384,3277,741.53,Mageblood + Heart of the Well,daño,"Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood"
+más de 50 div,DPS,27,Deadeye,Eviscerate,12587608,6953,2319,693.69,Kaom's Heart,daño,"Kaom's Heart, Mageblood, The Bringer of Rain, Voices"
+más de 50 div,DPS,28,Ritualist,Cobra Lash,12273913,7493,2734,742.0,The Bringer of Rain,daño,"Kalandra's Touch, Mageblood, The Bringer of Rain, Voices"
+más de 50 div,DPS,29,Acolyte of Chayula,Supercharged Slam,11808073,8053,3284,475.82,Mageblood + Heart of the Well + Lucid Dreaming,daño,"Heart of the Well, Mageblood"
+más de 50 div,DPS,30,Assassin,Cobra Lash,11653154,7342,2573,684.5,The Bringer of Rain,daño,"Mageblood, The Bringer of Rain, Voices"
+más de 50 div,DPS,31,Spirit Walker,Eviscerate,11332649,8583,3238,676.38,Mageblood + Heart of the Well,daño,"Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices"
+más de 50 div,DPS,32,Titan,Eviscerate,11323928,7452,3129,519.71,Enfolding Dawn + Darkray Vectors + Mageblood,daño,"Darkray Vectors, Enfolding Dawn, Kalandra's Touch, Mageblood"
+más de 50 div,DPS,33,Spirit Walker,Spiral Volley,11073855,7722,3144,478.91,Mageblood,daño,"Darkray Vectors, Mageblood, Voices"
+más de 50 div,DPS,34,Gemling Legionnaire,Earthshatter,11044153,6940,3209,108.13,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil, Voices"
+más de 50 div,DPS,35,Invoker,Spiral Volley,11033578,6257,2753,478.91,Mageblood,daño,"Darkray Vectors, Mageblood, Voices"
+más de 50 div,DPS,36,Witchhunter,Earthquake,11019018,7927,3130,516.9,Mageblood,daño,"Mageblood, The Deepest Tower, Voices, Wondertrap"
+más de 50 div,DPS,37,Blood Mage,Eviscerate,11014234,10146,4444,705.58,Mageblood,daño,"Blood Price, Darkray Vectors, Mageblood, Voices"
+más de 50 div,DPS,38,Invoker,Shadow Assault,10805739,5902,2177,491.49,Kaom's Heart,daño,"Kaom's Heart, Mageblood, The Bringer of Rain, Voices"
+más de 50 div,DPS,39,Gemling Legionnaire,Forge Hammer,10601664,6959,3218,108.13,Apron of Emiran,daño,"Apron of Emiran, Ryslatha's Coil, Voices"
+más de 50 div,DPS,40,Witchhunter,Molten Forge,10524258,7930,3114,504.9,Mageblood + Crimson Assault,daño,"Mageblood, The Deepest Tower, Voices, Wondertrap"
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",1,Abyssal Lich,Spiral Volley,505063,46329,19128,54.02,Ghostwrithe,tanque,Ghostwrithe
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",2,Lich,Arohongui's Bloodmoon,742614,45886,18791,65.89,Ghostwrithe,tanque,"Ghostwrithe, The Unborn Lich"
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",3,Infernalist,Eviscerate,1808968,92534,18047,258.69,,tanque,Voices
@@ -296,8 +296,8 @@ más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",14,Infern
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",15,Infernalist,Hammer of the Gods,439766,80163,15645,474.19,,tanque,Mageblood
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",16,Disciple of Varashta,Detonate Dead,581669,43834,16644,231.4,,tanque,The Unborn Lich
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",17,Abyssal Lich,Shadow Assault,576443,87246,16549,82.31,,tanque,Voices
-más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",18,Chronomancer,Detonate Dead,577924,37416,16531,225.42,Ghostwrithe + Megalomaniac,tanque,"Ghostwrithe, Megalomaniac, The Unborn Lich"
-más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",19,Stormweaver,Detonate Dead,615029,37416,16531,282.92,Ghostwrithe + Kalandra's Touch + Megalomaniac,tanque,"Ghostwrithe, Kalandra's Touch, Megalomaniac, The Unborn Lich"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",18,Stormweaver,Detonate Dead,615029,37416,16531,282.92,Ghostwrithe + Kalandra's Touch + Megalomaniac,tanque,"Ghostwrithe, Kalandra's Touch, Megalomaniac, The Unborn Lich"
+más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",19,Chronomancer,Detonate Dead,577924,37416,16531,225.42,Ghostwrithe + Megalomaniac,tanque,"Ghostwrithe, Megalomaniac, The Unborn Lich"
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",20,Blood Mage,Eviscerate,2223770,281361,14835,97.23,Ryslatha's Coil,tanque,Ryslatha's Coil
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",21,Lich,Cobra Lash,2293386,69902,15902,562.4,Elemental Equilibrium,tanque,"Kalandra's Touch, Mageblood, Voices"
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",22,Abyssal Lich,Detonate Dead,555673,39428,15893,232.71,Grand Spectrum,tanque,"Grand Spectrum, The Unborn Lich"
@@ -319,43 +319,43 @@ más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",37,Blood 
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",38,Disciple of Varashta,Arohongui's Bloodmoon,488324,37067,14527,129.37,Kalandra's Touch,tanque,"Dusk Vigil, Kalandra's Touch"
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",39,Abyssal Lich,Molten Forge,624132,73312,14417,253.4,,tanque,Voices
 más de 50 div,"Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)",40,Lich,Acidic Concoction,1620185,31885,14643,494.19,Mageblood,tanque,"Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),1,Acolyte of Chayula,Cobra Lash,14479745,38930,4829,499.2,Lucid Dreaming,tanque,"Blood of the Warrior, Mageblood, Original Sin, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),2,Infernalist,Skyfall,3709509,37710,16417,482.9,Mageblood + Pyromantic Pact,tanque,"Dusk Vigil, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),3,Amazon,Spiral Volley,11379563,18183,4826,537.5,Kaom's Heart,tanque,"Kalandra's Touch, Kaom's Heart, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),4,Invoker,Cobra Lash,11105385,32377,4924,498.95,Plaguefinger,tanque,"Blood of the Warrior, Mageblood, Plaguefinger, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),5,Titan,Guillotine,16207825,7280,3443,126.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),6,Lich,Cobra Lash,4452781,57956,12230,739.8,Crimson Assault,tanque,"Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),7,Assassin,Cobra Lash,9518899,25337,5500,674.39,Kaom's Heart,tanque,"Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),8,Acolyte of Chayula,Eviscerate,6496265,50949,6318,474.81,Mageblood + Heart of the Well + Lucid Dreaming,tanque,"Heart of the Well, Mageblood"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),9,Deadeye,Cobra Lash,12659126,23228,3709,688.32,Mageblood,tanque,"Blood of the Warrior, Kaom's Roots, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),10,Titan,Siege of Time,13316041,6797,3163,108.43,,daño,"Apron of Emiran, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),11,Pathfinder,Cobra Lash,11375564,26347,3709,688.32,Mageblood,tanque,"Blood of the Warrior, Kaom's Roots, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),12,Disciple of Varashta,Cobra Lash,2866122,70361,14471,682.3,Mageblood,tanque,"Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),13,Spirit Walker,Cobra Lash,9531509,26908,3888,690.31,Mageblood,tanque,"Blood of the Warrior, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),14,Martial Artist,Cobra Lash,7144112,25966,5567,674.39,Kaom's Heart,tanque,"Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),15,Amazon,Cobra Lash,10008640,30068,3750,686.31,Mageblood,tanque,"Blood of the Warrior, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),16,Chronomancer,Cobra Lash,2948011,64251,13797,682.3,Mageblood,tanque,"Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),17,Lich,Eviscerate,2842418,77616,14190,651.59,Mageblood,tanque,Mageblood
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),18,Chronomancer,Guillotine,7389648,11369,3607,519.33,Footprints in the Sand,daño,"Atsak's Sight, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),19,Deadeye,Spiral Volley,12801343,11053,3009,478.03,Mageblood + The Fallen Formation,tanque,"Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),20,Stormweaver,Cobra Lash,2866122,64251,13797,682.3,Mageblood,tanque,"Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),21,Gemling Legionnaire,Guillotine,11742245,8202,3228,533.33,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),22,Gemling Legionnaire,Supercharged Slam,11436318,8297,3265,491.67,Heart of the Well + Advanced Thaumaturgy,daño,"Atsak's Sight, Heart of the Well, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),23,Ritualist,Cobra Lash,8901425,26763,4027,694.31,,tanque,"Blood of the Warrior, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),24,Master at Arms,Guillotine,12476780,7286,2934,525.04,,daño,"Atsak's Sight, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),25,Acolyte of Chayula,Shadow Extraction,11688555,8596,3014,505.6,Lucid Dreaming,daño,"Mageblood, Original Sin, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),26,Acolyte of Chayula,Siege of Time,11579443,7443,3184,567.29,Apron of Emiran,daño,"Apron of Emiran, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),27,Titan,Siege of Sands,11031200,7039,3325,114.46,,daño,"Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),28,Disciple of Varashta,Guillotine,6977784,12104,5117,499.33,Apron of Emiran,daño,"Apron of Emiran, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),29,Gemling Legionnaire,Cobra Lash,7629577,26144,4303,751.8,Mageblood,tanque,"Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),30,Titan,Supercharged Slam,10533716,7216,3280,71.43,Blood Magic,daño,"Apron of Emiran, Bursting Decay, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),31,Acolyte of Chayula,Spiral Volley,6785605,19740,4591,468.9,Mageblood + Lucid Dreaming,tanque,Mageblood
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),32,Gemling Legionnaire,Siege of Sands,13537809,5738,2840,106.43,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),33,Ritualist,Spiral Volley,7349359,14888,4632,476.98,Kaom's Heart,tanque,"Bursting Decay, Kaom's Heart, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),34,Smith of Kitava,Guillotine,10881055,7299,3019,513.33,Apron of Emiran,daño,"Apron of Emiran, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),35,Blood Mage,Eviscerate,2223770,281361,14835,97.23,Ryslatha's Coil,tanque,Ryslatha's Coil
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),36,Infernalist,Eviscerate,2070538,85283,16499,667.59,Mageblood,tanque,"Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),37,Lich,Anchor Drop,5869023,12200,5895,2062,Temporalis,daño,"Mageblood, Temporalis, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),38,Blood Mage,Cobra Lash,2997805,49448,10769,676.3,Crimson Assault,tanque,"Bursting Decay, Mageblood, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),39,Shaman,Guillotine,12898813,5689,2663,513.33,Apron of Emiran,daño,"Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices"
-más de 50 div,Equilibrada (ln DPS + ln golpe máximo),40,Assassin,Guillotine,11496875,6977,3281,108.46,,daño,"Atsak's Sight, Ryslatha's Coil, Safrin's Resolve, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),1,Disciple of Varashta,Cobra Lash,15709829,12821,5553,502.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),2,Acolyte of Chayula,Cobra Lash,29561016,7215,2874,505.2,,daño,"Mageblood, Original Sin, Silks of Veneration, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),3,Chronomancer,Cobra Lash,16107547,10079,4953,502.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),4,Stormweaver,Cobra Lash,15709829,10079,4953,502.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),5,Invoker,Cobra Lash,25474541,6661,2947,560.44,Mageblood,daño,"Kalandra's Touch, Mageblood, Plaguefinger, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),6,Acolyte of Chayula,Shadow Extraction,20861055,7036,3082,511.21,Mageblood + Lucid Dreaming,daño,"Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),7,Lich,Cobra Lash,10415838,12810,6017,680.31,Crimson Assault,daño,"Mageblood, Veilpiercer, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),8,Witchhunter,Cobra Lash,17357940,8166,2905,510.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),9,Master at Arms,Spiral Volley,17597200,8443,3294,490.71,Mageblood + Heart of the Well + Weapon Mastery: Conviction,daño,"Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),10,Infernalist,Skyfall,3709509,37710,16417,482.9,Mageblood + Pyromantic Pact,tanque,"Dusk Vigil, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),11,Blood Mage,Eviscerate,10784830,10350,4554,767.7,Mageblood + Heart of the Well,daño,"Blood Price, Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),12,Acolyte of Chayula,Eviscerate,17602823,8087,3266,526.31,Mageblood + Heart of the Well + Lucid Dreaming,daño,"Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),13,Infernalist,Eviscerate,8363527,12984,6736,700.03,Mageblood + Heart of the Well,daño,"Darkray Vectors, Heart of the Well, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),14,Amazon,Spiral Volley,11379563,18183,4826,537.5,Kaom's Heart,tanque,"Kalandra's Touch, Kaom's Heart, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),15,Amazon,Cobra Lash,17504776,8190,2934,745.8,Heartstopper,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),16,Assassin,Cobra Lash,9518899,25337,5500,674.39,Kaom's Heart,tanque,"Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),17,Acolyte of Chayula,Shadow Assault,16162971,8324,3272,503.21,Mageblood + Lucid Dreaming,daño,"Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),18,Invoker,Eviscerate,15258962,8336,3135,537.15,Mageblood + Pale Sovereign's Demand,daño,"Darkray Vectors, Mageblood, Pale Sovereign's Demand, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),19,Lich,Eviscerate,7385644,14074,7007,740.92,Mageblood,daño,"Darkray Vectors, Kalandra's Touch, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),20,Knight,Cobra Lash,15881470,7724,2905,510.94,Plaguefinger,daño,"Mageblood, Plaguefinger, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),21,Lich,Spiral Volley,9031085,11175,5483,479.93,Mageblood + Darkray Vectors + Crimson Assault,daño,"Darkray Vectors, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),22,Blood Mage,Cobra Lash,8077147,11555,5055,741.8,Crimson Assault,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),23,Lich,Shadow Assault,5849079,16277,7902,503.21,Mageblood,daño,"Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),24,Gemling Legionnaire,Cobra Lash,14512261,8887,3081,749.8,Advanced Thaumaturgy,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),25,Deadeye,Cobra Lash,12659126,23228,3709,688.32,Mageblood,tanque,"Blood of the Warrior, Kaom's Roots, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),26,Spirit Walker,Cobra Lash,15054244,8123,2910,753.8,,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),27,Abyssal Lich,Eviscerate,8444275,11252,5360,700.03,Mageblood + Heart of the Well,daño,"Darkray Vectors, Heart of the Well, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),28,Infernalist,Cobra Lash,9123189,10594,5214,741.8,Arcane Archery,daño,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),29,Pathfinder,Cobra Lash,13633353,8575,3402,692.31,Mageblood,daño,"Kaom's Roots, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),30,Titan,Supercharged Slam,10069693,10037,4033,485.22,Mageblood,daño,"Kaom's Roots, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),31,Amazon,Eviscerate,12695383,8384,3277,741.53,Mageblood + Heart of the Well,daño,"Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),32,Titan,Eviscerate,7680582,12748,5106,519.78,Mageblood + Darkray Vectors,daño,"Darkray Vectors, Kalandra's Touch, Kaom's Heart, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),33,Acolyte of Chayula,Spiral Volley,15257926,6045,2698,462.91,Mageblood + Lucid Dreaming,daño,"Darkray Vectors, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),34,Lich,Acidic Concoction,6740024,12838,6149,492.22,Facebreaker,daño,"Facebreaker, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),35,Martial Artist,Cobra Lash,7144112,25966,5567,674.39,Kaom's Heart,tanque,"Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),36,Titan,Shadow Extraction,9764056,9214,3522,509.22,Mageblood + Kaom's Roots,daño,"Kaom's Roots, Mageblood, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),37,Ritualist,Cobra Lash,12038927,7132,3149,500.94,Mageblood,daño,"Geofri's Sanctuary, Mageblood, Thrillsteel, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),38,Acolyte of Chayula,Supercharged Slam,8274098,12450,4684,524.79,Kaom's Heart,daño,"Bursting Decay, Kalandra's Touch, Kaom's Heart, Mageblood"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),39,Deadeye,Spiral Volley,12801343,11053,3009,478.03,Mageblood + The Fallen Formation,tanque,"Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices"
+más de 50 div,Equilibrada (ln DPS + ln golpe máximo),40,Spirit Walker,Eviscerate,11332649,8583,3238,676.38,Mageblood + Heart of the Well,daño,"Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices"

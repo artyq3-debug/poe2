@@ -4,52 +4,52 @@ Cada fila es la mejor variante de esa ascensión y habilidad para esa lista (con
 DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Arohongui's Bloodmoon o que salen tras aturdir se aplica su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.
 Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.
 
-## Presupuesto 0–10 div (2694 builds)
+## Presupuesto 0–10 div (2320 builds)
 
 ### DPS
 
 | # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Acolyte of Chayula | Cobra Lash | 1.73 M | 4493 | 15 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 2 | Titan | Guillotine | 1.70 M | 2540 | 5 k | 3 k | 1.8 | Heartstopper | daño | Apron of Emiran, Ryslatha's Coil, Tidebreaker |
-| 3 | Acolyte of Chayula | Eviscerate | 1.65 M | 4478 | 27 k | 5 k | 6.4 | Benevolence + Heart of the Well + Lucid Dreaming | tanque | Benevolence, Heart of the Well |
-| 4 | Titan | Anchor Drop | 1.42 M | 2782 | 6 k | 3 k | 2.2 | Apron of Emiran + Heart of the Well | daño | Apron of Emiran, Heart of the Well, Marohi Erqi |
-| 5 | Deadeye | Acidic Concoction | 1.22 M | 2393 | 6 k | 2 k | 2.6 | Ming's Heart | tanque | Ming's Heart, The Hallowed Monarch |
-| 6 | Amazon | Anchor Drop | 1.21 M | 2275 | 5 k | 2 k | 1.7 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
-| 7 | Deadeye | Cobra Lash | 1.20 M | 2236 | 13 k | 2 k | 3.1 | The Bringer of Rain | tanque | Blood of the Warrior, Prism Guardian, The Bringer of Rain |
-| 8 | Pathfinder | Acidic Concoction | 1.16 M | 2411 | 7 k | 2 k | 2.7 | Ming's Heart | tanque | Ming's Heart, The Hallowed Monarch |
-| 9 | Pathfinder | Cobra Lash | 1.16 M | 2261 | 12 k | 2 k | 3.1 | The Bringer of Rain | tanque | Blood of the Warrior, Prism Guardian, The Bringer of Rain |
-| 10 | Amazon | Cobra Lash | 1.09 M | 2425 | 14 k | 2 k | 2.7 | The Bringer of Rain | tanque | Blood of the Warrior, The Bringer of Rain |
-| 11 | Assassin | Anchor Drop | 1.08 M | 2624 | 5 k | 3 k | 1.6 | Apron of Emiran | daño | Apron of Emiran, Marohi Erqi |
-| 12 | Titan | Supercharged Slam | 1.05 M | 2729 | 6 k | 3 k | 4.0 | Heart of the Well | daño | Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil |
-| 13 | Invoker | Cobra Lash | 1.04 M | 4404 | 16 k | 4 k | 2.1 | Plaguefinger | tanque | Blood of the Warrior, Plaguefinger, Vestige of Darkness |
-| 14 | Assassin | Guillotine | 1.04 M | 2519 | 5 k | 2 k | 2.1 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
-| 15 | Deadeye | Spiral Volley | 1.01 M | 2460 | 12 k | 3 k | 1.6 | Darkray Vectors | tanque | Darkray Vectors, Rearguard |
-| 16 | Acolyte of Chayula | Spiral Volley | 1.00 M | 3500 | 18 k | 4 k | 1.8 | — | tanque | Rearguard |
-| 17 | Warbringer | Anchor Drop | 993 k | 2341 | 5 k | 2 k | 2.2 | Apron of Emiran + Heart of the Well | daño | Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil |
-| 18 | Acolyte of Chayula | Shadow Assault | 983 k | 1796 | 4 k | 2 k | 4.0 | The Coming Calamity | daño | Atsak's Sight, The Coming Calamity |
-| 19 | Warbringer | Guillotine | 982 k | 2202 | 5 k | 2 k | 1.8 | Heartstopper | daño | Apron of Emiran, Ryslatha's Coil, Tidebreaker |
-| 20 | Martial Artist | Acidic Concoction | 977 k | 3859 | 9 k | 3 k | 2.3 | Facebreaker | tanque | Facebreaker, The Hallowed Monarch, Veilpiercer |
-| 21 | Assassin | Cobra Lash | 962 k | 2631 | 13 k | 2 k | 6.8 | The Bringer of Rain | tanque | Blood of the Warrior, Prism Guardian, Safrin's Resolve, The Bringer of Rain |
-| 22 | Spirit Walker | Cobra Lash | 937 k | 2368 | 11 k | 2 k | 2.7 | The Bringer of Rain | tanque | Blood of the Warrior, The Bringer of Rain |
-| 23 | Spirit Walker | Acidic Concoction | 933 k | 2744 | 8 k | 3 k | 1.8 | — | tanque | Blood of the Warrior, Facebreaker |
-| 24 | Assassin | Acidic Concoction | 925 k | 3801 | 10 k | 4 k | 1.9 | Facebreaker | tanque | Berek's Respite, Facebreaker |
-| 25 | Amazon | Guillotine | 918 k | 2144 | 4 k | 2 k | 1.9 | Byrnabas + Apron of Emiran | daño | Apron of Emiran, Byrnabas, Tidebreaker |
-| 26 | Infiltrator | Guillotine | 916 k | 2519 | 5 k | 2 k | 2.1 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
-| 27 | Oracle | Thunderous Impact | 905 k | 2301 | 5 k | 2 k | 3.0 | The Coming Calamity | daño | Berek's Pass, Berek's Respite, Maligaro's Virtuosity, The Coming Calamity, The Unborn Lich |
-| 28 | Spirit Walker | Siege of Time | 896 k | 2193 | 5 k | 2 k | 2.6 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 29 | Titan | Molten Forge | 892 k | 2628 | 6 k | 3 k | 2.6 | — | daño | Apron of Emiran, Ryslatha's Coil, Tidebreaker |
-| 30 | Master at Arms | Siege of Time | 864 k | 2463 | 5 k | 2 k | 2.9 | Apron of Emiran | daño | Apron of Emiran |
-| 31 | Titan | Siege of Time | 860 k | 2710 | 6 k | 3 k | 2.8 | Atsak's Sight | daño | Atsak's Sight |
-| 32 | Titan | Siege of Sands | 860 k | 2672 | 6 k | 3 k | 1.9 | Heartstopper | daño | Apron of Emiran |
-| 33 | Witchhunter | Anchor Drop | 856 k | 2393 | 5 k | 2 k | 1.6 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
-| 34 | Infiltrator | Anchor Drop | 855 k | 2599 | 5 k | 3 k | 1.5 | Apron of Emiran | daño | Apron of Emiran, Marohi Erqi |
-| 35 | Invoker | Guillotine | 853 k | 2582 | 5 k | 2 k | 2.1 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
-| 36 | Acolyte of Chayula | Shadow Extraction | 849 k | 2121 | 5 k | 2 k | 2.2 | Ingenuity + Lucid Dreaming | daño | Ingenuity |
-| 37 | Titan | Hammer of the Gods | 831 k (gloria; PoB 2.20 M) | 2594 | 6 k | 3 k | 1.8 | Wildsurge Incantation | daño | Apron of Emiran, Ryslatha's Coil |
-| 38 | Smith of Kitava | Anchor Drop | 830 k | 2424 | 5 k | 3 k | 1.5 | Apron of Emiran | daño | Apron of Emiran, Marohi Erqi |
-| 39 | Pathfinder | Spiral Volley | 825 k | 2294 | 10 k | 2 k | 2.6 | Darkray Vectors | tanque | Darkray Vectors, Rearguard |
-| 40 | Gemling Legionnaire | Guillotine | 818 k | 2621 | 5 k | 3 k | 2.2 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
+| 1 | Acolyte of Chayula | Cobra Lash | 3.60 M | 2221 | 4 k | 2 k | 2.9 | Lucid Dreaming | daño |  |
+| 2 | Acolyte of Chayula | Eviscerate | 2.79 M | 3272 | 10 k | 3 k | 6.4 | Benevolence + Heart of the Well + Lucid Dreaming | daño | Benevolence, Heart of the Well |
+| 3 | Acolyte of Chayula | Spiral Volley | 2.01 M | 2271 | 5 k | 2 k | 2.0 | Lucid Dreaming | daño |  |
+| 4 | Acolyte of Chayula | Shadow Assault | 1.81 M | 2635 | 6 k | 2 k | 3.3 | Lucid Dreaming | daño |  |
+| 5 | Invoker | Cobra Lash | 1.77 M | 2943 | 8 k | 2 k | 2.4 | Plaguefinger | daño | Plaguefinger, Vestige of Darkness |
+| 6 | Acolyte of Chayula | Shadow Extraction | 1.75 M | 2642 | 6 k | 2 k | 3.4 | — | daño |  |
+| 7 | Amazon | Spiral Volley | 1.67 M | 2385 | 5 k | 2 k | 3.1 | — | daño |  |
+| 8 | Deadeye | Spiral Volley | 1.65 M | 2269 | 5 k | 2 k | 1.8 | Darkray Vectors | daño | Darkray Vectors |
+| 9 | Oracle | Oil Barrage | 1.55 M | 2031 | 5 k | 2 k | 3.4 | Maligaro's Virtuosity | daño | Alpha's Howl, Astramentis, Berek's Respite, Fury of the King, Maligaro's Virtuosity, Prism Guardian, The Coming Calamity, Zaida's Longevity |
+| 10 | Witchhunter | Cobra Lash | 1.52 M | 2157 | 5 k | 2 k | 2.5 | Plaguefinger | daño | Plaguefinger |
+| 11 | Deadeye | Acidic Concoction | 1.47 M | 2049 | 4 k | 2 k | 2.6 | Ming's Heart | daño | Ming's Heart, The Hallowed Monarch |
+| 12 | Deadeye | Cobra Lash | 1.46 M | 2184 | 5 k | 2 k | 2.6 | — | daño |  |
+| 13 | Knight | Cobra Lash | 1.44 M | 2061 | 5 k | 2 k | 2.5 | Plaguefinger | daño | Plaguefinger |
+| 14 | Assassin | Acidic Concoction | 1.43 M | 2837 | 6 k | 2 k | 5.6 | Facebreaker | daño | Berek's Respite, Facebreaker, Safrin's Resolve |
+| 15 | Gemling Legionnaire | Cobra Lash | 1.42 M | 2201 | 5 k | 2 k | 2.8 | Advanced Thaumaturgy | daño |  |
+| 16 | Amazon | Eviscerate | 1.41 M | 2036 | 7 k | 2 k | 5.2 | Kaom's Heart | daño | Benevolence, Crest of Ardura, Doedre's Damning, Kaom's Heart, The Bringer of Rain |
+| 17 | Assassin | Cobra Lash | 1.40 M | 2499 | 5 k | 2 k | 2.7 | Soul Collector | daño |  |
+| 18 | Pathfinder | Acidic Concoction | 1.37 M | 2049 | 5 k | 2 k | 2.6 | Ming's Heart | daño | Ming's Heart, The Hallowed Monarch |
+| 19 | Spirit Walker | Acidic Concoction | 1.36 M | 2579 | 6 k | 3 k | 1.9 | Facebreaker | daño | Facebreaker |
+| 20 | Martial Artist | Eviscerate | 1.32 M | 3472 | 11 k | 3 k | 5.7 | — | daño | Benevolence |
+| 21 | Pathfinder | Cobra Lash | 1.31 M | 2184 | 5 k | 2 k | 2.6 | — | daño |  |
+| 22 | Tactician | Cobra Lash | 1.27 M | 2061 | 5 k | 2 k | 2.4 | Plaguefinger | daño | Plaguefinger |
+| 23 | Amazon | Cobra Lash | 1.26 M | 2286 | 5 k | 2 k | 2.6 | — | daño |  |
+| 24 | Acolyte of Chayula | Oil Barrage | 1.25 M | 2589 | 6 k | 2 k | 1.6 | — | daño | Hinekora's Sight, Mahuxotl's Machination |
+| 25 | Pathfinder | Spiral Volley | 1.24 M | 2269 | 5 k | 2 k | 2.8 | Darkray Vectors | daño | Darkray Vectors |
+| 26 | Spirit Walker | Cobra Lash | 1.22 M | 2266 | 5 k | 2 k | 2.8 | — | daño |  |
+| 27 | Martial Artist | Acidic Concoction | 1.20 M | 2951 | 6 k | 3 k | 2.3 | Facebreaker | daño | Facebreaker, The Hallowed Monarch, Veilpiercer |
+| 28 | Lich | Acidic Concoction | 1.18 M | 3859 | 7 k | 3 k | 3.5 | Facebreaker | daño | Facebreaker, The Hallowed Monarch, Zaida's Longevity |
+| 29 | Ritualist | Cobra Lash | 1.17 M | 2063 | 6 k | 2 k | 2.6 | The Bringer of Rain | daño | The Bringer of Rain |
+| 30 | Ritualist | Spiral Volley | 1.14 M | 2245 | 5 k | 2 k | 2.0 | — | daño |  |
+| 31 | Infiltrator | Acidic Concoction | 1.14 M | 2814 | 6 k | 2 k | 5.6 | Facebreaker | daño | Berek's Respite, Facebreaker, Safrin's Resolve |
+| 32 | Assassin | Spiral Volley | 1.13 M | 2545 | 5 k | 2 k | 3.1 | — | daño |  |
+| 33 | Martial Artist | Cobra Lash | 1.13 M | 2606 | 5 k | 2 k | 2.7 | — | daño |  |
+| 34 | Lich | Cobra Lash | 1.11 M | 4453 | 8 k | 3 k | 2.6 | Crimson Assault | daño |  |
+| 35 | Invoker | Eviscerate | 1.09 M | 2411 | 8 k | 3 k | 2.0 | The Bringer of Rain | daño | The Bringer of Rain |
+| 36 | Infiltrator | Cobra Lash | 1.09 M | 2490 | 5 k | 2 k | 2.7 | — | daño |  |
+| 37 | Titan | Spiral Volley | 1.08 M | 2934 | 7 k | 3 k | 3.0 | — | daño |  |
+| 38 | Master at Arms | Spiral Volley | 1.07 M | 2602 | 6 k | 3 k | 3.0 | — | daño |  |
+| 39 | Martial Artist | Spiral Volley | 1.06 M | 2255 | 4 k | 2 k | 3.5 | Apron of Emiran | daño | Apron of Emiran, The Hallowed Monarch |
+| 40 | Invoker | Shadow Assault | 1.05 M | 2664 | 5 k | 2 k | 3.2 | — | daño |  |
 
 ### Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)
 
@@ -90,8 +90,8 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 33 | Abyssal Lich | Molten Forge | 129 k | 9024 | 37 k | 9 k | 2.1 | — | tanque |  |
 | 34 | Lich | Acidic Concoction | 231 k | 9106 | 20 k | 9 k | 1.9 | Soulless Form | tanque |  |
 | 35 | Abyssal Lich | Hammer of the Gods | 104 k (gloria; PoB 313 k) | 8778 | 31 k | 9 k | 2.0 | Crimson Assault | tanque |  |
-| 36 | Stormweaver | Supercharged Slam | 183 k | 8723 | 32 k | 9 k | 3.0 | — | tanque |  |
-| 37 | Chronomancer | Supercharged Slam | 183 k | 8723 | 32 k | 9 k | 3.0 | — | tanque |  |
+| 36 | Chronomancer | Supercharged Slam | 183 k | 8723 | 32 k | 9 k | 3.0 | — | tanque |  |
+| 37 | Stormweaver | Supercharged Slam | 183 k | 8723 | 32 k | 9 k | 3.0 | — | tanque |  |
 | 38 | Chronomancer | Molten Forge | 147 k | 8721 | 36 k | 9 k | 2.1 | — | tanque |  |
 | 39 | Stormweaver | Molten Forge | 143 k | 8721 | 36 k | 9 k | 2.1 | — | tanque |  |
 | 40 | Infernalist | Cobra Lash | 287 k | 9453 | 32 k | 9 k | 2.2 | Arcane Archery | tanque |  |
@@ -100,93 +100,93 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 
 | # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Acolyte of Chayula | Eviscerate | 1.65 M | 4478 | 27 k | 5 k | 6.4 | Benevolence + Heart of the Well + Lucid Dreaming | tanque | Benevolence, Heart of the Well |
+| 1 | Acolyte of Chayula | Eviscerate | 2.79 M | 3272 | 10 k | 3 k | 6.4 | Benevolence + Heart of the Well + Lucid Dreaming | daño | Benevolence, Heart of the Well |
 | 2 | Acolyte of Chayula | Cobra Lash | 1.73 M | 4493 | 15 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 3 | Titan | Guillotine | 1.70 M | 2540 | 5 k | 3 k | 1.8 | Heartstopper | daño | Apron of Emiran, Ryslatha's Coil, Tidebreaker |
-| 4 | Invoker | Cobra Lash | 1.04 M | 4404 | 16 k | 4 k | 2.1 | Plaguefinger | tanque | Blood of the Warrior, Plaguefinger, Vestige of Darkness |
-| 5 | Lich | Eviscerate | 453 k | 9654 | 34 k | 10 k | 2.0 | — | tanque |  |
-| 6 | Oracle | Oil Barrage | 795 k | 5232 | 12 k | 6 k | 1.6 | Maligaro's Virtuosity | tanque | Maligaro's Virtuosity, Oaksworn |
-| 7 | Acolyte of Chayula | Spiral Volley | 1.00 M | 3500 | 18 k | 4 k | 1.8 | — | tanque | Rearguard |
-| 8 | Infernalist | Eviscerate | 325 k | 11782 | 44 k | 13 k | 2.6 | Heart of the Well | tanque | Heart of the Well |
-| 9 | Blood Mage | Eviscerate | 331 k | 10794 | 36 k | 12 k | 2.4 | Heart of the Well | tanque | Atziri's Disdain, Heart of the Well |
-| 10 | Assassin | Cobra Lash | 904 k | 4665 | 14 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 11 | Titan | Anchor Drop | 1.42 M | 2782 | 6 k | 3 k | 2.2 | Apron of Emiran + Heart of the Well | daño | Apron of Emiran, Heart of the Well, Marohi Erqi |
-| 12 | Disciple of Varashta | Eviscerate | 413 k | 9206 | 36 k | 10 k | 2.1 | — | tanque |  |
-| 13 | Acolyte of Chayula | Oil Barrage | 756 k | 4221 | 16 k | 5 k | 1.9 | — | tanque | Oaksworn |
-| 14 | Chronomancer | Eviscerate | 413 k | 8770 | 33 k | 9 k | 2.1 | — | tanque |  |
-| 15 | Stormweaver | Eviscerate | 405 k | 8770 | 33 k | 9 k | 2.1 | — | tanque |  |
-| 16 | Acolyte of Chayula | Shadow Assault | 787 k | 4616 | 15 k | 5 k | 3.4 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 17 | Martial Artist | Cobra Lash | 715 k | 4772 | 15 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 18 | Assassin | Acidic Concoction | 815 k | 4017 | 12 k | 4 k | 2.4 | Trusted Kinship | tanque |  |
-| 19 | Acolyte of Chayula | Shadow Extraction | 714 k | 4691 | 15 k | 5 k | 3.2 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 20 | Infiltrator | Cobra Lash | 731 k | 4665 | 15 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 21 | Abyssal Lich | Eviscerate | 310 k | 10071 | 34 k | 11 k | 2.4 | Heart of the Well | tanque | Atziri's Disdain, Heart of the Well |
-| 22 | Martial Artist | Acidic Concoction | 977 k | 3859 | 9 k | 3 k | 2.3 | Facebreaker | tanque | Facebreaker, The Hallowed Monarch, Veilpiercer |
-| 23 | Deadeye | Acidic Concoction | 1.13 M | 2805 | 11 k | 3 k | 2.1 | Called Shots | tanque |  |
-| 24 | Ritualist | Cobra Lash | 730 k | 4235 | 13 k | 4 k | 3.0 | Kaom's Heart | tanque | Blood of the Warrior, Forsaken Bangle, Kaom's Heart, Prism Guardian |
-| 25 | Lich | Cobra Lash | 375 k | 8067 | 29 k | 8 k | 2.3 | Crimson Assault | tanque |  |
-| 26 | Infiltrator | Acidic Concoction | 767 k | 3931 | 12 k | 4 k | 2.1 | — | tanque |  |
-| 27 | Blood Mage | Detonate Dead | 285 k (cadáver; PoB 843 k) | 9938 | 21 k | 11 k | 2.4 | Heart of the Well | tanque | Heart of the Well, Screamcatcher |
-| 28 | Acolyte of Chayula | Supercharged Slam | 610 k | 4158 | 26 k | 5 k | 3.1 | — | tanque |  |
-| 29 | Amazon | Cobra Lash | 963 k | 2862 | 15 k | 3 k | 2.6 | — | tanque | Blood of the Warrior, Skin of the Loyal |
-| 30 | Lich | Detonate Dead | 317 k (cadáver; PoB 854 k) | 9091 | 21 k | 10 k | 1.8 | — | tanque | The Unborn Lich |
-| 31 | Lich | Shadow Assault | 316 k | 9145 | 31 k | 10 k | 3.1 | Trusted Kinship | tanque |  |
-| 32 | Titan | Supercharged Slam | 1.05 M | 2729 | 6 k | 3 k | 4.0 | Heart of the Well | daño | Apron of Emiran, Heart of the Well, Marohi Erqi, Ryslatha's Coil |
-| 33 | Blood Mage | Firestorm | 248 k | 10892 | 208 k | 12 k | 1.8 | — | tanque | The Unborn Lich |
-| 34 | Pathfinder | Acidic Concoction | 1.03 M | 2816 | 12 k | 3 k | 2.2 | Path Seeker | tanque |  |
-| 35 | Assassin | Eviscerate | 438 k | 6220 | 35 k | 7 k | 4.8 | — | tanque | Against the Darkness |
-| 36 | Spirit Walker | Acidic Concoction | 933 k | 2744 | 8 k | 3 k | 1.8 | — | tanque | Blood of the Warrior, Facebreaker |
-| 37 | Titan | Eviscerate | 556 k | 3894 | 25 k | 5 k | 1.8 | — | tanque | Oaksworn |
-| 38 | Assassin | Anchor Drop | 1.08 M | 2624 | 5 k | 3 k | 1.6 | Apron of Emiran | daño | Apron of Emiran, Marohi Erqi |
-| 39 | Titan | Oil Barrage | 647 k | 3251 | 9 k | 4 k | 3.4 | Heart of the Well | tanque | Heart of the Well, Oaksworn |
-| 40 | Amazon | Anchor Drop | 1.21 M | 2275 | 5 k | 2 k | 1.7 | Apron of Emiran | daño | Apron of Emiran, Tidebreaker |
+| 3 | Invoker | Cobra Lash | 1.04 M | 4404 | 16 k | 4 k | 2.1 | Plaguefinger | tanque | Blood of the Warrior, Plaguefinger, Vestige of Darkness |
+| 4 | Lich | Eviscerate | 453 k | 9654 | 34 k | 10 k | 2.0 | — | tanque |  |
+| 5 | Acolyte of Chayula | Shadow Assault | 1.81 M | 2635 | 6 k | 2 k | 3.3 | Lucid Dreaming | daño |  |
+| 6 | Martial Artist | Eviscerate | 1.32 M | 3472 | 11 k | 3 k | 5.7 | — | daño | Benevolence |
+| 7 | Acolyte of Chayula | Spiral Volley | 2.01 M | 2271 | 5 k | 2 k | 2.0 | Lucid Dreaming | daño |  |
+| 8 | Oracle | Oil Barrage | 795 k | 5232 | 12 k | 6 k | 1.6 | Maligaro's Virtuosity | tanque | Maligaro's Virtuosity, Oaksworn |
+| 9 | Acolyte of Chayula | Shadow Extraction | 1.75 M | 2642 | 6 k | 2 k | 3.4 | — | daño |  |
+| 10 | Infernalist | Eviscerate | 325 k | 11782 | 44 k | 13 k | 2.6 | Heart of the Well | tanque | Heart of the Well |
+| 11 | Blood Mage | Eviscerate | 331 k | 10794 | 36 k | 12 k | 2.4 | Heart of the Well | tanque | Atziri's Disdain, Heart of the Well |
+| 12 | Assassin | Cobra Lash | 904 k | 4665 | 14 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
+| 13 | Amazon | Spiral Volley | 1.67 M | 2385 | 5 k | 2 k | 3.1 | — | daño |  |
+| 14 | Disciple of Varashta | Eviscerate | 413 k | 9206 | 36 k | 10 k | 2.1 | — | tanque |  |
+| 15 | Acolyte of Chayula | Oil Barrage | 756 k | 4221 | 16 k | 5 k | 1.9 | — | tanque | Oaksworn |
+| 16 | Chronomancer | Eviscerate | 413 k | 8770 | 33 k | 9 k | 2.1 | — | tanque |  |
+| 17 | Deadeye | Spiral Volley | 1.63 M | 2312 | 5 k | 2 k | 1.9 | Ryslatha's Coil | daño | Ryslatha's Coil |
+| 18 | Lich | Cobra Lash | 1.11 M | 4453 | 8 k | 3 k | 2.6 | Crimson Assault | daño |  |
+| 19 | Stormweaver | Eviscerate | 405 k | 8770 | 33 k | 9 k | 2.1 | — | tanque |  |
+| 20 | Witchhunter | Cobra Lash | 1.52 M | 2157 | 5 k | 2 k | 2.5 | Plaguefinger | daño | Plaguefinger |
+| 21 | Spirit Walker | Acidic Concoction | 1.34 M | 2654 | 6 k | 3 k | 1.9 | — | daño | Facebreaker |
+| 22 | Martial Artist | Cobra Lash | 715 k | 4772 | 15 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
+| 23 | Lich | Acidic Concoction | 1.18 M | 3859 | 7 k | 3 k | 3.5 | Facebreaker | daño | Facebreaker, The Hallowed Monarch, Zaida's Longevity |
+| 24 | Deadeye | Acidic Concoction | 1.36 M | 2686 | 7 k | 3 k | 2.2 | Called Shots | daño |  |
+| 25 | Disciple of Varashta | Cobra Lash | 1.05 M | 4473 | 13 k | 3 k | 2.5 | Plaguefinger | daño | Plaguefinger |
+| 26 | Blood Mage | Cobra Lash | 845 k | 4150 | 8 k | 4 k | 2.6 | Crimson Assault | daño |  |
+| 27 | Assassin | Acidic Concoction | 815 k | 4017 | 12 k | 4 k | 2.4 | Trusted Kinship | tanque |  |
+| 28 | Titan | Spiral Volley | 1.08 M | 2934 | 7 k | 3 k | 3.0 | — | daño |  |
+| 29 | Titan | Supercharged Slam | 686 k | 4699 | 10 k | 5 k | 2.7 | Kaom's Heart | daño | Kaom's Heart, Marohi Erqi |
+| 30 | Infiltrator | Cobra Lash | 731 k | 4665 | 15 k | 5 k | 2.5 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
+| 31 | Pathfinder | Acidic Concoction | 1.28 M | 2663 | 7 k | 3 k | 2.2 | Path Seeker | daño |  |
+| 32 | Abyssal Lich | Eviscerate | 310 k | 10071 | 34 k | 11 k | 2.4 | Heart of the Well | tanque | Atziri's Disdain, Heart of the Well |
+| 33 | Martial Artist | Acidic Concoction | 977 k | 3859 | 9 k | 3 k | 2.3 | Facebreaker | tanque | Facebreaker, The Hallowed Monarch, Veilpiercer |
+| 34 | Chronomancer | Cobra Lash | 1.05 M | 4017 | 10 k | 3 k | 2.5 | Plaguefinger | daño | Plaguefinger |
+| 35 | Stormweaver | Cobra Lash | 1.02 M | 4017 | 10 k | 3 k | 2.5 | Plaguefinger | daño | Plaguefinger |
+| 36 | Ritualist | Cobra Lash | 730 k | 4235 | 13 k | 4 k | 3.0 | Kaom's Heart | tanque | Blood of the Warrior, Forsaken Bangle, Kaom's Heart, Prism Guardian |
+| 37 | Infiltrator | Acidic Concoction | 767 k | 3931 | 12 k | 4 k | 2.1 | — | tanque |  |
+| 38 | Deadeye | Cobra Lash | 1.46 M | 2184 | 5 k | 2 k | 2.6 | — | daño |  |
+| 39 | Gemling Legionnaire | Cobra Lash | 1.42 M | 2201 | 5 k | 2 k | 2.8 | Advanced Thaumaturgy | daño |  |
+| 40 | Blood Mage | Acidic Concoction | 749 k | 4065 | 8 k | 4 k | 3.4 | Facebreaker | daño | Facebreaker, The Hallowed Monarch, Zaida's Longevity |
 
-## Presupuesto 10–50 div (2774 builds)
+## Presupuesto 10–50 div (2437 builds)
 
 ### DPS
 
 | # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Titan | Anchor Drop | 6.18 M | 3072 | 7 k | 3 k | 12.1 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 2 | Acolyte of Chayula | Cobra Lash | 5.28 M | 4920 | 32 k | 6 k | 22.0 | Lucid Dreaming | tanque | Blood of the Warrior |
-| 3 | Titan | Guillotine | 4.98 M | 3105 | 7 k | 3 k | 25.5 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 4 | Titan | Siege of Sands | 4.14 M | 3077 | 7 k | 3 k | 23.5 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 5 | Amazon | Anchor Drop | 4.06 M | 2611 | 5 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 6 | Titan | Siege of Time | 4.03 M | 3013 | 6 k | 3 k | 30.4 | Scarred Faith | daño | Apron of Emiran, Ryslatha's Coil |
-| 7 | Amazon | Spiral Volley | 3.85 M | 2500 | 12 k | 3 k | 21.7 | Kaom's Heart | tanque | Eshtera's Path, Kaom's Heart, The Bringer of Rain |
-| 8 | Assassin | Anchor Drop | 3.83 M | 2970 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 9 | Spirit Walker | Anchor Drop | 3.83 M | 2621 | 5 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 10 | Acolyte of Chayula | Shadow Assault | 3.72 M | 2079 | 4 k | 2 k | 28.0 | Lucid Dreaming | daño | Ingenuity, The Coming Calamity |
-| 11 | Gemling Legionnaire | Siege of Time | 3.71 M | 2743 | 6 k | 3 k | 31.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 12 | Gemling Legionnaire | Guillotine | 3.66 M | 2923 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 13 | Infiltrator | Anchor Drop | 3.63 M | 2964 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 14 | Witchhunter | Guillotine | 3.61 M | 2679 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 15 | Witchhunter | Anchor Drop | 3.53 M | 2671 | 6 k | 3 k | 12.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 16 | Tactician | Guillotine | 3.47 M | 2679 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 17 | Assassin | Guillotine | 3.45 M | 2997 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 18 | Warbringer | Anchor Drop | 3.38 M | 2673 | 6 k | 3 k | 12.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 19 | Gemling Legionnaire | Anchor Drop | 3.36 M | 2852 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 20 | Oracle | Plasma Blast | 3.36 M | 2197 | 5 k | 2 k | 18.4 | Alpha's Howl + Heart of the Well | daño | Alpha's Howl, Heart of the Well, Ingenuity, Maligaro's Virtuosity, The Coming Calamity |
-| 21 | Witchhunter | Siege of Time | 3.32 M | 2582 | 5 k | 3 k | 31.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 22 | Invoker | Anchor Drop | 3.30 M | 3027 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 23 | Amazon | Siege of Time | 3.28 M | 2611 | 5 k | 3 k | 30.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 24 | Acolyte of Chayula | Shadow Extraction | 3.27 M | 2478 | 6 k | 2 k | 26.3 | Ingenuity + Lucid Dreaming | daño | Atsak's Sight, Ingenuity |
-| 25 | Master at Arms | Siege of Time | 3.25 M | 2804 | 6 k | 3 k | 31.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 26 | Ritualist | Anchor Drop | 3.19 M | 2464 | 5 k | 2 k | 13.5 | Apron of Emiran | daño | Apron of Emiran |
-| 27 | Master at Arms | Anchor Drop | 3.18 M | 2893 | 6 k | 3 k | 12.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 28 | Tactician | Siege of Time | 3.15 M | 2582 | 5 k | 3 k | 31.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 29 | Amazon | Guillotine | 3.15 M | 2643 | 5 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 30 | Knight | Siege of Time | 3.12 M | 2582 | 5 k | 3 k | 31.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 31 | Warbringer | Siege of Time | 3.12 M | 2614 | 6 k | 3 k | 30.4 | Scarred Faith | daño | Apron of Emiran, Ryslatha's Coil |
-| 32 | Master at Arms | Guillotine | 3.11 M | 2890 | 6 k | 3 k | 26.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 33 | Warbringer | Guillotine | 3.11 M | 2689 | 6 k | 3 k | 25.5 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 34 | Titan | Supercharged Slam | 3.10 M | 3203 | 7 k | 3 k | 21.4 | Blood Magic | daño | Apron of Emiran, Ryslatha's Coil |
-| 35 | Ritualist | Guillotine | 3.10 M | 2650 | 5 k | 3 k | 25.8 | Apron of Emiran | daño | Apron of Emiran |
-| 36 | Acolyte of Chayula | Siege of Time | 3.06 M | 2663 | 6 k | 3 k | 30.4 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 37 | Infiltrator | Guillotine | 3.06 M | 2997 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 38 | Martial Artist | Anchor Drop | 3.03 M | 3033 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 39 | Smith of Kitava | Anchor Drop | 3.03 M | 2733 | 6 k | 3 k | 12.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 40 | Martial Artist | Acidic Concoction | 3.02 M | 4311 | 20 k | 4 k | 19.4 | Maligaro's Virtuosity | tanque | Hinekora's Sight, Maligaro's Virtuosity |
+| 1 | Acolyte of Chayula | Cobra Lash | 9.77 M | 2873 | 6 k | 3 k | 24.0 | Lucid Dreaming | daño |  |
+| 2 | Invoker | Cobra Lash | 7.83 M | 3084 | 6 k | 3 k | 19.5 | Plaguefinger | daño | Plaguefinger |
+| 3 | Acolyte of Chayula | Eviscerate | 7.44 M | 3421 | 8 k | 4 k | 22.7 | — | daño | Benevolence |
+| 4 | Acolyte of Chayula | Spiral Volley | 6.85 M | 2550 | 5 k | 2 k | 13.5 | Lucid Dreaming | daño | Darkray Vectors |
+| 5 | Acolyte of Chayula | Shadow Assault | 5.64 M | 1793 | 4 k | 2 k | 20.6 | Lucid Dreaming | daño | Alpha's Howl, Ligurium Talisman, The Coming Calamity, Wondertrap |
+| 6 | Acolyte of Chayula | Shadow Extraction | 5.52 M | 2516 | 5 k | 3 k | 22.4 | — | daño | Kaom's Roots, The Coming Calamity |
+| 7 | Amazon | Spiral Volley | 5.20 M | 2922 | 6 k | 3 k | 15.5 | — | daño | Darkray Vectors |
+| 8 | Disciple of Varashta | Cobra Lash | 4.60 M | 5653 | 11 k | 4 k | 20.5 | Plaguefinger | daño | Plaguefinger |
+| 9 | Martial Artist | Acidic Concoction | 4.55 M | 3166 | 8 k | 3 k | 20.4 | Maligaro's Virtuosity | daño | Hinekora's Sight, Maligaro's Virtuosity |
+| 10 | Amazon | Eviscerate | 4.51 M | 2855 | 6 k | 3 k | 18.8 | — | daño | Darkray Vectors |
+| 11 | Deadeye | Spiral Volley | 4.47 M | 2991 | 7 k | 3 k | 14.5 | — | daño | Darkray Vectors |
+| 12 | Chronomancer | Cobra Lash | 4.44 M | 4661 | 8 k | 3 k | 21.5 | Plaguefinger | daño | Plaguefinger |
+| 13 | Stormweaver | Cobra Lash | 4.33 M | 4661 | 8 k | 3 k | 21.5 | Plaguefinger | daño | Plaguefinger |
+| 14 | Assassin | Cobra Lash | 4.19 M | 2291 | 6 k | 2 k | 26.7 | Kaom's Heart | daño | Eshtera's Path, Kaom's Heart, The Bringer of Rain |
+| 15 | Deadeye | Cobra Lash | 4.08 M | 2461 | 6 k | 2 k | 20.7 | The Bringer of Rain | daño | The Bringer of Rain |
+| 16 | Assassin | Acidic Concoction | 3.93 M | 3310 | 7 k | 3 k | 23.8 | Facebreaker | daño | Facebreaker |
+| 17 | Invoker | Eviscerate | 3.81 M | 3695 | 8 k | 3 k | 20.3 | — | daño |  |
+| 18 | Deadeye | Eviscerate | 3.79 M | 2884 | 6 k | 3 k | 18.8 | — | daño | Darkray Vectors |
+| 19 | Assassin | Eviscerate | 3.77 M | 3393 | 8 k | 3 k | 18.9 | Ryslatha's Coil | daño | Ryslatha's Coil |
+| 20 | Pathfinder | Cobra Lash | 3.69 M | 2461 | 6 k | 2 k | 20.7 | The Bringer of Rain | daño | The Bringer of Rain |
+| 21 | Spirit Walker | Cobra Lash | 3.64 M | 2445 | 6 k | 2 k | 21.7 | The Bringer of Rain | daño | The Bringer of Rain |
+| 22 | Ritualist | Cobra Lash | 3.62 M | 3166 | 7 k | 3 k | 25.0 | — | daño | Bursting Decay, Kaom's Roots |
+| 23 | Invoker | Spiral Volley | 3.57 M | 2821 | 6 k | 3 k | 15.5 | Apron of Emiran | daño | Apron of Emiran |
+| 24 | Deadeye | Acidic Concoction | 3.56 M | 3059 | 8 k | 3 k | 21.8 | Facebreaker | daño | Facebreaker |
+| 25 | Invoker | Shadow Assault | 3.55 M | 3093 | 6 k | 3 k | 21.8 | — | daño | Kaom's Roots |
+| 26 | Assassin | Spiral Volley | 3.54 M | 2903 | 6 k | 3 k | 14.5 | — | daño | Darkray Vectors |
+| 27 | Titan | Oil Barrage | 3.50 M | 2928 | 8 k | 3 k | 19.5 | The Bringer of Rain | daño | Mahuxotl's Machination, The Bringer of Rain |
+| 28 | Amazon | Cobra Lash | 3.40 M | 2533 | 6 k | 2 k | 21.7 | The Bringer of Rain | daño | The Bringer of Rain |
+| 29 | Pathfinder | Acidic Concoction | 3.38 M | 3059 | 10 k | 3 k | 21.8 | Facebreaker | daño | Facebreaker |
+| 30 | Gemling Legionnaire | Cobra Lash | 3.35 M | 2895 | 7 k | 3 k | 22.0 | Advanced Thaumaturgy | daño |  |
+| 31 | Witchhunter | Molten Forge | 3.33 M | 2947 | 6 k | 3 k | 25.5 | Apron of Emiran | daño | Apron of Emiran |
+| 32 | Acolyte of Chayula | Supercharged Slam | 3.31 M | 2241 | 6 k | 2 k | 17.1 | Kaom's Heart | daño | Kaom's Heart, Nighthowl, The Bringer of Rain |
+| 33 | Ritualist | Spiral Volley | 3.26 M | 2563 | 5 k | 3 k | 13.5 | — | daño | Darkray Vectors |
+| 34 | Martial Artist | Eviscerate | 3.23 M | 3157 | 7 k | 3 k | 18.8 | — | daño | Darkray Vectors |
+| 35 | Oracle | Oil Barrage | 3.20 M | 3521 | 8 k | 3 k | 17.3 | Maligaro's Virtuosity | daño | Mahuxotl's Machination, Maligaro's Virtuosity |
+| 36 | Titan | Shadow Extraction | 3.16 M | 2648 | 7 k | 3 k | 26.0 | The Bringer of Rain | daño | The Bringer of Rain |
+| 37 | Spirit Walker | Spiral Volley | 3.16 M | 2972 | 6 k | 3 k | 14.5 | — | daño | Darkray Vectors |
+| 38 | Acolyte of Chayula | Oil Barrage | 3.15 M | 3349 | 7 k | 3 k | 18.8 | — | daño | Mahuxotl's Machination |
+| 39 | Infiltrator | Acidic Concoction | 3.12 M | 3320 | 7 k | 3 k | 24.8 | Facebreaker | daño | Facebreaker |
+| 40 | Pathfinder | Spiral Volley | 3.10 M | 2923 | 7 k | 3 k | 14.5 | Darkray Vectors | daño | Darkray Vectors |
 
 ### Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)
 
@@ -238,92 +238,92 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Acolyte of Chayula | Cobra Lash | 5.28 M | 4920 | 32 k | 6 k | 22.0 | Lucid Dreaming | tanque | Blood of the Warrior |
-| 2 | Titan | Anchor Drop | 6.18 M | 3072 | 7 k | 3 k | 12.1 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 3 | Acolyte of Chayula | Eviscerate | 2.66 M | 6096 | 44 k | 7 k | 23.3 | Benevolence + Heart of the Well + Lucid Dreaming | tanque | Benevolence, Heart of the Well |
-| 4 | Lich | Eviscerate | 1.33 M | 12768 | 62 k | 13 k | 20.3 | — | tanque |  |
-| 5 | Titan | Guillotine | 4.98 M | 3105 | 7 k | 3 k | 25.5 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 6 | Infernalist | Eviscerate | 973 k | 15119 | 65 k | 16 k | 20.9 | Heart of the Well | tanque | Heart of the Well |
-| 7 | Blood Mage | Eviscerate | 1.11 M | 12395 | 55 k | 14 k | 20.3 | — | tanque |  |
-| 8 | Invoker | Cobra Lash | 2.96 M | 4816 | 27 k | 5 k | 20.6 | Plaguefinger | tanque | Blood of the Warrior, Plaguefinger |
-| 9 | Acolyte of Chayula | Spiral Volley | 2.52 M | 4513 | 18 k | 5 k | 15.0 | Lucid Dreaming | tanque |  |
-| 10 | Disciple of Varashta | Eviscerate | 1.03 M | 12442 | 73 k | 13 k | 21.3 | — | tanque |  |
-| 11 | Titan | Siege of Sands | 4.14 M | 3077 | 7 k | 3 k | 23.5 | — | daño | Apron of Emiran, Ryslatha's Coil |
-| 12 | Acolyte of Chayula | Shadow Assault | 1.93 M | 5644 | 26 k | 7 k | 24.9 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 13 | Oracle | Oil Barrage | 1.89 M | 6261 | 18 k | 7 k | 17.3 | Maligaro's Virtuosity | tanque | Maligaro's Virtuosity, Oaksworn |
-| 14 | Martial Artist | Acidic Concoction | 3.02 M | 4311 | 20 k | 4 k | 19.4 | Maligaro's Virtuosity | tanque | Hinekora's Sight, Maligaro's Virtuosity |
-| 15 | Chronomancer | Eviscerate | 1.07 M | 11848 | 64 k | 12 k | 21.3 | — | tanque |  |
-| 16 | Abyssal Lich | Eviscerate | 1.08 M | 11667 | 52 k | 12 k | 20.3 | — | tanque |  |
-| 17 | Titan | Siege of Time | 4.03 M | 3013 | 6 k | 3 k | 30.4 | Scarred Faith | daño | Apron of Emiran, Ryslatha's Coil |
-| 18 | Acolyte of Chayula | Shadow Extraction | 1.88 M | 5578 | 26 k | 7 k | 24.9 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
-| 19 | Stormweaver | Eviscerate | 1.03 M | 11762 | 65 k | 12 k | 21.3 | — | tanque |  |
-| 20 | Amazon | Spiral Volley | 3.47 M | 3296 | 12 k | 3 k | 17.0 | — | tanque |  |
-| 21 | Assassin | Eviscerate | 1.76 M | 6201 | 47 k | 7 k | 19.9 | Ryslatha's Coil | tanque | Ryslatha's Coil |
-| 22 | Assassin | Cobra Lash | 2.22 M | 4945 | 29 k | 5 k | 22.0 | Lethal Venom | tanque | Blood of the Warrior |
-| 23 | Titan | Oil Barrage | 1.92 M | 5383 | 14 k | 6 k | 20.0 | Kaom's Heart | tanque | Kaom's Heart, Prism Guardian |
-| 24 | Acolyte of Chayula | Oil Barrage | 1.94 M | 4731 | 19 k | 6 k | 18.8 | — | tanque | Mahuxotl's Machination |
-| 25 | Assassin | Anchor Drop | 3.83 M | 2970 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 26 | Titan | Eviscerate | 1.50 M | 6014 | 40 k | 7 k | 17.4 | — | tanque | Kaom's Heart, Oaksworn |
-| 27 | Gemling Legionnaire | Guillotine | 3.66 M | 2923 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 28 | Infiltrator | Anchor Drop | 3.63 M | 2964 | 6 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 29 | Amazon | Anchor Drop | 4.06 M | 2611 | 5 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 30 | Titan | Supercharged Slam | 3.10 M | 3203 | 7 k | 3 k | 21.4 | Blood Magic | daño | Apron of Emiran, Ryslatha's Coil |
-| 31 | Witchhunter | Guillotine | 3.61 M | 2679 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 32 | Lich | Shadow Assault | 794 k | 12470 | 56 k | 13 k | 22.3 | Trusted Kinship | tanque |  |
-| 33 | Shaman | Eviscerate | 906 k | 10285 | 58 k | 11 k | 21.3 | Furious Wellspring | tanque |  |
-| 34 | Assassin | Guillotine | 3.45 M | 2997 | 6 k | 3 k | 24.5 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 35 | Lich | Oil Barrage | 855 k | 11394 | 26 k | 12 k | 18.8 | — | tanque | Mahuxotl's Machination |
-| 36 | Gemling Legionnaire | Siege of Time | 2.29 M | 4438 | 10 k | 4 k | 31.7 | Kaom's Heart | daño | Kaom's Heart, Ryslatha's Coil |
-| 37 | Assassin | Acidic Concoction | 2.00 M | 4895 | 19 k | 5 k | 20.8 | Facebreaker | tanque | Facebreaker |
-| 38 | Blood Mage | Pounce | 2.09 M | 4052 | 8 k | 5 k | 19.6 | Atsak's Sight | daño | Atsak's Sight, Hysseg's Claw, Ryslatha's Coil |
-| 39 | Spirit Walker | Anchor Drop | 3.83 M | 2621 | 5 k | 3 k | 13.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil |
-| 40 | Infiltrator | Cobra Lash | 1.71 M | 5403 | 23 k | 6 k | 19.6 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
+| 2 | Acolyte of Chayula | Eviscerate | 7.44 M | 3421 | 8 k | 4 k | 22.7 | — | daño | Benevolence |
+| 3 | Invoker | Cobra Lash | 7.83 M | 3084 | 6 k | 3 k | 19.5 | Plaguefinger | daño | Plaguefinger |
+| 4 | Disciple of Varashta | Cobra Lash | 4.60 M | 5653 | 11 k | 4 k | 20.5 | Plaguefinger | daño | Plaguefinger |
+| 5 | Lich | Eviscerate | 1.33 M | 12768 | 62 k | 13 k | 20.3 | — | tanque |  |
+| 6 | Acolyte of Chayula | Spiral Volley | 6.85 M | 2550 | 5 k | 2 k | 13.5 | Lucid Dreaming | daño | Darkray Vectors |
+| 7 | Infernalist | Eviscerate | 973 k | 15119 | 65 k | 16 k | 20.9 | Heart of the Well | tanque | Heart of the Well |
+| 8 | Blood Mage | Eviscerate | 1.11 M | 12395 | 55 k | 14 k | 20.3 | — | tanque |  |
+| 9 | Amazon | Spiral Volley | 5.20 M | 2922 | 6 k | 3 k | 15.5 | — | daño | Darkray Vectors |
+| 10 | Chronomancer | Cobra Lash | 4.44 M | 4661 | 8 k | 3 k | 21.5 | Plaguefinger | daño | Plaguefinger |
+| 11 | Stormweaver | Cobra Lash | 4.33 M | 4661 | 8 k | 3 k | 21.5 | Plaguefinger | daño | Plaguefinger |
+| 12 | Acolyte of Chayula | Shadow Extraction | 5.52 M | 2516 | 5 k | 3 k | 22.4 | — | daño | Kaom's Roots, The Coming Calamity |
+| 13 | Titan | Eviscerate | 2.53 M | 5440 | 12 k | 6 k | 18.9 | — | daño | Kaom's Heart |
+| 14 | Disciple of Varashta | Eviscerate | 1.03 M | 12442 | 73 k | 13 k | 21.3 | — | tanque |  |
+| 15 | Acolyte of Chayula | Shadow Assault | 1.93 M | 5644 | 26 k | 7 k | 24.9 | Kaom's Heart | tanque | Blood of the Warrior, Kaom's Heart |
+| 16 | Oracle | Oil Barrage | 1.89 M | 6261 | 18 k | 7 k | 17.3 | Maligaro's Virtuosity | tanque | Maligaro's Virtuosity, Oaksworn |
+| 17 | Deadeye | Spiral Volley | 4.47 M | 2991 | 7 k | 3 k | 14.5 | — | daño | Darkray Vectors |
+| 18 | Martial Artist | Acidic Concoction | 3.02 M | 4311 | 20 k | 4 k | 19.4 | Maligaro's Virtuosity | tanque | Hinekora's Sight, Maligaro's Virtuosity |
+| 19 | Chronomancer | Eviscerate | 1.07 M | 11848 | 64 k | 12 k | 21.3 | — | tanque |  |
+| 20 | Assassin | Eviscerate | 3.65 M | 3585 | 8 k | 4 k | 20.3 | — | daño |  |
+| 21 | Amazon | Eviscerate | 4.51 M | 2855 | 6 k | 3 k | 18.8 | — | daño | Darkray Vectors |
+| 22 | Abyssal Lich | Eviscerate | 1.08 M | 11667 | 52 k | 12 k | 20.3 | — | tanque |  |
+| 23 | Invoker | Eviscerate | 3.81 M | 3695 | 8 k | 3 k | 20.3 | — | daño |  |
+| 24 | Stormweaver | Eviscerate | 1.03 M | 11762 | 65 k | 12 k | 21.3 | — | tanque |  |
+| 25 | Ritualist | Cobra Lash | 3.62 M | 3166 | 7 k | 3 k | 25.0 | — | daño | Bursting Decay, Kaom's Roots |
+| 26 | Titan | Supercharged Slam | 2.26 M | 5399 | 11 k | 5 k | 17.9 | Kaom's Heart | daño | Gifts from Above, Kaom's Heart, Kaom's Roots |
+| 27 | Lich | Cobra Lash | 2.83 M | 5724 | 10 k | 4 k | 21.0 | Crimson Assault | daño |  |
+| 28 | Deadeye | Cobra Lash | 2.92 M | 4000 | 8 k | 4 k | 20.6 | Kaom's Heart | daño | Kaom's Heart |
+| 29 | Assassin | Cobra Lash | 2.22 M | 4945 | 29 k | 5 k | 22.0 | Lethal Venom | tanque | Blood of the Warrior |
+| 30 | Titan | Oil Barrage | 1.92 M | 5383 | 14 k | 6 k | 20.0 | Kaom's Heart | tanque | Kaom's Heart, Prism Guardian |
+| 31 | Martial Artist | Eviscerate | 3.22 M | 3478 | 8 k | 3 k | 18.9 | Ryslatha's Coil | daño | Ryslatha's Coil |
+| 32 | Acolyte of Chayula | Oil Barrage | 1.94 M | 4731 | 19 k | 6 k | 18.8 | — | tanque | Mahuxotl's Machination |
+| 33 | Blood Mage | Cobra Lash | 2.22 M | 5315 | 10 k | 5 k | 21.0 | Crimson Assault | daño |  |
+| 34 | Titan | Molten Forge | 2.92 M | 3538 | 8 k | 4 k | 24.6 | Ryslatha's Coil | daño | Ryslatha's Coil |
+| 35 | Assassin | Acidic Concoction | 3.93 M | 3310 | 7 k | 3 k | 23.8 | Facebreaker | daño | Facebreaker |
+| 36 | Invoker | Shadow Assault | 3.55 M | 3093 | 6 k | 3 k | 21.8 | — | daño | Kaom's Roots |
+| 37 | Deadeye | Eviscerate | 3.79 M | 2884 | 6 k | 3 k | 18.8 | — | daño | Darkray Vectors |
+| 38 | Infiltrator | Eviscerate | 3.08 M | 3393 | 8 k | 3 k | 18.9 | Ryslatha's Coil | daño | Ryslatha's Coil |
+| 39 | Deadeye | Acidic Concoction | 3.56 M | 3059 | 8 k | 3 k | 21.8 | Facebreaker | daño | Facebreaker |
+| 40 | Pathfinder | Cobra Lash | 2.64 M | 4000 | 8 k | 4 k | 20.6 | Kaom's Heart | daño | Kaom's Heart |
 
-## Presupuesto más de 50 div (3959 builds)
+## Presupuesto más de 50 div (3756 builds)
 
 ### DPS
 
 | # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Titan | Guillotine | 16.21 M | 3443 | 7 k | 4 k | 126.5 | — | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 2 | Acolyte of Chayula | Cobra Lash | 14.48 M | 4829 | 39 k | 6 k | 499.2 | Lucid Dreaming | tanque | Blood of the Warrior, Mageblood, Original Sin, Voices |
-| 3 | Gemling Legionnaire | Siege of Sands | 13.54 M | 2840 | 6 k | 3 k | 106.4 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices |
-| 4 | Titan | Siege of Time | 13.32 M | 3163 | 7 k | 3 k | 108.4 | — | daño | Apron of Emiran, Ryslatha's Coil, Voices |
-| 5 | Witchhunter | Siege of Sands | 13.25 M | 2578 | 6 k | 3 k | 507.3 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Mageblood, Voices |
-| 6 | Shaman | Guillotine | 12.90 M | 2663 | 6 k | 3 k | 513.3 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices |
-| 7 | Deadeye | Spiral Volley | 12.80 M | 3009 | 11 k | 3 k | 478.0 | Mageblood + The Fallen Formation | tanque | Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices |
-| 8 | Deadeye | Cobra Lash | 12.66 M | 3709 | 23 k | 4 k | 688.3 | Mageblood | tanque | Blood of the Warrior, Kaom's Roots, Mageblood, Voices |
-| 9 | Master at Arms | Guillotine | 12.48 M | 2934 | 7 k | 3 k | 525.0 | — | daño | Atsak's Sight, Mageblood, Voices |
-| 10 | Witchhunter | Anchor Drop | 12.22 M | 2632 | 6 k | 3 k | 475.7 | Mageblood + Apron of Emiran + Heart of the Well | daño | Apron of Emiran, Atsak's Sight, Heart of the Well, Mageblood, Voices |
-| 11 | Gemling Legionnaire | Siege of Time | 12.02 M | 2942 | 6 k | 3 k | 150.4 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 12 | Tactician | Siege of Sands | 12.01 M | 2631 | 5 k | 3 k | 98.4 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices |
-| 13 | Assassin | Guillotine | 11.95 M | 2788 | 6 k | 3 k | 533.3 | Mageblood + Atsak's Sight | daño | Apron of Emiran, Atsak's Sight, Kalandra's Touch, Mageblood, Voices |
-| 14 | Amazon | Siege of Time | 11.93 M | 2746 | 6 k | 3 k | 563.3 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Mageblood, Voices |
-| 15 | Infiltrator | Anchor Drop | 11.93 M | 2931 | 6 k | 3 k | 58.1 | Atsak's Sight | daño | Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices |
-| 16 | Master at Arms | Siege of Time | 11.79 M | 3024 | 6 k | 3 k | 150.4 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 17 | Gemling Legionnaire | Guillotine | 11.74 M | 3228 | 8 k | 3 k | 533.3 | — | daño | Atsak's Sight, Mageblood, Voices |
-| 18 | Acolyte of Chayula | Shadow Extraction | 11.69 M | 3014 | 9 k | 3 k | 505.6 | Lucid Dreaming | daño | Mageblood, Original Sin, Voices |
-| 19 | Acolyte of Chayula | Siege of Time | 11.58 M | 3184 | 7 k | 3 k | 567.3 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Mageblood, Voices |
-| 20 | Gemling Legionnaire | Supercharged Slam | 11.44 M | 3265 | 8 k | 4 k | 491.7 | Heart of the Well + Advanced Thaumaturgy | daño | Atsak's Sight, Heart of the Well, Mageblood, Voices |
-| 21 | Master at Arms | Anchor Drop | 11.43 M | 2916 | 7 k | 3 k | 476.3 | Mageblood + Apron of Emiran + Grand Spectrum | daño | Apron of Emiran, Atsak's Sight, Grand Spectrum, Mageblood, Voices |
-| 22 | Amazon | Spiral Volley | 11.38 M | 4826 | 18 k | 5 k | 537.5 | Kaom's Heart | tanque | Kalandra's Touch, Kaom's Heart, Mageblood, Voices |
-| 23 | Pathfinder | Cobra Lash | 11.38 M | 3709 | 26 k | 4 k | 688.3 | Mageblood | tanque | Blood of the Warrior, Kaom's Roots, Mageblood, Voices |
-| 24 | Assassin | Siege of Time | 11.20 M | 3171 | 7 k | 3 k | 150.4 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 25 | Witchhunter | Siege of Time | 11.16 M | 2798 | 6 k | 3 k | 150.4 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 26 | Invoker | Cobra Lash | 11.11 M | 4924 | 32 k | 5 k | 499.0 | Plaguefinger | tanque | Blood of the Warrior, Mageblood, Plaguefinger, Voices |
-| 27 | Titan | Siege of Sands | 11.03 M | 3325 | 7 k | 3 k | 114.5 | — | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 28 | Acolyte of Chayula | Shadow Assault | 11.02 M | 2717 | 6 k | 3 k | 102.3 | Lucid Dreaming | daño | Ingenuity, Original Sin, Voices |
-| 29 | Invoker | Guillotine | 10.94 M | 2740 | 6 k | 3 k | 489.3 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices |
-| 30 | Smith of Kitava | Guillotine | 10.88 M | 3019 | 7 k | 3 k | 513.3 | Apron of Emiran | daño | Apron of Emiran, Mageblood, Voices |
-| 31 | Ritualist | Molten Forge | 10.86 M | 2375 | 6 k | 3 k | 555.0 | Mageblood + Mystic Attunement | daño | Apron of Emiran, Kalandra's Touch, Mageblood, Voices |
-| 32 | Knight | Anchor Drop | 10.82 M | 2684 | 6 k | 3 k | 476.3 | Mageblood + Apron of Emiran + Grand Spectrum | daño | Apron of Emiran, Atsak's Sight, Grand Spectrum, Mageblood, Voices |
-| 33 | Warbringer | Guillotine | 10.68 M | 2980 | 6 k | 3 k | 126.5 | — | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 34 | Knight | Siege of Time | 10.64 M | 2798 | 6 k | 3 k | 150.4 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 35 | Tactician | Siege of Time | 10.59 M | 2798 | 6 k | 3 k | 150.4 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 36 | Titan | Supercharged Slam | 10.53 M | 3280 | 7 k | 4 k | 71.4 | Blood Magic | daño | Apron of Emiran, Bursting Decay, Ryslatha's Coil, Voices |
-| 37 | Ritualist | Shadow Assault | 10.50 M | 2860 | 7 k | 3 k | 519.0 | Mageblood + Geofri's Sanctuary + Mystic Attunement | daño | Geofri's Sanctuary, Mageblood, Voices |
-| 38 | Acolyte of Chayula | Pounce | 10.47 M | 3114 | 6 k | 3 k | 1709.5 | — | daño | Temporalis, Voices |
-| 39 | Assassin | Pounce | 10.11 M | 3141 | 6 k | 3 k | 138.1 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 40 | Witchhunter | Guillotine | 10.10 M | 2511 | 5 k | 3 k | 72.5 | Apron of Emiran | daño | Apron of Emiran, Erian's Cobble, Ryslatha's Coil, Venopuncture, Voices |
+| 1 | Acolyte of Chayula | Cobra Lash | 29.56 M | 2874 | 7 k | 3 k | 505.2 | — | daño | Mageblood, Original Sin, Silks of Veneration, Voices |
+| 2 | Invoker | Cobra Lash | 25.47 M | 2947 | 7 k | 3 k | 560.4 | Mageblood | daño | Kalandra's Touch, Mageblood, Plaguefinger, Voices |
+| 3 | Acolyte of Chayula | Shadow Extraction | 20.86 M | 3082 | 7 k | 3 k | 511.2 | Mageblood + Lucid Dreaming | daño | Mageblood, Voices |
+| 4 | Acolyte of Chayula | Eviscerate | 17.60 M | 3266 | 8 k | 3 k | 526.3 | Mageblood + Heart of the Well + Lucid Dreaming | daño | Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood |
+| 5 | Master at Arms | Spiral Volley | 17.60 M | 3294 | 8 k | 4 k | 490.7 | Mageblood + Heart of the Well + Weapon Mastery: Conviction | daño | Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices |
+| 6 | Amazon | Cobra Lash | 17.50 M | 2934 | 8 k | 3 k | 745.8 | Heartstopper | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 7 | Witchhunter | Cobra Lash | 17.36 M | 2905 | 8 k | 4 k | 510.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 8 | Acolyte of Chayula | Shadow Assault | 16.16 M | 3272 | 8 k | 3 k | 503.2 | Mageblood + Lucid Dreaming | daño | Mageblood, Voices |
+| 9 | Chronomancer | Cobra Lash | 16.11 M | 4953 | 10 k | 5 k | 502.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 10 | Knight | Cobra Lash | 15.88 M | 2905 | 8 k | 3 k | 510.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 11 | Stormweaver | Cobra Lash | 15.71 M | 4953 | 10 k | 5 k | 502.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 12 | Disciple of Varashta | Cobra Lash | 15.71 M | 5553 | 13 k | 6 k | 502.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 13 | Invoker | Eviscerate | 15.26 M | 3135 | 8 k | 4 k | 537.1 | Mageblood + Pale Sovereign's Demand | daño | Darkray Vectors, Mageblood, Pale Sovereign's Demand, Voices |
+| 14 | Acolyte of Chayula | Spiral Volley | 15.26 M | 2698 | 6 k | 3 k | 462.9 | Mageblood + Lucid Dreaming | daño | Darkray Vectors, Mageblood |
+| 15 | Tactician | Cobra Lash | 15.15 M | 2353 | 6 k | 3 k | 505.0 | Plaguefinger | daño | Hyrri's Ire, Mageblood, Plaguefinger, Voices |
+| 16 | Spirit Walker | Cobra Lash | 15.05 M | 2910 | 8 k | 3 k | 753.8 | — | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 17 | Gemling Legionnaire | Cobra Lash | 14.51 M | 3081 | 9 k | 3 k | 749.8 | Advanced Thaumaturgy | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 18 | Deadeye | Cobra Lash | 14.23 M | 2722 | 7 k | 3 k | 745.8 | — | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 19 | Amazon | Spiral Volley | 13.91 M | 2255 | 6 k | 3 k | 531.7 | Kaom's Heart | daño | Kalandra's Touch, Kaom's Heart, Mageblood, The Bringer of Rain, Voices |
+| 20 | Pathfinder | Cobra Lash | 13.63 M | 3402 | 9 k | 3 k | 692.3 | Mageblood | daño | Kaom's Roots, Mageblood, Voices |
+| 21 | Martial Artist | Cobra Lash | 13.34 M | 2859 | 7 k | 3 k | 507.2 | Martial Master | daño | Mageblood, Original Sin, Voices |
+| 22 | Ritualist | Spiral Volley | 13.20 M | 2849 | 6 k | 3 k | 64.1 | Ryslatha's Coil | daño | Darkray Vectors, Ryslatha's Coil, Voices |
+| 23 | Infiltrator | Cobra Lash | 12.95 M | 2363 | 7 k | 3 k | 738.0 | The Bringer of Rain | daño | Kalandra's Touch, Mageblood, The Bringer of Rain, Voices |
+| 24 | Deadeye | Spiral Volley | 12.80 M | 3009 | 11 k | 3 k | 478.0 | Mageblood + The Fallen Formation | tanque | Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices |
+| 25 | Martial Artist | Spiral Volley | 12.79 M | 2794 | 6 k | 3 k | 472.9 | Mageblood + Apron of Emiran | daño | Apron of Emiran, Darkray Vectors, Mageblood, Voices |
+| 26 | Amazon | Eviscerate | 12.70 M | 3277 | 8 k | 4 k | 741.5 | Mageblood + Heart of the Well | daño | Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood |
+| 27 | Deadeye | Eviscerate | 12.59 M | 2319 | 7 k | 3 k | 693.7 | Kaom's Heart | daño | Kaom's Heart, Mageblood, The Bringer of Rain, Voices |
+| 28 | Ritualist | Cobra Lash | 12.27 M | 2734 | 7 k | 3 k | 742.0 | The Bringer of Rain | daño | Kalandra's Touch, Mageblood, The Bringer of Rain, Voices |
+| 29 | Acolyte of Chayula | Supercharged Slam | 11.81 M | 3284 | 8 k | 3 k | 475.8 | Mageblood + Heart of the Well + Lucid Dreaming | daño | Heart of the Well, Mageblood |
+| 30 | Assassin | Cobra Lash | 11.65 M | 2573 | 7 k | 3 k | 684.5 | The Bringer of Rain | daño | Mageblood, The Bringer of Rain, Voices |
+| 31 | Spirit Walker | Eviscerate | 11.33 M | 3238 | 9 k | 4 k | 676.4 | Mageblood + Heart of the Well | daño | Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices |
+| 32 | Titan | Eviscerate | 11.32 M | 3129 | 7 k | 4 k | 519.7 | Enfolding Dawn + Darkray Vectors + Mageblood | daño | Darkray Vectors, Enfolding Dawn, Kalandra's Touch, Mageblood |
+| 33 | Spirit Walker | Spiral Volley | 11.07 M | 3144 | 8 k | 3 k | 478.9 | Mageblood | daño | Darkray Vectors, Mageblood, Voices |
+| 34 | Gemling Legionnaire | Earthshatter | 11.04 M | 3209 | 7 k | 3 k | 108.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil, Voices |
+| 35 | Invoker | Spiral Volley | 11.03 M | 2753 | 6 k | 3 k | 478.9 | Mageblood | daño | Darkray Vectors, Mageblood, Voices |
+| 36 | Witchhunter | Earthquake | 11.02 M | 3130 | 8 k | 3 k | 516.9 | Mageblood | daño | Mageblood, The Deepest Tower, Voices, Wondertrap |
+| 37 | Blood Mage | Eviscerate | 11.01 M | 4444 | 10 k | 6 k | 705.6 | Mageblood | daño | Blood Price, Darkray Vectors, Mageblood, Voices |
+| 38 | Invoker | Shadow Assault | 10.81 M | 2177 | 6 k | 3 k | 491.5 | Kaom's Heart | daño | Kaom's Heart, Mageblood, The Bringer of Rain, Voices |
+| 39 | Gemling Legionnaire | Forge Hammer | 10.60 M | 3218 | 7 k | 3 k | 108.1 | Apron of Emiran | daño | Apron of Emiran, Ryslatha's Coil, Voices |
+| 40 | Witchhunter | Molten Forge | 10.52 M | 3114 | 8 k | 3 k | 504.9 | Mageblood + Crimson Assault | daño | Mageblood, The Deepest Tower, Voices, Wondertrap |
 
 ### Inmortal (golpe máximo del peor tipo, DPS ≥ 100 k)
 
@@ -346,8 +346,8 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 15 | Infernalist | Hammer of the Gods | 440 k (gloria; PoB 1.32 M) | 15645 | 80 k | 17 k | 474.2 | — | tanque | Mageblood |
 | 16 | Disciple of Varashta | Detonate Dead | 582 k (cadáver; PoB 1.56 M) | 16644 | 44 k | 17 k | 231.4 | — | tanque | The Unborn Lich |
 | 17 | Abyssal Lich | Shadow Assault | 576 k | 16549 | 87 k | 17 k | 82.3 | — | tanque | Voices |
-| 18 | Chronomancer | Detonate Dead | 578 k (cadáver; PoB 1.59 M) | 16531 | 37 k | 17 k | 225.4 | Ghostwrithe + Megalomaniac | tanque | Ghostwrithe, Megalomaniac, The Unborn Lich |
-| 19 | Stormweaver | Detonate Dead | 615 k (cadáver; PoB 1.71 M) | 16531 | 37 k | 17 k | 282.9 | Ghostwrithe + Kalandra's Touch + Megalomaniac | tanque | Ghostwrithe, Kalandra's Touch, Megalomaniac, The Unborn Lich |
+| 18 | Stormweaver | Detonate Dead | 615 k (cadáver; PoB 1.71 M) | 16531 | 37 k | 17 k | 282.9 | Ghostwrithe + Kalandra's Touch + Megalomaniac | tanque | Ghostwrithe, Kalandra's Touch, Megalomaniac, The Unborn Lich |
+| 19 | Chronomancer | Detonate Dead | 578 k (cadáver; PoB 1.59 M) | 16531 | 37 k | 17 k | 225.4 | Ghostwrithe + Megalomaniac | tanque | Ghostwrithe, Megalomaniac, The Unborn Lich |
 | 20 | Blood Mage | Eviscerate | 2.22 M | 14835 | 281 k | 16 k | 97.2 | Ryslatha's Coil | tanque | Ryslatha's Coil |
 | 21 | Lich | Cobra Lash | 2.29 M | 15902 | 70 k | 16 k | 562.4 | Elemental Equilibrium | tanque | Kalandra's Touch, Mageblood, Voices |
 | 22 | Abyssal Lich | Detonate Dead | 556 k (cadáver; PoB 1.46 M) | 15893 | 39 k | 16 k | 232.7 | Grand Spectrum | tanque | Grand Spectrum, The Unborn Lich |
@@ -374,43 +374,43 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 
 | # | Ascensión | Habilidad | DPS | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Acolyte of Chayula | Cobra Lash | 14.48 M | 4829 | 39 k | 6 k | 499.2 | Lucid Dreaming | tanque | Blood of the Warrior, Mageblood, Original Sin, Voices |
-| 2 | Infernalist | Skyfall | 3.71 M | 16417 | 38 k | 17 k | 482.9 | Mageblood + Pyromantic Pact | tanque | Dusk Vigil, Mageblood, Voices |
-| 3 | Amazon | Spiral Volley | 11.38 M | 4826 | 18 k | 5 k | 537.5 | Kaom's Heart | tanque | Kalandra's Touch, Kaom's Heart, Mageblood, Voices |
-| 4 | Invoker | Cobra Lash | 11.11 M | 4924 | 32 k | 5 k | 499.0 | Plaguefinger | tanque | Blood of the Warrior, Mageblood, Plaguefinger, Voices |
-| 5 | Titan | Guillotine | 16.21 M | 3443 | 7 k | 4 k | 126.5 | — | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 6 | Lich | Cobra Lash | 4.45 M | 12230 | 58 k | 13 k | 739.8 | Crimson Assault | tanque | Kalandra's Touch, Mageblood, Voices |
-| 7 | Assassin | Cobra Lash | 9.52 M | 5500 | 25 k | 6 k | 674.4 | Kaom's Heart | tanque | Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices |
-| 8 | Acolyte of Chayula | Eviscerate | 6.50 M | 6318 | 51 k | 8 k | 474.8 | Mageblood + Heart of the Well + Lucid Dreaming | tanque | Heart of the Well, Mageblood |
-| 9 | Deadeye | Cobra Lash | 12.66 M | 3709 | 23 k | 4 k | 688.3 | Mageblood | tanque | Blood of the Warrior, Kaom's Roots, Mageblood, Voices |
-| 10 | Titan | Siege of Time | 13.32 M | 3163 | 7 k | 3 k | 108.4 | — | daño | Apron of Emiran, Ryslatha's Coil, Voices |
-| 11 | Pathfinder | Cobra Lash | 11.38 M | 3709 | 26 k | 4 k | 688.3 | Mageblood | tanque | Blood of the Warrior, Kaom's Roots, Mageblood, Voices |
-| 12 | Disciple of Varashta | Cobra Lash | 2.87 M | 14471 | 70 k | 15 k | 682.3 | Mageblood | tanque | Mageblood, Voices |
-| 13 | Spirit Walker | Cobra Lash | 9.53 M | 3888 | 27 k | 4 k | 690.3 | Mageblood | tanque | Blood of the Warrior, Mageblood, Voices |
-| 14 | Martial Artist | Cobra Lash | 7.14 M | 5567 | 26 k | 6 k | 674.4 | Kaom's Heart | tanque | Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices |
-| 15 | Amazon | Cobra Lash | 10.01 M | 3750 | 30 k | 4 k | 686.3 | Mageblood | tanque | Blood of the Warrior, Mageblood, Voices |
-| 16 | Chronomancer | Cobra Lash | 2.95 M | 13797 | 64 k | 14 k | 682.3 | Mageblood | tanque | Mageblood, Voices |
-| 17 | Lich | Eviscerate | 2.84 M | 14190 | 78 k | 15 k | 651.6 | Mageblood | tanque | Mageblood |
-| 18 | Chronomancer | Guillotine | 7.39 M | 3607 | 11 k | 6 k | 519.3 | Footprints in the Sand | daño | Atsak's Sight, Mageblood, Venopuncture, Voices |
-| 19 | Deadeye | Spiral Volley | 12.80 M | 3009 | 11 k | 3 k | 478.0 | Mageblood + The Fallen Formation | tanque | Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices |
-| 20 | Stormweaver | Cobra Lash | 2.87 M | 13797 | 64 k | 14 k | 682.3 | Mageblood | tanque | Mageblood, Voices |
-| 21 | Gemling Legionnaire | Guillotine | 11.74 M | 3228 | 8 k | 3 k | 533.3 | — | daño | Atsak's Sight, Mageblood, Voices |
-| 22 | Gemling Legionnaire | Supercharged Slam | 11.44 M | 3265 | 8 k | 4 k | 491.7 | Heart of the Well + Advanced Thaumaturgy | daño | Atsak's Sight, Heart of the Well, Mageblood, Voices |
-| 23 | Ritualist | Cobra Lash | 8.90 M | 4027 | 27 k | 4 k | 694.3 | — | tanque | Blood of the Warrior, Mageblood, Voices |
-| 24 | Master at Arms | Guillotine | 12.48 M | 2934 | 7 k | 3 k | 525.0 | — | daño | Atsak's Sight, Mageblood, Voices |
-| 25 | Acolyte of Chayula | Shadow Extraction | 11.69 M | 3014 | 9 k | 3 k | 505.6 | Lucid Dreaming | daño | Mageblood, Original Sin, Voices |
-| 26 | Acolyte of Chayula | Siege of Time | 11.58 M | 3184 | 7 k | 3 k | 567.3 | Apron of Emiran | daño | Apron of Emiran, Kalandra's Touch, Mageblood, Voices |
-| 27 | Titan | Siege of Sands | 11.03 M | 3325 | 7 k | 3 k | 114.5 | — | daño | Apron of Emiran, Kalandra's Touch, Ryslatha's Coil, Voices |
-| 28 | Disciple of Varashta | Guillotine | 6.98 M | 5117 | 12 k | 5 k | 499.3 | Apron of Emiran | daño | Apron of Emiran, Mageblood, Venopuncture, Voices |
-| 29 | Gemling Legionnaire | Cobra Lash | 7.63 M | 4303 | 26 k | 5 k | 751.8 | Mageblood | tanque | Kalandra's Touch, Mageblood, Voices |
-| 30 | Titan | Supercharged Slam | 10.53 M | 3280 | 7 k | 4 k | 71.4 | Blood Magic | daño | Apron of Emiran, Bursting Decay, Ryslatha's Coil, Voices |
-| 31 | Acolyte of Chayula | Spiral Volley | 6.79 M | 4591 | 20 k | 5 k | 468.9 | Mageblood + Lucid Dreaming | tanque | Mageblood |
-| 32 | Gemling Legionnaire | Siege of Sands | 13.54 M | 2840 | 6 k | 3 k | 106.4 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Ryslatha's Coil, Voices |
-| 33 | Ritualist | Spiral Volley | 7.35 M | 4632 | 15 k | 5 k | 477.0 | Kaom's Heart | tanque | Bursting Decay, Kaom's Heart, Mageblood, Voices |
-| 34 | Smith of Kitava | Guillotine | 10.88 M | 3019 | 7 k | 3 k | 513.3 | Apron of Emiran | daño | Apron of Emiran, Mageblood, Voices |
-| 35 | Blood Mage | Eviscerate | 2.22 M | 14835 | 281 k | 16 k | 97.2 | Ryslatha's Coil | tanque | Ryslatha's Coil |
-| 36 | Infernalist | Eviscerate | 2.07 M | 16499 | 85 k | 18 k | 667.6 | Mageblood | tanque | Mageblood, Voices |
-| 37 | Lich | Anchor Drop | 5.87 M | 5895 | 12 k | 6 k | 2062.0 | Temporalis | daño | Mageblood, Temporalis, Voices |
-| 38 | Blood Mage | Cobra Lash | 3.00 M | 10769 | 49 k | 12 k | 676.3 | Crimson Assault | tanque | Bursting Decay, Mageblood, Voices |
-| 39 | Shaman | Guillotine | 12.90 M | 2663 | 6 k | 3 k | 513.3 | Apron of Emiran | daño | Apron of Emiran, Atsak's Sight, Mageblood, Venopuncture, Voices |
-| 40 | Assassin | Guillotine | 11.50 M | 3281 | 7 k | 3 k | 108.5 | — | daño | Atsak's Sight, Ryslatha's Coil, Safrin's Resolve, Voices |
+| 1 | Disciple of Varashta | Cobra Lash | 15.71 M | 5553 | 13 k | 6 k | 502.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 2 | Acolyte of Chayula | Cobra Lash | 29.56 M | 2874 | 7 k | 3 k | 505.2 | — | daño | Mageblood, Original Sin, Silks of Veneration, Voices |
+| 3 | Chronomancer | Cobra Lash | 16.11 M | 4953 | 10 k | 5 k | 502.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 4 | Stormweaver | Cobra Lash | 15.71 M | 4953 | 10 k | 5 k | 502.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 5 | Invoker | Cobra Lash | 25.47 M | 2947 | 7 k | 3 k | 560.4 | Mageblood | daño | Kalandra's Touch, Mageblood, Plaguefinger, Voices |
+| 6 | Acolyte of Chayula | Shadow Extraction | 20.86 M | 3082 | 7 k | 3 k | 511.2 | Mageblood + Lucid Dreaming | daño | Mageblood, Voices |
+| 7 | Lich | Cobra Lash | 10.42 M | 6017 | 13 k | 6 k | 680.3 | Crimson Assault | daño | Mageblood, Veilpiercer, Voices |
+| 8 | Witchhunter | Cobra Lash | 17.36 M | 2905 | 8 k | 4 k | 510.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 9 | Master at Arms | Spiral Volley | 17.60 M | 3294 | 8 k | 4 k | 490.7 | Mageblood + Heart of the Well + Weapon Mastery: Conviction | daño | Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices |
+| 10 | Infernalist | Skyfall | 3.71 M | 16417 | 38 k | 17 k | 482.9 | Mageblood + Pyromantic Pact | tanque | Dusk Vigil, Mageblood, Voices |
+| 11 | Blood Mage | Eviscerate | 10.78 M | 4554 | 10 k | 6 k | 767.7 | Mageblood + Heart of the Well | daño | Blood Price, Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood, Voices |
+| 12 | Acolyte of Chayula | Eviscerate | 17.60 M | 3266 | 8 k | 3 k | 526.3 | Mageblood + Heart of the Well + Lucid Dreaming | daño | Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood |
+| 13 | Infernalist | Eviscerate | 8.36 M | 6736 | 13 k | 7 k | 700.0 | Mageblood + Heart of the Well | daño | Darkray Vectors, Heart of the Well, Mageblood, Voices |
+| 14 | Amazon | Spiral Volley | 11.38 M | 4826 | 18 k | 5 k | 537.5 | Kaom's Heart | tanque | Kalandra's Touch, Kaom's Heart, Mageblood, Voices |
+| 15 | Amazon | Cobra Lash | 17.50 M | 2934 | 8 k | 3 k | 745.8 | Heartstopper | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 16 | Assassin | Cobra Lash | 9.52 M | 5500 | 25 k | 6 k | 674.4 | Kaom's Heart | tanque | Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices |
+| 17 | Acolyte of Chayula | Shadow Assault | 16.16 M | 3272 | 8 k | 3 k | 503.2 | Mageblood + Lucid Dreaming | daño | Mageblood, Voices |
+| 18 | Invoker | Eviscerate | 15.26 M | 3135 | 8 k | 4 k | 537.1 | Mageblood + Pale Sovereign's Demand | daño | Darkray Vectors, Mageblood, Pale Sovereign's Demand, Voices |
+| 19 | Lich | Eviscerate | 7.39 M | 7007 | 14 k | 7 k | 740.9 | Mageblood | daño | Darkray Vectors, Kalandra's Touch, Mageblood |
+| 20 | Knight | Cobra Lash | 15.88 M | 2905 | 8 k | 3 k | 510.9 | Plaguefinger | daño | Mageblood, Plaguefinger, Voices |
+| 21 | Lich | Spiral Volley | 9.03 M | 5483 | 11 k | 6 k | 479.9 | Mageblood + Darkray Vectors + Crimson Assault | daño | Darkray Vectors, Mageblood, Voices |
+| 22 | Blood Mage | Cobra Lash | 8.08 M | 5055 | 12 k | 6 k | 741.8 | Crimson Assault | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 23 | Lich | Shadow Assault | 5.85 M | 7902 | 16 k | 9 k | 503.2 | Mageblood | daño | Mageblood, Voices |
+| 24 | Gemling Legionnaire | Cobra Lash | 14.51 M | 3081 | 9 k | 3 k | 749.8 | Advanced Thaumaturgy | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 25 | Deadeye | Cobra Lash | 12.66 M | 3709 | 23 k | 4 k | 688.3 | Mageblood | tanque | Blood of the Warrior, Kaom's Roots, Mageblood, Voices |
+| 26 | Spirit Walker | Cobra Lash | 15.05 M | 2910 | 8 k | 3 k | 753.8 | — | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 27 | Abyssal Lich | Eviscerate | 8.44 M | 5360 | 11 k | 6 k | 700.0 | Mageblood + Heart of the Well | daño | Darkray Vectors, Heart of the Well, Mageblood, Voices |
+| 28 | Infernalist | Cobra Lash | 9.12 M | 5214 | 11 k | 5 k | 741.8 | Arcane Archery | daño | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
+| 29 | Pathfinder | Cobra Lash | 13.63 M | 3402 | 9 k | 3 k | 692.3 | Mageblood | daño | Kaom's Roots, Mageblood, Voices |
+| 30 | Titan | Supercharged Slam | 10.07 M | 4033 | 10 k | 4 k | 485.2 | Mageblood | daño | Kaom's Roots, Mageblood, Voices |
+| 31 | Amazon | Eviscerate | 12.70 M | 3277 | 8 k | 4 k | 741.5 | Mageblood + Heart of the Well | daño | Darkray Vectors, Heart of the Well, Kalandra's Touch, Mageblood |
+| 32 | Titan | Eviscerate | 7.68 M | 5106 | 13 k | 6 k | 519.8 | Mageblood + Darkray Vectors | daño | Darkray Vectors, Kalandra's Touch, Kaom's Heart, Mageblood |
+| 33 | Acolyte of Chayula | Spiral Volley | 15.26 M | 2698 | 6 k | 3 k | 462.9 | Mageblood + Lucid Dreaming | daño | Darkray Vectors, Mageblood |
+| 34 | Lich | Acidic Concoction | 6.74 M | 6149 | 13 k | 6 k | 492.2 | Facebreaker | daño | Facebreaker, Mageblood, Voices |
+| 35 | Martial Artist | Cobra Lash | 7.14 M | 5567 | 26 k | 6 k | 674.4 | Kaom's Heart | tanque | Blood of the Warrior, Bursting Decay, Kaom's Heart, Mageblood, Voices |
+| 36 | Titan | Shadow Extraction | 9.76 M | 3522 | 9 k | 4 k | 509.2 | Mageblood + Kaom's Roots | daño | Kaom's Roots, Mageblood, Voices |
+| 37 | Ritualist | Cobra Lash | 12.04 M | 3149 | 7 k | 3 k | 500.9 | Mageblood | daño | Geofri's Sanctuary, Mageblood, Thrillsteel, Voices |
+| 38 | Acolyte of Chayula | Supercharged Slam | 8.27 M | 4684 | 12 k | 5 k | 524.8 | Kaom's Heart | daño | Bursting Decay, Kalandra's Touch, Kaom's Heart, Mageblood |
+| 39 | Deadeye | Spiral Volley | 12.80 M | 3009 | 11 k | 3 k | 478.0 | Mageblood + The Fallen Formation | tanque | Forsaken Bangle, Kaom's Roots, Mageblood, The Fallen Formation, Voices |
+| 40 | Spirit Walker | Eviscerate | 11.33 M | 3238 | 9 k | 4 k | 676.4 | Mageblood + Heart of the Well | daño | Blood Price, Darkray Vectors, Heart of the Well, Mageblood, Voices |
