@@ -1,0 +1,82 @@
+# Fase 5 «área»: igual que la reconstrucción, optimizando DPS × enemigos alcanzados por uso (P2_MODE=area).
+# Resultados en results/final_area/; optimizer/final_report.py junta las tres pasadas.
+name: Reconstrucción área
+on:
+  workflow_run:
+    workflows: ["Combos"]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [optimizer/final_area.trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    env:
+      P2_DIR: final_area
+      P2_MODE: "area"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: Área (trozo ${{ matrix.shard }})
+        timeout-minutes: 320
+        run: |
+          mkdir -p results/final_area && rm -f results/final_area/raw.jsonl
+          touch results/final_area/raw.jsonl
+          python3 -m optimizer.phase2 --combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/40"
+          touch results/final_area/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: area-${{ matrix.shard }}
+          path: results/final_area/raw.jsonl
+
+  merge:
+    needs: shard
+    if: always() && needs.shard.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      P2_DIR: final_area
+      P2_MODE: "area"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Juntar y generar el informe
+        run: |
+          python3 -m optimizer.phase2 --merge parts
+          python3 -m optimizer.phase2_report || true
+          python3 -m optimizer.phase2_html || true
+          python3 -m optimizer.final_report
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/final/ranking.md results/final/ranking.csv results/final_area/raw.jsonl.gz results/final_area/ranking.md results/final_area/ranking.csv results/final_area/index.html
+          git commit -m "Reconstrucción área: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

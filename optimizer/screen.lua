@@ -48,10 +48,15 @@ local CLASS_DEF = {
   Shadow = "Evasion/Energy Shield", Monk = "Evasion/Energy Shield", Druid = "Armour/Energy Shield",
 }
 
+-- Bases que no sirven como raro normal: ocultas, o con reglas propias (Absent Amulet: menos mods y variantes).
+local function oddBase(b)
+  local imp = b.implicit or ""
+  return b.hidden or imp:match("Modifiers? allowed") or imp:match("{variant") or false
+end
 local function topBase(pred)
   local best
   for _, b in pairs(data.itemBases) do
-    if pred(b) and (not best or (b.req and b.req.level or 0) > (best.req and best.req.level or 0)
+    if pred(b) and not oddBase(b) and (not best or (b.req and b.req.level or 0) > (best.req and best.req.level or 0)
                     or ((b.req and b.req.level or 0) == (best.req and best.req.level or 0) and b.name < best.name)) then
       best = b
     end
@@ -293,7 +298,7 @@ local function nodeKey(n)
   return (n.modKey or "") .. "|" .. n.type
 end
 local function candidateOK(node)
-  if node.alloc or node.ascendancyName or not node.path or node.isMultipleChoiceOption or node.containJewelSocket then
+  if node.alloc or node.isQuestReward or node.ascendancyName or not node.path or node.isMultipleChoiceOption or node.containJewelSocket then
     return false
   end
   if node.type == "Socket" then return CAND.sockets end
@@ -351,8 +356,14 @@ local function greedyTree()
       evals = evals + 1
       if not bestV or v > bestV then bestNode, bestV = node, v end
     end
-    spec:AllocNode(bestNode)
-    sinceRefresh = sinceRefresh + 1
+    if bestV <= 0 then
+      -- nada de lo cercano suma: con la caché vieja se refresca una vez; si sigue igual, se acaba
+      if sinceRefresh == 0 then break end
+      sinceRefresh = REFRESH_EVERY
+    else
+      spec:AllocNode(bestNode)
+      sinceRefresh = sinceRefresh + 1
+    end
   end
   fullRecalc()
   return evals
@@ -420,6 +431,9 @@ local function newBase(classId, gem, weaponBase)
   build.characterLevel = LEVEL
   build.characterLevelAutoMode = false
   build.configTab.input.enemyIsBoss = BOSS
+  -- Recompensas permanentes de la campaña de la 1.0 (PoB no las pone solo; sin las de elegir).
+  build.configTab.input.customMods = "+100 to Spirit\n+10% to all Elemental Resistances\n+20 to maximum Life\n"
+    .. "5% increased maximum Life\n5% increased maximum Mana"
   if CHARGES then
     -- Cargas de frenesí, poder y aguante al máximo: lo normal en endgame y como mide poe.ninja.
     build.configTab.input.useFrenzyCharges = true
@@ -428,7 +442,7 @@ local function newBase(classId, gem, weaponBase)
   end
   build.configTab:BuildModList()
   local gr = grantFor(gem)
-  if gr and gr.slot == "Weapon 1" then weaponBase = gr.item.baseName end
+  if gr and gr.slot == "Weapon 1" then weaponBase = gr.item.base end
   equipStandardGear(build.spec.curClassName, weaponBase)
   if gr then
     local it = makeItem(gr.item.raw)
@@ -496,7 +510,21 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
   local bestW, bestObj
   local wbases = weaponBasesFor(gem.grantedEffect)
   local gr = grantFor(gem)
-  if gr and gr.slot == "Weapon 1" then wbases = { gr.item.baseName } end
+  if gr and gr.slot == "Weapon 1" then wbases = { gr.item.base } end
+  if gr and gr.slot == "Weapon 2" then
+    -- el único va en la mano secundaria: solo armas compatibles (arco con carcaj, una mano con lo demás)
+    local ok = {}
+    local quiver = gr.item.base.type == "Quiver"
+    for _, wb in ipairs(wbases) do
+      if (quiver and wb.type == "Bow") or (not quiver and wb.tags and wb.tags.onehand) then ok[#ok + 1] = wb end
+    end
+    if #ok == 0 and not quiver then
+      ok[1] = topBase(function(b) return b.type == "Sceptre" end)
+    elseif #ok == 0 then
+      ok[1] = topBase(function(b) return b.type == "Bow" end)
+    end
+    wbases = ok
+  end
   if #wbases == 0 then wbases = { false } end
   for _, wb in ipairs(wbases) do
     newBase(classId, gem, wb or nil)
@@ -721,7 +749,7 @@ end
 ---------------------------------------------------------------------------
 if SCREEN_LIB then
   -- Modo librería (optimizer/phase2.lua): se exportan las funciones sin ejecutar ningún modo.
-  return { grantFor = grantFor, CAND = CAND,
+  return { oddBase = oddBase, grantFor = grantFor, CAND = CAND,
     newBase = newBase, equipStandardGear = equipStandardGear, makeItem = makeItem, topBase = topBase,
     fullRecalc = fullRecalc, dpsOf = dpsOf, poolOf = poolOf, objective = objective, freshCalc = freshCalc,
     mainGroup = mainGroup, mainActiveSkill = mainActiveSkill, allSupports = allSupports, family = family,

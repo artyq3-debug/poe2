@@ -56,15 +56,29 @@ def fetch(league: str | None) -> dict:
         core = {}
     uniques: dict[str, float] = {}
     listings: dict[str, int] = {}
+    corrupted: dict[str, float] = {}
     for t in UNIQUE_TYPES:
         for line in _get(f"{BASE}/stash/current/item/overview?{q(t)}").get("lines", []):
-            if line.get("corrupted") or line.get("primaryValue") is None:
+            if line.get("primaryValue") is None:
                 continue
             name, v = line["name"], float(line["primaryValue"])
+            if line.get("corrupted"):   # algunos únicos solo existen corruptos (Voices, Megalomaniac…)
+                corrupted[name] = min(v, corrupted.get(name, v))
+                continue
             if name not in uniques or v < uniques[name]:  # variante más barata
                 uniques[name] = v
                 listings[name] = int(line.get("listingCount") or 0)
         time.sleep(1)  # sin prisa: es un recurso comunitario
+    for name, v in corrupted.items():
+        uniques.setdefault(name, v)
+    runes: dict[str, float] = {}
+    for t in ("Runes", "SoulCores", "Idols"):
+        ov = _get(f"{BASE}/exchange/current/overview?{q(t)}")
+        nm = {str(i["id"]): i["name"] for i in ov.get("items", [])}
+        for line in ov.get("lines", []):
+            if line.get("primaryValue") is not None and str(line["id"]) in nm:
+                runes[nm[str(line["id"])]] = float(line["primaryValue"])
+        time.sleep(1)
     if not uniques:
         raise SystemExit(f"poe.ninja no devolvió precios para la liga {league!r}")
     # Soportes de linaje: van por el endpoint de intercambio (type=LineageSupportGems). Cada línea
@@ -87,7 +101,7 @@ def fetch(league: str | None) -> dict:
         (PRICES.parent / "prices_lineage_raw.json").write_text(json.dumps(ex, ensure_ascii=False)[:2_000_000])
     except Exception as e:  # no bloquea los precios de únicos
         print(f"aviso: sin precios de linaje ({e})", file=sys.stderr)
-    data = {"league": league_name, "leagueId": league, "unit": core.get("primary"),
+    data = {"runes": runes, "league": league_name, "leagueId": league, "unit": core.get("primary"),
             "fetched": time.strftime("%Y-%m-%d %H:%M"), "uniques": uniques,
             "listings": listings, "lineage": lineage}
     PRICES.parent.mkdir(parents=True, exist_ok=True)

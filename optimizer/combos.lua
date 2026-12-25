@@ -28,7 +28,7 @@ local MINF = -0.3      -- las piezas «con mecánica» entran en los pares si so
 local MINC = 0.005     -- cada pieza de un combo tiene que aportar al menos esto
 -- Aceleración: con nodos añadidos NO se puede reutilizar la asignación de nodos (nodeAlloc), y al
 -- cambiar objetos no se reutilizan los requisitos de objetos (ver phase2.lua, ITEM_FAST).
-local MIXED = { requirementsGems = true, skipEHP = true }
+local MIXED = { requirementsGems = true }
 local function accel(ov) return ov.addNodes and MIXED or P.ITEM_FAST end
 
 -- ¿Tiene el objeto alguna mecánica (no solo estadísticas planas)?
@@ -87,9 +87,17 @@ local function runBase(b)
   for _, slot in ipairs(P.SLOTS) do
     if slot ~= "Ring 2" and not fixed[slot] then
       local base = slot == "Weapon 1" and wb or slot == "Weapon 2" and ob or nil
-      if (slot ~= "Weapon 1" and slot ~= "Weapon 2") or base then
+      if slot ~= "Weapon 1" or base then
         for _, it in ipairs(P.uniquesFor(slot, base)) do addU(slot, it, slot) end
       end
+    end
+  end
+  -- Segunda arma o escudo con un arma a dos manos: solo valen junto con Giant's Blood (combo de dos piezas).
+  local gbNode
+  for _, n in pairs(spec.nodes) do if n.dn == "Giant's Blood" and not n.ascendancyName then gbNode = n end end
+  if wb and gbNode and not gbNode.alloc and P.canGiantsBlood(P.findBase(wb) or {}) and not fixed["Weapon 2"] then
+    for _, it in ipairs(P.uniquesFor("Weapon 2", nil, { giantsBlood = true })) do
+      addU("Weapon 2", it, "Weapon 2"); pieces[#pieces].needsGB = true
     end
   end
   if jslot then for _, it in ipairs(P.uniqueJewelList()) do addU(jslot, it, "Jewel") end end
@@ -143,12 +151,13 @@ local function runBase(b)
 
   -- 1) Sueltas (rápido: una sola calculadora)
   local calc0, out0 = S.freshCalc()
-  local f0, d0, h0 = S.objective(out0), S.dpsOf(out0), (out0.Life or 0) + (out0.EnergyShield or 0)
+  local f0, d0, h0 = S.objective(out0), S.dpsOf(out0), P.worstHit(out0)
   for _, p in ipairs(pieces) do
     local ov = {}
+    if p.needsGB then ov.addNodes = { [gbNode] = true } end
     if p.kind == "U" then ov.repSlotName, ov.repItem = p.slot, p.item else ov.addNodes = { [p.node] = true } end
     local ok, out = pcall(calc0, ov, true, accel(ov))
-    if ok then p.f, p.dps, p.pool = S.objective(out), S.dpsOf(out), (out.Life or 0) + (out.EnergyShield or 0) end
+    if ok then p.f, p.dps, p.pool = S.objective(out), S.dpsOf(out), P.worstHit(out) end
   end
   local function tlog(msg) if os.getenv("P4_TIME") then io.stderr:write(string.format("T %.1f %s\n", os.clock() - t0, msg)) end end
   tlog("sueltas " .. #pieces)
@@ -183,12 +192,13 @@ local function runBase(b)
                             dpsRatio = d0 > 0 and dps / d0 or nil, poolRatio = h0 > 0 and pool / h0 or nil, set = set }
   end
   for _, p in ipairs(pieces) do
-    if p.f then record({ p }, p.f, p.dps, p.pool) end
+    if p.f and not p.needsGB then record({ p }, p.f, p.dps, p.pool) end
   end
   -- 2) Pares: agrupando por la primera pieza (se equipa una vez)
   local nEval = #pieces
   local function compatible(a, c)
     if a == c then return false end
+    if (a.needsGB and c.node ~= gbNode) or (c.needsGB and a.node ~= gbNode) then return false end
     if a.kind == "U" and c.kind == "U" then
       if a.group == c.group and a.slot ~= "Ring 1" then return false end
       if a.name == c.name then return false end
@@ -223,8 +233,8 @@ local function runBase(b)
         if ok then
           local f = S.objective(out)
           -- las dos piezas tienen que aportar (si no, es una pieza suelta con un «pasajero»)
-          if f - (a.f or -1e9) > MINC and f - (c.f or -1e9) > MINC then
-            record({ a, c }, f, S.dpsOf(out), (out.Life or 0) + (out.EnergyShield or 0))
+          if f - (a.f or -1e9) > MINC and (c.needsGB and f > f0 + MINC or f - (c.f or -1e9) > MINC) then
+            record({ a, c }, f, S.dpsOf(out), P.worstHit(out))
             pairList[#pairList + 1] = combos[#combos]
           end
         end
@@ -255,7 +265,12 @@ local function runBase(b)
         local sl = (p.slot == "Ring 1" and used["Ring 1"]) and "Ring 2" or p.slot
         used[sl] = true
         saved[#saved + 1] = { slot = sl, id = build.itemsTab.slots[sl].selItemId }
-        P.equip(sl, S.makeItem(p.item.raw))
+        if p.needsGB then   -- PoB no la dejaría puesta sin el nodo asignado: se pone sin validar
+          local it = S.makeItem(p.item.raw)
+          build.itemsTab:AddItem(it, true); build.itemsTab.slots[sl]:SetSelItemId(it.id)
+        else
+          P.equip(sl, S.makeItem(p.item.raw))
+        end
       else
         seedNodes[p.node] = true
       end
@@ -263,7 +278,10 @@ local function runBase(b)
     if #saved > 0 then S.fullRecalc(); P.refreshRequirements() end
     local calcS = S.freshCalc()
     for _, c in ipairs(C) do
-      if compatible(pr.set[1], c) and compatible(pr.set[2], c) then
+      local gbSeed = pr.set[2].needsGB   -- par {Giant's Blood, segunda arma}: la tercera pieza es libre
+      local slotC = c.kind == "U" and c.slot or nil
+      local okC = compatible(pr.set[1], c) and (compatible(pr.set[2], c) or (gbSeed and c ~= pr.set[2] and slotC ~= "Weapon 2" and not c.needsGB))
+      if okC then
         local names = { pr.pieces[1], pr.pieces[2], c.name }
         table.sort(names)
         local k = table.concat(names, "+")
@@ -286,7 +304,7 @@ local function runBase(b)
           if ok then
             local f = S.objective(out)
             if f - (pr.gain + f0) > MINC and f - (c.f or -1e9) > MINC then
-              record({ pr.set[1], pr.set[2], c }, f, S.dpsOf(out), (out.Life or 0) + (out.EnergyShield or 0))
+              record({ pr.set[1], pr.set[2], c }, f, S.dpsOf(out), P.worstHit(out))
               combos[#combos].extra = f - math.max(pr.gain + f0, c.f or -1e9, f0)
             end
           end
@@ -319,7 +337,7 @@ local function runBase(b)
   end
   return {
     key = b.key, ascendancy = b.ascendancy, class = b.class, gem = b.gem, budget = b.budget, baseDPS = d0, baseObj = f0,
-    basePool = h0, nPieces = #pieces, nCand = #C, nEval = nEval,
+    basePool = h0, targets = P.targetsOf(out0), nPieces = #pieces, nCand = #C, nEval = nEval,
     topGain = top("gain", KEEP), topDPS = top("dpsRatio", KEEP, function(c) return (c.poolRatio or 0) > 0.7 end),
     topPool = top("poolRatio", 10, function(c) return (c.dpsRatio or 0) > 0.7 end),
     topExtra = top("extra", KEEP, function(c) return c.n > 1 and c.gain > 0.01 end),

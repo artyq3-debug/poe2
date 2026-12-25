@@ -226,6 +226,24 @@ Este proyecto se empezó en dos chats a la vez. Este documento los une. **El cha
 - Dark Consequences sigue bajo (≤ 0,2 M): falta modelar Whispers of Doom / varias maldiciones / Withering
   Disintegration como en poe.ninja.
 
+## 25-12-2026: PoB 0.28.0 (parche 1.0.1), revisión completa del código y tres pasadas
+Los resultados con 0.27 (commit e2cd14a) no valen. Fallos encontrados y corregidos:
+1. Mano secundaria: 36 % de las builds llevaban en la lista un escudo/arma que PoB no dejaba puesto (bastón + escudo). Ahora
+   solo se prueba lo que `IsItemValidForSlot` admite; Giant's Blood solo con espada/hacha/maza; al final se comprueba.
+2. 290 trabajos del cribado fallaban siempre: habilidades que da un arma única (29).
+3. Maldiciones/Dark Consequences: el equipo se elegía sin soportes (DPS 0) → solo vida. 0,2 M → 1,6 M en la prueba.
+4. Faltaban las recompensas de campaña (100 de Espíritu, +10 % resistencias, vida y maná) y el implícito de las bases.
+5. Requisitos de atributos: solo contaban los objetos; ahora los de PoB (gemas, soportes, Giant's Blood ×3).
+6. Joyas raras con 6 mods (máx. 4); Absent Amulet con 6 mods; raros demasiado perfectos para su precio (ahora 4/5/6 mods
+   útiles de tier 4/3/2 a 0,3/2/15 div por pieza).
+7. Builds con Espíritu negativo; charms siempre activos (quitados); Cradle of Blood sin coste de vida.
+8. Voices, Megalomaniac… sin precio (solo existen corruptos) contaban como gratis: Voices vale ~430 div.
+9. Un único elegido no se comparaba otra vez con un raro; el árbol se hacía sin la ascensión puesta.
+Añadido: runas/núcleos/ídolos con precio, ungüento del amuleto, elección de base, calidad en armaduras, gemas de Espíritu al
+nivel que permiten los atributos. Objetivo nuevo con golpe máximo real (P2_MINHIT=6000) y modos P2_MODE=single|area|defense →
+results/final, final_area, final_tank; `final_report.py` saca 4 listas por presupuesto.
+Sigue sin modelar: elecciones de campaña, joyas con radio en los mejores huecos, varias maldiciones, desgaste de frascos.
+
 ## Siguiente paso
 1. Revisar a mano 3–5 builds del top en PoB con interfaz (Hugo): exportar a código PoB desde `raw.jsonl.gz` (falta
    un exportador `optimizer/export_pob.py`).

@@ -20,6 +20,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
@@ -119,13 +120,15 @@ def all_pairs(budgets=("medio",)) -> list[dict]:
 CAPS = {"barato": 10, "medio": 50, "caro": float("inf")}   # = CAP de phase2.lua (divines)
 
 
-def combo_jobs(per_gain=10, per_dps=3, per_pool=2) -> list[dict]:
+MODE = os.environ.get("P2_MODE", "single")   # single | area | defense (ver phase2.lua)
+
+
+def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     """Fase 5: reconstruir builds alrededor de sus mejores combos (results/combos) en los 3 presupuestos.
 
-    Por ascensión se cogen las habilidades con mejor estimación (objetivo base + mejor combo; DPS base ×
-    mejor ratio de DPS; vida base × mejor ratio de vida) y, para cada una, la build sin combo forzado y sus
-    mejores combos (3 por ganancia, 2 por DPS, 1 por vida). Un combo entra en un presupuesto solo si sus
-    piezas caben en el tope de ese presupuesto.
+    Por ascensión y modo (P2_MODE) se cogen las habilidades con mejor estimación: 7 por objetivo + combo y 7 por
+    la métrica del modo (DPS jefe, DPS × enemigos alcanzados, o DPS × golpe máximo^1,5). Para cada una: sin combo,
+    sus 3 mejores combos y, con arma a dos manos, Giant's Blood. Un combo entra en un presupuesto si cabe.
     """
     combos = {d["key"]: d for d in map(json.loads, gzip.open(ROOT / "results" / "combos" / "raw.jsonl.gz", "rt"))
               if not d.get("error")}
@@ -137,6 +140,12 @@ def combo_jobs(per_gain=10, per_dps=3, per_pool=2) -> list[dict]:
     for k, c in combos.items():
         if k in p2:
             by_asc.setdefault(c["ascendancy"], []).append(c)
+    from optimizer.phase2_report import ratios
+    boss = ratios()
+    wtype = {}
+    for f in ("sword", "axe", "mace"):
+        txt = (SRC / "Data" / "Bases" / f"{f}.lua").read_text()
+        wtype.update(re.findall(r'name = "([^"]+)",\s*type = "([^"]+)"', txt))
     chosen = []
     for asc, lst in by_asc.items():
         def best(c, key, field):
@@ -145,21 +154,27 @@ def combo_jobs(per_gain=10, per_dps=3, per_pool=2) -> list[dict]:
         picks = {}
         for c in sorted(lst, key=lambda c: -(c["baseObj"] + max(best(c, "topGain", "gain"), 0)))[:per_gain]:
             picks[c["key"]] = c
-        for c in sorted(lst, key=lambda c: -(c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1)))[:per_dps]:
-            picks[c["key"]] = c
-        for c in sorted(lst, key=lambda c: -(c["basePool"] * max(best(c, "topPool", "poolRatio"), 1)))[:per_pool]:
+        dps = lambda c: c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1) * boss.get((c["ascendancy"], c["gem"]), (1, None))[0]
+        hit = lambda c: c["basePool"] * max(best(c, "topPool", "poolRatio"), 1)   # golpe máximo del peor tipo
+        score = {"single": dps, "area": lambda c: dps(c) * (c.get("targets") or 1),
+                 "defense": lambda c: dps(c) * hit(c) ** 1.5}[MODE]
+        for c in sorted(lst, key=lambda c: -score(c))[:per_mode]:
             picks[c["key"]] = c
         chosen += picks.values()
     jobs = []
     for c in chosen:
         r = p2[c["key"]]
         variants, seen = [None], set()
-        for key, n in (("topGain", 3), ("topDPS", 2), ("topPool", 1)):
+        for key, n in (("topGain", 2), ("topPool" if MODE == "defense" else "topDPS", 1)):
             for x in (c.get(key) or [])[:n]:
                 sig = "+".join(sorted(x["pieces"]))
                 if sig not in seen:
                     seen.add(sig)
                     variants.append(x)
+        # Dos armas a dos manos (o con escudo) piden Giant's Blood y mucha Fuerza: solo sale a cuenta rehaciendo la
+        # build entera, así que se prueba siempre como variante propia.
+        if wtype.get((r["items"].get("Weapon 1") or {}).get("base")) in ("Two Hand Sword", "Two Hand Axe", "Two Hand Mace"):
+            variants.append({"pieces": ["Giant's Blood"], "items": [], "nodes": ["Giant's Blood"]})
         base = {k: r.get(k) for k in ("class", "ascendancy", "gem", "gemId", "supports", "tree", "ascNodes", "grantedBy")}
         base["classId"] = cid.get(r["class"])
         base["weapon"] = r["items"].get("Weapon 1", {}).get("base") or "ninguna"
@@ -258,6 +273,7 @@ def main(argv=None) -> int:
     for j in todo:
         j["prices"] = pr["uniques"]
         j["lineagePrices"] = pr.get("lineage", {})
+        j["runePrices"] = pr.get("runes", {})
     print(f"{len(jobs)} trabajos, {len(todo)} por hacer ({args.jobs} procesos)", file=sys.stderr)
     if not todo:
         return 0

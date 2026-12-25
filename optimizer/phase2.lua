@@ -21,29 +21,33 @@ NO_JEWELS = os.getenv("P2_NO_JEWELS") == "1"
 local ILVL = 82
 -- Tier de cada mod según presupuesto (1 = el mejor que sale a nivel de objeto 82).
 -- Presupuestos: barato = 0–10 div, medio = 10–50 div, caro = más de 50 div.
-local TIER = { barato = 4, medio = 2, caro = 1 }
+local TIER = { barato = 4, medio = 3, caro = 2 }
 -- Valor del rango del mod: mínimo, medio o máximo.
-local ROLL = { barato = 0.3, medio = 0.6, caro = 0.9 }
+local ROLL = { barato = 0.5, medio = 0.5, caro = 0.7 }
+-- Mods útiles por raro (un raro con los 6 mods perfectos vale cientos de divines): el resto se dan por perdidos.
+local NMODS = { barato = 4, medio = 5, caro = 6 }
+local NMODS_JEWEL = { barato = 3, medio = 3, caro = 4 }
 -- Tope de gasto en únicos (divines). Los raros no tienen precio de mercado: se supone que un
 -- raro barato cuesta ~0, uno medio ~0,3 y uno caro ~3 divines por pieza (orientativo).
 local CAP = { barato = 10, medio = 50, caro = 1e9 }
-local RARE_PRICE = { barato = 0.2, medio = 1.5, caro = 6 }
-local RARE_JEWEL_PRICE = { barato = 0.1, medio = 1, caro = 4 }
+local RARE_PRICE = { barato = 0.3, medio = 2, caro = 15 }
+local RARE_JEWEL_PRICE = { barato = 0.2, medio = 1, caro = 5 }
 
 local SLOTS = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2" }
 -- Frascos y charms: solo únicos, activos (se asume que se mantienen activos, como en la config de poe.ninja).
-local EXTRA_SLOTS = { "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
+-- Los charms no: solo saltan al recibir algo (congelación, aturdimiento…) y PoB los daría por siempre activos.
+local EXTRA_SLOTS = { "Flask 1", "Flask 2" }
 local SLOT_UNIQUE_TYPE = { Helmet = "helmet", ["Body Armour"] = "body", Gloves = "gloves", Boots = "boots",
   Belt = "belt", Amulet = "amulet", ["Ring 1"] = "ring", ["Ring 2"] = "ring" }
 
 ---------------------------------------------------------------------------
 -- Objetivo: ln DPS + λ ln(Vida+EE) − penalización si faltan atributos
 ---------------------------------------------------------------------------
-local reqCache = {}
+-- Requisitos de PoB (objetos, gemas y soportes, con Giant's Blood y demás modificadores).
 local function attrPenalty(out)
   local p = 0
   for _, a in ipairs({ "Str", "Dex", "Int" }) do
-    local need = reqCache[a] or 0
+    local need = out["Req" .. a] or 0
     if need > (out[a] or 0) then p = p + (need - (out[a] or 0)) / 20 end
   end
   return p
@@ -93,37 +97,55 @@ local function spiritPenalty(out)
   if u and u < 0 then return 2 + (-u) / 30 end
   return 0
 end
--- Pasada «tanque» (P2_TANK=1, con SCREEN_LAMBDA=2): además de más peso a la vida, premia la mitigación.
--- Supervivencia ≈ −ln(daño que entra): evasión (solo ataques, peso 0,5), bloqueo, armadura frente a un golpe
--- de referencia de 1.500 (peso 0,5) y resistencia al caos (peso 0,25).
-local TANK = os.getenv("P2_TANK") == "1"
+-- Modos (P2_MODE): single = un objetivo, area = DPS × enemigos alcanzados, defense = daño con defensa.
+-- En todos, aguantar menos de P2_MINHIT del peor tipo de daño penaliza mucho (no es una build jugable).
+local MODE = os.getenv("P2_MODE") or "single"
+local MINHIT = tonumber(os.getenv("P2_MINHIT") or "6000")
+local HIT_KEYS = { "PhysicalMaximumHitTaken", "FireMaximumHitTaken", "ColdMaximumHitTaken",
+  "LightningMaximumHitTaken", "ChaosMaximumHitTaken" }
+local function worstHit(out)
+  local w
+  for _, k in ipairs(HIT_KEYS) do
+    local h = out[k]
+    if h and h == h and (not w or h < w) then w = h end
+  end
+  return math.min(math.max(w or S.poolOf(out), 1), 1e7)
+end
+-- Enemigos que alcanza cada uso en un grupo (aproximado): 0,25 enemigos/m² en el radio, o proyectiles con
+-- perforación/cadenas; tope 10. En los Strike el radio es de búsqueda, no de daño: cuentan como 1.
+local SEEK = { ["Orb of Storms"] = 3, ["Voltaic Barrier"] = 3, ["Rain of Arrows"] = 3, ["Rain of Steel"] = 3 }
+local function targetsOf(out)
+  local act = S.mainActiveSkill()
+  local ge = act and act.activeEffect and act.activeEffect.grantedEffect
+  local g = S.mainGroup().gemList[1].gemData
+  local tags = g and g.tags or {}
+  if ge and SEEK[ge.name] then return SEEK[ge.name] end
+  local t = 1
+  if tags.area and not tags.strike and out.AreaOfEffectRadius then
+    t = math.max(t, 0.25 * math.pi * (out.AreaOfEffectRadius / 10) ^ 2)
+  end
+  if out.ProjectileCount then
+    local extra = math.min((out.PierceCount or 0) + (out.ChainMax or 0) + (out.ForkCountMax or 0), 4)
+    t = math.max(t, (1 + (out.ProjectileCount - 1) * 0.5) * (1 + extra * 0.5))
+  end
+  return math.min(t, 10)
+end
 local function survival(out)
   local function m(x) return -math.log(1 - math.min(math.max(x, 0), 0.9)) end
-  local ev = (out.EvadeChance or 0) / 100
-  local blk = (out.EffectiveBlockChance or out.BlockChance or 0) / 100
-  local a = out.Armour or 0
-  local dr = a / (a + 10 * 1500)
-  local chaos = (out.ChaosResist or 0) / 100
-  local chaosTerm = chaos >= 0 and m(chaos) or -m(-chaos)
-  return 0.5 * m(ev) + m(blk) + 0.5 * m(dr) + 0.25 * chaosTerm
+  return 0.5 * m((out.EvadeChance or 0) / 100) + m((out.EffectiveBlockChance or out.BlockChance or 0) / 100)
 end
+-- El golpe máximo necesita la parte defensiva del cálculo (medido: no cuesta más tiempo).
+S.FAST.skipEHP, S.TREE_FAST.skipEHP, S.FAST.requirementsGems = nil, nil, nil
 S.HOOK.objective = function(out)
   updateExclude()
-  return math.log(S.dpsOf(out) + 1) + S.LAMBDA * math.log(S.poolOf(out) + 1) - attrPenalty(out) - resPenalty(out)
-         - spiritPenalty(out) + (TANK and survival(out) or 0)
-end
-
-local function refreshRequirements()
-  reqCache = { Str = 0, Dex = 0, Int = 0 }
-  for _, slot in ipairs(SLOTS) do
-    local s = build.itemsTab.slots[slot]
-    local it = s and build.itemsTab.items[s.selItemId]
-    if it and it.requirements then
-      reqCache.Str = math.max(reqCache.Str, it.requirements.strMod or it.requirements.str or 0)
-      reqCache.Dex = math.max(reqCache.Dex, it.requirements.dexMod or it.requirements.dex or 0)
-      reqCache.Int = math.max(reqCache.Int, it.requirements.intMod or it.requirements.int or 0)
-    end
+  local w = worstHit(out)
+  local v = math.log(S.dpsOf(out) + 1) - attrPenalty(out) - resPenalty(out) - spiritPenalty(out)
+            - 3 * math.max(0, math.log(MINHIT / w))
+  if MODE == "defense" then
+    return v + S.LAMBDA * math.log(S.poolOf(out) + 1) + 1.5 * math.log(w) + survival(out)
   end
+  if MODE == "area" then v = v + math.log(targetsOf(out)) end
+  return v + S.LAMBDA * math.log(S.poolOf(out) + 1)
 end
 
 ---------------------------------------------------------------------------
@@ -177,9 +199,19 @@ local function pickTier(group, budget)
   return group[math.min(TIER[budget], #group)]
 end
 
+local RUNES_ON = {}   -- ranura → líneas "Sockets:"/"Rune:" de las runas ya elegidas
 local function rareItem(base, mods, budget, slot)
   local lines = { "Rarity: RARE", "Fase2", base.name }
-  if slot == "Weapon 1" then lines[#lines + 1] = "Quality: 20" end
+  if base.weapon or base.armour then lines[#lines + 1] = "Quality: 20" end
+  for _, l in ipairs(RUNES_ON[slot] or {}) do lines[#lines + 1] = l end
+  local imp = {}
+  for l in ((base.implicit or "") .. "\n"):gmatch("(.-)\n") do
+    if l ~= "" and not l:match("^Grants Skill") then imp[#imp + 1] = rollLine(l, 0.5) end
+  end
+  if #imp > 0 then
+    lines[#lines + 1] = "Implicits: " .. #imp
+    for _, l in ipairs(imp) do lines[#lines + 1] = l end
+  end
   for _, m in ipairs(mods) do
     for _, l in ipairs(modLines(m, budget)) do lines[#lines + 1] = l end
   end
@@ -192,11 +224,10 @@ end
 local calc, calcBase
 local function resetCalc()
   S.fullRecalc()
-  refreshRequirements()
   calc, calcBase = S.freshCalc()
 end
 -- Al cambiar una pieza no se puede reutilizar la parte de objetos (requirementsItems).
-local ITEM_FAST = { nodeAlloc = true, requirementsGems = true, skipEHP = true }
+local ITEM_FAST = { nodeAlloc = true, requirementsGems = true }
 local function evalItem(slot, item)
   return S.objective(calc({ repSlotName = slot, repItem = item }, true, ITEM_FAST))
 end
@@ -208,6 +239,11 @@ local function setActive(slot)
   end
 end
 local function equip(slot, item)
+  -- Volver a poner el mismo único cambiaría su id y PoB recrearía el grupo de la habilidad que da: se deja el que hay.
+  local cs = build.itemsTab.slots[slot]
+  local cur = cs and build.itemsTab.items[cs.selItemId]
+  if cur and cur.rarity == "UNIQUE" and item.rarity == "UNIQUE" and cur.title == item.title and #(cur.runes or {}) == #(item.runes or {})
+     and #(cur.grantedSkills or {}) > 0 then return end
   local id = build.itemsTab:AddItem(item, true)
   build.itemsTab.slots[slot]:SetSelItemId(item.id)
   setActive(slot)
@@ -246,11 +282,13 @@ local function optimiseRare(slot, budget, baseName)
   end
   table.sort(single, function(a, b) return a.v > b.v or (a.v == b.v and a.m.group < b.m.group) end)
   local nPre, nSuf = 0, 0
-  for _ = 1, 6 do
+  local isJ = base.type == "Jewel"
+  local maxSide = isJ and 2 or 3
+  for _ = 1, (isJ and NMODS_JEWEL or NMODS)[budget] do
     local bestM, bestV, tried = nil, nil, 0
     for _, c in ipairs(single) do
       local m = c.m
-      if not used[m.group] and ((m.type == "Prefix" and nPre < 3) or (m.type == "Suffix" and nSuf < 3)) then
+      if not used[m.group] and ((m.type == "Prefix" and nPre < maxSide) or (m.type == "Suffix" and nSuf < maxSide)) then
         local trial = { unpack(chosen) }
         trial[#trial + 1] = m
         local v = evalItem(slot, rareItem(base, trial, budget, slot))
@@ -279,26 +317,37 @@ local uniqueCache = {}
 local function uniqueOK(it)
   return it and it.title and it.base and (not it.requirements or (it.requirements.level or 0) <= S.LEVEL)
 end
-local function uniquesFor(slot, baseName)
-  local isW = slot == "Weapon 1" or slot == "Weapon 2"
-  if isW and not baseName then return {} end
-  local key = isW and (slot .. "|" .. tostring(baseName)) or slot
-  if uniqueCache[key] then return uniqueCache[key] end
-  local list, wb = {}, isW and findBase(baseName)
-  for _, it in pairs(main.uniqueDB.list) do
-    if uniqueOK(it) then
-      if wb then
-        if it.base.type == wb.type and it.base.subType == wb.subType then list[#list + 1] = it end
-      elseif it.base.type == SLOT_TYPE[slot] then
-        list[#list + 1] = it
+local function uniquesFor(slot, baseName, flagState)
+  if slot == "Weapon 1" and not baseName then return {} end
+  local key = slot == "Weapon 1" and (slot .. "|" .. tostring(baseName)) or slot
+  if not uniqueCache[key] then
+    local list, wb = {}, slot == "Weapon 1" and findBase(baseName)
+    for _, it in pairs(main.uniqueDB.list) do
+      if uniqueOK(it) then
+        if wb then
+          if it.base.type == wb.type and it.base.subType == wb.subType then list[#list + 1] = it end
+        elseif slot == "Weapon 2" then
+          if it.base.weapon or it.base.armour or it.base.type == "Quiver" or it.base.type == "Focus" or it.base.type == "Sceptre" then
+            list[#list + 1] = it
+          end
+        elseif it.base.type == SLOT_TYPE[slot] then
+          list[#list + 1] = it
+        end
       end
     end
+    table.sort(list, function(a, b) return a.title < b.title end)
+    uniqueCache[key] = list
   end
-  table.sort(list, function(a, b) return a.title < b.title end)
-  uniqueCache[key] = list
-  return list
+  -- Solo lo que el juego deja poner ahí con el equipo actual (frasco de maná en su ranura, escudo con
+  -- arma de una mano o Giant's Blood…).
+  local ok = {}
+  for _, it in ipairs(uniqueCache[key]) do
+    -- Cradle of Blood solo se carga con habilidades que cuestan vida: sin coste de vida no hace nada.
+    local useless = it.title == "Cradle of Blood" and (build.calcsTab.mainOutput.LifeCost or 0) <= 0
+    if build.itemsTab:IsItemValidForSlot(it, slot, nil, flagState) and not useless then ok[#ok + 1] = it end
+  end
+  return ok
 end
-
 
 ---------------------------------------------------------------------------
 -- Joyas: una joya rara de prueba (mods elegidos para esta build) en todos los huecos del árbol,
@@ -377,7 +426,7 @@ local function chooseUniqueJewels(budget, prices, spent, log)
       for _, it in ipairs(uniqueJewelList()) do
         local p = prices[it.title]
         local cost = p or (budget == "caro" and 0 or nil)
-        if cost and not used[it.title] and spent + cost <= CAP[budget] then
+        if cost and not used[it.title] and spent + cost <= CAP[budget] and build.itemsTab:IsItemValidForSlot(it, slot) then
           local v = evalItem(slot, it)
           if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
         end
@@ -427,16 +476,26 @@ local function persistentLists()
   return PERSIST, CURSES
 end
 
-local function addGroup(gems)
+-- levels: nivel de cada gema; sin él, el más alto cuyos requisitos de atributos se cumplen.
+local function addGroup(gems, levels)
   local list = {}
   for i, g in ipairs(gems) do
     local e = S.gemEntry(g)
-    e.level, e.quality = g.naturalMaxLevel or 20, 20
+    e.level, e.quality = levels and levels[i] or g.naturalMaxLevel or 20, 20
     list[i] = e
   end
   local group = { label = "fase2", enabled = true, gemList = list }
   table.insert(build.skillsTab.socketGroupList, group)
   build.skillsTab:ProcessSocketGroup(group)
+  if not levels then
+    local out = build.calcsTab.mainOutput
+    for _, e in ipairs(list) do
+      while e.level > 1 and ((e.reqStr or 0) > (out.Str or 0) or (e.reqDex or 0) > (out.Dex or 0) or (e.reqInt or 0) > (out.Int or 0)) do
+        e.level = e.level - 1
+        build.skillsTab:ProcessSocketGroup(group)
+      end
+    end
+  end
   return group
 end
 
@@ -445,7 +504,7 @@ local function removeGroup(group)
   for i = #l, 1, -1 do if l[i] == group then table.remove(l, i) end end
 end
 
-local EVAL_FAST = { skipEHP = true }
+local EVAL_FAST = {}
 local function evalNow()
   local calc = build.calcsTab:GetMiscCalculator()
   return S.objective(calc(nil, true, EVAL_FAST))
@@ -477,7 +536,9 @@ local function chooseSpirit(maxGroups)
     spiritGroups[#spiritGroups + 1] = addGroup(best)
     for _, g in ipairs(best) do have[g.name] = true end
     have[best[1].name] = true
-    picked[#picked + 1] = table.concat(S.names(best), " + ")
+    local nm = {}
+    for i, e in ipairs(spiritGroups[#spiritGroups].gemList) do nm[i] = best[i].name .. " (nv. " .. e.level .. ")" end
+    picked[#picked + 1] = table.concat(nm, " + ")
   end
   return picked
 end
@@ -491,25 +552,173 @@ local function nodeByName(name)
   for id, n in pairs(build.spec.nodes) do if n.dn == name and not n.ascendancyName then return n end end
 end
 
-local function offhandCandidates(mainBaseName)
-  local mb = findBase(mainBaseName)
-  if not mb then return {} end
-  local out = {}
-  local function add(pred, needGB)
-    local b = S.topBase(pred)
-    if b then out[#out + 1] = { base = b.name, gb = needGB } end
+-- Asigna un nodo con su camino y devuelve una función que lo deshace del todo.
+local function tempAlloc(node)
+  if node.alloc then return function() end end
+  local before = {}
+  for id in pairs(build.spec.allocNodes) do before[id] = true end
+  build.spec:AllocNode(node)
+  return function()
+    for id, n in pairs(build.spec.allocNodes) do
+      if not before[id] then n.alloc = false; build.spec.allocNodes[id] = nil end
+    end
+    build.spec:BuildAllDependsAndPaths()
   end
-  if mb.type == "Bow" then
-    add(function(b) return b.type == "Quiver" end)
-  elseif mb.tags and mb.tags.twohand then
-    add(function(b) return b.type == mb.type and b.subType == mb.subType end, true)
-    add(function(b) return b.type == "Shield" end, true)
-  else
-    add(function(b) return b.type == "Shield" end)
-    add(function(b) return b.type == "Focus" end)
-    add(function(b) return b.type == mb.type and b.subType == mb.subType end)
+end
+local PROTO = {}
+local function validBase(b, slot)
+  PROTO[b.name] = PROTO[b.name] or S.makeItem("Rarity: NORMAL\n" .. b.name)
+  return build.itemsTab:IsItemValidForSlot(PROTO[b.name], slot)
+end
+-- Mejores bases (una por tipo y subtipo) que se pueden llevar en la mano secundaria ahora mismo.
+local function offhandBases(mb)
+  local best = {}
+  for _, b in pairs(data.itemBases) do
+    local kind = b.type == "Quiver" or b.type == "Focus" or b.type == "Sceptre" or b.armour ~= nil
+                 or (b.weapon and b.type == mb.type and b.subType == mb.subType)
+    if kind and not S.oddBase(b) and (b.req and b.req.level or 0) <= S.LEVEL then
+      local k = b.type .. "|" .. tostring(b.subType)
+      local c = best[k]
+      local lv, cl = b.req and b.req.level or 0, c and c.req and c.req.level or 0
+      if (not c or lv > cl or (lv == cl and b.name < c.name)) and validBase(b, "Weapon 2") then best[k] = b end
+    end
   end
-  return out
+  local l = {}
+  for _, b in pairs(best) do l[#l + 1] = b.name end
+  table.sort(l)
+  return l
+end
+local function canGiantsBlood(mb)
+  return mb.tags and mb.tags.twohand and (mb.tags.axe or mb.tags.mace or mb.tags.sword)
+end
+
+-- Prueba los mismos mods en todas las bases del mismo tipo (implícitos distintos) y se queda la mejor.
+local function tryBases(slot, budget, base, mods, cur)
+  local bestB, bestV = base, cur
+  for _, b in pairs(data.itemBases) do
+    if b.type == base.type and b.subType == base.subType and b.name ~= base.name and not S.oddBase(b)
+       and (b.req and b.req.level or 0) <= S.LEVEL then
+      local v = evalItem(slot, rareItem(b, mods, budget, slot))
+      if v > bestV + 1e-6 or (v == bestV and b.name < bestB.name) then bestB, bestV = b, v end
+    end
+  end
+  return bestB, bestV
+end
+local ARMOUR_SLOT = { Helmet = true, ["Body Armour"] = true, Gloves = true, Boots = true }
+local function topArmourBases(slot)
+  local best = {}
+  for _, b in pairs(data.itemBases) do
+    if b.type == slot and b.subType and not S.oddBase(b) and (b.req and b.req.level or 0) <= S.LEVEL then
+      local c = best[b.subType]
+      local lv, cl = b.req and b.req.level or 0, c and c.req and c.req.level or 0
+      if not c or lv > cl or (lv == cl and b.name < c.name) then best[b.subType] = b end
+    end
+  end
+  return best
+end
+
+---------------------------------------------------------------------------
+-- Runas, núcleos e ídolos en los huecos de armas y armaduras (raros y únicos)
+---------------------------------------------------------------------------
+local RUNE_CAP = { barato = 0.3, medio = 3, caro = 1e9 }
+local function runeText(n, names)
+  local l = { "Sockets: " .. string.rep("S ", n):sub(1, -2) }
+  for i = 1, n do l[#l + 1] = "Rune: " .. (names[i] or "None") end
+  return l
+end
+local function withRunes(raw, n, names)
+  local it = new("Item"):Item(raw)
+  it.sockets, it.runes, it.itemSocketCount = {}, {}, n
+  for i = 1, n do it.sockets[i] = { group = 0 }; it.runes[i] = names[i] or "None" end
+  it:UpdateRunes()
+  it:BuildAndParseRaw()
+  return it
+end
+local function chooseRunes(budget, runePrices, log, skipSlot)
+  local RSLOTS = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots" }
+  local function each(fn)
+    for _, slot in ipairs(RSLOTS) do
+      local s = build.itemsTab.slots[slot]
+      local it = s and build.itemsTab.items[s.selItemId]
+      for _, name in ipairs(it and it.runes or {}) do if name ~= "None" then fn(slot, name) end end
+    end
+  end
+  for _, slot in ipairs({ "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots" }) do
+    local s = build.itemsTab.slots[slot]
+    local cur = s and build.itemsTab.items[s.selItemId]
+    local lim = cur and cur.base.socketLimit or 0
+    if lim > 0 and not cur.corrupted and slot ~= skipSlot then
+      local n = math.max(1, lim - (budget == "caro" and 1 or 2))
+      if cur.rarity == "UNIQUE" then n = math.max(n - (budget == "caro" and 1 or 0), 1) end
+      local bt, st = cur:GetSocketedAugmentTypes()
+      resetCalc()
+      local limited = {}
+      each(function(sl, name) if sl ~= slot then limited[name] = true end end)
+      local names, curV = {}, S.objective(calcBase)
+      local cands = {}
+      for name, r in pairs(data.itemMods.Runes) do
+        local m = r[bt] or r[st]
+        local p = runePrices[name]
+        if m and ((p and p <= RUNE_CAP[budget]) or (not p and budget == "caro" and false))
+           and (cur.rarity ~= "UNIQUE" or m.canSocketInUniqueItems ~= false) and (m.levelReq or 0) <= S.LEVEL
+           and not (m.limit and limited[name]) then
+          local ok, it = pcall(withRunes, cur.raw, n, { name })
+          if ok then cands[#cands + 1] = { name = name, m = m, p = p or 0, v = evalItem(slot, it) } end
+        end
+      end
+      table.sort(cands, function(a, b) return a.v > b.v or (a.v == b.v and a.name < b.name) end)
+      for i = 1, n do
+        local bestC, bestV
+        for k = 1, math.min(i == 1 and 1 or 6, #cands) do
+          local c = cands[k]
+          if not (c.m.limit and limited[c.name]) then
+            local trial = { unpack(names) }
+            trial[i] = c.name
+            local v = i == 1 and c.v or evalItem(slot, withRunes(cur.raw, n, trial))
+            if v > curV + 1e-6 and (not bestV or v > bestV) then bestC, bestV = c, v end
+          end
+        end
+        if not bestC then break end
+        names[i], curV = bestC.name, bestV
+        if bestC.m.limit then limited[bestC.name] = true end
+      end
+      if #names > 0 then
+        equip(slot, withRunes(cur.raw, n, names))
+        if cur.rarity ~= "UNIQUE" then RUNES_ON[slot] = runeText(n, names) end
+        log[#log + 1] = "runas " .. slot .. ": " .. table.concat(names, ", ")
+      end
+    end
+  end
+  local total = 0
+  each(function(_, name) total = total + (runePrices[name] or 0) end)
+  return total
+end
+
+-- Ungüento: un notable del árbol en el amuleto (sin gastar puntos).
+local function chooseAnoint(log)
+  local s = build.itemsTab.slots["Amulet"]
+  local am = s and build.itemsTab.items[s.selItemId]
+  if not am or am.corrupted then return nil end
+  resetCalc()
+  local cur, bestN, bestV = S.objective(calcBase)
+  local seen = {}
+  for _, n in pairs(build.spec.nodes) do
+    if n.type == "Notable" and n.recipe and not n.isQuestReward and not n.alloc and not n.ascendancyName and n.modKey and n.modKey ~= "" and not seen[n.modKey] then
+      seen[n.modKey] = true
+      local ok, out = pcall(calc, { addNodes = { [n] = true } }, true, S.TREE_FAST)
+      if ok then
+        local v = S.objective(out)
+        if v > cur + 1e-6 and (not bestV or v > bestV) then bestN, bestV = n, v end
+      end
+    end
+  end
+  if not bestN then return nil end
+  local it = new("Item"):Item(am.raw)
+  table.insert(it.enchantModLines, 1, { enchant = true, line = "Allocates " .. bestN.dn })
+  it:BuildAndParseRaw()
+  equip("Amulet", it)
+  log[#log + 1] = string.format("ungüento: %s (+%.3f)", bestN.dn, bestV - cur)
+  return bestN.dn
 end
 
 ---------------------------------------------------------------------------
@@ -566,8 +775,16 @@ local function runJob(job)
   local spent, uniques = 0, {}
   local baseNames = {}
   for _, slot in ipairs(SLOTS) do baseNames[slot] = (currentBase(slot)) end
+  local rareBase = {}
+  for k, v in pairs(baseNames) do rareBase[k] = v end
   local log = {}
   forcedNodes, spiritGroups = {}, {}
+  for k in pairs(RUNES_ON) do RUNES_ON[k] = nil end
+  local runeSpent, anoint = 0, nil
+  -- Sin soportes todavía (maldiciones): el equipo se elegiría a ciegas, solo por vida. Soportes primero y dos vueltas.
+  local rounds = ROUNDS
+  local noTree = #(job.tree or {}) == 0
+  if #(job.supports or {}) == 0 then S.chooseSupports(); rounds = math.max(2, ROUNDS) end
   local spiritPicked = {}
   -- Combo forzado (fase 4): únicos fijos en su ranura (no se cambian) y nodos siempre asignados.
   local locked, forcedJewels = {}, {}
@@ -580,22 +797,6 @@ local function runJob(job)
       if f.slot ~= gr.slot then table.insert(forced.items, f) end
     end
   end
-  for _, f in ipairs(forced.items or {}) do
-    local it
-    for _, u in pairs(main.uniqueDB.list) do if u.title == f.name then it = u break end end
-    if not it then error("único forzado no encontrado: " .. f.name) end
-    if f.slot == "Jewel" then
-      forcedJewels[#forcedJewels + 1] = it
-    else
-      local slot = f.slot
-      if slot == "Ring 1" and locked["Ring 1"] then slot = "Ring 2" end
-      equip(slot, S.makeItem(it.raw))
-      uniques[slot], locked[slot] = it.title, true
-      baseNames[slot] = it.baseName
-      spent = spent + (prices[it.title] or 0)
-    end
-    log[#log + 1] = "forzado: " .. f.name
-  end
   for _, name in ipairs(forced.nodes or {}) do
     local n
     for _, x in pairs(build.spec.nodes) do
@@ -605,6 +806,24 @@ local function runJob(job)
     if not n.alloc then build.spec:AllocNode(n) end
     forcedNodes[n.id] = true
     log[#log + 1] = "forzado: " .. name
+  end
+  if #(forced.nodes or {}) > 0 then S.fullRecalc() end   -- p. ej. Giant's Blood antes que la segunda arma
+  for _, f in ipairs(forced.items or {}) do
+    local it
+    for _, u in pairs(main.uniqueDB.list) do if u.title == f.name then it = u break end end
+    if not it then error("único forzado no encontrado: " .. f.name) end
+    if f.slot == "Jewel" then
+      forcedJewels[#forcedJewels + 1] = it
+    else
+      local slot = f.slot
+      if slot == "Ring 1" and locked["Ring 1"] then slot = "Ring 2" end
+      local _, now = currentBase(slot)
+      if not (now and now.title == it.title) then equip(slot, S.makeItem(it.raw)) end
+      uniques[slot], locked[slot] = it.title, true
+      baseNames[slot] = it.baseName
+      spent = spent + (prices[it.title] or 0)
+    end
+    log[#log + 1] = "forzado: " .. f.name
   end
   if #forcedJewels > 0 then
     -- hueco más cercano para cada joya forzada
@@ -628,38 +847,79 @@ local function runJob(job)
     end
   end
   S.fullRecalc()
-  for round = 1, ROUNDS do
-    -- 1) Raros con mods reales
-    for _, slot in ipairs(SLOTS) do
-      if not uniques[slot] and baseNames[slot] then
+  for round = 1, rounds do
+    -- 1) Raros con mods reales. En la primera vuelta también se elige la base: tipo de defensa de la armadura
+    -- (empezando por el cuerpo) e implícito de anillos, amuleto, cinturón y arma.
+    local defType
+    local order = {}
+    if round == 1 then order[1] = "Body Armour" end
+    for _, sl in ipairs(SLOTS) do if not (round == 1 and sl == "Body Armour") then order[#order + 1] = sl end end
+    for _, slot in ipairs(order) do
+      if not locked[slot] and baseNames[slot] and (not uniques[slot] or round > 1) then
         resetCalc()
-        local it = optimiseRare(slot, budget, baseNames[slot])
-        if it then equip(slot, it) end
+        local had = uniques[slot]
+        local cur = had and S.objective(calcBase)
+        local bn = baseNames[slot]
+        local bases = { had and rareBase[slot] or bn }
+        if round == 1 and ARMOUR_SLOT[slot] then
+          local tb = topArmourBases(slot)
+          if slot == "Body Armour" then
+            bases = {}
+            for _, b in pairs(tb) do bases[#bases + 1] = b.name end
+            table.sort(bases)
+          elseif defType and tb[defType] and tb[defType].name ~= bases[1] then
+            bases[2] = tb[defType].name
+          end
+        end
+        local it, v, mods, base
+        for _, b in ipairs(bases) do
+          local i2, v2, m2 = optimiseRare(slot, budget, b)
+          if i2 and (not v or v2 > v) then it, v, mods, base = i2, v2, m2, findBase(b) end
+        end
+        if it and round == 1 and not ARMOUR_SLOT[slot] then
+          local b2, v2 = tryBases(slot, budget, base, mods, v)
+          if b2 ~= base then base, v = b2, v2; it = rareItem(base, mods, budget, slot) end
+        end
+        if it and (not had or v > cur + 1e-6) then
+          if had then
+            spent = spent - (prices[had] or 0); uniques[slot] = nil
+            log[#log + 1] = string.format("r%d %s: raro mejor que %s", round, slot, had)
+          end
+          equip(slot, it)
+          baseNames[slot], rareBase[slot] = base.name, base.name
+          if slot == "Body Armour" then defType = base.subType end
+        end
       end
     end
-    -- 1b) Mano secundaria (solo en la primera vuelta; en la segunda se re-optimizan sus mods)
-    if round == 1 and baseNames["Weapon 1"] and not locked["Weapon 2"] then
+    -- 1b) Mano secundaria (en la primera vuelta; en la segunda se re-optimizan sus mods)
+    if round == 1 and baseNames["Weapon 1"] and not locked["Weapon 2"] and not baseNames["Weapon 2"] then
+      local mb = findBase(baseNames["Weapon 1"])
       resetCalc()
-      local bestV, bestC, bestIt = S.objective(calcBase)
-      for _, c in ipairs(offhandCandidates(baseNames["Weapon 1"])) do
-        local gbNode = c.gb and nodeByName("Giant's Blood")
-        if not c.gb or gbNode then
-          if gbNode and not gbNode.alloc then build.spec:AllocNode(gbNode) end
-          resetCalc()
-          local it, v = optimiseRare("Weapon 2", budget, c.base)
-          if it and v and v > bestV + 0.01 then bestV, bestC, bestIt = v, c, it end
-          if gbNode and gbNode.alloc and not forcedNodes[gbNode.id] then build.spec:DeallocNode(gbNode) end
+      local bestV, bestB, bestIt, bestGB = S.objective(calcBase)
+      local function try(gb)
+        for _, bn in ipairs(offhandBases(mb)) do
+          local it, v = optimiseRare("Weapon 2", budget, bn)
+          if it and v and v > bestV + 0.01 then bestV, bestB, bestIt, bestGB = v, bn, it, gb end
         end
       end
-      if bestC then
-        if bestC.gb then
-          local gbNode = nodeByName("Giant's Blood")
-          if not gbNode.alloc then build.spec:AllocNode(gbNode) end
-          forcedNodes[gbNode.id] = true
+      try(false)
+      local gbNode = canGiantsBlood(mb) and nodeByName("Giant's Blood")
+      if gbNode and not gbNode.alloc then
+        local undo = tempAlloc(gbNode)
+        resetCalc()
+        try(true)
+        undo()
+        resetCalc()
+      end
+      if bestB then
+        if bestGB then
+          build.spec:AllocNode(nodeByName("Giant's Blood"))
+          forcedNodes[nodeByName("Giant's Blood").id] = true
+          S.fullRecalc()
         end
-        baseNames["Weapon 2"] = bestC.base
+        baseNames["Weapon 2"], rareBase["Weapon 2"] = bestB, bestB
         equip("Weapon 2", bestIt)
-        log[#log + 1] = "mano secundaria: " .. bestC.base .. (bestC.gb and " (con Giant's Blood)" or "")
+        log[#log + 1] = "mano secundaria: " .. bestB .. (bestGB and " (con Giant's Blood)" or "")
       end
       resetCalc()
     end
@@ -693,24 +953,30 @@ local function runJob(job)
       end
       if bestIt then
         spent = spent - freed + bestP
-        uniques[slot] = bestIt.title
         equip(slot, S.makeItem(bestIt.raw))
-        log[#log + 1] = string.format("r%d %s: %s (+%.3f)", round, slot, bestIt.title, bestV - cur)
+        if (build.itemsTab.slots[slot].selItemId or 0) == 0 then
+          spent = spent - bestP; uniques[slot] = nil   -- PoB no lo deja ahí (p. ej. sin hueco de charm)
+        else
+          uniques[slot] = bestIt.title
+          if slot == "Weapon 1" or slot == "Weapon 2" then baseNames[slot] = bestIt.baseName end
+          log[#log + 1] = string.format("r%d %s: %s (+%.3f)", round, slot, bestIt.title, bestV - cur)
+        end
       end
       end
     end
+    if round < rounds then runeSpent = chooseRunes(budget, job.runePrices or {}, log, gr and gr.slot) end
     -- 3) Soportes (con linaje), 4) árbol desde cero con el equipo nuevo, 5) ascensión
     S.fullRecalc()
-    local sup = S.chooseSupports()
-    spiritPicked = chooseSpirit(3)
+    local _, _, supPool = S.chooseSupports()
+    spiritPicked = chooseSpirit(5)
     S.fullRecalc()
     -- El árbol del cribado ya es greedy para esta habilidad: se rehace desde cero solo en la
     -- última vuelta (con el equipo definitivo) o si el trabajo no trae árbol (maldiciones).
-    if round == ROUNDS or #(job.tree or {}) == 0 and round == 1 then
-    local proto = round == ROUNDS and NO_JEWELS ~= true and bestRareJewel(budget)
+    if round == rounds or noTree and round == 1 then
+    local proto = round == rounds and NO_JEWELS ~= true and bestRareJewel(budget)
     for id, node in pairs(build.spec.allocNodes) do
       if node ~= build.spec.nodes[build.spec.curClass.startNodeId] and not node.isAscendancyStart
-         and not (job.grantedBy and node.ascendancyName) then
+         and not node.ascendancyName then   -- la ascensión se queda puesta para que el árbol la aproveche
         node.alloc = false; build.spec.allocNodes[id] = nil
       end
     end
@@ -718,6 +984,15 @@ local function runJob(job)
     for id in pairs(forcedNodes) do
       local n = build.spec.nodes[id]
       if n and not n.alloc then build.spec:AllocNode(n) end
+    end
+    -- Los nodos de atributo del árbol dan el atributo que más falte para llevar el equipo y las gemas.
+    S.fullRecalc()
+    do
+      local o, worst = build.calcsTab.mainOutput, 0
+      for i, a in ipairs({ "Str", "Dex", "Int" }) do
+        local lack = (o["Req" .. a] or 0) - (o[a] or 0)
+        if lack > worst then worst = lack; build.spec.attributeIndex = i end
+      end
     end
     if proto then fillSockets(proto, budget); S.CAND.sockets = true end
     S.greedyTree()
@@ -727,10 +1002,47 @@ local function runJob(job)
       spent, got = chooseUniqueJewels(budget, prices, spent, log)
       for _, t in ipairs(got) do uniques["Joya: " .. t] = t end
     end
+    -- La ascensión se vuelve a elegir con el árbol nuevo (salvo el nodo que da la habilidad y los forzados)
+    if not job.grantedBy then
+      for id, node in pairs(build.spec.allocNodes) do
+        if node.ascendancyName and not node.isAscendancyStart then node.alloc = false; build.spec.allocNodes[id] = nil end
+      end
+      build.spec:BuildAllDependsAndPaths()
+      for id in pairs(forcedNodes) do
+        local n = build.spec.nodes[id]
+        if n and not n.alloc then build.spec:AllocNode(n) end
+      end
+    end
     S.greedyAscendancy()
-    S.chooseSupports()
+    if round == rounds then
+      runeSpent = chooseRunes(budget, job.runePrices or {}, log, gr and gr.slot)
+      if rounds > 1 and not (gr and gr.slot == "Amulet") then anoint = chooseAnoint(log) end
+    end
+    S.chooseSupports(supPool)
+    if round == rounds then spiritPicked = chooseSpirit(5) end
     end
   end
+  -- Legalidad: nada de Espíritu negativo ni únicos que en realidad no están puestos.
+  S.fullRecalc()
+  while (build.calcsTab.mainOutput.SpiritUnreserved or 0) < 0 and #spiritGroups > 0 do
+    removeGroup(table.remove(spiritGroups)); table.remove(spiritPicked)
+    S.fullRecalc()
+  end
+  local illegal
+  for slot, title in pairs(uniques) do
+    if not slot:match("^Joya") then
+      local _, it = currentBase(slot)
+      if not it or it.title ~= title then
+        spent = spent - (prices[title] or 0)
+        uniques[slot] = nil
+        if locked[slot] then illegal = "no se puede llevar " .. title end
+      end
+    end
+  end
+  local mg = S.mainGroup().gemList[1]
+  if not mg or (mg.gemId ~= job.gemId and mg.nameSpec ~= job.gem) then illegal = "se perdió la habilidad principal" end
+  if (build.calcsTab.mainOutput.SpiritUnreserved or 0) < 0 then illegal = "Espíritu insuficiente" end
+  if build.spec:CountAllocNodes() > S.LEVEL - 1 + build.acts[build.maxActs].questPoints then illegal = "puntos de árbol de más" end
   -- Final: cálculo completo con EHP
   S.HOOK.full = true
   local st = S.finalStats()
@@ -742,12 +1054,13 @@ local function runJob(job)
     Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
     Speed = out.Speed, AreaOfEffectRadius = out.AreaOfEffectRadius, ProjectileCount = out.ProjectileCount,
     PierceCount = out.PierceCount, ChainMax = out.ChainMax, CritChance = out.CritChance,
-    Str = out.Str, Dex = out.Dex, Int = out.Int, req = reqCache, reqOK = attrPenalty(out) == 0,
+    Str = out.Str, Dex = out.Dex, Int = out.Int, req = { Str = out.ReqStr, Dex = out.ReqDex, Int = out.ReqInt }, reqOK = attrPenalty(out) == 0,
     FireResist = out.FireResist, ColdResist = out.ColdResist, LightningResist = out.LightningResist,
     ChaosResist = out.ChaosResist, resOK = resPenalty(out) == 0,
     PhysMaxHit = st.PhysMaxHit, FireMaxHit = st.FireMaxHit, ColdMaxHit = st.ColdMaxHit,
     LightningMaxHit = st.LightningMaxHit, ChaosMaxHit = st.ChaosMaxHit, EvadeChance = st.EvadeChance,
-    BlockChance = st.BlockChance,
+    BlockChance = st.BlockChance, worstHit = worstHit(out), targets = targetsOf(out), mode = MODE,
+    illegal = illegal, anoint = anoint, runePrice = runeSpent,
     uniquesPrice = spent, rarePrice = 0, uniques = uniques, supports = S.names((function()
       local l = {}
       for i = 2, #S.mainGroup().gemList do l[#l + 1] = S.mainGroup().gemList[i].gemData end
@@ -784,7 +1097,9 @@ local function runJob(job)
     local g = S.gemByName(nm)
     if g and g.tags and g.tags.lineage then r.lineagePrice = r.lineagePrice + ((job.lineagePrices or {})[nm] or 0) end
   end
-  r.price = r.uniquesPrice + r.rarePrice + r.lineagePrice
+  r.price = r.uniquesPrice + r.rarePrice + r.lineagePrice + r.runePrice
+  r.unpriced = {}
+  for _, t in pairs(uniques) do if not prices[t] then r.unpriced[#r.unpriced + 1] = t end end
   r.overBudget = r.price > CAP[budget] * 1.1 or nil   -- margen del 10 % (precios orientativos)
   r.forced = job.forced
   -- Habilidades del grupo (p. ej. las que crea un soporte) con su DPS
@@ -798,17 +1113,20 @@ end
 
 if PHASE2_LIB then
   -- Modo librería (optimizer/phase3.lua)
-  return { S = S, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, uniquesFor = uniquesFor, findBase = findBase,
-           resPenalty = resPenalty, attrPenalty = attrPenalty, refreshRequirements = refreshRequirements,
+  return { S = S, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, canGiantsBlood = canGiantsBlood, uniquesFor = uniquesFor, findBase = findBase,
+           resPenalty = resPenalty, attrPenalty = attrPenalty, refreshRequirements = function() end, worstHit = worstHit, targetsOf = targetsOf,
            snapshotItems = snapshotItems, EXTRA_SLOTS = EXTRA_SLOTS, updateExclude = updateExclude, socketNodes = socketNodes,
            uniqueJewelList = uniqueJewelList, uniqueOK = uniqueOK, CAP = CAP, restoreSpirit = function(list)
              for _, entry in ipairs(list or {}) do
-               local gems = {}
+               local gems, levels = {}, {}
                for nm in tostring(entry):gmatch("[^+]+") do
+                 local lv = nm:match("%(nv%. (%d+)%)")
+                 nm = nm:gsub("%s*%(nv%. %d+%)", "")
+                 if lv then levels[#gems + 1] = tonumber(lv) end
                  local g = S.gemByName((nm:gsub("^%s+", ""):gsub("%s+$", "")))
                  if g then gems[#gems + 1] = g end
                end
-               if #gems > 0 then addGroup(gems) end
+               if #gems > 0 then addGroup(gems, #levels == #gems and levels or nil) end
              end
            end }
 end
