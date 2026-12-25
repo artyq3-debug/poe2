@@ -462,19 +462,19 @@
   "ascId": 2,
   "ascendancy": "Chronomancer",
   "classId": 7,
-  "gemId": "Metadata/Items/Gems/SkillGemInevitableAgony",
-  "name": "Inevitable Agony",
-  "node": "Inevitability",
-  "nodeId": 42035
+  "gemId": "Metadata/Items/Gems/SkillGemTemporalRift",
+  "name": "Temporal Rift",
+  "node": "Footprints in the Sand",
+  "nodeId": 26638
  },
  {
   "ascId": 2,
   "ascendancy": "Chronomancer",
   "classId": 7,
-  "gemId": "Metadata/Items/Gems/SkillGemTemporalRift",
-  "name": "Temporal Rift",
-  "node": "Footprints in the Sand",
-  "nodeId": 26638
+  "gemId": "Metadata/Items/Gems/SkillGemInevitableAgony",
+  "name": "Inevitable Agony",
+  "node": "Inevitability",
+  "nodeId": 42035
  },
  {
   "ascId": 3,
@@ -525,19 +525,19 @@
   "ascId": 2,
   "ascendancy": "Spirit Walker",
   "classId": 8,
-  "gemId": "Metadata/Items/Gems/SkillGemVividStampede",
-  "name": "Vivid Stampede",
-  "node": "Vivid Stampede",
-  "nodeId": 41401
+  "gemId": "Metadata/Items/Gems/SkillGemPrimalBounty",
+  "name": "Primal Bounty",
+  "node": "Primal Bounty",
+  "nodeId": 46070
  },
  {
   "ascId": 2,
   "ascendancy": "Spirit Walker",
   "classId": 8,
-  "gemId": "Metadata/Items/Gems/SkillGemPrimalBounty",
-  "name": "Primal Bounty",
-  "node": "Primal Bounty",
-  "nodeId": 46070
+  "gemId": "Metadata/Items/Gems/SkillGemVividStampede",
+  "name": "Vivid Stampede",
+  "node": "Vivid Stampede",
+  "nodeId": 41401
  },
  {
   "ascId": 2,
