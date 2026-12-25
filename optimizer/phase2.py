@@ -140,8 +140,7 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     for k, c in combos.items():
         if k in p2:
             by_asc.setdefault(c["ascendancy"], []).append(c)
-    from optimizer.phase2_report import ratios
-    boss = ratios()
+    from optimizer.phase2_report import boss_factor
     wtype = {}
     for f in ("sword", "axe", "mace"):
         txt = (SRC / "Data" / "Bases" / f"{f}.lua").read_text()
@@ -154,7 +153,7 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
         picks = {}
         for c in sorted(lst, key=lambda c: -(c["baseObj"] + max(best(c, "topGain", "gain"), 0)))[:per_gain]:
             picks[c["key"]] = c
-        dps = lambda c: c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1) * boss.get((c["ascendancy"], c["gem"]), (1, None))[0]
+        dps = lambda c: c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1) * boss_factor(p2[c["key"]])[0]
         hit = lambda c: c["basePool"] * max(best(c, "topPool", "poolRatio"), 1)   # golpe máximo del peor tipo
         score = {"single": dps, "area": lambda c: dps(c) * (c.get("targets") or 1),
                  "defense": lambda c: dps(c) * hit(c) ** 1.5}[MODE]
@@ -175,7 +174,7 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
         # build entera, así que se prueba siempre como variante propia.
         if wtype.get((r["items"].get("Weapon 1") or {}).get("base")) in ("Two Hand Sword", "Two Hand Axe", "Two Hand Mace"):
             variants.append({"pieces": ["Giant's Blood"], "items": [], "nodes": ["Giant's Blood"]})
-        base = {k: r.get(k) for k in ("class", "ascendancy", "gem", "gemId", "supports", "tree", "ascNodes", "grantedBy")}
+        base = {k: r.get(k) for k in ("class", "ascendancy", "gem", "gemId", "supports", "tree", "ascNodes", "grantedBy", "variant", "nodeAttr")}
         base["classId"] = cid.get(r["class"])
         base["weapon"] = r["items"].get("Weapon 1", {}).get("base") or "ninguna"
         for v in variants:

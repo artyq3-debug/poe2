@@ -41,7 +41,17 @@ def ratios() -> dict:
     return out
 
 
+def boss_factor(r: dict, rat: dict | None = None) -> tuple[float, str | None]:
+    """Uso real contra un jefe con la cadencia de ESTA build; sin detalle, el medido en el cribado."""
+    if r.get("detail"):
+        a = adjust(r["detail"])
+        return (a["ratio"], a["kind"]) if a["kind"] else (1.0, None)
+    return (rat or {}).get((r["ascendancy"], r["gem"]), (1.0, None))
+
+
 def coverage(r: dict, tags: str) -> float:
+    if r.get("targets"):
+        return r["targets"]
     cov = 1.0
     if "AoE" in tags and r.get("AreaOfEffectRadius"):
         cov = max(cov, (r["AreaOfEffectRadius"] / 18) ** 2)
@@ -57,7 +67,7 @@ def main() -> int:
     tags = {s["name"]: s.get("tags") or "" for s in cat["skills"]}
     rat = ratios()
     for r in ok:
-        f, kind = rat.get((r["ascendancy"], r["gem"]), (1.0, None))
+        f, kind = boss_factor(r, rat)
         r["boss"] = r["DPS"] * f
         r["kind"] = kind
         r["map"] = r["DPS"] * coverage(r, tags.get(r["gem"], ""))

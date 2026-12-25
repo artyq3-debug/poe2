@@ -10,7 +10,7 @@ import gzip
 import json
 from pathlib import Path
 
-from optimizer.phase2_report import coverage, ratios
+from optimizer.phase2_report import boss_factor, coverage, ratios
 from optimizer.screen import OUT as SCREEN_OUT
 from optimizer.screen_html import TEMPLATE, WEB
 
@@ -31,7 +31,7 @@ def main() -> int:
     rat = ratios()
     out = []
     for r in rows:
-        f, kind = rat.get((r["ascendancy"], r["gem"]), (1.0, None))
+        f, kind = boss_factor(r, rat)
         t = tags.get(r["gem"], "")
         tree = [str(x) for x in r.get("tree", [])]
         asc = [str(x) for x in r.get("ascNodes", [])]

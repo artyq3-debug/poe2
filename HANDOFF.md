@@ -242,6 +242,20 @@ Los resultados con 0.27 (commit e2cd14a) no valen. Fallos encontrados y corregid
 Añadido: runas/núcleos/ídolos con precio, ungüento del amuleto, elección de base, calidad en armaduras, gemas de Espíritu al
 nivel que permiten los atributos. Objetivo nuevo con golpe máximo real (P2_MINHIT=6000) y modos P2_MODE=single|area|defense →
 results/final, final_area, final_tank; `final_report.py` saca 4 listas por presupuesto.
+
+Segunda revisión (25-12, noche; la cadena lanzada antes se canceló):
+10. Partes de las habilidades: PoB separa muchas en partes («Base»/«Sand Disk», tótem/disparo) y solo se miraba la primera.
+    Unas 90 salían «sin daño» (Sandblast, Shield Wall, Rolling Slam, Siege Ballista…). `bestVariant()` elige la mejor parte y se
+    guarda en `variant`; las que no salen en cada uso (Final Strike, Vs Frozen…) llevan `rate`.
+11. Unas 90 habilidades «showAverage» (Skyfall, Snap, Flameblast, Sunder…): CombinedDPS es el daño de un uso, no por segundo,
+    y sin dolencias. `mainDps()` lo pasa a DPS. El daño continuo de Incinerate y similares tampoco contaba.
+12. Escudo o segunda arma obligatorios (Shield Wall, Gladiator's Prowess): ahora se equipan.
+13. 21 soportes que añaden habilidades con condiciones que la build no cumple contra un jefe ya no suman.
+14. Maná/vida: coste imposible de pagar = build no válida (`costOK`); `manaSecs` = segundos atacando sin parar.
+    El coste de Eviscerate/Flicker Strike/Infernal Step es por uso, no por golpe.
+15. El factor de uso real (Gloria, cadáveres…) se calcula con la cadencia de la build final (`detail`).
+16. Los nodos de atributo se rehacían con otro atributo al reconstruir (combos y restats, ~3 %): `nodeAttr`.
+17. Los errores del cribado ya no se callan (salen en el registro) y `results/screen/sin_dano.json` lista lo que queda a 0.
 Sigue sin modelar: elecciones de campaña, joyas con radio en los mejores huecos, varias maldiciones, desgaste de frascos.
 
 ## Siguiente paso

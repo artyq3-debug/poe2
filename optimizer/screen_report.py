@@ -15,7 +15,7 @@ import csv
 import gzip
 import json
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,19 +26,25 @@ OUT = ROOT / "results" / "screen"
 
 
 def load() -> tuple[list[dict], int]:
-    rows, nodmg = [], set()
+    rows, nodmg, errors = [], set(), Counter()
     for line in (OUT / "raw.jsonl").read_text().splitlines():
         r = json.loads(line)
         if r.get("error"):
             if r["error"] == "sin daño":
                 nodmg.add(r["gem"])
+            else:
+                errors[str(r["error"])[:160]] += 1
             continue
         r["DxD"] = r["DPS"] * (r.get("TotalEHP") or 0) / 1e6
         if len(r.get("ascNodes") or []) <= 1:
             # PoB 0.26 no trae nodos para esta ascensión (p. ej. Abyssal Lich): sería la clase sin ascensión.
             continue
         rows.append(r)
-    return rows, len(nodmg)
+    with_dmg = {r["gem"] for r in rows}
+    (OUT / "sin_dano.json").write_text(json.dumps(sorted(nodmg - with_dmg), ensure_ascii=False, indent=1))
+    for e, n in errors.most_common(20):
+        print(f"ERROR ×{n}: {e}")
+    return rows, len(nodmg - with_dmg)
 
 
 def load_conditioned() -> dict:
@@ -107,7 +113,7 @@ def main() -> int:
 
     md = ["# Fase 1 — cribado: clase de ascensión × habilidad principal", "",
           f"Trabajos hechos: **{done} de {n_jobs}** (clase × habilidad; cada uno da una fila por ascensión). "
-          f"Filas con daño: {len(rows)}. Habilidades sin daño propio (auras, buffs, etc.): {nodmg}.", "",
+          f"Filas con daño: {len(rows)}. Habilidades sin daño propio (auras, buffs, etc.): {nodmg} (lista en sin_dano.json).", "",
           "**Qué cubre cada número.** Heurístico, no exhaustivo: árbol greedy (objetivo ln DPS + 0,5·ln(Vida+ES)), "
           "5 soportes greedy (sin soportes de linaje), 8 puntos de ascensión greedy, nivel 90, "
           "equipo estándar igual para todos (arma blanca de la mejor base con calidad 20; resto raros con +60 vida "

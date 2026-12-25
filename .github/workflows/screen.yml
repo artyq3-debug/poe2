@@ -67,7 +67,7 @@ jobs:
 
   merge:
     needs: shard
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -86,7 +86,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git add results/screen/ranking.md results/screen/ranking.csv results/screen/raw.jsonl.gz \
-                  results/screen/catalogo.json results/screen/concedidas.json
+                  results/screen/catalogo.json results/screen/concedidas.json results/screen/sin_dano.json
           git commit -m "Cribado fase 1: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
 

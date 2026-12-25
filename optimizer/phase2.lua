@@ -63,15 +63,25 @@ local DEATH_SUPPORTS = { ["Bone Shrapnel"] = true, ["Bursting Plague"] = true, [
   ["Fiery Death"] = true, ["Frozen Spite"] = true, ["Impending Doom"] = true, ["Infernal Empowerment"] = true,
   ["Tawhoa's Tending"] = true, ["Volatile Shades"] = true, ["Xibaqua's Rending"] = true,
   ["Armour Implosion"] = true, ["Battershout"] = true, ["Runeforged Blades"] = true,
-  ["Deadly Resolve"] = true, ["Wind Wave"] = true }
+  ["Deadly Resolve"] = true, ["Wind Wave"] = true,
+  -- Revisión del 25-12: piden algo que la build no pone por sí sola (armadura rota del todo, dolencias que el propio
+  -- soporte impide causar, Runic Ward, generar cargas, maná lleno, objetivos clavados, enemigos cercanos…).
+  ["Armour Explosion"] = true, ["Catalysing Elements"] = true, ["Charged Sparks"] = true, ["Polar Sparks"] = true,
+  ["Lunar Bombardment"] = true, ["Greatwolf's Bane"] = true, ["Coursing Current"] = true, ["Darktongue's Reproach"] = true,
+  ["Explosive Retreat"] = true, ["Fist Of Kalguur"] = true, ["Mana Burst"] = true, ["Morrigan's Insight"] = true,
+  ["Quill Burst"] = true, ["Trickster's Shard"] = true, ["Electromagnetism"] = true, ["Dismember I"] = true,
+  ["Dismember II"] = true, ["Flame Pillar"] = true, ["Haemocrystals"] = true, ["Solerai's Spite"] = true,
+  ["Grounding Rod"] = true }
 local function updateExclude()
   local ex = {}
   local g = S.mainGroup()
   for i = 2, #(g and g.gemList or {}) do
     local gd = g.gemList[i].gemData
-    if gd and DEATH_SUPPORTS[gd.name] and gd.additionalGrantedEffectId1 then
-      local ge = data.skills[gd.additionalGrantedEffectId1]
-      if ge and ge.name then ex[ge.name] = true end
+    if gd and DEATH_SUPPORTS[gd.name] then
+      for k = 1, 4 do
+        local ge = data.skills[gd["additionalGrantedEffectId" .. k] or ""]
+        if ge and ge.name then ex[ge.name] = true end
+      end
     end
   end
   S.HOOK.exclude = ex
@@ -97,6 +107,39 @@ local function spiritPenalty(out)
   if u and u < 0 then return 2 + (-u) / 30 end
   return 0
 end
+-- Una habilidad cuyo coste no se puede pagar ni una vez no es una build válida.
+local CURJOB  -- trabajo en curso
+local BURST = { ["Eviscerate"] = true, ["Flicker Strike"] = true, ["Infernal Step"] = true }
+-- Segundos que se puede atacar sin parar antes de quedarse sin maná (regeneración, robo y un frasco de maná aparte).
+local FLASK_MANA = 60
+local FLASK_LIFE = 100
+local function drainSecs(out, res, flask)
+  -- El coste es por uso: en estas PoB multiplica la velocidad por los golpes de cada uso.
+  local burst = BURST[CURJOB and CURJOB.gem or ""] and out.AverageBurstHits or 1
+  local rate = (out[res .. "PerSecondCost"] or 0) > 0 and out[res .. "PerSecondCost"] or (out[res .. "Cost"] or 0) * (out.Speed or 0)
+  rate = rate / math.max(1, burst)
+  if rate <= 0 then return 999 end
+  local net = rate - (out[res .. "RegenRecovery"] or 0) - (out[res .. "LeechGainRate"] or 0) - flask
+  if net <= 0 then return 999 end
+  return math.min(999, (out[res .. "Unreserved"] or out[res] or 0) / net)
+end
+-- Con el coste en vida (Lifetap, Blood Magic) lo que se agota es la vida.
+local function manaSecs(out)
+  return math.min(drainSecs(out, "Mana", FLASK_MANA), drainSecs(out, "Life", FLASK_LIFE))
+end
+local function costPenalty(out)
+  local p = 0
+  local mc, mu = out.ManaCost or 0, out.ManaUnreserved or out.Mana or 0
+  if mc > mu then p = p + 1 + math.log(mc / math.max(mu, 1)) end
+  local lc, lu = out.LifeCost or 0, out.LifeUnreserved or out.Life or 0
+  if lc >= lu and lc > 0 then p = p + 1 + math.log(lc / math.max(lu, 1)) end
+  return p
+end
+-- Quedarse sin maná en pocos segundos resta (suave: hasta ~1) para que busque coste, robo o regeneración.
+local function sustainPenalty(out)
+  if os.getenv("NOSUS") then return 0 end
+  return 0.4 * math.max(0, math.log(8 / math.max(manaSecs(out), 0.02)))
+end
 -- Modos (P2_MODE): single = un objetivo, area = DPS × enemigos alcanzados, defense = daño con defensa.
 -- En todos, aguantar menos de P2_MINHIT del peor tipo de daño penaliza mucho (no es una build jugable).
 local MODE = os.getenv("P2_MODE") or "single"
@@ -121,7 +164,11 @@ local function targetsOf(out)
   local tags = g and g.tags or {}
   if ge and SEEK[ge.name] then return SEEK[ge.name] end
   local t = 1
-  if tags.area and not tags.strike and out.AreaOfEffectRadius then
+  -- Un golpe cuerpo a cuerpo (Strike) da a uno, salvo que la parte elegida sea un área que dura (disco de Sandblast).
+  local v = CURJOB and CURJOB.variant
+  local ss = v and data.skills[v.effect] and data.skills[v.effect].statSets[v.set]
+  local lasting = ss and ss.baseFlags and ss.baseFlags.area and ss.baseFlags.duration
+  if tags.area and (not tags.strike or lasting) and out.AreaOfEffectRadius then
     t = math.max(t, 0.25 * math.pi * (out.AreaOfEffectRadius / 10) ^ 2)
   end
   if out.ProjectileCount then
@@ -136,11 +183,17 @@ local function survival(out)
 end
 -- El golpe máximo necesita la parte defensiva del cálculo (medido: no cuesta más tiempo).
 S.FAST.skipEHP, S.TREE_FAST.skipEHP, S.FAST.requirementsGems = nil, nil, nil
+-- Por debajo del golpe mínimo: 3·ln, más un escalón corto (5·ln en el último 15 %) para que ninguna build se
+-- quede a las puertas (5.500 de 6.000) y luego la lista final la descarte.
+local function hitPenalty(w)
+  local x = math.max(0, math.log(MINHIT / w))
+  return 3 * x + 5 * math.min(x, 0.15)
+end
 S.HOOK.objective = function(out)
   updateExclude()
   local w = worstHit(out)
-  local v = math.log(S.dpsOf(out) + 1) - attrPenalty(out) - resPenalty(out) - spiritPenalty(out)
-            - 3 * math.max(0, math.log(MINHIT / w))
+  local v = math.log(S.dpsOf(out) + 1) - attrPenalty(out) - resPenalty(out) - spiritPenalty(out) - costPenalty(out) - sustainPenalty(out)
+            - hitPenalty(w)
   if MODE == "defense" then
     return v + S.LAMBDA * math.log(S.poolOf(out) + 1) + 1.5 * math.log(w) + survival(out)
   end
@@ -892,7 +945,9 @@ local function runJob(job)
       end
     end
     -- 1b) Mano secundaria (en la primera vuelta; en la segunda se re-optimizan sus mods)
-    if round == 1 and baseNames["Weapon 1"] and not locked["Weapon 2"] and not baseNames["Weapon 2"] then
+    if round == 1 and baseNames["Weapon 1"] and not locked["Weapon 2"]
+       and (not baseNames["Weapon 2"] or S.needsShield(data.gems[job.gemId].grantedEffect)
+         or S.needsDual(data.gems[job.gemId].grantedEffect)) then
       local mb = findBase(baseNames["Weapon 1"])
       resetCalc()
       local bestV, bestB, bestIt, bestGB = S.objective(calcBase)
@@ -967,6 +1022,8 @@ local function runJob(job)
     if round < rounds then runeSpent = chooseRunes(budget, job.runePrices or {}, log, gr and gr.slot) end
     -- 3) Soportes (con linaje), 4) árbol desde cero con el equipo nuevo, 5) ascensión
     S.fullRecalc()
+    -- Con equipo de verdad puede ganar otra parte de la habilidad que con el arma blanca del cribado.
+    if job.variant then job.variant = S.bestVariant() or job.variant; resetCalc() end
     local _, _, supPool = S.chooseSupports()
     spiritPicked = chooseSpirit(5)
     S.fullRecalc()
@@ -1050,7 +1107,7 @@ local function runJob(job)
   local r = {
     key = job.key, ascendancy = job.ascendancy, class = job.class, gem = job.gem, gemId = job.gemId, budget = budget,
     DPS = (function() updateExclude(); return S.dpsOf(out) end)(), FullDPS = out.FullDPS,
-    excluded = (function() local l = {} for k in pairs(S.HOOK.exclude or {}) do l[#l + 1] = k end return l end)(), CombinedDPS = out.CombinedDPS, TotalEHP = out.TotalEHP,
+    excluded = (function() local l = {} for k in pairs(S.HOOK.exclude or {}) do l[#l + 1] = k end return l end)(), CombinedDPS = S.mainDps(out), TotalEHP = out.TotalEHP,
     Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
     Speed = out.Speed, AreaOfEffectRadius = out.AreaOfEffectRadius, ProjectileCount = out.ProjectileCount,
     PierceCount = out.PierceCount, ChainMax = out.ChainMax, CritChance = out.CritChance,
@@ -1060,12 +1117,13 @@ local function runJob(job)
     PhysMaxHit = st.PhysMaxHit, FireMaxHit = st.FireMaxHit, ColdMaxHit = st.ColdMaxHit,
     LightningMaxHit = st.LightningMaxHit, ChaosMaxHit = st.ChaosMaxHit, EvadeChance = st.EvadeChance,
     BlockChance = st.BlockChance, worstHit = worstHit(out), targets = targetsOf(out), mode = MODE,
-    illegal = illegal, anoint = anoint, runePrice = runeSpent,
+    costOK = costPenalty(out) == 0, manaSecs = manaSecs(out), sustain = { out.ManaCost, out.LifeCost, out.Speed, out.ManaRegenRecovery, out.ManaLeechGainRate, out.LifeRegenRecovery, out.LifeLeechGainRate, out.ManaPerSecondCost, out.LifePerSecondCost }, ManaCost = out.ManaCost, LifeCost = out.LifeCost, ManaUnreserved = out.ManaUnreserved,
+    variant = job.variant, detail = S.realismDetail(job.gemId, out), illegal = illegal, anoint = anoint, runePrice = runeSpent,
     uniquesPrice = spent, rarePrice = 0, uniques = uniques, supports = S.names((function()
       local l = {}
       for i = 2, #S.mainGroup().gemList do l[#l + 1] = S.mainGroup().gemList[i].gemData end
       return l
-    end)()), tree = S.allocatedIds(false), ascNodes = S.allocatedIds(true), items = snapshotItems(),
+    end)()), tree = S.allocatedIds(false), nodeAttr = S.nodeAttrs(), ascNodes = S.allocatedIds(true), items = snapshotItems(),
     seconds = os.clock() - t0, log = log, spirit = spiritPicked, offhand = baseNames["Weapon 2"],
     SpiritUnreserved = out.SpiritUnreserved, Spirit = out.Spirit,
   }
@@ -1133,6 +1191,7 @@ end
 for line in io.lines(ARGS[1]) do
   if line:match("%S") then
     local job = dkjson.decode(line)
+    CURJOB = job
     local ok, res = pcall(runJob, job)
     if not ok then res = { key = job.key, gem = job.gem, ascendancy = job.ascendancy, budget = job.budget, error = tostring(res) } end
     io.stdout:write("@@P2@@", dkjson.encode(res), "\n")

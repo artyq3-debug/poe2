@@ -128,6 +128,25 @@ end
 -- penalización por requisitos) sin duplicar el greedy del árbol y de los soportes.
 local HOOK = { full = false, objective = nil }
 
+-- Fracción de los usos en que sale la parte elegida de la habilidad (v.rate): PoB calcula «Final Strike» como si
+-- todos los golpes fuesen el último de la serie.
+local partRate = 1
+-- DPS por segundo de la habilidad principal. En unas 90 habilidades (showAverage: Skyfall, Snap, Flameblast, Sunder…)
+-- CombinedDPS de PoB no es por segundo sino el daño de UN uso, y además sin sangrado, veneno ni quemadura.
+local function mainDps(out)
+  local comb, avg = out.CombinedDPS or 0, out.AverageDamage or 0
+  local dot = math.max(out.TotalDotDPS or 0, out.TotalDot or 0)
+  local rate = out.HitSpeed or out.Speed or 0
+  local m = math.max(1, out.CullMultiplier or 1) * (out.ReservationDpsMultiplier or 1)
+  local imp = out.ImpaleDPS or 0
+  local function same(a, b) return math.abs(a - b) <= 1e-3 * math.max(a, b) end
+  if avg > 0 and comb > 0 and same(comb / m, avg + imp) and not same(comb / m, (out.TotalDPS or 0) + imp + dot) then
+    -- Sin ritmo propio (se dispara sola): una vez por segundo, o por enfriamiento si es más largo.
+    if rate <= 0 then return ((avg + imp) / math.max(1, out.Cooldown or 1) + dot) * m end
+    return ((out.TotalDPS or 0) + imp * rate + dot) * m
+  end
+  return math.max(comb, dot)
+end
 local function dpsOf(out)
   local f = out.FullDPS
   -- Habilidades que solo se disparan al morir un enemigo (Bone Shrapnel, Fiery Death, Impending
@@ -147,12 +166,12 @@ local function dpsOf(out)
     for _, sk in ipairs(out.SkillDPS) do
       if sk.name == HOOK.mainName or sk.source == HOOK.mainName then mainPart = mainPart + (sk.dps or 0) * (sk.count or 1) end
     end
-    local comb = out.CombinedDPS or 0
+    local comb = mainDps(out)
     if mainPart > comb * 1.05 then f = f - mainPart + comb end
   end
   -- FullDPS puede salir infinito o NaN (p. ej. Living Lightning: ritmo de disparo sin límite en PoB 0.26).
-  if HOOK.full and f and f == f and f < 1e12 and f > 0 then return f end
-  return (out.CombinedDPS or 0) + (out.Minion and out.Minion.CombinedDPS or 0)
+  if HOOK.full and f and f == f and f < 1e12 and f > 0 then return f * partRate end
+  return mainDps(out) * partRate + (out.Minion and mainDps(out.Minion) or 0)
 end
 
 local function poolOf(out)
@@ -168,7 +187,68 @@ local function mainGroup() return build.skillsTab.socketGroupList[1] end
 
 local function mainActiveSkill()
   local g = mainGroup()
-  return g and g.displaySkillList and g.displaySkillList[1]
+  return g and g.displaySkillList and (g.displaySkillList[g.mainActiveSkill or 1] or g.displaySkillList[1])
+end
+
+-- Una gema puede tener varias habilidades (tótem y su ataque) y cada una varias partes (Sandblast: Base y Sand
+-- Disk). PoB muestra la primera; aquí se elige la que más daño hace y se guarda en el resultado (variant).
+-- Partes que no salen en cada uso: el último golpe de una serie de N, contra un enemigo congelado (un jefe casi nunca
+-- lo está), saliendo de sigilo o tras un bloqueo.
+local PART_RATE = { ["Final Strike"] = 1 / 3, ["Third Strike"] = 1 / 3, ["Fourth Strike"] = 1 / 4, ["Vs Frozen"] = 0,
+                    ["Ambushing"] = 0.25, ["Stealth"] = 0.25, ["Gladiator's Prowess/Explosion"] = 1 / 3,
+                    ["Rapid Assault/Explosion"] = 1 / 3, ["Haemorrhage/Explosion"] = 1 / 3 }
+local function applyVariant(v)
+  partRate = v and v.rate or 1
+  local g = mainGroup()
+  if not (v and g and g.gemList[1]) then return end
+  g.mainActiveSkill = v.skill
+  g.gemList[1].statSet = g.gemList[1].statSet or {}
+  g.gemList[1].statSet[v.effect] = v.set
+end
+-- Habilidades secundarias que solo salen al morir un enemigo: no cuentan contra un jefe.
+local function onDeath(ge)
+  local d = (ge.description or ""):lower()
+  return d:match("slain") or d:match("on death") or d:match("when .-dies") or d:match("killing") or false
+end
+local function bestVariant()
+  local g = mainGroup()
+  local list = {}
+  for k, act in ipairs(g and g.displaySkillList or {}) do
+    local ge = act.activeEffect.grantedEffect
+    local main = act.activeEffect.srcInstance == g.gemList[1]
+    if (k == 1 or main) and not ge.support and (k == 1 or not onDeath(ge)) then
+      for i, ss in ipairs(ge.statSets or {}) do list[#list + 1] = { skill = k, effect = ge.id, set = i, name = ge.name, label = ss.label } end
+      if not ge.statSets or #ge.statSets == 0 then list[#list + 1] = { skill = k, effect = ge.id, set = 1, name = ge.name } end
+    end
+  end
+  if #list <= 1 then return nil end
+  local best, bestV
+  local first = {}   -- DPS de la primera parte (golpes normales) de cada habilidad
+  for _, v in ipairs(list) do
+    applyVariant(v)
+    fullRecalc()
+    local d = dpsOf(build.calcsTab.mainOutput)
+    local pr = PART_RATE[v.label or ""] or PART_RATE[v.name .. "/" .. tostring(v.label)]
+    if v.set == 1 then first[v.effect] = d end
+    if pr and v.set > 1 then
+      -- El resto de los usos hacen el daño de la parte normal.
+      v.rate = d > 0 and math.min(1, pr + (1 - pr) * math.min(1, (first[v.effect] or 0) / d)) or 0
+      d = d * v.rate
+    end
+    if not bestV or d > bestV * 1.001 then best, bestV = v, d end
+  end
+  applyVariant(best)
+  fullRecalc()
+  return best
+end
+-- Habilidades que solo funcionan con dos armas iguales en las manos (Gladiator's Prowess).
+local function needsDual(ge)
+  return ge.skillTypes and ge.skillTypes[SkillType.DualWieldOnly] or false
+end
+-- Habilidades que golpean con el escudo: sin escudo no hacen nada.
+local function needsShield(ge)
+  for _, ss in ipairs(ge.statSets or {}) do if ss.baseFlags and ss.baseFlags.shieldAttack then return true end end
+  return false
 end
 
 ---------------------------------------------------------------------------
@@ -426,6 +506,7 @@ local function grantFor(gem)
 end
 
 local function newBase(classId, gem, weaponBase)
+  partRate = 1
   newBuild()
   build.spec:SelectClass(classId)
   build.characterLevel = LEVEL
@@ -450,6 +531,22 @@ local function newBase(classId, gem, weaponBase)
     build.itemsTab.slots[gr.slot]:SetSelItemId(it.id)
     build.itemsTab:PopulateSlots()
   end
+  if needsDual(gem.grantedEffect) and weaponBase and not gr then
+    local it = makeItem("Rarity: NORMAL\n" .. weaponBase.name .. "\nQuality: 20")
+    build.itemsTab:AddItem(it, true)
+    build.itemsTab.slots["Weapon 2"]:SetSelItemId(it.id)
+    build.itemsTab:PopulateSlots()
+  end
+  if needsShield(gem.grantedEffect) and not (gr and gr.slot == "Weapon 2") then
+    local sb = topBase(function(b) return b.tags and b.tags.shield and (b.armour and b.armour.ArmourBase or b.armour and b.armour.ArmourMin) end)
+      or topBase(function(b) return b.tags and b.tags.shield end)
+    if sb then
+      local itemShield = makeItem("Rarity: NORMAL\n" .. sb.name .. "\nQuality: 20")
+      build.itemsTab:AddItem(itemShield, true)
+      build.itemsTab.slots["Weapon 2"]:SetSelItemId(itemShield.id)
+      build.itemsTab:PopulateSlots()
+    end
+  end
   -- Atributo de los nodos de atributo: el principal de la gema.
   local attr = 1
   if (gem.reqDex or 0) > (gem.reqStr or 0) and (gem.reqDex or 0) >= (gem.reqInt or 0) then attr = 2
@@ -470,7 +567,7 @@ local function finalStats()
   fullRecalc()
   local out = build.calcsTab.mainOutput
   return {
-    DPS = dpsOf(out), TotalDPS = out.TotalDPS, TotalDot = out.TotalDot, MinionDPS = out.Minion and out.Minion.CombinedDPS,
+    DPS = dpsOf(out), TotalDPS = out.TotalDPS, TotalDot = out.TotalDot, MinionDPS = out.Minion and mainDps(out.Minion),
     Life = out.Life, EnergyShield = out.EnergyShield, Armour = out.Armour, Evasion = out.Evasion,
     TotalEHP = out.TotalEHP, FireResist = out.FireResist, ColdResist = out.ColdResist,
     LightningResist = out.LightningResist, ChaosResist = out.ChaosResist,
@@ -487,6 +584,19 @@ local function allocatedIds(ascOnly)
   end
   table.sort(ids)
   return ids
+end
+
+-- Atributo elegido en cada nodo de atributo asignado ({"id": 1 Fuerza | 2 Destreza | 3 Inteligencia}).
+local function nodeAttrs()
+  local t = {}
+  for id, node in pairs(build.spec.allocNodes) do
+    if node.isAttribute then
+      for i, o in ipairs((build.spec.tree.nodes[id] or {}).options or {}) do
+        if o.name == node.dn then t[tostring(id)] = i end
+      end
+    end
+  end
+  return t
 end
 
 local function names(list)
@@ -507,7 +617,7 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
   local t0 = now()
   local cls = build.spec.tree.classes[classId]
   -- 1) Arma: la base que más objetivo da sin árbol ni soportes.
-  local bestW, bestObj
+  local bestW, bestObj, variant
   local wbases = weaponBasesFor(gem.grantedEffect)
   local gr = grantFor(gem)
   if gr and gr.slot == "Weapon 1" then wbases = { gr.item.base } end
@@ -525,20 +635,29 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
     end
     wbases = ok
   end
+  if needsShield(gem.grantedEffect) or needsDual(gem.grantedEffect) then
+    local ok = {}
+    for _, wb in ipairs(wbases) do if wb.tags and wb.tags.onehand then ok[#ok + 1] = wb end end
+    wbases = #ok > 0 and ok or { topBase(function(b) return b.type == "One Hand Mace" end) }
+  end
   if #wbases == 0 then wbases = { false } end
   for _, wb in ipairs(wbases) do
     newBase(classId, gem, wb or nil)
+    local v = bestVariant()
     local o = objective(build.calcsTab.mainOutput)
-    if not bestObj or o > bestObj then bestW, bestObj = wb, o end
+    if not bestObj or o > bestObj then bestW, bestObj, variant = wb, o, v end
   end
   local tp = tick("arma", t0)
   newBase(classId, gem, bestW or nil)
+  applyVariant(variant)
+  fullRecalc()
   if dpsOf(build.calcsTab.mainOutput) <= 0 then
     emit({ classId = classId, class = cls.name, gem = gem.name, gemId = gemId, error = "sin daño" })
     return
   end
   -- 2) Soportes sin árbol, 3) árbol greedy, 4) soportes otra vez con el árbol.
   local sup, nCands, supPool = chooseSupports()
+  if variant then variant = bestVariant() end  -- con soportes puede ganar otra parte de la habilidad
   tp = tick("soportes1", tp)
   local treeEvals = greedyTree()
   tp = tick("arbol", tp)
@@ -567,7 +686,7 @@ local function runJob(classId, gemId, onlyAsc, forceNode)
       local r = {
         classId = classId, class = cls.name, ascendancy = asc.name, gem = gem.name, gemId = gemId,
         tags = gem.tagString, weapon = bestW and bestW.name or "ninguna", supports = names(supA),
-        level = LEVEL, lambda = LAMBDA, boss = BOSS,
+        variant = variant, nodeAttr = nodeAttrs(), level = LEVEL, lambda = LAMBDA, boss = BOSS,
         treePoints = #treeIds, tree = treeIds, ascNodes = allocatedIds(true),
         supportCandidates = nCands, treeEvals = treeEvals, ascEvals = ascEvals,
         secondsClass = tClass, secondsAsc = now() - t1, grantedBy = forceNode and build.spec.nodes[forceNode].dn,
@@ -601,6 +720,7 @@ local function rebuildRow(r)
   local gem = data.gems[r.gemId]
   local wb = r.weapon ~= "ninguna" and topBase(function(b) return b.name == r.weapon end) or nil
   newBase(r.classId, gem, wb)
+  applyVariant(r.variant)
   local spec = build.spec
   -- Igual que PassiveSpec:AllocNode: los nodos de atributo toman el atributo elegido y los de
   -- variante la primera opción; si no, darían otros stats que en el cribado.
@@ -608,7 +728,7 @@ local function rebuildRow(r)
     local n = spec.nodes[id]
     if not n or n.alloc then return end
     if n.isAttribute then
-      spec:SwitchAttributeNode(id, spec.attributeIndex or 1)
+      spec:SwitchAttributeNode(id, (r.nodeAttr or {})[tostring(id)] or spec.attributeIndex or 1)
     elseif n.isMultipleChoiceVariant and not spec.hashOverrides[id] then
       spec:SwitchVariantNode(id, n.options[1].effectId)
     end
@@ -647,6 +767,24 @@ local INSPECT_KEYS = {
   "EnduranceChargesMax", "Glory", "MaximumGlory", "TotalDotDPS", "TotalPoisonDPS", "ManaCost", "LifeCost", "AreaOfEffectRadius", "HitTime", "Time", "EHPSurvivalTime", "LifeLossLostOverTime",
 }
 
+-- Lo que necesita optimizer/realistic.py para el uso real contra un jefe (Gloria, cadáveres, lluvia…).
+local function realismDetail(gemId, out)
+  local d = { gem = data.gems[gemId].name }
+  for _, k in ipairs({ "CombinedDPS", "TotalDPS", "BleedDPS", "PoisonDPS", "IgniteDPS", "Speed", "HitSpeed", "BleedDuration",
+                       "PoisonDuration", "IgniteDuration", "AreaOfEffectRadius" }) do
+    if type(out[k]) == "number" then d[k] = out[k] end
+  end
+  d.CombinedDPS = mainDps(out)
+  local cs, ge = {}, data.gems[gemId].grantedEffect
+  for _, st in ipairs(ge.statSets and ge.statSets[1] and ge.statSets[1].constantStats or {}) do
+    if st[1]:match("glory") or st[1]:match("corpse") or st[1]:match("rain") or st[1]:match("secondary_area") then cs[st[1]] = st[2] end
+  end
+  d.skillStats = cs
+  local act = mainActiveSkill()
+  d.explodeCorpse = act and act.skillData and act.skillData.explodeCorpse or nil
+  return d
+end
+
 local function inspectRow(r)
   rebuildRow(r)
   local out = build.calcsTab.mainOutput
@@ -655,6 +793,7 @@ local function inspectRow(r)
   for _, k in ipairs(INSPECT_KEYS) do
     if type(out[k]) ~= "table" then res[k] = out[k] end
   end
+  res.CombinedDPS = mainDps(out)
   -- Multiplicadores y condiciones relevantes del modDB del jugador.
   local db = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player.modDB
   if db then
@@ -749,7 +888,7 @@ end
 ---------------------------------------------------------------------------
 if SCREEN_LIB then
   -- Modo librería (optimizer/phase2.lua): se exportan las funciones sin ejecutar ningún modo.
-  return { oddBase = oddBase, grantFor = grantFor, CAND = CAND,
+  return { weaponBasesFor = weaponBasesFor, realismDetail = realismDetail, bestVariant = bestVariant, applyVariant = applyVariant, needsShield = needsShield, needsDual = needsDual, nodeAttrs = nodeAttrs, mainDps = mainDps, oddBase = oddBase, grantFor = grantFor, CAND = CAND,
     newBase = newBase, equipStandardGear = equipStandardGear, makeItem = makeItem, topBase = topBase,
     fullRecalc = fullRecalc, dpsOf = dpsOf, poolOf = poolOf, objective = objective, freshCalc = freshCalc,
     mainGroup = mainGroup, mainActiveSkill = mainActiveSkill, allSupports = allSupports, family = family,
