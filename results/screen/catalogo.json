@@ -48,8 +48,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -150,8 +150,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -406,8 +406,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -555,8 +555,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -615,8 +615,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -688,15 +688,6 @@
    "grantedItem": "Candlemaker",
    "name": "Candlemaker's Incinerate",
    "tags": "AoE, Sustained, Fire, Duration, Channelling",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
-   "gemId": "Metadata/Items/Gems/SkillGemCastOnBlock",
-   "gemType": "Buff",
-   "grantedItem": "Svalinn",
-   "name": "Cast on Block",
-   "tags": "Persistent, Trigger, Meta",
    "tier": 0,
    "weaponTypes": []
   },
@@ -776,7 +767,7 @@
    "tags": "Attack, Buff, AoE, Lightning, Duration, Conditional",
    "tier": 9,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -844,7 +835,7 @@
    "gemId": "Metadata/Items/Gems/SkillGemConcussiveTrap",
    "gemType": "Attack",
    "name": "Concussive Trap",
-   "tags": "Trigger, Trap, AoE, Duration, Payoff, Hazard, Wind",
+   "tags": "Trigger, Trap, Projectile, AoE, Duration, Payoff, Hazard, Wind",
    "tier": 3,
    "weaponTypes": []
   },
@@ -869,8 +860,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Two Hand Axe",
     "Two Hand Mace",
     "Two Hand Sword"
@@ -953,7 +944,7 @@
    "tags": "Melee, Strike, AoE, Physical, Chaos",
    "tier": 0,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -1062,9 +1053,9 @@
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemDetonate",
-   "gemType": "Trap",
+   "gemType": "Spell",
    "name": "Detonate",
-   "tags": "Detonator",
+   "tags": "Trap, Detonator",
    "tier": 9,
    "weaponTypes": []
   },
@@ -1153,7 +1144,9 @@
    "tags": "Trigger, Melee, AoE, Duration, Channelling, Remnant",
    "tier": 9,
    "weaponTypes": [
-    "Dagger"
+    "Buckler",
+    "Dagger",
+    "Targe"
    ]
   },
   {
@@ -1216,8 +1209,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -1497,7 +1490,7 @@
    "tags": "Melee, Slam, Projectile, AoE, Lightning",
    "tier": 1,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -1642,7 +1635,7 @@
    "tags": "Melee, Strike, AoE",
    "tier": 13,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -1669,8 +1662,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Two Hand Axe",
     "Two Hand Mace",
     "Two Hand Sword"
@@ -1682,7 +1675,9 @@
    "name": "Fortifying Cry",
    "tags": "Attack, Trigger, Melee, AoE, Physical, Duration, Nova",
    "tier": 9,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemFragmentationRounds",
@@ -1710,8 +1705,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -1800,7 +1795,7 @@
    "tags": "Melee, AoE, Cold, Duration",
    "tier": 1,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -1879,7 +1874,7 @@
    "tags": "Melee, AoE, Lightning, Duration, Channelling, Travel",
    "tier": 13,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -1925,7 +1920,7 @@
    "tags": "Melee, AoE, Cold, Payoff",
    "tier": 1,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -2000,8 +1995,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2047,7 +2042,7 @@
    "tags": "Melee, Strike, AoE, Chaos, Meta",
    "tier": 9,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -2083,8 +2078,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2106,8 +2101,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2129,8 +2124,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2152,8 +2147,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2175,8 +2170,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2198,8 +2193,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2246,8 +2241,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2267,8 +2262,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2288,8 +2283,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Two Hand Axe",
     "Two Hand Mace",
     "Two Hand Sword"
@@ -2355,7 +2350,7 @@
    "tags": "Melee, Strike, AoE, Cold",
    "tier": 5,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -2485,8 +2480,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2540,7 +2535,7 @@
    "tags": "Melee, Strike, AoE, Physical",
    "tier": 1,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -2675,7 +2670,10 @@
    "name": "Magma Barrier",
    "tags": "Attack, Persistent, Trigger, Melee, AoE, Fire",
    "tier": 4,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Buckler",
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemMagneticSalvo",
@@ -2716,8 +2714,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -2731,7 +2729,7 @@
    "tags": "Buff, Chaos, Conditional",
    "tier": 9,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -2945,7 +2943,10 @@
    "name": "Parry",
    "tags": "Attack, Melee, AoE, Physical, Duration, Channelling",
    "tier": 0,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Buckler",
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemPerfectDraw",
@@ -3174,8 +3175,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -3328,7 +3329,9 @@
    "name": "Resonating Shield",
    "tags": "Attack, Melee, AoE, Sustained, Physical, Channelling",
    "tier": 5,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemRhoaMount",
@@ -3572,8 +3575,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -3616,7 +3619,7 @@
    "tags": "Trigger, Melee, Strike, AoE, Cold",
    "tier": 11,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -3636,7 +3639,9 @@
    "name": "Shield Charge",
    "tags": "Attack, Melee, AoE, Physical, Channelling, Travel",
    "tier": 3,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemShieldThrowParryDash",
@@ -3644,7 +3649,10 @@
    "name": "Shield Throw",
    "tags": "Projectile",
    "tier": 0,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Buckler",
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemShieldWall",
@@ -3652,7 +3660,9 @@
    "name": "Shield Wall",
    "tags": "Melee, AoE, Physical, Duration",
    "tier": 7,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Targe"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemShockAndAwe",
@@ -3700,8 +3710,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -3776,7 +3786,7 @@
    "tags": "Melee, Strike, AoE, Lightning, Payoff",
    "tier": 7,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -3901,15 +3911,6 @@
    "weaponTypes": []
   },
   {
-   "gemId": "Metadata/Items/Gems/SkillGemNightfallShieldThrow",
-   "gemType": "Attack",
-   "grantedItem": "Nightfall",
-   "name": "Soaring Midnight",
-   "tags": "Melee, Slam, Projectile, AoE, Physical, Cold, Travel",
-   "tier": 0,
-   "weaponTypes": []
-  },
-  {
    "gemId": "Metadata/Items/Gems/SkillGemSorceryWard",
    "gemType": "Spell",
    "name": "Sorcery Ward",
@@ -3923,7 +3924,9 @@
    "name": "Soul Crystal: {0}",
    "tags": "Companion, Persistent, Undead",
    "tier": 0,
-   "weaponTypes": []
+   "weaponTypes": [
+    "Staff"
+   ]
   },
   {
    "gemId": "Metadata/Items/Gems/SkillGemSoulExtraction",
@@ -4011,7 +4014,7 @@
    "tags": "Buff, Melee, Strike, Projectile, AoE, Physical, Duration, Wind",
    "tier": 3,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4071,7 +4074,7 @@
    "tags": "Melee, AoE, Lightning",
    "tier": 7,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4209,8 +4212,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Two Hand Axe",
     "Two Hand Mace",
     "Two Hand Sword"
@@ -4223,7 +4226,7 @@
    "tags": "Melee, AoE, Sustained, Duration, Conditional",
    "tier": 3,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4233,7 +4236,7 @@
    "tags": "Melee, Strike, AoE, Lightning",
    "tier": 5,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4249,8 +4252,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Two Hand Axe",
     "Two Hand Mace",
     "Two Hand Sword"
@@ -4454,7 +4457,7 @@
    "tags": "Melee, Slam, AoE, Physical, Duration, Travel, Payoff",
    "tier": 5,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4519,8 +4522,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -4543,8 +4546,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
@@ -4585,8 +4588,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Two Hand Axe",
     "Two Hand Mace",
     "Two Hand Sword"
@@ -4660,7 +4663,7 @@
    "tags": "Melee, AoE, Cold",
    "tier": 7,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4687,7 +4690,7 @@
    "tags": "Melee, Strike, AoE",
    "tier": 11,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4752,7 +4755,7 @@
    "tags": "Melee, AoE, Wind",
    "tier": 3,
    "weaponTypes": [
-    "Staff"
+    "Quarterstaff"
    ]
   },
   {
@@ -4770,8 +4773,8 @@
     "One Hand Axe",
     "One Hand Mace",
     "One Hand Sword",
+    "Quarterstaff",
     "Spear",
-    "Staff",
     "Talisman",
     "Two Hand Axe",
     "Two Hand Mace",
