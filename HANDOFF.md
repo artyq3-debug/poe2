@@ -281,3 +281,15 @@ Sigue sin modelar: elecciones de campaña, joyas con radio en los mejores huecos
 ## Reglas de trabajo en el repo
 - `git pull --rebase` antes de cada push.
 - Commits pequeños y en español.
+
+## 26-12-2026 (tarde): prueba con builds reales — LO SIGUIENTE
+El motor reproduce exacto lo que da poe.ninja (tests/builds/*.xml, sin nombres): Eviscerate Master at Arms 89.451.936 y
+Eviscerate Acolyte 699.620.764. Falla lo que prueba el buscador, no el cálculo. Factor de cada pieza (quitándola):
+- Rabia 30 (`multiplierRage`, PoB la deja a 0): ×2,1. Rabia máxima extra con Eternal Rage: ×1,7. Berserk: ×1,2.
+- War Banner plantado con valor 50: ×1,4. Sniper's Mark: ×1,2.
+- 6 cargas de frenesí en vez de 3 (guantes +2 por corrupción, Legacy of Greymake, From Nothing…): ×1,5.
+- Acolyte: Into the Breach (Waking Dream + Choice of Power, llamas moradas): ×2,9. Marchitar 10 + Withering Disintegration: ×1,5.
+- +niveles: gema a nivel 38–40 (armas +5 cada una, amuleto +3, guantes +2, Prism of Belief +3).
+Reglas de configuración de poe.ninja: https://poe.ninja/docs/pob-rules-poe2 (cargas solo si la build las genera).
+No lanzar otro cálculo completo hasta que el buscador llegue solo a ese nivel con el mismo presupuesto.
+poe.ninja: nada de recorrer personajes en masa (builds/personajes/PoB cerrados a terceros). Solo unos pocos a mano, a petición de Hugo.
