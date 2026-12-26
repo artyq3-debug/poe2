@@ -313,6 +313,10 @@ local baseByName = {}
 local function findBase(name)
   if baseByName[name] == nil then
     baseByName[name] = S.topBase(function(b) return b.name == name end) or false
+    -- Bases que solo llevan únicos que dan habilidad (Aberrant Sledge, Conscripted Instrument…).
+    if not baseByName[name] then
+      for _, b in pairs(data.itemBases) do if b.name == name then baseByName[name] = b break end end
+    end
   end
   return baseByName[name] or nil
 end
@@ -628,7 +632,7 @@ local function offhandBases(mb)
   local best = {}
   for _, b in pairs(data.itemBases) do
     local kind = b.type == "Quiver" or b.type == "Focus" or b.type == "Sceptre" or b.armour ~= nil
-                 or (b.weapon and b.type == mb.type and b.subType == mb.subType)
+                 or (b.weapon and mb and b.type == mb.type and b.subType == mb.subType)
     if kind and not S.oddBase(b) and (b.req and b.req.level or 0) <= S.LEVEL then
       local k = b.type .. "|" .. tostring(b.subType)
       local c = best[k]

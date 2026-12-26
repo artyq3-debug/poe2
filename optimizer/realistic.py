@@ -102,7 +102,7 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
         u = min(s, sc["heavyStun"])
         kind = "aturdimiento"
         note = f"tras aturdir fuerte: {u:.3g} usos/s (PoB {s:.3g})"
-    elif d.get("explodeCorpse") and s > 0:
+    elif (d.get("explodeCorpse") or d.get("gem") == "Bitter Dead") and s > 0:
         u = min(s, sc["corpses"])
         kind = "cadáver"
         note = f"cadáveres: {u:.3g} usos/s (PoB {s:.3g})"

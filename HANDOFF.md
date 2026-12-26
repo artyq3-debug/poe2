@@ -255,6 +255,9 @@ Segunda revisión (25-12, noche; la cadena lanzada antes se canceló):
     El coste de Eviscerate/Flicker Strike/Infernal Step es por uso, no por golpe.
 15. El factor de uso real (Gloria, cadáveres…) se calcula con la cadencia de la build final (`detail`).
 16. Los nodos de atributo se rehacían con otro atributo al reconstruir (combos y restats, ~3 %): `nodeAttr`.
+18. (26-12) Habilidades de arma única con base rara (Starborn Onslaught, Graven Stakes, Azmerian Swarms, Batwing Brume, Perfect
+    Draw) fallaban en la fase 2: arreglado con la fase 2 en marcha → hay que relanzarla al final para esas (los errores no
+    cuentan como hechos). Partes que piden jefe congelado/aturdido llevan `rate`; Bitter Dead cuenta como cadáveres.
 17. Los errores del cribado ya no se callan (salen en el registro) y `results/screen/sin_dano.json` lista lo que queda a 0.
 Sigue sin modelar: elecciones de campaña, joyas con radio en los mejores huecos, varias maldiciones, desgaste de frascos.
 

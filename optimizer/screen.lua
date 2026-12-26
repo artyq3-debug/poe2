@@ -196,7 +196,13 @@ end
 -- lo está), saliendo de sigilo o tras un bloqueo.
 local PART_RATE = { ["Final Strike"] = 1 / 3, ["Third Strike"] = 1 / 3, ["Fourth Strike"] = 1 / 4, ["Vs Frozen"] = 0,
                     ["Ambushing"] = 0.25, ["Stealth"] = 0.25, ["Gladiator's Prowess/Explosion"] = 1 / 3,
-                    ["Rapid Assault/Explosion"] = 1 / 3, ["Haemorrhage/Explosion"] = 1 / 3 }
+                    ["Rapid Assault/Explosion"] = 1 / 3, ["Haemorrhage/Explosion"] = 1 / 3,
+                    -- Contra un jefe: congelado casi nunca; aturdido fuerte cada ~15 s; hay que volver a poner el estado.
+                    ["Tasalio's Charge/Implosion"] = 0, ["Tasalio's Charge/Explosion"] = 0, ["Snipe/Icy Blast"] = 0,
+                    ["Snap/Cold"] = 0, ["Elemental Sundering/Cold"] = 0, ["Detonate Living/Explosion"] = 0,
+                    ["Boneshatter/Shockwave"] = 1 / 15, ["Snap/Lightning"] = 0.5, ["Snap/Fire"] = 0.5,
+                    ["Elemental Sundering/Fire"] = 0.5, ["Elemental Sundering/Lightning"] = 0.5,
+                    ["Siphoning Strike/Shockwave"] = 0.5 }
 local function applyVariant(v)
   partRate = v and v.rate or 1
   local g = mainGroup()
@@ -229,8 +235,8 @@ local function bestVariant()
     fullRecalc()
     local d = dpsOf(build.calcsTab.mainOutput)
     local pr = PART_RATE[v.label or ""] or PART_RATE[v.name .. "/" .. tostring(v.label)]
-    if v.set == 1 then first[v.effect] = d end
-    if pr and v.set > 1 then
+    if v.set == 1 then first[v.effect] = pr and 0 or d end
+    if pr and (v.set > 1 or v.name == "Snap") then
       -- El resto de los usos hacen el daño de la parte normal.
       v.rate = d > 0 and math.min(1, pr + (1 - pr) * math.min(1, (first[v.effect] or 0) / d)) or 0
       d = d * v.rate
