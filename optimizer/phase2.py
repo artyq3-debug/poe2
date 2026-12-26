@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import math
 import os
 import re
 import statistics
@@ -123,6 +124,17 @@ CAPS = {"barato": 10, "medio": 50, "caro": float("inf")}   # = CAP de phase2.lua
 MODE = os.environ.get("P2_MODE", "single")   # single | area | defense (ver phase2.lua)
 
 
+def part_factor(r: dict) -> float:
+    """Frecuencia de las partes que piden jefe congelado/aturdido en filas medidas antes de que screen.lua la aplicase
+    (PART_RATE). Solo ordena candidatas: la reconstrucción vuelve a elegir y medir la parte."""
+    v = r.get("variant") or {}
+    if v.get("rate") is not None:
+        return 1.0
+    return {"Tasalio's Charge/Implosion": .05, "Tasalio's Charge/Explosion": .05, "Snipe/Icy Blast": .3, "Snap/Cold": .3,
+            "Elemental Sundering/Cold": .5, "Detonate Living/Explosion": .02, "Boneshatter/Shockwave": .15,
+            "Siphoning Strike/Shockwave": .5}.get(f'{r["gem"]}/{v.get("label")}', 1.0)
+
+
 def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     """Fase 5: reconstruir builds alrededor de sus mejores combos (results/combos) en los 3 presupuestos.
 
@@ -145,21 +157,32 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     for f in ("sword", "axe", "mace"):
         txt = (SRC / "Data" / "Bases" / f"{f}.lua").read_text()
         wtype.update(re.findall(r'name = "([^"]+)",\s*type = "([^"]+)"', txt))
-    chosen = []
+    chosen, by_skill = [], {}
     for asc, lst in by_asc.items():
         def best(c, key, field):
             l = c.get(key) or []
             return max([x.get(field) or 0 for x in l] + [0])
+        real = lambda c: max(boss_factor(p2[c["key"]])[0] * part_factor(p2[c["key"]]), 1e-3)   # uso real contra un jefe
         picks = {}
-        for c in sorted(lst, key=lambda c: -(c["baseObj"] + max(best(c, "topGain", "gain"), 0)))[:per_gain]:
+        for c in sorted(lst, key=lambda c: -(c["baseObj"] + math.log(real(c)) + max(best(c, "topGain", "gain"), 0)))[:per_gain]:
             picks[c["key"]] = c
-        dps = lambda c: c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1) * boss_factor(p2[c["key"]])[0]
+        dps = lambda c: c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1) * real(c)
         hit = lambda c: c["basePool"] * max(best(c, "topPool", "poolRatio"), 1)   # golpe máximo del peor tipo
         score = {"single": dps, "area": lambda c: dps(c) * (c.get("targets") or 1),
                  "defense": lambda c: dps(c) * hit(c) ** 1.5}[MODE]
         for c in sorted(lst, key=lambda c: -score(c))[:per_mode]:
             picks[c["key"]] = c
         chosen += picks.values()
+        for c in lst:   # mejor ascensión de cada habilidad
+            sc = score(c)
+            if sc > by_skill.get(c["gem"], (0,))[0]:
+                by_skill[c["gem"]] = (sc, c)
+    # Además, las 150 mejores habilidades distintas, cada una con su mejor ascensión: si no, cuatro o cinco
+    # habilidades llenan los huecos de todas las ascensiones y builds como Sandblast nunca se rehacen.
+    have = {c["key"] for c in chosen}
+    extra = [c for _, c in sorted(by_skill.values(), key=lambda x: -x[0])[:150] if c["key"] not in have]
+    extra_keys = {c["key"] for c in extra}
+    chosen += extra
     jobs = []
     for c in chosen:
         r = p2[c["key"]]
@@ -170,6 +193,8 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
                 if sig not in seen:
                     seen.add(sig)
                     variants.append(x)
+        if c["key"] in extra_keys:
+            variants = variants[:2]
         # Dos armas a dos manos (o con escudo) piden Giant's Blood y mucha Fuerza: solo sale a cuenta rehaciendo la
         # build entera, así que se prueba siempre como variante propia.
         if wtype.get((r["items"].get("Weapon 1") or {}).get("base")) in ("Two Hand Sword", "Two Hand Axe", "Two Hand Mace"):
