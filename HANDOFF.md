@@ -293,3 +293,25 @@ Eviscerate Acolyte 699.620.764. Falla lo que prueba el buscador, no el cálculo.
 Reglas de configuración de poe.ninja: https://poe.ninja/docs/pob-rules-poe2 (cargas solo si la build las genera).
 No lanzar otro cálculo completo hasta que el buscador llegue solo a ese nivel con el mismo presupuesto.
 poe.ninja: nada de recorrer personajes en masa (builds/personajes/PoB cerrados a terceros). Solo unos pocos a mano, a petición de Hugo.
+
+## 26-12-2026 (noche): refuerzos en el buscador y validación
+
+Lo que se añadió a `phase2.lua` / `screen.lua` (commit de esta sección):
+- Configuración con las reglas públicas de poe.ninja (`applyConfig`): rabia al máximo solo si algo la genera, marchitar ×10 solo con fuente,
+  estandarte plantado con 50 de valor, golpeado/crítico hace poco, enemigo sangrando/helado/ardiendo, exposición si hay fuente.
+- Cargas (`justifyCharges`): solo si hay generador (Sniper's Mark o Combat Frenzy; poder y aguante con Charge Profusion II). Lo usado queda en `config` de la fila.
+- Marca, maldición lanzada a mano, grito de guerra, un estandarte y soportes en las auras; Into the Breach y similares con soportes (en `spirit`, prefijo `@`).
+- Variantes de únicos (Mageblood, Heart of the Well, Prism of Belief), catalizadores, corrupciones, Giant's Blood con Flesh Crucible.
+- Árbol: `refineTree` (podar y volver a crecer) y reparto de atributos. Nada se cambia por algo peor (soportes, auras, árbol).
+- «Caro» usa mods T1 al 80 % (antes T2 al 70 %).
+Precios ESTIMADOS (no de poe.ninja): raros caros 50 div, corrupción 3/10 div, Prism of Belief con la habilidad buena 5 div.
+
+Validación (`tests/validate_builds.lua`: 89.451.936 y 699.620.764 exactos). Objetivo justo = la build real con NUESTROS raros:
+| Eviscerate | real | real con nuestros raros | buscador solo |
+|---|---|---|---|
+| Acolyte of Chayula | 700 M | 202 M | 109–166 M (antes 16,6 M) |
+| Master at Arms (golpe mín. 2.300) | 89 M | 54,5 M | 39–50 M |
+Infernal Step (Master at Arms): 1,69 M caro, 0,88 M medio (antes 0,185 M medio). 8 parejas al azar, una vuelta: ×1,4 a ×13,7, sin errores.
+Límites: entre ejecuciones el resultado varía ~±40 % (óptimos locales); no se modelan objetos espejo, doble corrupción ni guantes con joya.
+
+Siguiente paso: cadena completa relanzada (cribado → fase 2 → combos → reconstrucción ×3, ~24 h estimadas). Al acabar: informe, web, comparar con poe.ninja.

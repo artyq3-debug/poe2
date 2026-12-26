@@ -697,6 +697,7 @@ end
 -- Habilidades de Espíritu (persistentes: heraldos, auras, Berserk, Wind Dancer…) y Blasphemy con
 -- una maldición: grupos aparte elegidos greedy (hasta 3) mientras quepan en el Espíritu.
 ---------------------------------------------------------------------------
+-- Rhoa Mount fuera: solo salía como soporte de exposición/marchitar, y montado no se juega cuerpo a cuerpo.
 local PERSIST, CURSES
 local function persistentLists()
   if PERSIST then return PERSIST, CURSES end
@@ -708,7 +709,7 @@ local function persistentLists()
     -- objeto (Into the Breach, Virtuous Barrier…) y no se pueden poner sin él.
     if not ge.support and not ge.fromItem and g.tags and not seen[g.name] and (g.Tier or 0) > 0 then
       seen[g.name] = true
-      if g.tags.persistent and g.name ~= "Blasphemy" then PERSIST[#PERSIST + 1] = g end
+      if g.tags.persistent and g.name ~= "Blasphemy" and g.name ~= "Rhoa Mount" then PERSIST[#PERSIST + 1] = g end
       if g.tags.curse then CURSES[#CURSES + 1] = g end
     end
   end
@@ -897,7 +898,11 @@ local function searchSpirit(maxGroups, budget)
     local base = evalNow()
     local best, bestV, bestK
     local cands = {}
-    for _, g in ipairs(persist) do if not have[g.name] then cands[#cands + 1] = { g } end end
+    for _, g in ipairs(persist) do
+      -- Un solo estandarte plantado a la vez.
+      local banner = g.tags.banner and "banner" or nil
+      if not have[g.name] and not (banner and kind.banner) then cands[#cands + 1] = { g, kind = banner } end
+    end
     if not kind.curse then
       for _, c in ipairs(curses) do
         cands[#cands + 1] = { c, kind = "curse" }
@@ -1261,6 +1266,19 @@ function keystoneJewel(name, dist, budget, prices)
     end
   end
 end
+-- Joyas únicas puestas de verdad y gasto real en únicos (el árbol puede soltar joyas de vueltas anteriores).
+local function recount(uniques, prices)
+  for slot in pairs(uniques) do if slot:match("^Joya") then uniques[slot] = nil end end
+  local total = 0
+  for _, n in ipairs(socketNodes()) do
+    if n.alloc then
+      local it = build.itemsTab.items[build.itemsTab.slots["Jewel " .. n.id].selItemId or 0]
+      if it and it.rarity == "UNIQUE" then uniques["Joya: " .. it.title] = it.title end
+    end
+  end
+  for _, title in pairs(uniques) do total = total + math.max(prices[title] or 0, PRICE_FLOOR[title] or 0) end
+  return total
+end
 local T_LAST
 local function mark(name)
   local t = os.clock()
@@ -1364,7 +1382,14 @@ local function runJob(job)
     end
   end
   S.fullRecalc()
+  -- Antes de mirar el equipo: soportes y auras, con Espíritu de sobra. Sin esto la primera vuelta no sabía para qué sirve
+  -- el Espíritu (elegía Kaom's Heart, que lo quita) ni qué estadísticas multiplican la rabia o las cargas.
+  S.chooseSupports()
+  SPIRIT_SLACK = 60
+  spiritPicked = chooseSpirit(8, budget)
+  S.fullRecalc()
   for round = 1, rounds do
+    SPIRIT_SLACK = 0
     -- 1) Raros con mods reales. En la primera vuelta también se elige la base: tipo de defensa de la armadura
     -- (empezando por el cuerpo) e implícito de anillos, amuleto, cinturón y arma.
     local defType
@@ -1511,7 +1536,9 @@ local function runJob(job)
     -- última vuelta (con el equipo definitivo) o si el trabajo no trae árbol (maldiciones).
     if round >= math.min(2, rounds) or noTree and round == 1 then
     local proto = round >= math.min(2, rounds) and NO_JEWELS ~= true and bestRareJewel(budget)
-    local scratch = round <= 2
+    -- De cero solo si no hay árbol o si con el nodo forzado sobran puntos; si no, se poda el que hay (sale mejor).
+    local scratch = noTree and round == 1
+      or build.spec:CountAllocNodes() > S.LEVEL - 1 + build.acts[build.maxActs].questPoints
     if scratch then
     for id, node in pairs(build.spec.allocNodes) do
       if node ~= build.spec.nodes[build.spec.curClass.startNodeId] and not node.isAscendancyStart
@@ -1535,11 +1562,12 @@ local function runJob(job)
     end
     end
     mark("joya rara")
+    spent = recount(uniques, prices)
     local held = heldJewels()
     if proto then seedJewels(budget, prices, spent, proto); fillSockets(proto, budget); S.CAND.sockets = true end
     mark("joyas")
     if scratch then S.HOOK.attrSlack = 0; S.greedyTree(); S.HOOK.attrSlack = nil; mark("árbol cero") end
-    S.refineTree(forcedNodes, round == rounds and { 25, 15, 10 } or { 25, 12 })
+    S.refineTree(forcedNodes, round == rounds and { 30, 20, 12 } or { 30, 15 })
     if os.getenv("DBG") then
       local c, o = S.freshCalc()
       local b0 = S.objective(o)
@@ -1560,6 +1588,7 @@ local function runJob(job)
       spent, got = chooseUniqueJewels(budget, prices, spent, log)
       for _, t in ipairs(got) do uniques["Joya: " .. t] = t end
     end
+    mark("joyas únicas")
     -- La ascensión se vuelve a elegir con el árbol nuevo (salvo el nodo que da la habilidad y los forzados)
     if not job.grantedBy then
       for id, node in pairs(build.spec.allocNodes) do
@@ -1571,6 +1600,8 @@ local function runJob(job)
         if n and not n.alloc then build.spec:AllocNode(n) end
       end
     end
+    if os.getenv("DBG") then for id in pairs(forcedNodes) do io.stderr:write("FORZADO ", id, " ", tostring(build.spec.nodes[id].alloc), "\n") end end
+    mark("forzados")
     S.greedyAscendancy()
     mark("ascendencia")
     if round == rounds then
@@ -1583,6 +1614,8 @@ local function runJob(job)
     if round == rounds then spiritPicked = chooseSpirit(8, budget) end
     end
   end
+  -- Las joyas únicas que de verdad quedan puestas (el árbol final puede haber soltado alguna de vueltas anteriores).
+  spent = recount(uniques, prices)
   -- Legalidad: nada de Espíritu negativo ni únicos que en realidad no están puestos.
   S.fullRecalc()
   while (build.calcsTab.mainOutput.SpiritUnreserved or 0) < 0 and #spiritGroups > 0 do

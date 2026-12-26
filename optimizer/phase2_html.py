@@ -116,7 +116,7 @@ def main() -> int:
             "ar": round(r["areaDPS"]), "t": round(r.get("targets") or 1, 1), "h": round(worst_hit(r)), "l": r.get("Life"),
             "e": r.get("EnergyShield"), "m": r.get("manaSecs"), "c": round(r.get("price") or 0, 1), "w": w.get("name") or w.get("base"),
             "u": sorted(set((r.get("uniques") or {}).values())), "x": r.get("unpriced") or [], "sup": sup,
-            "o": r.get("spirit") if isinstance(r.get("spirit"), list) else [],
+            "o": [x.lstrip("@") for x in r["spirit"]] if isinstance(r.get("spirit"), list) else [],
             "an": typ(r.get("ascNodes") or [], "Notable"), "ks": typ(r.get("tree") or [], "Keystone"), "nn": typ(r.get("tree") or [], "Notable"),
         })
         return index[id(r)]

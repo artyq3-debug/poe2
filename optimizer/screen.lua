@@ -490,13 +490,14 @@ end
 -- Guardar y volver a poner un árbol entero (con los atributos elegidos en cada nodo).
 local function saveTree()
   local t = { nodes = {}, attr = HOOK.nodeAttrs() }
-  for id, n in pairs(build.spec.allocNodes) do t.nodes[id] = true end
+  -- Los que regala un objeto (ungüento, huecos de Voices) no son del árbol: vuelven solos con el objeto.
+  for id, n in pairs(build.spec.allocNodes) do if not n.isGrantedPassive then t.nodes[id] = true end end
   return t
 end
 local function loadTree(t)
   local spec = build.spec
   local keep = {}
-  for id, n in pairs(spec.allocNodes) do keep[#keep + 1] = id end
+  for id, n in pairs(spec.allocNodes) do if not n.isGrantedPassive then keep[#keep + 1] = id end end
   for _, id in ipairs(keep) do
     if not t.nodes[id] then spec.nodes[id].alloc = false; spec.allocNodes[id] = nil end
   end
@@ -504,7 +505,7 @@ local function loadTree(t)
     local a = t.attr[tostring(id)]
     if a then spec:SwitchAttributeNode(id, a) end
     local n = spec.nodes[id]
-    if n then n.alloc = true; spec.allocNodes[id] = n end
+    if n then n.alloc = true; n.isGrantedPassive, n.isFreeAllocate = nil, nil; spec.allocNodes[id] = n end
   end
   spec:BuildAllDependsAndPaths()
   fullRecalc()
@@ -606,6 +607,11 @@ local function refineTree(locked, sizes)
       end
     end
     spec:BuildAllDependsAndPaths()
+    -- Un nodo fijo con dos caminos puede quedarse sin ninguno: se vuelve a poner antes de repartir puntos.
+    for id in pairs(locked) do
+      local n = spec.nodes[id]
+      if n and not n.alloc and n.path then spec:AllocNode(n) end
+    end
     fullRecalc()
     dbg("poda " .. gone)
     HOOK.attrSlack = 0
@@ -782,7 +788,7 @@ end
 local function allocatedIds(ascOnly)
   local ids = {}
   for id, node in pairs(build.spec.allocNodes) do
-    if (node.ascendancyName ~= nil) == ascOnly then ids[#ids + 1] = id end
+    if (node.ascendancyName ~= nil) == ascOnly and not node.isGrantedPassive then ids[#ids + 1] = id end
   end
   table.sort(ids)
   return ids
