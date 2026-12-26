@@ -1,6 +1,6 @@
 presupuesto,lista,puesto,ascension,habilidad,parte,recurso_s,DPS,area,golpe,EHP,vida_ee,precio,combo,pasada,unicos
 0–10 div,Un objetivo (jefes),1,Oracle,Falling Thunder,Projectile,8,3966330,39663295,6051,11891,3595,4.64,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Xoph's Blood"
-0–10 div,Un objetivo (jefes),2,Lich,Falling Thunder,Projectile,14,3296615,32966152,6053,13088,5228,6.01,Redflare Conduit,un objetivo,"Blood of the Warrior, Heart of the Well, Melting Maelstrom, Redflare Conduit"
+0–10 div,Un objetivo (jefes),2,Lich,Falling Thunder,Projectile,8,3745829,37458286,6018,11555,4387,5.4,Redflare Conduit,área,"Blood of the Warrior, Redflare Conduit"
 0–10 div,Un objetivo (jefes),3,Shaman,Falling Thunder,Projectile,9,3034779,30347786,6164,12464,3370,6.8,,un objetivo,"Cradle of Blood, Vow of Naoma"
 0–10 div,Un objetivo (jefes),4,Infernalist,Falling Thunder,Projectile,8,3009813,30098134,6875,13946,7508,6.31,,un objetivo,Heart of the Well
 0–10 div,Un objetivo (jefes),5,Oracle,Perfect Strike,Perfect Strike,999,2937863,2937863,6044,12063,3764,4.95,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Xoph's Blood"
@@ -8,123 +8,124 @@ presupuesto,lista,puesto,ascension,habilidad,parte,recurso_s,DPS,area,golpe,EHP,
 0–10 div,Un objetivo (jefes),7,Titan,Eviscerate,,46,2684895,2684895,6138,14846,3903,7.66,Giant's Blood,un objetivo,"Cradle of Blood, Goregirdle, Sable Edge"
 0–10 div,Un objetivo (jefes),8,Master at Arms,Falling Thunder,Projectile,8,2519967,25199667,6162,12071,2875,5.75,,un objetivo,"Blood of the Warrior, Uhtred's Chalice"
 0–10 div,Un objetivo (jefes),9,Oracle,Oil Barrage,Empowered,999,2452812,6241645,6427,14285,4579,6.9,Maligaro's Virtuosity,un objetivo,"Cradle of Blood, Maligaro's Virtuosity"
-0–10 div,Un objetivo (jefes),10,Abyssal Lich,Falling Thunder,Projectile,10,2312514,23125141,6501,13058,6081,5.11,Leopold's Applause,un objetivo,Leopold's Applause
-0–10 div,Un objetivo (jefes),11,Smith of Kitava,Falling Thunder,Projectile,15,2155252,21552521,6036,11694,3346,5.02,Powertread,un objetivo,"Powertread, Xoph's Blood"
-0–10 div,Un objetivo (jefes),12,Assassin,Falling Thunder,Projectile,9,2051788,20517875,6071,16540,4376,4.82,Redflare Conduit,un objetivo,Redflare Conduit
-0–10 div,Un objetivo (jefes),13,Titan,Falling Thunder,Projectile,8,1928379,19283786,6114,13337,3977,6.52,Beacon of Azis,un objetivo,"Beacon of Azis, Cradle of Blood, The Prisoner's Manacles"
-0–10 div,Un objetivo (jefes),14,Witchhunter,Falling Thunder,Projectile,12,1847665,18476648,6017,12869,2338,5.13,Glancing Blows,un objetivo,"Blood of the Warrior, Immaculate Adherence, Melting Maelstrom"
-0–10 div,Un objetivo (jefes),15,Pathfinder,Falling Thunder,Projectile,9,1726767,17267668,6102,11350,3457,4.88,Eternal Youth,un objetivo,"Blood of the Warrior, Xoph's Blood"
-0–10 div,Un objetivo (jefes),16,Infernalist,Living Bomb,,4,1691927,3840336,6405,11722,4456,5.02,Leopold's Applause,un objetivo,"Cradle of Blood, Leopold's Applause"
-0–10 div,Un objetivo (jefes),17,Martial Artist,Eviscerate,,25,1676867,1676867,6057,12537,4088,5.59,Giant's Blood,un objetivo,Sable Edge
-0–10 div,Un objetivo (jefes),18,Amazon,Falling Thunder,Projectile,8,1671625,16716254,6054,11628,4111,5.14,,un objetivo,"Blood of the Warrior, Melting Maelstrom"
-0–10 div,Un objetivo (jefes),19,Gemling Legionnaire,Falling Thunder,Projectile,16,1652712,16527116,6045,12612,4392,5.13,Powertread,un objetivo,"Blood of the Warrior, Cloak of Defiance, Powertread"
-0–10 div,Un objetivo (jefes),20,Blood Mage,Viper's Bite,Serpent,16,1632096,1632096,6481,10902,5250,8.0,,un objetivo,"Blood of the Warrior, Cradle of Blood"
-0–10 div,Un objetivo (jefes),21,Acolyte of Chayula,Crushing Fear,Shockwave,999,1631128,1631128,6483,14308,4986,5.03,,un objetivo,Horror's Flight
-0–10 div,Un objetivo (jefes),22,Blood Mage,Perfect Strike,Perfect Strike,999,1615813,1615813,6311,10077,4430,5.33,Giant's Blood,un objetivo,"Sacred Flame, Xoph's Blood"
-0–10 div,Un objetivo (jefes),23,Titan,Hammer of the Gods,,999,1597622,8482239,6161,18489,4168,7.08,Giant's Blood,un objetivo,"Apron of Emiran, Cradle of Blood"
-0–10 div,Un objetivo (jefes),24,Titan,Supercharged Slam,Impact,999,1544599,4852500,6273,17390,3903,5.95,Giant's Blood,un objetivo,
-0–10 div,Un objetivo (jefes),25,Deadeye,Falling Thunder,Projectile,10,1544332,15443318,6080,10976,3684,6.0,Heart of the Well,un objetivo,"Heart of the Well, Melting Maelstrom, Xoph's Blood"
-0–10 div,Un objetivo (jefes),26,Chronomancer,Falling Thunder,Projectile,8,1543652,15436521,6064,11659,4480,5.13,,un objetivo,
-0–10 div,Un objetivo (jefes),27,Spirit Walker,Falling Thunder,Projectile,9,1542235,15422349,6063,10969,3526,4.98,,un objetivo,"Blood of the Warrior, Xoph's Blood"
-0–10 div,Un objetivo (jefes),28,Stormweaver,Falling Thunder,Projectile,23,1483585,14835851,6185,12221,4488,5.4,,un objetivo,Melting Maelstrom
-0–10 div,Un objetivo (jefes),29,Tactician,Falling Thunder,Projectile,9,1469900,14698999,6011,11555,3343,4.96,,un objetivo,"Melting Maelstrom, Xoph's Blood"
-0–10 div,Un objetivo (jefes),30,Disciple of Varashta,Eviscerate,,999,1450605,1450605,6445,14344,5882,6.51,Giant's Blood,un objetivo,"Astramentis, Ghostwrithe, Sable Edge"
-0–10 div,Un objetivo (jefes),31,Lich,Viper's Bite,Serpent,9,1425996,1425996,6447,12350,5711,5.6,,un objetivo,"Blood of the Warrior, Ghostwrithe, Melting Maelstrom"
-0–10 div,Un objetivo (jefes),32,Titan,Earthshatter,Explosion,12,1404137,3573094,6015,16131,3576,6.81,Giant's Blood,un objetivo,"Cradle of Blood, Ryslatha's Coil, The Hollow Mask"
-0–10 div,Un objetivo (jefes),33,Titan,Sunder,Wave,11,1392524,1392524,6156,18520,4245,7.46,Giant's Blood,un objetivo,"Apron of Emiran, Cradle of Blood"
-0–10 div,Un objetivo (jefes),34,Acolyte of Chayula,Incinerate,Ignited Ground,999,1366070,13660701,7382,15569,6639,6.35,Heart of the Well,un objetivo,"Ghostwrithe, Heart of the Well, Sandstorm Visage"
-0–10 div,Un objetivo (jefes),35,Oracle,Rapid Shot,Projectile,999,1363885,1363885,6342,22350,4281,2.23,Perfidy,un objetivo,"Maligaro's Virtuosity, Perfidy, Vestige of Darkness"
-0–10 div,Un objetivo (jefes),36,Stormweaver,Perfect Strike,Perfect Strike,999,1363297,1363297,6052,15378,3301,7.53,Giant's Blood,un objetivo,"Heart of the Well, The Hallowed Monarch, Xoph's Blood"
-0–10 div,Un objetivo (jefes),37,Chronomancer,Perfect Strike,Perfect Strike,999,1352437,1352437,6052,15378,3301,7.53,Giant's Blood,un objetivo,"Heart of the Well, The Hallowed Monarch, Xoph's Blood"
-0–10 div,Un objetivo (jefes),38,Knight,Falling Thunder,Projectile,7,1348321,13483211,6019,11579,3297,4.92,,un objetivo,Xoph's Blood
-0–10 div,Un objetivo (jefes),39,Blood Mage,Pestilent Volley,Gas Explosion,9,1332066,1998099,6091,11056,4957,5.74,Glancing Blows,un objetivo,"Sacred Flame, Xoph's Blood"
-0–10 div,Un objetivo (jefes),40,Martial Artist,Falling Thunder,Projectile,9,1326037,13260370,6052,14232,4212,5.12,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
+0–10 div,Un objetivo (jefes),10,Pathfinder,Falling Thunder,Projectile,10,2326073,23260734,6045,10966,3498,6.26,Eternal Youth,área,"Blood of the Warrior, Heart of the Well, Melting Maelstrom, Xoph's Blood"
+0–10 div,Un objetivo (jefes),11,Abyssal Lich,Falling Thunder,Projectile,10,2312514,23125141,6501,13058,6081,5.11,Leopold's Applause,un objetivo,Leopold's Applause
+0–10 div,Un objetivo (jefes),12,Smith of Kitava,Falling Thunder,Projectile,15,2155252,21552521,6036,11694,3346,5.02,Powertread,un objetivo,"Powertread, Xoph's Blood"
+0–10 div,Un objetivo (jefes),13,Deadeye,Falling Thunder,Projectile,8,2143669,21436686,6138,11156,3246,6.14,Heart of the Well,área,"Heart of the Well, Xoph's Blood"
+0–10 div,Un objetivo (jefes),14,Titan,Falling Thunder,Projectile,8,2094518,20945181,6045,12244,4800,10.19,,área,"Berek's Grip, Eshtera's Path, Kaom's Heart, Melting Maelstrom"
+0–10 div,Un objetivo (jefes),15,Assassin,Falling Thunder,Projectile,9,2059252,20592525,6071,16540,4376,4.9,Redflare Conduit,área,"Melting Maelstrom, Redflare Conduit"
+0–10 div,Un objetivo (jefes),16,Witchhunter,Falling Thunder,Projectile,12,1847665,18476648,6017,12869,2338,5.13,Glancing Blows,un objetivo,"Blood of the Warrior, Immaculate Adherence, Melting Maelstrom"
+0–10 div,Un objetivo (jefes),17,Amazon,Falling Thunder,Projectile,9,1842334,18423341,5998,12111,4357,4.85,Vestige of Darkness + Oasis,área,"Blood of the Warrior, Melting Maelstrom, Vestige of Darkness"
+0–10 div,Un objetivo (jefes),18,Titan,Hammer of the Gods,,999,1819426,18194264,6070,13174,4400,7.13,Apron of Emiran,área,"Apron of Emiran, Cradle of Blood"
+0–10 div,Un objetivo (jefes),19,Infernalist,Living Bomb,,4,1691927,3840336,6405,11722,4456,5.02,Leopold's Applause,un objetivo,"Cradle of Blood, Leopold's Applause"
+0–10 div,Un objetivo (jefes),20,Martial Artist,Eviscerate,,25,1676867,1676867,6057,12537,4088,5.59,Giant's Blood,un objetivo,Sable Edge
+0–10 div,Un objetivo (jefes),21,Gemling Legionnaire,Falling Thunder,Projectile,16,1652712,16527116,6045,12612,4392,5.13,Powertread,un objetivo,"Blood of the Warrior, Cloak of Defiance, Powertread"
+0–10 div,Un objetivo (jefes),22,Blood Mage,Viper's Bite,Serpent,16,1632096,1632096,6481,10902,5250,8.0,,un objetivo,"Blood of the Warrior, Cradle of Blood"
+0–10 div,Un objetivo (jefes),23,Acolyte of Chayula,Crushing Fear,Shockwave,999,1631128,1631128,6483,14308,4986,5.03,,un objetivo,Horror's Flight
+0–10 div,Un objetivo (jefes),24,Blood Mage,Perfect Strike,Perfect Strike,999,1615813,1615813,6311,10077,4430,5.33,Giant's Blood,un objetivo,"Sacred Flame, Xoph's Blood"
+0–10 div,Un objetivo (jefes),25,Acolyte of Chayula,Incinerate,Ignited Ground,999,1611252,16112522,6551,13291,5312,2.79,Fireflower,área,Fireflower
+0–10 div,Un objetivo (jefes),26,Lich,Viper's Bite,Serpent,19,1552844,1552844,6447,12350,5711,6.5,,área,"Blood of the Warrior, Ghostwrithe"
+0–10 div,Un objetivo (jefes),27,Titan,Supercharged Slam,Impact,999,1544599,4852500,6273,17390,3903,5.95,Giant's Blood,un objetivo,
+0–10 div,Un objetivo (jefes),28,Chronomancer,Falling Thunder,Projectile,8,1543652,15436521,6064,11659,4480,5.13,,un objetivo,
+0–10 div,Un objetivo (jefes),29,Spirit Walker,Falling Thunder,Projectile,9,1542235,15422349,6063,10969,3526,4.98,,un objetivo,"Blood of the Warrior, Xoph's Blood"
+0–10 div,Un objetivo (jefes),30,Disciple of Varashta,Falling Thunder,Projectile,8,1526647,15266470,7275,16404,5930,4.76,,área,"Silks of Veneration, Xoph's Blood"
+0–10 div,Un objetivo (jefes),31,Stormweaver,Falling Thunder,Projectile,23,1483585,14835851,6185,12221,4488,5.4,,un objetivo,Melting Maelstrom
+0–10 div,Un objetivo (jefes),32,Tactician,Falling Thunder,Projectile,9,1469900,14698999,6011,11555,3343,4.96,,un objetivo,"Melting Maelstrom, Xoph's Blood"
+0–10 div,Un objetivo (jefes),33,Oracle,Ice Shards,Shard,999,1454941,14549413,6016,13113,4052,4.94,Maligaro's Virtuosity,área,Maligaro's Virtuosity
+0–10 div,Un objetivo (jefes),34,Disciple of Varashta,Eviscerate,,999,1450605,1450605,6445,14344,5882,6.51,Giant's Blood,un objetivo,"Astramentis, Ghostwrithe, Sable Edge"
+0–10 div,Un objetivo (jefes),35,Titan,Earthshatter,Explosion,12,1404137,3573094,6015,16131,3576,6.81,Giant's Blood,un objetivo,"Cradle of Blood, Ryslatha's Coil, The Hollow Mask"
+0–10 div,Un objetivo (jefes),36,Titan,Sunder,Wave,11,1392524,1392524,6156,18520,4245,7.46,Giant's Blood,un objetivo,"Apron of Emiran, Cradle of Blood"
+0–10 div,Un objetivo (jefes),37,Oracle,Rapid Shot,Projectile,999,1363885,1363885,6342,22350,4281,2.23,Perfidy,un objetivo,"Maligaro's Virtuosity, Perfidy, Vestige of Darkness"
+0–10 div,Un objetivo (jefes),38,Stormweaver,Perfect Strike,Perfect Strike,999,1363297,1363297,6052,15378,3301,7.53,Giant's Blood,un objetivo,"Heart of the Well, The Hallowed Monarch, Xoph's Blood"
+0–10 div,Un objetivo (jefes),39,Chronomancer,Perfect Strike,Perfect Strike,999,1352437,1352437,6052,15378,3301,7.53,Giant's Blood,un objetivo,"Heart of the Well, The Hallowed Monarch, Xoph's Blood"
+0–10 div,Un objetivo (jefes),40,Knight,Falling Thunder,Projectile,7,1348321,13483211,6019,11579,3297,4.92,,un objetivo,Xoph's Blood
 0–10 div,Área (limpiar mapas),1,Oracle,Falling Thunder,Projectile,8,3966330,39663295,6051,11891,3595,4.64,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Xoph's Blood"
-0–10 div,Área (limpiar mapas),2,Lich,Falling Thunder,Projectile,14,3296615,32966152,6053,13088,5228,6.01,Redflare Conduit,un objetivo,"Blood of the Warrior, Heart of the Well, Melting Maelstrom, Redflare Conduit"
+0–10 div,Área (limpiar mapas),2,Lich,Falling Thunder,Projectile,8,3745829,37458286,6018,11555,4387,5.4,Redflare Conduit,área,"Blood of the Warrior, Redflare Conduit"
 0–10 div,Área (limpiar mapas),3,Shaman,Falling Thunder,Projectile,9,3034779,30347786,6164,12464,3370,6.8,,un objetivo,"Cradle of Blood, Vow of Naoma"
 0–10 div,Área (limpiar mapas),4,Infernalist,Falling Thunder,Projectile,8,3009813,30098134,6875,13946,7508,6.31,,un objetivo,Heart of the Well
 0–10 div,Área (limpiar mapas),5,Blood Mage,Falling Thunder,Projectile,8,2918115,29181153,6593,12241,6268,7.06,,un objetivo,Cradle of Blood
 0–10 div,Área (limpiar mapas),6,Master at Arms,Falling Thunder,Projectile,8,2519967,25199667,6162,12071,2875,5.75,,un objetivo,"Blood of the Warrior, Uhtred's Chalice"
-0–10 div,Área (limpiar mapas),7,Abyssal Lich,Falling Thunder,Projectile,10,2312514,23125141,6501,13058,6081,5.11,Leopold's Applause,un objetivo,Leopold's Applause
-0–10 div,Área (limpiar mapas),8,Smith of Kitava,Falling Thunder,Projectile,15,2155252,21552521,6036,11694,3346,5.02,Powertread,un objetivo,"Powertread, Xoph's Blood"
-0–10 div,Área (limpiar mapas),9,Assassin,Falling Thunder,Projectile,9,2051788,20517875,6071,16540,4376,4.82,Redflare Conduit,un objetivo,Redflare Conduit
-0–10 div,Área (limpiar mapas),10,Titan,Falling Thunder,Projectile,8,1928379,19283786,6114,13337,3977,6.52,Beacon of Azis,un objetivo,"Beacon of Azis, Cradle of Blood, The Prisoner's Manacles"
-0–10 div,Área (limpiar mapas),11,Witchhunter,Falling Thunder,Projectile,12,1847665,18476648,6017,12869,2338,5.13,Glancing Blows,un objetivo,"Blood of the Warrior, Immaculate Adherence, Melting Maelstrom"
-0–10 div,Área (limpiar mapas),12,Pathfinder,Falling Thunder,Projectile,9,1726767,17267668,6102,11350,3457,4.88,Eternal Youth,un objetivo,"Blood of the Warrior, Xoph's Blood"
-0–10 div,Área (limpiar mapas),13,Amazon,Falling Thunder,Projectile,8,1671625,16716254,6054,11628,4111,5.14,,un objetivo,"Blood of the Warrior, Melting Maelstrom"
-0–10 div,Área (limpiar mapas),14,Gemling Legionnaire,Falling Thunder,Projectile,16,1652712,16527116,6045,12612,4392,5.13,Powertread,un objetivo,"Blood of the Warrior, Cloak of Defiance, Powertread"
-0–10 div,Área (limpiar mapas),15,Deadeye,Falling Thunder,Projectile,10,1544332,15443318,6080,10976,3684,6.0,Heart of the Well,un objetivo,"Heart of the Well, Melting Maelstrom, Xoph's Blood"
-0–10 div,Área (limpiar mapas),16,Chronomancer,Falling Thunder,Projectile,8,1543652,15436521,6064,11659,4480,5.13,,un objetivo,
-0–10 div,Área (limpiar mapas),17,Spirit Walker,Falling Thunder,Projectile,9,1542235,15422349,6063,10969,3526,4.98,,un objetivo,"Blood of the Warrior, Xoph's Blood"
-0–10 div,Área (limpiar mapas),18,Stormweaver,Falling Thunder,Projectile,23,1483585,14835851,6185,12221,4488,5.4,,un objetivo,Melting Maelstrom
-0–10 div,Área (limpiar mapas),19,Tactician,Falling Thunder,Projectile,9,1469900,14698999,6011,11555,3343,4.96,,un objetivo,"Melting Maelstrom, Xoph's Blood"
-0–10 div,Área (limpiar mapas),20,Acolyte of Chayula,Incinerate,Ignited Ground,999,1366070,13660701,7382,15569,6639,6.35,Heart of the Well,un objetivo,"Ghostwrithe, Heart of the Well, Sandstorm Visage"
-0–10 div,Área (limpiar mapas),21,Knight,Falling Thunder,Projectile,7,1348321,13483211,6019,11579,3297,4.92,,un objetivo,Xoph's Blood
-0–10 div,Área (limpiar mapas),22,Martial Artist,Falling Thunder,Projectile,9,1326037,13260370,6052,14232,4212,5.12,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
-0–10 div,Área (limpiar mapas),23,Blood Mage,Explosive Spear,Frenzy-Charged,999,1299800,12997998,6934,10982,4752,5.68,,un objetivo,"Sacred Flame, Xoph's Blood"
-0–10 div,Área (limpiar mapas),24,Ritualist,Falling Thunder,Projectile,8,1232170,12321697,5903,11537,4257,10.76,Bursting Decay,un objetivo,Bursting Decay
-0–10 div,Área (limpiar mapas),25,Amazon,Earthquake,Aftershock,24,1052486,10524856,6075,19190,3431,6.65,Giant's Blood,un objetivo,"Heart of the Well, Vow of Naoma"
-0–10 div,Área (limpiar mapas),26,Titan,Spiral Volley,,28,964986,9649862,6052,21366,4187,6.26,Heart of the Well + Crimson Assault,un objetivo,"Cradle of Blood, Heart of the Well, Perfidy"
-0–10 div,Área (limpiar mapas),27,Warbringer,Falling Thunder,Projectile,39,924549,9245486,6000,12816,4862,6.81,,un objetivo,"Cloak of Defiance, Cradle of Blood"
-0–10 div,Área (limpiar mapas),28,Titan,Stampede,Slam,8,1251047,8843127,6272,13071,5753,8.18,,un objetivo,"Cradle of Blood, Kaom's Heart"
-0–10 div,Área (limpiar mapas),29,Titan,Hammer of the Gods,,999,1597622,8482239,6161,18489,4168,7.08,Giant's Blood,un objetivo,"Apron of Emiran, Cradle of Blood"
-0–10 div,Área (limpiar mapas),30,Stormweaver,Incinerate,Ignited Ground,999,714237,7142374,7866,16140,7455,2.81,,un objetivo,Fireflower
-0–10 div,Área (limpiar mapas),31,Titan,Void Illusion,,999,1156405,7120589,6070,12533,5492,3.88,,un objetivo,"Astramentis, Geofri's Sanctuary"
-0–10 div,Área (limpiar mapas),32,Disciple of Varashta,Incinerate,Ignited Ground,999,701703,7017028,6823,16063,7408,2.81,,un objetivo,Fireflower
-0–10 div,Área (limpiar mapas),33,Infernalist,Ice Nova,Cold-Infused,3,813908,6961340,6956,13741,5083,5.4,,un objetivo,Cradle of Blood
-0–10 div,Área (limpiar mapas),34,Titan,Earthquake,Aftershock,30,1128734,6950205,6196,14196,4892,10.97,,un objetivo,"Against the Darkness, Cradle of Blood"
-0–10 div,Área (limpiar mapas),35,Oracle,Oil Barrage,Empowered,999,2452812,6241645,6427,14285,4579,6.9,Maligaro's Virtuosity,un objetivo,"Cradle of Blood, Maligaro's Virtuosity"
-0–10 div,Área (limpiar mapas),36,Martial Artist,Earthquake,Aftershock,14,614104,6141040,6314,14813,3726,6.54,,un objetivo,"Heart of the Well, The Pandemonius, Vow of Naoma"
-0–10 div,Área (limpiar mapas),37,Acolyte of Chayula,Ice Shards,Shard,999,856062,6051145,6046,14677,4368,6.2,,un objetivo,Heart of the Well
-0–10 div,Área (limpiar mapas),38,Witchhunter,Void Illusion,,999,1011436,5791028,6340,22975,2910,3.17,Ryslatha's Coil,un objetivo,"Perfidy, Ryslatha's Coil"
-0–10 div,Área (limpiar mapas),39,Master at Arms,Stampede,Slam,13,570602,5706016,7443,19254,2807,9.6,,un objetivo,"Abyssus, Eshtera's Path, Midnight Braid, Uhtred's Chalice, Veilpiercer, Vow of Naoma"
-0–10 div,Área (limpiar mapas),40,Master at Arms,Spiral Volley,,999,552290,5522898,6178,15301,3105,3.01,,un objetivo,"Alpha's Howl, The Thaumic Draw, Thunderstep, Uhtred's Chalice"
+0–10 div,Área (limpiar mapas),7,Pathfinder,Falling Thunder,Projectile,10,2326073,23260734,6045,10966,3498,6.26,Eternal Youth,área,"Blood of the Warrior, Heart of the Well, Melting Maelstrom, Xoph's Blood"
+0–10 div,Área (limpiar mapas),8,Abyssal Lich,Falling Thunder,Projectile,10,2312514,23125141,6501,13058,6081,5.11,Leopold's Applause,un objetivo,Leopold's Applause
+0–10 div,Área (limpiar mapas),9,Smith of Kitava,Falling Thunder,Projectile,15,2155252,21552521,6036,11694,3346,5.02,Powertread,un objetivo,"Powertread, Xoph's Blood"
+0–10 div,Área (limpiar mapas),10,Deadeye,Falling Thunder,Projectile,8,2143669,21436686,6138,11156,3246,6.14,Heart of the Well,área,"Heart of the Well, Xoph's Blood"
+0–10 div,Área (limpiar mapas),11,Titan,Falling Thunder,Projectile,8,2094518,20945181,6045,12244,4800,10.19,,área,"Berek's Grip, Eshtera's Path, Kaom's Heart, Melting Maelstrom"
+0–10 div,Área (limpiar mapas),12,Assassin,Falling Thunder,Projectile,9,2059252,20592525,6071,16540,4376,4.9,Redflare Conduit,área,"Melting Maelstrom, Redflare Conduit"
+0–10 div,Área (limpiar mapas),13,Witchhunter,Falling Thunder,Projectile,12,1847665,18476648,6017,12869,2338,5.13,Glancing Blows,un objetivo,"Blood of the Warrior, Immaculate Adherence, Melting Maelstrom"
+0–10 div,Área (limpiar mapas),14,Amazon,Falling Thunder,Projectile,9,1842334,18423341,5998,12111,4357,4.85,Vestige of Darkness + Oasis,área,"Blood of the Warrior, Melting Maelstrom, Vestige of Darkness"
+0–10 div,Área (limpiar mapas),15,Titan,Hammer of the Gods,,999,1819426,18194264,6070,13174,4400,7.13,Apron of Emiran,área,"Apron of Emiran, Cradle of Blood"
+0–10 div,Área (limpiar mapas),16,Gemling Legionnaire,Falling Thunder,Projectile,16,1652712,16527116,6045,12612,4392,5.13,Powertread,un objetivo,"Blood of the Warrior, Cloak of Defiance, Powertread"
+0–10 div,Área (limpiar mapas),17,Acolyte of Chayula,Incinerate,Ignited Ground,999,1611252,16112522,6551,13291,5312,2.79,Fireflower,área,Fireflower
+0–10 div,Área (limpiar mapas),18,Chronomancer,Falling Thunder,Projectile,8,1543652,15436521,6064,11659,4480,5.13,,un objetivo,
+0–10 div,Área (limpiar mapas),19,Spirit Walker,Falling Thunder,Projectile,9,1542235,15422349,6063,10969,3526,4.98,,un objetivo,"Blood of the Warrior, Xoph's Blood"
+0–10 div,Área (limpiar mapas),20,Disciple of Varashta,Falling Thunder,Projectile,8,1526647,15266470,7275,16404,5930,4.76,,área,"Silks of Veneration, Xoph's Blood"
+0–10 div,Área (limpiar mapas),21,Stormweaver,Falling Thunder,Projectile,23,1483585,14835851,6185,12221,4488,5.4,,un objetivo,Melting Maelstrom
+0–10 div,Área (limpiar mapas),22,Tactician,Falling Thunder,Projectile,9,1469900,14698999,6011,11555,3343,4.96,,un objetivo,"Melting Maelstrom, Xoph's Blood"
+0–10 div,Área (limpiar mapas),23,Oracle,Ice Shards,Shard,999,1454941,14549413,6016,13113,4052,4.94,Maligaro's Virtuosity,área,Maligaro's Virtuosity
+0–10 div,Área (limpiar mapas),24,Knight,Falling Thunder,Projectile,7,1348321,13483211,6019,11579,3297,4.92,,un objetivo,Xoph's Blood
+0–10 div,Área (limpiar mapas),25,Martial Artist,Falling Thunder,Projectile,9,1326037,13260370,6052,14232,4212,5.12,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
+0–10 div,Área (limpiar mapas),26,Chronomancer,Explosive Spear,Frenzy-Charged,999,1324867,13248668,8157,17278,5051,6.71,Sacred Flame + Heart of the Well + Phased Form,área,"Blackflame, Heart of the Well, Sacred Flame, Xoph's Blood"
+0–10 div,Área (limpiar mapas),27,Blood Mage,Explosive Spear,Frenzy-Charged,999,1299800,12997998,6934,10982,4752,5.68,,un objetivo,"Sacred Flame, Xoph's Blood"
+0–10 div,Área (limpiar mapas),28,Ritualist,Falling Thunder,Projectile,8,1232170,12321697,5903,11537,4257,10.76,Bursting Decay,un objetivo,Bursting Decay
+0–10 div,Área (limpiar mapas),29,Oracle,Flame Breath,,3,1174792,11747915,6024,14276,4756,6.62,Maligaro's Virtuosity,área,"Cradle of Blood, Fury of the King, Maligaro's Virtuosity"
+0–10 div,Área (limpiar mapas),30,Infernalist,Explosive Spear,Frenzy-Charged,999,1112664,11126642,6462,10940,4916,5.52,Sacred Flame,área,"Blackflame, Sacred Flame, Xoph's Blood"
+0–10 div,Área (limpiar mapas),31,Witchhunter,Void Illusion,,999,1109851,11098514,6129,22221,2874,4.17,Ryslatha's Coil,área,"Heart of the Well, Perfidy, Ryslatha's Coil"
+0–10 div,Área (limpiar mapas),32,Acolyte of Chayula,Stampede,Slam,8,1088823,10888233,6046,16473,3464,6.02,Giant's Blood,área,Melting Maelstrom
+0–10 div,Área (limpiar mapas),33,Titan,Explosive Spear,Frenzy-Charged,999,1079898,10798978,6191,16528,3408,5.13,,área,"Blackflame, Vow of Naoma, Xoph's Blood"
+0–10 div,Área (limpiar mapas),34,Acolyte of Chayula,Earthquake,Aftershock,15,1073975,10739754,6247,20442,3753,6.5,Giant's Blood,área,"Heart of the Well, The Pandemonius, Vow of Naoma"
+0–10 div,Área (limpiar mapas),35,Shaman,Snipe,Explosion,999,1069188,10691880,6124,11351,3790,5.34,,área,"The Flame of Hope, Xoph's Blood"
+0–10 div,Área (limpiar mapas),36,Infernalist,Living Bomb,,4,1094054,10526036,6397,12082,4724,5.02,Leopold's Applause,área,"Cradle of Blood, Leopold's Applause"
+0–10 div,Área (limpiar mapas),37,Amazon,Earthquake,Aftershock,24,1052486,10524856,6075,19190,3431,6.65,Giant's Blood,un objetivo,"Heart of the Well, Vow of Naoma"
+0–10 div,Área (limpiar mapas),38,Titan,Earthquake,Aftershock,46,1300626,10460253,6153,12762,5937,8.04,,área,"Cradle of Blood, Kaom's Heart"
+0–10 div,Área (limpiar mapas),39,Titan,Void Illusion,,999,1034985,10349851,6468,13508,5394,3.89,,área,"Astramentis, Geofri's Sanctuary"
+0–10 div,Área (limpiar mapas),40,Stormweaver,Explosive Spear,Frenzy-Charged,999,1015950,10159502,6324,12524,4465,5.51,Sacred Flame,área,"Blackflame, Sacred Flame, Xoph's Blood"
 0–10 div,Daño con defensa (aguanta golpes de 9 k o más),1,Lich,Spiral Volley,,11,440176,4401755,9119,18984,9148,5.69,,un objetivo,Cradle of Blood
 0–10 div,Daño con defensa (aguanta golpes de 9 k o más),2,Infernalist,Bitter Dead,Core,8,375013,375013,10006,19247,9217,2.98,Beidat's Gaze,un objetivo,
-0–10 div,Daño con defensa (aguanta golpes de 9 k o más),3,Infernalist,Supercharged Slam,Impact,999,324712,430997,9864,19183,8935,5.62,,un objetivo,Ghostwrithe
-0–10 div,Daño con defensa (aguanta golpes de 9 k o más),4,Chronomancer,Bloodstalker,Death's Dagger,999,284095,284095,9549,19518,8820,8.87,Giant's Blood,un objetivo,"Berek's Grip, Eshtera's Path, Ghostwrithe, The Hallowed Monarch"
-0–10 div,Daño con defensa (aguanta golpes de 9 k o más),5,Stormweaver,Bloodstalker,Death's Dagger,999,278297,278297,9549,19518,8820,8.87,Giant's Blood,un objetivo,"Berek's Grip, Eshtera's Path, Ghostwrithe, The Hallowed Monarch"
+0–10 div,Daño con defensa (aguanta golpes de 9 k o más),3,Lich,Repulsion,,999,329417,3294170,9232,19321,9198,3.03,,área,Screamcatcher
+0–10 div,Daño con defensa (aguanta golpes de 9 k o más),4,Infernalist,Supercharged Slam,Impact,999,324712,430997,9864,19183,8935,5.62,,un objetivo,Ghostwrithe
+0–10 div,Daño con defensa (aguanta golpes de 9 k o más),5,Chronomancer,Bloodstalker,Death's Dagger,999,284095,284095,9549,19518,8820,8.87,Giant's Blood,un objetivo,"Berek's Grip, Eshtera's Path, Ghostwrithe, The Hallowed Monarch"
+0–10 div,Daño con defensa (aguanta golpes de 9 k o más),6,Stormweaver,Bloodstalker,Death's Dagger,999,278297,278297,9549,19518,8820,8.87,Giant's Blood,un objetivo,"Berek's Grip, Eshtera's Path, Ghostwrithe, The Hallowed Monarch"
 0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",1,Infernalist,Bitter Dead,Core,8,375013,375013,10006,19247,9217,2.98,Beidat's Gaze,un objetivo,
 0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",2,Infernalist,Supercharged Slam,Impact,999,324712,430997,9864,19183,8935,5.62,,un objetivo,Ghostwrithe
 0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",3,Chronomancer,Bloodstalker,Death's Dagger,999,284095,284095,9549,19518,8820,8.87,Giant's Blood,un objetivo,"Berek's Grip, Eshtera's Path, Ghostwrithe, The Hallowed Monarch"
 0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",4,Stormweaver,Bloodstalker,Death's Dagger,999,278297,278297,9549,19518,8820,8.87,Giant's Blood,un objetivo,"Berek's Grip, Eshtera's Path, Ghostwrithe, The Hallowed Monarch"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",5,Lich,Spiral Volley,,11,440176,4401755,9119,18984,9148,5.69,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",6,Infernalist,Living Bomb,,5,971091,1952494,8910,19866,8687,9.32,Grand Spectrum,un objetivo,"Grand Spectrum, Melting Maelstrom"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",7,Oracle,Eviscerate,,20,798711,798711,8907,18838,8768,8.19,,un objetivo,"Astramentis, Cradle of Blood, Ghostwrithe, Sable Edge"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",8,Infernalist,Comet,Fire-Infused,8,568017,2359974,8632,16041,7522,4.82,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",9,Infernalist,Ball Lightning,Fire-Infused,8,338258,338258,8515,16236,8138,4.92,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",10,Lich,Apocalypse,Meteor,999,282010,282010,8171,17815,9316,2.83,,un objetivo,Fireflower
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",11,Oracle,Ice Strike,Third Strike,33,231128,231128,8116,17505,7226,6.8,,un objetivo,"Cradle of Blood, Ghostwrithe"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",12,Disciple of Varashta,Perfect Strike,Perfect Strike,999,639091,639091,8098,15523,6624,4.95,,un objetivo,"Ghostwrithe, Xoph's Blood"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",13,Infernalist,Arohongui's Bloodmoon,Impact,7,235413,235413,8068,15051,6278,5.48,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",14,Acolyte of Chayula,Bonestorm,Projectile,9,221668,221668,8043,17539,7268,2.22,,un objetivo,"Ghostwrithe, Screamcatcher"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",15,Lich,Earthquake,Aftershock,31,699527,1236166,7997,15942,7368,7.5,Giant's Blood,un objetivo,"Cradle of Blood, Ghostwrithe"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",16,Blood Mage,Acidic Concoction,Explosion,999,597582,597582,7900,15859,7409,4.93,,un objetivo,"Sacred Flame, Xoph's Blood"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",17,Chronomancer,Pestilent Volley,Gas Explosion,8,493109,739664,7866,14265,5444,5.3,,un objetivo,"Melting Maelstrom, Xoph's Blood"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",18,Stormweaver,Incinerate,Ignited Ground,999,714237,7142374,7866,16140,7455,2.81,,un objetivo,Fireflower
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",19,Disciple of Varashta,Bloodstalker,Death's Dagger,999,434898,434898,7842,17538,7206,4.22,Giant's Blood,un objetivo,"Astramentis, Ghostwrithe"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",20,Infernalist,Firestorm,Lightning Bolts,999,661370,661370,7834,15083,7639,3.77,,un objetivo,Lavianga's Spirits
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",21,Lich,Supercharged Slam,Impact,23,679766,902269,7799,15513,7170,5.51,Giant's Blood,un objetivo,Ghostwrithe
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",22,Infernalist,Falling Thunder,Projectile,8,2199456,21994557,7781,18394,10456,5.0,Leopold's Applause,un objetivo,Leopold's Applause
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",23,Blood Mage,Elemental Weakness,,22,447340,4061486,7745,14817,7542,5.43,,un objetivo,"Cradle of Blood, Fireflower"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",24,Abyssal Lich,Falling Thunder,Projectile,8,1640113,16401130,7707,16186,8108,5.25,,un objetivo,
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",25,Acolyte of Chayula,Parry,,999,169313,169313,7696,24094,7432,6.21,Heart of the Well,un objetivo,"Brutus' Lead Sprinkler, Ghostwrithe, Heart of the Well"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",26,Acolyte of Chayula,Repulsion,,999,882360,3665992,7662,16680,8773,3.02,,un objetivo,Screamcatcher
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",27,Blood Mage,Pestilent Volley,Gas Explosion,8,1008094,1512140,7629,15184,7103,5.79,,un objetivo,"Sacred Flame, Xoph's Blood"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",28,Blood Mage,Firestorm,Lightning Bolts,999,986082,986082,7502,14506,7668,4.95,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",29,Acolyte of Chayula,Vulnerability,,12,523346,3699315,7500,16121,7466,2.8,,un objetivo,"Idol of Uldurn, Melting Maelstrom, Screamcatcher"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",30,Oracle,Elemental Storm,Fire,19,648387,733309,7464,15208,6655,4.42,Ghostwrithe + Leopold's Applause,un objetivo,"Cradle of Blood, Ghostwrithe, Leopold's Applause, The Whispering Ice"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",31,Master at Arms,Stampede,Slam,13,570602,5706016,7443,19254,2807,9.6,,un objetivo,"Abyssus, Eshtera's Path, Midnight Braid, Uhtred's Chalice, Veilpiercer, Vow of Naoma"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",32,Abyssal Lich,Viper's Bite,Serpent,12,783487,783487,7405,13992,6738,5.53,Ghostwrithe,un objetivo,Ghostwrithe
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",33,Acolyte of Chayula,Incinerate,Ignited Ground,999,1366070,13660701,7382,15569,6639,6.35,Heart of the Well,un objetivo,"Ghostwrithe, Heart of the Well, Sandstorm Visage"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",34,Acolyte of Chayula,Enfeeble,,9,499784,4019498,7368,16768,7190,3.02,,un objetivo,Idol of Uldurn
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",35,Blood Mage,Storm Wave,,8,381921,3819213,7351,12360,5712,7.06,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",36,Chronomancer,Eviscerate,,22,800146,800146,7291,14660,7433,6.19,,un objetivo,"Astramentis, Ghostwrithe, Sable Edge"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",37,Oracle,Storm Lance,Frenzy-Charged,999,178188,806103,7261,18843,6103,7.36,,un objetivo,Cradle of Blood
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",38,Lich,Flameblast,,10,798558,798558,7259,17059,8049,3.74,,un objetivo,"Fireflower, Lavianga's Spirits"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",39,Witchhunter,Earthshatter,Explosion,14,496256,1126402,7226,20431,3025,6.76,,un objetivo,"Heart of the Well, Perfidy"
-0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",40,Shaman,Rapid Shot,Projectile,999,536016,536016,7220,18594,6930,3.96,,un objetivo,"The Hallowed Monarch, The Unleashed"
-10–50 div,Un objetivo (jefes),1,Acolyte of Chayula,Falling Thunder,Projectile,8,8513246,85132458,6164,13467,4951,34.71,,un objetivo,"Grand Spectrum, Heart of the Well"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",5,Lich,Repulsion,,999,329417,3294170,9232,19321,9198,3.03,,área,Screamcatcher
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",6,Lich,Spiral Volley,,11,440176,4401755,9119,18984,9148,5.69,,un objetivo,Cradle of Blood
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",7,Infernalist,Living Bomb,,5,971091,1952494,8910,19866,8687,9.32,Grand Spectrum,un objetivo,"Grand Spectrum, Melting Maelstrom"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",8,Oracle,Eviscerate,,20,798711,798711,8907,18838,8768,8.19,,un objetivo,"Astramentis, Cradle of Blood, Ghostwrithe, Sable Edge"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",9,Infernalist,Comet,Fire-Infused,8,568017,2359974,8632,16041,7522,4.82,,un objetivo,Cradle of Blood
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",10,Infernalist,Ball Lightning,Fire-Infused,8,338258,338258,8515,16236,8138,4.92,,un objetivo,Cradle of Blood
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",11,Witchhunter,Earthshatter,Explosion,9,330468,3304678,8362,24313,3121,6.54,,área,"Heart of the Well, Perfidy"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",12,Lich,Apocalypse,Meteor,999,282010,282010,8171,17815,9316,2.83,,un objetivo,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",13,Chronomancer,Explosive Spear,Frenzy-Charged,999,1324867,13248668,8157,17278,5051,6.71,Sacred Flame + Heart of the Well + Phased Form,área,"Blackflame, Heart of the Well, Sacred Flame, Xoph's Blood"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",14,Oracle,Ice Strike,Third Strike,33,231128,231128,8116,17505,7226,6.8,,un objetivo,"Cradle of Blood, Ghostwrithe"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",15,Shaman,Spiral Volley,,12,597496,5974962,8103,16472,7633,5.33,,área,"Cradle of Blood, Ghostwrithe"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",16,Disciple of Varashta,Perfect Strike,Perfect Strike,999,639091,639091,8098,15523,6624,4.95,,un objetivo,"Ghostwrithe, Xoph's Blood"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",17,Infernalist,Arohongui's Bloodmoon,Impact,7,235413,235413,8068,15051,6278,5.48,,un objetivo,Cradle of Blood
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",18,Acolyte of Chayula,Enfeeble,,8,500917,5009174,8047,15798,6259,3.17,,área,Idol of Uldurn
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",19,Acolyte of Chayula,Bonestorm,Projectile,9,221668,221668,8043,17539,7268,2.22,,un objetivo,"Ghostwrithe, Screamcatcher"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",20,Lich,Earthquake,Aftershock,31,699527,1236166,7997,15942,7368,7.5,Giant's Blood,un objetivo,"Cradle of Blood, Ghostwrithe"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",21,Blood Mage,Acidic Concoction,Explosion,999,597582,597582,7900,15859,7409,4.93,,un objetivo,"Sacred Flame, Xoph's Blood"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",22,Chronomancer,Pestilent Volley,Gas Explosion,8,493109,739664,7866,14265,5444,5.3,,un objetivo,"Melting Maelstrom, Xoph's Blood"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",23,Stormweaver,Incinerate,Ignited Ground,999,714237,7142374,7866,16140,7455,2.81,,un objetivo,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",24,Chronomancer,Incinerate,Ignited Ground,999,663885,6638853,7866,16140,7455,2.81,,área,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",25,Disciple of Varashta,Bloodstalker,Death's Dagger,999,434898,434898,7842,17538,7206,4.22,Giant's Blood,un objetivo,"Astramentis, Ghostwrithe"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",26,Infernalist,Firestorm,Lightning Bolts,999,661370,661370,7834,15083,7639,3.77,,un objetivo,Lavianga's Spirits
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",27,Lich,Incinerate,Ignited Ground,999,929317,9293166,7817,15745,7150,2.8,,área,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",28,Lich,Supercharged Slam,Impact,23,679766,902269,7799,15513,7170,5.51,Giant's Blood,un objetivo,Ghostwrithe
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",29,Infernalist,Falling Thunder,Projectile,8,2199456,21994557,7781,18394,10456,5.0,Leopold's Applause,un objetivo,Leopold's Applause
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",30,Blood Mage,Frost Bomb,,52,108548,1085485,7768,13302,5225,5.04,,área,Cradle of Blood
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",31,Blood Mage,Elemental Weakness,,22,447340,4061486,7745,14817,7542,5.43,,un objetivo,"Cradle of Blood, Fireflower"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",32,Blood Mage,Incinerate,Ignited Ground,999,801502,8015020,7745,15461,8173,2.81,,área,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",33,Abyssal Lich,Falling Thunder,Projectile,8,1640113,16401130,7707,16186,8108,5.25,,un objetivo,
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",34,Acolyte of Chayula,Parry,,999,169313,169313,7696,24094,7432,6.21,Heart of the Well,un objetivo,"Brutus' Lead Sprinkler, Ghostwrithe, Heart of the Well"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",35,Shaman,Ice Shards,Shard,999,646884,6468841,7696,17542,7070,6.02,,área,"Astramentis, Ghostwrithe"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",36,Acolyte of Chayula,Repulsion,,999,882360,3665992,7662,16680,8773,3.02,,un objetivo,Screamcatcher
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",37,Infernalist,Incinerate,Ignited Ground,999,679263,6792627,7656,15003,7379,2.82,Fireflower + Pyromantic Pact,área,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",38,Blood Mage,Pestilent Volley,Gas Explosion,8,1008094,1512140,7629,15184,7103,5.79,,un objetivo,"Sacred Flame, Xoph's Blood"
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",39,Abyssal Lich,Incinerate,Ignited Ground,999,703546,7035465,7619,15177,6997,2.81,,área,Fireflower
+0–10 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",40,Infernalist,Ice Nova,Cold-Infused,8,355700,3557002,7590,14243,6011,6.03,,área,"Cradle of Blood, Heart of the Well"
+10–50 div,Un objetivo (jefes),1,Acolyte of Chayula,Falling Thunder,Projectile,8,8554734,85547336,6164,13467,4951,34.71,,área,"Grand Spectrum, Heart of the Well"
 10–50 div,Un objetivo (jefes),2,Titan,Falling Thunder,Projectile,8,7307072,73070722,5985,12023,3905,23.87,Beacon of Azis,un objetivo,"Beacon of Azis, Cradle of Blood"
 10–50 div,Un objetivo (jefes),3,Oracle,Falling Thunder,Projectile,11,6667719,66677193,6062,12729,3949,23.35,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Melting Maelstrom"
 10–50 div,Un objetivo (jefes),4,Assassin,Falling Thunder,Projectile,8,6207355,62073549,6019,15740,4495,24.16,Redflare Conduit,un objetivo,Redflare Conduit
@@ -133,239 +134,240 @@ presupuesto,lista,puesto,ascension,habilidad,parte,recurso_s,DPS,area,golpe,EHP,
 10–50 div,Un objetivo (jefes),7,Invoker,Falling Thunder,Projectile,8,5138034,51380337,6100,14952,6083,23.93,,un objetivo,
 10–50 div,Un objetivo (jefes),8,Acolyte of Chayula,Crushing Fear,Shockwave,20,5103676,5103676,6426,14128,5778,24.88,,un objetivo,"Heart of the Well, Horror's Flight"
 10–50 div,Un objetivo (jefes),9,Shaman,Falling Thunder,Projectile,8,5054963,50549634,6138,12581,4675,26.22,,un objetivo,"Cradle of Blood, Kaom's Heart"
-10–50 div,Un objetivo (jefes),10,Blood Mage,Falling Thunder,Projectile,8,4911711,49117114,8876,17220,8929,27.04,,un objetivo,Cradle of Blood
-10–50 div,Un objetivo (jefes),11,Smith of Kitava,Falling Thunder,Projectile,8,4899354,48993540,6030,12166,3536,24.43,,un objetivo,Xoph's Blood
-10–50 div,Un objetivo (jefes),12,Infernalist,Falling Thunder,Projectile,11,4823118,48231176,8938,19954,7597,25.96,,un objetivo,Melting Maelstrom
-10–50 div,Un objetivo (jefes),13,Lich,Viper's Bite,Serpent,10,4705907,4705907,6754,12864,6243,27.12,,un objetivo,Blood of the Warrior
-10–50 div,Un objetivo (jefes),14,Martial Artist,Falling Thunder,Projectile,8,4434210,44342101,6166,12909,4909,25.78,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
-10–50 div,Un objetivo (jefes),15,Oracle,Oil Barrage,Empowered,999,4317143,10985791,7135,16146,6700,29.91,Maligaro's Virtuosity,un objetivo,"Cradle of Blood, Ghostwrithe, Grand Spectrum, Maligaro's Virtuosity"
-10–50 div,Un objetivo (jefes),16,Oracle,Perfect Strike,Perfect Strike,999,4303128,4303128,6003,12955,4052,24.22,Maligaro's Virtuosity,un objetivo,"Astramentis, Maligaro's Virtuosity, Vow of Naoma"
-10–50 div,Un objetivo (jefes),17,Amazon,Falling Thunder,Projectile,7,4012430,40124301,6115,13674,4567,36.65,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Grand Spectrum, Heart of the Well, Vow of Naoma"
-10–50 div,Un objetivo (jefes),18,Ritualist,Falling Thunder,Projectile,11,3769042,37690422,6134,11927,3904,32.45,Bursting Decay,un objetivo,Bursting Decay
-10–50 div,Un objetivo (jefes),19,Gemling Legionnaire,Falling Thunder,Projectile,10,3765031,37650306,6213,12756,3740,33.65,,un objetivo,"Blood of the Warrior, Grand Spectrum, Heart of the Well, Vow of Naoma"
+10–50 div,Un objetivo (jefes),10,Gemling Legionnaire,Falling Thunder,Projectile,10,5002567,50025673,6029,12220,5258,25.77,,área,"Blood of the Warrior, Heart of the Well, Kaom's Heart, Melting Maelstrom"
+10–50 div,Un objetivo (jefes),11,Blood Mage,Falling Thunder,Projectile,8,4911711,49117114,8876,17220,8929,27.04,,un objetivo,Cradle of Blood
+10–50 div,Un objetivo (jefes),12,Smith of Kitava,Falling Thunder,Projectile,8,4899354,48993540,6030,12166,3536,24.43,,un objetivo,Xoph's Blood
+10–50 div,Un objetivo (jefes),13,Infernalist,Falling Thunder,Projectile,11,4823118,48231176,8938,19954,7597,25.96,,un objetivo,Melting Maelstrom
+10–50 div,Un objetivo (jefes),14,Lich,Viper's Bite,Serpent,10,4705907,4705907,6754,12864,6243,27.12,,un objetivo,Blood of the Warrior
+10–50 div,Un objetivo (jefes),15,Martial Artist,Falling Thunder,Projectile,8,4434210,44342101,6166,12909,4909,25.78,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
+10–50 div,Un objetivo (jefes),16,Oracle,Oil Barrage,Empowered,999,4317143,10985791,7135,16146,6700,29.91,Maligaro's Virtuosity,un objetivo,"Cradle of Blood, Ghostwrithe, Grand Spectrum, Maligaro's Virtuosity"
+10–50 div,Un objetivo (jefes),17,Oracle,Perfect Strike,Perfect Strike,999,4303128,4303128,6003,12955,4052,24.22,Maligaro's Virtuosity,un objetivo,"Astramentis, Maligaro's Virtuosity, Vow of Naoma"
+10–50 div,Un objetivo (jefes),18,Amazon,Falling Thunder,Projectile,7,4012430,40124301,6115,13674,4567,36.65,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Grand Spectrum, Heart of the Well, Vow of Naoma"
+10–50 div,Un objetivo (jefes),19,Ritualist,Falling Thunder,Projectile,12,3877390,38773901,6096,11850,3879,31.53,Bursting Decay,área,"Bursting Decay, Melting Maelstrom"
 10–50 div,Un objetivo (jefes),20,Abyssal Lich,Falling Thunder,Projectile,9,3753412,37534117,8425,16424,8044,25.88,,un objetivo,
 10–50 div,Un objetivo (jefes),21,Blood Mage,Rapid Shot,Projectile,999,3663482,3663482,6445,12808,6781,25.15,,un objetivo,"Blood of the Warrior, Cradle of Blood"
-10–50 div,Un objetivo (jefes),22,Acolyte of Chayula,Viper's Bite,Serpent,12,3462640,3462640,6460,19613,3709,29.97,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Melting Maelstrom, Vow of Naoma"
-10–50 div,Un objetivo (jefes),23,Invoker,Pestilent Volley,Gas Explosion,7,3399406,5099109,6143,13270,3294,24.06,Sacred Flame,un objetivo,"Blood of the Warrior, Heart of the Well, Kaom's Roots, Melting Maelstrom, Sacred Flame, Vow of Naoma"
-10–50 div,Un objetivo (jefes),24,Acolyte of Chayula,Perfect Strike,Perfect Strike,999,3319069,3319069,6394,21431,4097,28.9,Giant's Blood,un objetivo,Vow of Naoma
-10–50 div,Un objetivo (jefes),25,Disciple of Varashta,Perfect Strike,Perfect Strike,999,3300100,3300100,6418,14735,6032,24.58,Giant's Blood,un objetivo,"Sacred Flame, Silks of Veneration"
-10–50 div,Un objetivo (jefes),26,Blood Mage,Viper's Bite,Serpent,9,3292040,3292040,6714,11464,5515,26.87,,un objetivo,"Atsak's Sight, Blood of the Warrior, Cradle of Blood"
-10–50 div,Un objetivo (jefes),27,Acolyte of Chayula,Earthquake,Aftershock,18,3185968,16915232,6401,20451,3995,28.65,Giant's Blood,un objetivo,Vow of Naoma
-10–50 div,Un objetivo (jefes),28,Pathfinder,Falling Thunder,Projectile,9,3174700,31747004,6181,13957,3933,31.33,Eternal Youth,un objetivo,"Blood of the Warrior, Grand Spectrum, Heart of the Well, Vow of Naoma"
-10–50 div,Un objetivo (jefes),29,Chronomancer,Falling Thunder,Projectile,8,3156290,31562895,8364,16101,7978,26.16,,un objetivo,
-10–50 div,Un objetivo (jefes),30,Ritualist,Eviscerate,,13,3148988,3148988,6021,13631,5343,22.11,Giant's Blood,un objetivo,"Kaom's Heart, Kaom's Roots, Sable Edge"
-10–50 div,Un objetivo (jefes),31,Acolyte of Chayula,Galvanic Rounds,Beam,999,3130392,6260784,6080,11834,4057,25.14,Eternal Youth,un objetivo,
-10–50 div,Un objetivo (jefes),32,Blood Mage,Earthquake,Aftershock,9,3121480,10811576,7117,12923,6695,27.38,Giant's Blood,un objetivo,"Cradle of Blood, Sacred Flame"
-10–50 div,Un objetivo (jefes),33,Shaman,Perfect Strike,Perfect Strike,999,3110477,3110477,6122,17559,4410,28.96,Giant's Blood,un objetivo,Xoph's Blood
-10–50 div,Un objetivo (jefes),34,Stormweaver,Falling Thunder,Projectile,8,3072982,30729818,8897,16923,8351,26.04,,un objetivo,Heart of the Well
-10–50 div,Un objetivo (jefes),35,Titan,Perfect Strike,Perfect Strike,999,3046588,3046588,6270,17906,4302,34.08,Giant's Blood,un objetivo,"Grand Spectrum, Heart of the Well, Kaom's Roots, Xoph's Blood"
-10–50 div,Un objetivo (jefes),36,Spirit Walker,Falling Thunder,Projectile,8,3038479,30384786,6508,14476,4078,30.16,,un objetivo,"Blood of the Warrior, Grand Spectrum, Vow of Naoma"
-10–50 div,Un objetivo (jefes),37,Blood Mage,Pestilent Volley,Gas Explosion,8,2965157,4447736,7582,13451,6652,27.27,Glancing Blows,un objetivo,"Cradle of Blood, Sacred Flame"
-10–50 div,Un objetivo (jefes),38,Deadeye,Falling Thunder,Projectile,8,2960987,29609871,6434,14393,3487,29.26,Powertread,un objetivo,"Grand Spectrum, Heart of the Well, Powertread, Vow of Naoma"
-10–50 div,Un objetivo (jefes),39,Titan,Earthquake,Aftershock,17,2858424,5747203,6413,18061,6235,28.59,Giant's Blood,un objetivo,"Cradle of Blood, Gifts from Above, Heart of the Well, Kaom's Heart, Kaom's Roots"
-10–50 div,Un objetivo (jefes),40,Blood Mage,Perfect Strike,Perfect Strike,999,2846353,2846353,6431,12412,6279,23.39,Giant's Blood,un objetivo,"Atsak's Sight, Sacred Flame"
-10–50 div,Área (limpiar mapas),1,Acolyte of Chayula,Falling Thunder,Projectile,8,8513246,85132458,6164,13467,4951,34.71,,un objetivo,"Grand Spectrum, Heart of the Well"
+10–50 div,Un objetivo (jefes),22,Infiltrator,Falling Thunder,Projectile,8,3648633,36486325,7034,16394,6136,25.69,,área,
+10–50 div,Un objetivo (jefes),23,Titan,Hammer of the Gods,,999,3479771,34797709,6045,13373,4916,25.86,Apron of Emiran,área,"Apron of Emiran, Cradle of Blood"
+10–50 div,Un objetivo (jefes),24,Acolyte of Chayula,Viper's Bite,Serpent,12,3462640,3462640,6460,19613,3709,29.97,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Melting Maelstrom, Vow of Naoma"
+10–50 div,Un objetivo (jefes),25,Invoker,Pestilent Volley,Gas Explosion,7,3399406,5099109,6143,13270,3294,24.06,Sacred Flame,un objetivo,"Blood of the Warrior, Heart of the Well, Kaom's Roots, Melting Maelstrom, Sacred Flame, Vow of Naoma"
+10–50 div,Un objetivo (jefes),26,Acolyte of Chayula,Perfect Strike,Perfect Strike,999,3319069,3319069,6394,21431,4097,28.9,Giant's Blood,un objetivo,Vow of Naoma
+10–50 div,Un objetivo (jefes),27,Disciple of Varashta,Perfect Strike,Perfect Strike,999,3300100,3300100,6418,14735,6032,24.58,Giant's Blood,un objetivo,"Sacred Flame, Silks of Veneration"
+10–50 div,Un objetivo (jefes),28,Blood Mage,Viper's Bite,Serpent,9,3292040,3292040,6714,11464,5515,26.87,,un objetivo,"Atsak's Sight, Blood of the Warrior, Cradle of Blood"
+10–50 div,Un objetivo (jefes),29,Acolyte of Chayula,Earthquake,Aftershock,18,3185968,16915232,6401,20451,3995,28.65,Giant's Blood,un objetivo,Vow of Naoma
+10–50 div,Un objetivo (jefes),30,Pathfinder,Falling Thunder,Projectile,9,3174700,31747004,6181,13957,3933,31.33,Eternal Youth,un objetivo,"Blood of the Warrior, Grand Spectrum, Heart of the Well, Vow of Naoma"
+10–50 div,Un objetivo (jefes),31,Chronomancer,Falling Thunder,Projectile,8,3156290,31562895,8364,16101,7978,26.16,,un objetivo,
+10–50 div,Un objetivo (jefes),32,Ritualist,Eviscerate,,13,3148988,3148988,6021,13631,5343,22.11,Giant's Blood,un objetivo,"Kaom's Heart, Kaom's Roots, Sable Edge"
+10–50 div,Un objetivo (jefes),33,Acolyte of Chayula,Galvanic Rounds,Beam,999,3130392,6260784,6080,11834,4057,25.14,Eternal Youth,un objetivo,
+10–50 div,Un objetivo (jefes),34,Blood Mage,Earthquake,Aftershock,9,3121480,10811576,7117,12923,6695,27.38,Giant's Blood,un objetivo,"Cradle of Blood, Sacred Flame"
+10–50 div,Un objetivo (jefes),35,Shaman,Perfect Strike,Perfect Strike,999,3110477,3110477,6122,17559,4410,28.96,Giant's Blood,un objetivo,Xoph's Blood
+10–50 div,Un objetivo (jefes),36,Stormweaver,Falling Thunder,Projectile,8,3072982,30729818,8897,16923,8351,26.04,,un objetivo,Heart of the Well
+10–50 div,Un objetivo (jefes),37,Witchhunter,Falling Thunder,Projectile,9,3072423,30724230,6425,18375,3168,33.0,Glancing Blows,área,"Blood of the Warrior, Grand Spectrum, Melting Maelstrom, Perfidy"
+10–50 div,Un objetivo (jefes),38,Titan,Perfect Strike,Perfect Strike,999,3046588,3046588,6270,17906,4302,34.08,Giant's Blood,un objetivo,"Grand Spectrum, Heart of the Well, Kaom's Roots, Xoph's Blood"
+10–50 div,Un objetivo (jefes),39,Spirit Walker,Falling Thunder,Projectile,8,3038479,30384786,6508,14476,4078,30.16,,un objetivo,"Blood of the Warrior, Grand Spectrum, Vow of Naoma"
+10–50 div,Un objetivo (jefes),40,Blood Mage,Pestilent Volley,Gas Explosion,8,2965157,4447736,7582,13451,6652,27.27,Glancing Blows,un objetivo,"Cradle of Blood, Sacred Flame"
+10–50 div,Área (limpiar mapas),1,Acolyte of Chayula,Falling Thunder,Projectile,8,8554734,85547336,6164,13467,4951,34.71,,área,"Grand Spectrum, Heart of the Well"
 10–50 div,Área (limpiar mapas),2,Titan,Falling Thunder,Projectile,8,7307072,73070722,5985,12023,3905,23.87,Beacon of Azis,un objetivo,"Beacon of Azis, Cradle of Blood"
 10–50 div,Área (limpiar mapas),3,Oracle,Falling Thunder,Projectile,11,6667719,66677193,6062,12729,3949,23.35,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Melting Maelstrom"
 10–50 div,Área (limpiar mapas),4,Assassin,Falling Thunder,Projectile,8,6207355,62073549,6019,15740,4495,24.16,Redflare Conduit,un objetivo,Redflare Conduit
 10–50 div,Área (limpiar mapas),5,Lich,Falling Thunder,Projectile,8,6080692,60806917,6332,13096,4968,23.41,Redflare Conduit,un objetivo,"Blood of the Warrior, Melting Maelstrom, Redflare Conduit"
 10–50 div,Área (limpiar mapas),6,Invoker,Falling Thunder,Projectile,8,5138034,51380337,6100,14952,6083,23.93,,un objetivo,
 10–50 div,Área (limpiar mapas),7,Shaman,Falling Thunder,Projectile,8,5054963,50549634,6138,12581,4675,26.22,,un objetivo,"Cradle of Blood, Kaom's Heart"
-10–50 div,Área (limpiar mapas),8,Blood Mage,Falling Thunder,Projectile,8,4911711,49117114,8876,17220,8929,27.04,,un objetivo,Cradle of Blood
-10–50 div,Área (limpiar mapas),9,Smith of Kitava,Falling Thunder,Projectile,8,4899354,48993540,6030,12166,3536,24.43,,un objetivo,Xoph's Blood
-10–50 div,Área (limpiar mapas),10,Infernalist,Falling Thunder,Projectile,11,4823118,48231176,8938,19954,7597,25.96,,un objetivo,Melting Maelstrom
-10–50 div,Área (limpiar mapas),11,Martial Artist,Falling Thunder,Projectile,8,4434210,44342101,6166,12909,4909,25.78,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
-10–50 div,Área (limpiar mapas),12,Amazon,Falling Thunder,Projectile,7,4012430,40124301,6115,13674,4567,36.65,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Grand Spectrum, Heart of the Well, Vow of Naoma"
-10–50 div,Área (limpiar mapas),13,Ritualist,Falling Thunder,Projectile,11,3769042,37690422,6134,11927,3904,32.45,Bursting Decay,un objetivo,Bursting Decay
-10–50 div,Área (limpiar mapas),14,Gemling Legionnaire,Falling Thunder,Projectile,10,3765031,37650306,6213,12756,3740,33.65,,un objetivo,"Blood of the Warrior, Grand Spectrum, Heart of the Well, Vow of Naoma"
+10–50 div,Área (limpiar mapas),8,Gemling Legionnaire,Falling Thunder,Projectile,10,5002567,50025673,6029,12220,5258,25.77,,área,"Blood of the Warrior, Heart of the Well, Kaom's Heart, Melting Maelstrom"
+10–50 div,Área (limpiar mapas),9,Blood Mage,Falling Thunder,Projectile,8,4911711,49117114,8876,17220,8929,27.04,,un objetivo,Cradle of Blood
+10–50 div,Área (limpiar mapas),10,Smith of Kitava,Falling Thunder,Projectile,8,4899354,48993540,6030,12166,3536,24.43,,un objetivo,Xoph's Blood
+10–50 div,Área (limpiar mapas),11,Infernalist,Falling Thunder,Projectile,11,4823118,48231176,8938,19954,7597,25.96,,un objetivo,Melting Maelstrom
+10–50 div,Área (limpiar mapas),12,Martial Artist,Falling Thunder,Projectile,8,4434210,44342101,6166,12909,4909,25.78,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Xoph's Blood"
+10–50 div,Área (limpiar mapas),13,Amazon,Falling Thunder,Projectile,7,4012430,40124301,6115,13674,4567,36.65,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Grand Spectrum, Heart of the Well, Vow of Naoma"
+10–50 div,Área (limpiar mapas),14,Ritualist,Falling Thunder,Projectile,12,3877390,38773901,6096,11850,3879,31.53,Bursting Decay,área,"Bursting Decay, Melting Maelstrom"
 10–50 div,Área (limpiar mapas),15,Abyssal Lich,Falling Thunder,Projectile,9,3753412,37534117,8425,16424,8044,25.88,,un objetivo,
-10–50 div,Área (limpiar mapas),16,Pathfinder,Falling Thunder,Projectile,9,3174700,31747004,6181,13957,3933,31.33,Eternal Youth,un objetivo,"Blood of the Warrior, Grand Spectrum, Heart of the Well, Vow of Naoma"
-10–50 div,Área (limpiar mapas),17,Chronomancer,Falling Thunder,Projectile,8,3156290,31562895,8364,16101,7978,26.16,,un objetivo,
-10–50 div,Área (limpiar mapas),18,Stormweaver,Falling Thunder,Projectile,8,3072982,30729818,8897,16923,8351,26.04,,un objetivo,Heart of the Well
-10–50 div,Área (limpiar mapas),19,Spirit Walker,Falling Thunder,Projectile,8,3038479,30384786,6508,14476,4078,30.16,,un objetivo,"Blood of the Warrior, Grand Spectrum, Vow of Naoma"
-10–50 div,Área (limpiar mapas),20,Deadeye,Falling Thunder,Projectile,8,2960987,29609871,6434,14393,3487,29.26,Powertread,un objetivo,"Grand Spectrum, Heart of the Well, Powertread, Vow of Naoma"
-10–50 div,Área (limpiar mapas),21,Infiltrator,Falling Thunder,Projectile,8,2735920,27359198,6824,14733,5686,26.11,,un objetivo,Melting Maelstrom
-10–50 div,Área (limpiar mapas),22,Titan,Spiral Volley,,15,2674165,26741649,6049,12930,5682,25.91,,un objetivo,"Cradle of Blood, Kaom's Heart"
-10–50 div,Área (limpiar mapas),23,Master at Arms,Falling Thunder,Projectile,9,2620529,26205286,6296,13082,3872,25.65,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Vow of Naoma"
-10–50 div,Área (limpiar mapas),24,Witchhunter,Falling Thunder,Projectile,8,2579148,25791482,6122,21256,3030,43.4,,un objetivo,"Blood of the Warrior, Perfidy"
-10–50 div,Área (limpiar mapas),25,Knight,Falling Thunder,Projectile,10,2466805,24668052,6283,13535,4141,50.26,Powertread,un objetivo,"Grand Spectrum, Powertread"
-10–50 div,Área (limpiar mapas),26,Tactician,Falling Thunder,Projectile,11,2439858,24398583,5994,13397,4774,25.79,"Heart of the Well + Stay Light, Use Cover",un objetivo,"Heart of the Well, Melting Maelstrom"
-10–50 div,Área (limpiar mapas),27,Blood Mage,Explosive Spear,Frenzy-Charged,46,2388649,23886493,7798,14221,6731,23.96,,un objetivo,"Sacred Flame, Xoph's Blood"
-10–50 div,Área (limpiar mapas),28,Infiltrator,Earthquake,Aftershock,15,2366221,23662210,6019,17685,4132,28.49,Giant's Blood,un objetivo,
-10–50 div,Área (limpiar mapas),29,Martial Artist,Earthquake,Aftershock,17,2336309,23363091,5982,19288,4069,26.59,Giant's Blood,un objetivo,Vow of Naoma
-10–50 div,Área (limpiar mapas),30,Acolyte of Chayula,Incinerate,Ignited Ground,999,2210365,22103647,6779,18185,5779,22.85,,un objetivo,
-10–50 div,Área (limpiar mapas),31,Titan,Earthquake,Aftershock,23,2701109,17841358,6418,13312,6451,26.25,,un objetivo,"Cradle of Blood, Gifts from Above, Kaom's Heart, Kaom's Roots"
-10–50 div,Área (limpiar mapas),32,Warbringer,Falling Thunder,Projectile,10,1772124,17721240,6192,12736,3743,27.99,,un objetivo,"Cradle of Blood, Vow of Naoma"
-10–50 div,Área (limpiar mapas),33,Assassin,Earthquake,Aftershock,15,1701929,17019294,6330,13871,4210,28.18,Bursting Decay,un objetivo,"Bursting Decay, Vow of Naoma"
-10–50 div,Área (limpiar mapas),34,Acolyte of Chayula,Earthquake,Aftershock,18,3185968,16915232,6401,20451,3995,28.65,Giant's Blood,un objetivo,Vow of Naoma
-10–50 div,Área (limpiar mapas),35,Titan,Stampede,Slam,8,2238162,15820635,6076,20781,4407,32.65,Giant's Blood,un objetivo,Cradle of Blood
-10–50 div,Área (limpiar mapas),36,Master at Arms,Stampede,Slam,8,1528381,15283812,6019,22243,4085,30.11,Giant's Blood,un objetivo,Uhtred's Chalice
-10–50 div,Área (limpiar mapas),37,Acolyte of Chayula,Frozen Locus,Explosion,8,1975773,14912496,6579,14401,6107,26.47,,un objetivo,Melting Maelstrom
-10–50 div,Área (limpiar mapas),38,Master at Arms,Spiral Volley,,9,1436773,14367731,6407,13714,3845,21.56,,un objetivo,"Kaom's Roots, Uhtred's Chalice, Vow of Naoma"
-10–50 div,Área (limpiar mapas),39,Acolyte of Chayula,Ice Shards,Shard,999,1964043,13883003,6247,16660,5065,25.74,,un objetivo,
-10–50 div,Área (limpiar mapas),40,Titan,Void Illusion,,999,2089050,12863369,6023,13008,4786,24.24,,un objetivo,
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",1,Infernalist,Living Bomb,,3,2141867,4306480,9879,21530,9467,30.83,Grand Spectrum,un objetivo,"Cradle of Blood, Fireflower, Grand Spectrum"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",2,Infernalist,Ice Nova,Cold-Infused,7,859021,7347198,9528,19490,8420,26.67,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",3,Lich,Apocalypse,Meteor,999,377502,377502,9508,24148,13175,18.76,,un objetivo,Fireflower
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",4,Disciple of Varashta,Viper's Bite,Serpent,10,1092394,1092394,9449,25835,8570,28.13,Blackflame Covenant,un objetivo,Melting Maelstrom
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",5,Infernalist,Ball Lightning,Fire-Infused,7,677243,677243,9380,17383,9294,25.34,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",6,Chronomancer,Sunder,Wave,18,993392,993392,9266,24595,8842,28.17,Giant's Blood,un objetivo,"Cradle of Blood, Ghostwrithe"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",7,Blood Mage,Storm Wave,,8,621647,6216469,9049,16710,8452,27.04,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",8,Infernalist,Falling Thunder,Projectile,11,4823118,48231176,8938,19954,7597,25.96,,un objetivo,Melting Maelstrom
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",9,Stormweaver,Falling Thunder,Projectile,8,3072982,30729818,8897,16923,8351,26.04,,un objetivo,Heart of the Well
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",10,Oracle,Elemental Storm,Fire,999,1126230,1273736,8896,18447,8391,25.83,Ghostwrithe + Leopold's Applause,un objetivo,"Cradle of Blood, Ghostwrithe, Leopold's Applause"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",11,Shaman,Gathering Storm,Perfect Dash,34,1584856,2800671,8883,18903,7732,20.61,,un objetivo,"Ghostwrithe, Xoph's Blood"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",12,Blood Mage,Falling Thunder,Projectile,8,4911711,49117114,8876,17220,8929,27.04,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",13,Infernalist,Lightning Warp,,6,917021,3176198,8796,21592,10254,25.06,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",14,Abyssal Lich,Falling Thunder,Projectile,8,2427946,24279457,8758,19438,9889,22.8,Ghostwrithe + Essentia Sanguis,un objetivo,"Essentia Sanguis, Ghostwrithe"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",15,Chronomancer,Earthquake,Aftershock,8,1196633,4144664,8753,18034,4565,27.83,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",16,Acolyte of Chayula,Despair,,9,1025289,7738549,8679,22041,12211,21.4,,un objetivo,"Doedre's Tenure, Idol of Uldurn, Lavianga's Spirits"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",17,Oracle,Ice Strike,Third Strike,14,387750,387750,8497,18306,8047,27.07,,un objetivo,"Cradle of Blood, Ghostwrithe"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",18,Infernalist,Firestorm,Lightning Bolts,999,1254731,1254731,8484,17813,9662,24.51,,un objetivo,"Fireflower, Lavianga's Spirits"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",19,Infernalist,Frostflame Nova,Volatile Ice,999,421911,421911,8445,21356,10964,22.29,,un objetivo,Fireflower
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",20,Lich,Fulminating Concoction,,999,630019,1266728,8430,16043,7773,22.79,,un objetivo,
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",21,Lich,Perfect Strike,Perfect Strike,80,1635670,1635670,8366,22171,7649,30.28,Giant's Blood,un objetivo,
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",22,Chronomancer,Falling Thunder,Projectile,8,3156290,31562895,8364,16101,7978,26.16,,un objetivo,
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",23,Oracle,Storm Lance,Frenzy-Charged,999,1028773,4654058,8334,19512,8526,22.72,,un objetivo,"Cradle of Blood, Ghostwrithe, Guiding Palm of the Mind, Maligaro's Virtuosity, Mind of the Council"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",24,Infernalist,Comet,Fire-Infused,9,824531,3425727,8322,15337,7377,36.26,,un objetivo,"Cradle of Blood, Grand Spectrum"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",25,Blood Mage,Explosive Spear,Frenzy-Charged,471,2184787,21847869,8311,13504,6482,19.32,Fireflower,un objetivo,"Berek's Grip, Blackflame, Fireflower, Sacred Flame"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",26,Blood Mage,Armour Breaker,,999,398521,398521,8304,14947,7720,29.36,,un objetivo,Cradle of Blood
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",27,Shaman,Galvanic Rounds,Beam,999,1212915,2425830,8254,17095,7346,25.15,,un objetivo,"Heart of the Well, Lavianga's Spirits, Tetzlapokal's Desire"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",28,Blood Mage,Acidic Concoction,Explosion,999,769615,769615,8122,17656,9368,23.29,,un objetivo,Sacred Flame
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",29,Blood Mage,Pestilent Volley,Gas Explosion,8,2499713,3749569,8092,14993,7598,28.61,,un objetivo,"Cradle of Blood, Sacred Flame"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",30,Acolyte of Chayula,Glacial Cascade,Final Burst,8,655638,655638,8063,16088,7198,29.23,,un objetivo,
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",31,Acolyte of Chayula,Repulsion,,999,1347416,5598186,8024,20003,11090,22.41,,un objetivo,Nightscale
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",32,Acolyte of Chayula,Shadow Extraction,Backstab,999,2003627,2003627,8010,12476,3409,25.54,Guiding Palm of the Heart + Heart of the Well + Chayula's Gift,un objetivo,"Cloak of Flame, Guiding Palm of the Heart, Heart of the Well"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",33,Acolyte of Chayula,Bonestorm,Projectile,22,392760,392760,7937,19107,8693,22.74,,un objetivo,Ghostwrithe
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",34,Disciple of Varashta,Incinerate,Ignited Ground,999,1084954,10849537,7877,21005,10506,19.93,,un objetivo,Fireflower
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",35,Stormweaver,Pestilent Volley,Gas Explosion,8,1647858,2471787,7831,17715,8265,23.49,,un objetivo,"Leopold's Applause, Sacred Flame"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",36,Blood Mage,Firestorm,Lightning Bolts,999,1447462,1447462,7765,16442,8639,28.26,,un objetivo,"Cradle of Blood, Fireflower, Grand Spectrum"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",37,Acolyte of Chayula,Enfeeble,,9,818833,6585447,7738,19396,8688,22.57,,un objetivo,Idol of Uldurn
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",38,Blood Mage,Galvanic Rounds,Beam,999,1785448,3570895,7726,16624,8719,29.3,,un objetivo,"Blood of the Warrior, Cradle of Blood"
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",39,Infernalist,Bitter Dead,Core,6,447503,447503,7705,18858,9707,23.34,Beidat's Gaze,un objetivo,Melting Maelstrom
-10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",40,Blood Mage,Shockchain Arrow,Shockwave,9,958722,6776809,7691,14394,7255,29.18,,un objetivo,"Blood of the Warrior, Cradle of Blood"
+10–50 div,Área (limpiar mapas),16,Infiltrator,Falling Thunder,Projectile,8,3648633,36486325,7034,16394,6136,25.69,,área,
+10–50 div,Área (limpiar mapas),17,Titan,Hammer of the Gods,,999,3479771,34797709,6045,13373,4916,25.86,Apron of Emiran,área,"Apron of Emiran, Cradle of Blood"
+10–50 div,Área (limpiar mapas),18,Pathfinder,Falling Thunder,Projectile,9,3174700,31747004,6181,13957,3933,31.33,Eternal Youth,un objetivo,"Blood of the Warrior, Grand Spectrum, Heart of the Well, Vow of Naoma"
+10–50 div,Área (limpiar mapas),19,Chronomancer,Falling Thunder,Projectile,8,3156290,31562895,8364,16101,7978,26.16,,un objetivo,
+10–50 div,Área (limpiar mapas),20,Stormweaver,Falling Thunder,Projectile,8,3072982,30729818,8897,16923,8351,26.04,,un objetivo,Heart of the Well
+10–50 div,Área (limpiar mapas),21,Witchhunter,Falling Thunder,Projectile,9,3072423,30724230,6425,18375,3168,33.0,Glancing Blows,área,"Blood of the Warrior, Grand Spectrum, Melting Maelstrom, Perfidy"
+10–50 div,Área (limpiar mapas),22,Spirit Walker,Falling Thunder,Projectile,8,3038479,30384786,6508,14476,4078,30.16,,un objetivo,"Blood of the Warrior, Grand Spectrum, Vow of Naoma"
+10–50 div,Área (limpiar mapas),23,Deadeye,Falling Thunder,Projectile,8,2960987,29609871,6434,14393,3487,29.26,Powertread,un objetivo,"Grand Spectrum, Heart of the Well, Powertread, Vow of Naoma"
+10–50 div,Área (limpiar mapas),24,Disciple of Varashta,Falling Thunder,Projectile,9,2851787,28517873,7452,18708,9449,25.0,,área,Melting Maelstrom
+10–50 div,Área (limpiar mapas),25,Acolyte of Chayula,Incinerate,Ignited Ground,999,2740507,27405065,6810,18761,8548,21.07,Fireflower,área,Fireflower
+10–50 div,Área (limpiar mapas),26,Titan,Earthquake,Aftershock,8,2717913,27179128,6697,13957,6730,28.24,,área,"Cradle of Blood, Kaom's Heart, Kaom's Roots"
+10–50 div,Área (limpiar mapas),27,Titan,Spiral Volley,,15,2674165,26741649,6049,12930,5682,25.91,,un objetivo,"Cradle of Blood, Kaom's Heart"
+10–50 div,Área (limpiar mapas),28,Master at Arms,Falling Thunder,Projectile,9,2620529,26205286,6296,13082,3872,25.65,,un objetivo,"Blood of the Warrior, Melting Maelstrom, Vow of Naoma"
+10–50 div,Área (limpiar mapas),29,Blood Mage,Stampede,Slam,5,2607926,26079264,7671,12604,6285,26.13,Giant's Blood,área,"Cradle of Blood, Crown of Eyes, Sacred Flame"
+10–50 div,Área (limpiar mapas),30,Knight,Falling Thunder,Projectile,10,2466805,24668052,6283,13535,4141,50.26,Powertread,un objetivo,"Grand Spectrum, Powertread"
+10–50 div,Área (limpiar mapas),31,Tactician,Falling Thunder,Projectile,11,2439858,24398583,5994,13397,4774,25.79,"Heart of the Well + Stay Light, Use Cover",un objetivo,"Heart of the Well, Melting Maelstrom"
+10–50 div,Área (limpiar mapas),32,Blood Mage,Explosive Spear,Frenzy-Charged,46,2388649,23886493,7798,14221,6731,23.96,,un objetivo,"Sacred Flame, Xoph's Blood"
+10–50 div,Área (limpiar mapas),33,Infiltrator,Earthquake,Aftershock,15,2366221,23662210,6019,17685,4132,28.49,Giant's Blood,un objetivo,
+10–50 div,Área (limpiar mapas),34,Amazon,Earthquake,Aftershock,13,2359101,23591013,6331,20927,3775,28.58,Giant's Blood,área,"Heart of the Well, Vow of Naoma"
+10–50 div,Área (limpiar mapas),35,Martial Artist,Earthquake,Aftershock,17,2336309,23363091,5982,19288,4069,26.59,Giant's Blood,un objetivo,Vow of Naoma
+10–50 div,Área (limpiar mapas),36,Assassin,Explosive Spear,Frenzy-Charged,56,2285912,22859124,6253,13264,3629,23.26,Heart of the Well + Sacred Flame,área,"Heart of the Well, Sacred Flame, Vow of Naoma, Xoph's Blood"
+10–50 div,Área (limpiar mapas),37,Disciple of Varashta,Explosive Spear,Frenzy-Charged,131,2279181,22791806,7751,15266,7164,23.91,Heart of the Well + Sacred Flame,área,"Blackflame, Heart of the Well, Sacred Flame"
+10–50 div,Área (limpiar mapas),38,Assassin,Earthquake,Aftershock,15,2262016,22620162,6222,20831,4263,26.59,Giant's Blood,área,Vow of Naoma
+10–50 div,Área (limpiar mapas),39,Titan,Void Illusion,,999,2188004,21880041,6264,14055,5036,16.57,Ryslatha's Coil,área,"Apron of Emiran, Ryslatha's Coil"
+10–50 div,Área (limpiar mapas),40,Oracle,Ice Shards,Shard,999,2888065,21798182,6446,14453,5462,23.48,Maligaro's Virtuosity,área,Maligaro's Virtuosity
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",1,Oracle,Conduit of the Stormy Seas,Brinerot Arc,999,256279,2306511,10512,23585,9441,21.01,,área,"Ghostwrithe, Maligaro's Virtuosity"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",2,Blood Mage,Thrashing Vines,,8,160905,1548085,10249,18524,8071,23.62,,área,"Cradle of Blood, Ghostwrithe, Nightscale"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",3,Infernalist,Living Bomb,,3,2141867,4306480,9879,21530,9467,30.83,Grand Spectrum,un objetivo,"Cradle of Blood, Fireflower, Grand Spectrum"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",4,Shaman,Spiral Volley,,10,586843,5868427,9659,20678,8096,29.2,Heart of the Well + Avatar of Evolution,área,"Cradle of Blood, Ghostwrithe, Heart of the Well"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",5,Chronomancer,Explosive Spear,Frenzy-Charged,136,1985179,19851789,9613,23514,8187,24.91,Sacred Flame + Heart of the Well + Phased Form,área,"Blackflame, Heart of the Well, Sacred Flame"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",6,Infernalist,Ice Nova,Cold-Infused,7,859021,7347198,9528,19490,8420,26.67,,un objetivo,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",7,Lich,Apocalypse,Meteor,999,377502,377502,9508,24148,13175,18.76,,un objetivo,Fireflower
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",8,Disciple of Varashta,Viper's Bite,Serpent,10,1092394,1092394,9449,25835,8570,28.13,Blackflame Covenant,un objetivo,Melting Maelstrom
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",9,Infernalist,Ball Lightning,Fire-Infused,7,677243,677243,9380,17383,9294,25.34,,un objetivo,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",10,Infernalist,Comet,Fire-Infused,8,817592,7866159,9341,19338,9716,28.35,,área,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",11,Chronomancer,Sunder,Wave,18,993392,993392,9266,24595,8842,28.17,Giant's Blood,un objetivo,"Cradle of Blood, Ghostwrithe"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",12,Lich,Repulsion,,999,528049,5280492,9113,24038,12462,25.69,,área,
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",13,Blood Mage,Spiral Volley,,16,1281293,12812928,9087,17870,9253,24.94,,área,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",14,Blood Mage,Storm Wave,,8,621647,6216469,9049,16710,8452,27.04,,un objetivo,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",15,Oracle,Permafrost Bolts,Projectile,999,107248,1072479,8956,19191,7572,29.1,,área,"Cradle of Blood, Ghostwrithe, Grand Spectrum, Maligaro's Virtuosity"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",16,Infernalist,Falling Thunder,Projectile,11,4823118,48231176,8938,19954,7597,25.96,,un objetivo,Melting Maelstrom
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",17,Infernalist,Spark,Cold-Infused,7,358010,3401092,8917,18898,9261,22.9,,área,Lavianga's Spirits
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",18,Stormweaver,Falling Thunder,Projectile,8,3072982,30729818,8897,16923,8351,26.04,,un objetivo,Heart of the Well
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",19,Oracle,Elemental Storm,Fire,999,1126230,1273736,8896,18447,8391,25.83,Ghostwrithe + Leopold's Applause,un objetivo,"Cradle of Blood, Ghostwrithe, Leopold's Applause"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",20,Infernalist,Incinerate,Ignited Ground,999,1205269,12052694,8895,18476,9265,18.09,Fireflower + Pyromantic Pact,área,"Fireflower, Scold's Bridle"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",21,Shaman,Gathering Storm,Perfect Dash,34,1584856,2800671,8883,18903,7732,20.61,,un objetivo,"Ghostwrithe, Xoph's Blood"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",22,Blood Mage,Falling Thunder,Projectile,8,4911711,49117114,8876,17220,8929,27.04,,un objetivo,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",23,Infernalist,Lightning Warp,,6,917021,3176198,8796,21592,10254,25.06,,un objetivo,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",24,Abyssal Lich,Falling Thunder,Projectile,8,2427946,24279457,8758,19438,9889,22.8,Ghostwrithe + Essentia Sanguis,un objetivo,"Essentia Sanguis, Ghostwrithe"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",25,Chronomancer,Earthquake,Aftershock,8,1196633,4144664,8753,18034,4565,27.83,,un objetivo,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",26,Lich,Explosive Spear,Frenzy-Charged,154,941626,9416257,8734,18023,8502,21.13,Sacred Flame + Mind Over Matter,área,"Ghostwrithe, Nightscale, Sacred Flame"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",27,Blood Mage,Entangle,Fissures,9,197610,1976099,8682,16201,6770,31.1,,área,"Cradle of Blood, Grand Spectrum"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",28,Acolyte of Chayula,Despair,,9,1025289,7738549,8679,22041,12211,21.4,,un objetivo,"Doedre's Tenure, Idol of Uldurn, Lavianga's Spirits"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",29,Blood Mage,Pestilent Volley,Gas Explosion,8,1562095,12652972,8641,15226,7350,33.6,,área,"Cradle of Blood, Sacred Flame"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",30,Lich,Spiral Volley,,8,1014894,10148945,8622,20474,10239,25.91,,área,Cradle of Blood
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",31,Infernalist,Tornado,,999,128306,1283058,8582,25641,14509,20.28,,área,"Doedre's Tenure, Fireflower"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",32,Oracle,Ice Strike,Third Strike,14,387750,387750,8497,18306,8047,27.07,,un objetivo,"Cradle of Blood, Ghostwrithe"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",33,Oracle,Ice Shards,Shard,999,1060834,10206416,8497,21128,6977,23.09,,área,Belmund's Bandolier
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",34,Infernalist,Firestorm,Lightning Bolts,999,1254731,1254731,8484,17813,9662,24.51,,un objetivo,"Fireflower, Lavianga's Spirits"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",35,Infernalist,Frostflame Nova,Volatile Ice,999,421911,421911,8445,21356,10964,22.29,,un objetivo,Fireflower
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",36,Lich,Fulminating Concoction,,999,630019,1266728,8430,16043,7773,22.79,,un objetivo,
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",37,Shaman,Rapid Shot,Projectile,999,1040337,6242024,8408,18746,8895,29.91,Grand Spectrum,área,"Ghostwrithe, Grand Spectrum"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",38,Stormweaver,Explosive Spear,Frenzy-Charged,927,1802221,18022213,8392,17490,8285,23.85,,área,"Blackflame, Sacred Flame"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",39,Acolyte of Chayula,Archon of Chayula,Chayula's Will,999,521521,5215214,8386,13056,3610,23.68,Heart of the Well + Chayula's Gift,área,"Cloak of Flame, Heart of the Well"
+10–50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",40,Lich,Perfect Strike,Perfect Strike,80,1635670,1635670,8366,22171,7649,30.28,Giant's Blood,un objetivo,
 más de 50 div,Un objetivo (jefes),1,Acolyte of Chayula,Falling Thunder,Projectile,8,36832331,368323307,6096,12479,5795,1009.21,Mageblood,un objetivo,"Mageblood, Powertread, Voices"
 más de 50 div,Un objetivo (jefes),2,Invoker,Falling Thunder,Projectile,8,32871728,328717284,6708,14867,6158,1024.85,,un objetivo,"Mageblood, Voices"
 más de 50 div,Un objetivo (jefes),3,Lich,Viper's Bite,Serpent,10,26038464,26038464,7518,14461,6999,1094.32,,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
 más de 50 div,Un objetivo (jefes),4,Assassin,Falling Thunder,Projectile,8,23990216,239902158,7020,16699,6502,1019.85,,un objetivo,"Mageblood, Voices"
 más de 50 div,Un objetivo (jefes),5,Infernalist,Falling Thunder,Projectile,8,23635787,236357873,6215,12776,7143,997.62,Mageblood + Grand Spectrum,un objetivo,"Grand Spectrum, Mageblood, Powertread, Redflare Conduit, Voices"
 más de 50 div,Un objetivo (jefes),6,Acolyte of Chayula,Viper's Bite,Serpent,8,21830452,21830452,6573,20691,5685,1059.44,,un objetivo,"Blood of the Warrior, Bursting Decay, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),7,Ritualist,Plasma Blast,Projectile,43,17749138,53247415,6261,14058,4844,1006.01,Mageblood + Mind of the Council + Mind Over Matter,un objetivo,"Cradle of Blood, Mageblood, Mind of the Council, Voices"
-más de 50 div,Un objetivo (jefes),8,Acolyte of Chayula,Perfect Strike,Perfect Strike,999,17604585,17604585,6141,22240,5174,1029.64,Giant's Blood,un objetivo,"Bursting Decay, Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),9,Lich,Falling Thunder,Projectile,10,17318206,173182062,6490,12963,5913,590.67,Mageblood + Heart of the Well + Soulless Form,un objetivo,"Blood of the Warrior, Heart of the Well, Kalandra's Touch, Mageblood, Powertread"
-más de 50 div,Un objetivo (jefes),10,Martial Artist,Falling Thunder,Projectile,8,17251395,172513945,6086,15105,5556,1057.3,,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),11,Acolyte of Chayula,Crushing Fear,Shockwave,20,16585625,16585625,8026,21639,6620,1051.04,Mageblood + Chayula's Gift,un objetivo,"Ghostwrithe, Horror's Flight, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),12,Amazon,Falling Thunder,Projectile,12,16486440,164864396,6262,15416,5572,584.47,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Voices"
-más de 50 div,Un objetivo (jefes),13,Ritualist,Falling Thunder,Projectile,8,16374472,163744719,6019,13927,4464,1028.52,,un objetivo,"Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),14,Titan,Falling Thunder,Projectile,10,16366265,163662653,6618,13345,5249,602.63,,un objetivo,"Cradle of Blood, Voices"
-más de 50 div,Un objetivo (jefes),15,Titan,Eviscerate,,11,15407662,15407662,6137,13179,4985,174.37,Bursting Decay,un objetivo,"Bursting Decay, Cradle of Blood"
-más de 50 div,Un objetivo (jefes),16,Blood Mage,Viper's Bite,Serpent,7,15265318,15265318,8519,15798,6590,1081.48,,un objetivo,"Blood of the Warrior, Bursting Decay, Cradle of Blood, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),17,Gemling Legionnaire,Falling Thunder,Projectile,8,15134112,151341119,6024,9757,3587,1011.12,Adaptive Capability + Enhanced Effectiveness + Oasis,un objetivo,"Blood of the Warrior, Cloak of Flame, Mageblood, Nightscale, Voices"
-más de 50 div,Un objetivo (jefes),18,Titan,Perfect Strike,Perfect Strike,999,14809727,14809727,6332,24571,4528,598.08,Giant's Blood,un objetivo,"Chernobog's Pillar, Voices, Xoph's Blood"
-más de 50 div,Un objetivo (jefes),19,Shaman,Falling Thunder,Projectile,8,14210958,142109582,6885,15079,4933,557.07,,un objetivo,"Cradle of Blood, Kaom's Heart, Mageblood"
-más de 50 div,Un objetivo (jefes),20,Titan,Earthquake,Aftershock,9,13926616,28001122,6414,13834,5240,614.41,,un objetivo,"Cradle of Blood, Voices"
-más de 50 div,Un objetivo (jefes),21,Stormweaver,Viper's Bite,Serpent,15,13880407,13880407,6346,13743,5754,1241.54,,un objetivo,"Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),22,Acolyte of Chayula,Earthquake,Aftershock,10,13812969,24409531,6348,22413,4715,1046.08,Giant's Blood,un objetivo,"Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),23,Oracle,Falling Thunder,Projectile,9,13761544,137615444,6038,12594,4767,130.94,Maligaro's Virtuosity,un objetivo,Maligaro's Virtuosity
-más de 50 div,Un objetivo (jefes),24,Infernalist,Viper's Bite,Serpent,12,13671784,13671784,7244,14827,6703,1241.25,,un objetivo,"Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),25,Witchhunter,Falling Thunder,Projectile,9,13344622,133446225,6301,22538,3179,1069.21,Mageblood,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Perfidy, Voices"
-más de 50 div,Un objetivo (jefes),26,Chronomancer,Viper's Bite,Serpent,12,13225121,13225121,6739,14621,6147,1236.54,,un objetivo,"Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),27,Titan,Earthshatter,Explosion,10,13175574,37356539,6190,21246,5022,1065.23,Giant's Blood,un objetivo,"Cradle of Blood, Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),28,Chronomancer,Falling Thunder,Projectile,9,13099047,130990473,9865,19700,6592,1006.78,Mageblood + Heart of the Well + Phased Form,un objetivo,"Heart of the Well, Mageblood, Powertread, Voices"
-más de 50 div,Un objetivo (jefes),29,Assassin,Viper's Bite,Serpent,17,12446468,12446468,6989,22078,5289,1030.62,,un objetivo,"Bursting Decay, Cloak of Defiance, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),30,Blood Mage,Falling Thunder,Projectile,8,12359457,123594571,11200,19748,9589,606.99,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood"
-más de 50 div,Un objetivo (jefes),31,Oracle,Perfect Strike,Perfect Strike,999,12031085,12031085,6127,13773,5040,583.38,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Voices, Xoph's Blood"
-más de 50 div,Un objetivo (jefes),32,Disciple of Varashta,Viper's Bite,Serpent,36,11978539,11978539,6876,16245,6272,1038.92,,un objetivo,"Bursting Decay, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Un objetivo (jefes),33,Invoker,Perfect Strike,Perfect Strike,999,11828168,11828168,6374,22918,5096,1030.88,Giant's Blood,un objetivo,"Bursting Decay, Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),34,Acolyte of Chayula,Galvanic Rounds,Beam,999,11731593,23463187,6162,15730,5148,541.78,Eternal Youth,un objetivo,"Kaom's Heart, Mageblood, Original Sin"
-más de 50 div,Un objetivo (jefes),35,Assassin,Earthquake,Aftershock,14,11382431,20114417,6191,21348,5104,1048.65,Giant's Blood,un objetivo,"Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),36,Abyssal Lich,Viper's Bite,Serpent,26,11279392,11279392,7442,15507,6880,1093.6,,un objetivo,"Kalandra's Touch, Mageblood, Voices"
-más de 50 div,Un objetivo (jefes),37,Pathfinder,Falling Thunder,Projectile,9,11030529,110305292,7029,16007,5877,599.05,Eternal Youth,un objetivo,"Blood of the Warrior, Voices"
-más de 50 div,Un objetivo (jefes),38,Acolyte of Chayula,Ice Shards,Shard,999,11022983,88652088,7242,18267,6966,540.6,,un objetivo,"Ghostwrithe, Mageblood, Original Sin"
-más de 50 div,Un objetivo (jefes),39,Ritualist,Eviscerate,,60,10942402,10942402,6014,12267,5716,829.09,Giant's Blood,un objetivo,"Cradle of Blood, Voices"
-más de 50 div,Un objetivo (jefes),40,Warbringer,Perfect Strike,Perfect Strike,999,10627399,10627399,6333,31644,4031,1023.24,Giant's Blood,un objetivo,"Chernobog's Pillar, Mageblood, Voices, Xoph's Blood"
+más de 50 div,Un objetivo (jefes),7,Disciple of Varashta,Falling Thunder,Projectile,12,17764783,177647834,7939,19768,7679,991.23,Mageblood + Ghostwrithe + Heart of the Well,área,"Ghostwrithe, Heart of the Well, Mageblood, Melting Maelstrom, Powertread, Voices"
+más de 50 div,Un objetivo (jefes),8,Ritualist,Plasma Blast,Projectile,43,17749138,53247415,6261,14058,4844,1006.01,Mageblood + Mind of the Council + Mind Over Matter,un objetivo,"Cradle of Blood, Mageblood, Mind of the Council, Voices"
+más de 50 div,Un objetivo (jefes),9,Acolyte of Chayula,Perfect Strike,Perfect Strike,999,17604585,17604585,6141,22240,5174,1029.64,Giant's Blood,un objetivo,"Bursting Decay, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),10,Lich,Falling Thunder,Projectile,10,17318206,173182062,6490,12963,5913,590.67,Mageblood + Heart of the Well + Soulless Form,un objetivo,"Blood of the Warrior, Heart of the Well, Kalandra's Touch, Mageblood, Powertread"
+más de 50 div,Un objetivo (jefes),11,Martial Artist,Falling Thunder,Projectile,8,17251395,172513945,6086,15105,5556,1057.3,,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Un objetivo (jefes),12,Acolyte of Chayula,Crushing Fear,Shockwave,20,16585625,16585625,8026,21639,6620,1051.04,Mageblood + Chayula's Gift,un objetivo,"Ghostwrithe, Horror's Flight, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),13,Amazon,Falling Thunder,Projectile,12,16486440,164864396,6262,15416,5572,584.47,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Voices"
+más de 50 div,Un objetivo (jefes),14,Ritualist,Falling Thunder,Projectile,8,16374472,163744719,6019,13927,4464,1028.52,,un objetivo,"Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),15,Titan,Falling Thunder,Projectile,10,16366265,163662653,6618,13345,5249,602.63,,un objetivo,"Cradle of Blood, Voices"
+más de 50 div,Un objetivo (jefes),16,Titan,Eviscerate,,11,15407662,15407662,6137,13179,4985,174.37,Bursting Decay,un objetivo,"Bursting Decay, Cradle of Blood"
+más de 50 div,Un objetivo (jefes),17,Blood Mage,Viper's Bite,Serpent,7,15265318,15265318,8519,15798,6590,1081.48,,un objetivo,"Blood of the Warrior, Bursting Decay, Cradle of Blood, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),18,Gemling Legionnaire,Falling Thunder,Projectile,8,15134112,151341119,6024,9757,3587,1011.12,Adaptive Capability + Enhanced Effectiveness + Oasis,un objetivo,"Blood of the Warrior, Cloak of Flame, Mageblood, Nightscale, Voices"
+más de 50 div,Un objetivo (jefes),19,Titan,Perfect Strike,Perfect Strike,999,14809727,14809727,6332,24571,4528,598.08,Giant's Blood,un objetivo,"Chernobog's Pillar, Voices, Xoph's Blood"
+más de 50 div,Un objetivo (jefes),20,Shaman,Falling Thunder,Projectile,8,14210958,142109582,6885,15079,4933,557.07,,un objetivo,"Cradle of Blood, Kaom's Heart, Mageblood"
+más de 50 div,Un objetivo (jefes),21,Titan,Earthquake,Aftershock,9,13926616,28001122,6414,13834,5240,614.41,,un objetivo,"Cradle of Blood, Voices"
+más de 50 div,Un objetivo (jefes),22,Stormweaver,Viper's Bite,Serpent,15,13880407,13880407,6346,13743,5754,1241.54,,un objetivo,"Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Un objetivo (jefes),23,Acolyte of Chayula,Earthquake,Aftershock,10,13812969,24409531,6348,22413,4715,1046.08,Giant's Blood,un objetivo,"Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),24,Oracle,Falling Thunder,Projectile,9,13761544,137615444,6038,12594,4767,130.94,Maligaro's Virtuosity,un objetivo,Maligaro's Virtuosity
+más de 50 div,Un objetivo (jefes),25,Infernalist,Viper's Bite,Serpent,12,13671784,13671784,7244,14827,6703,1241.25,,un objetivo,"Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Un objetivo (jefes),26,Witchhunter,Falling Thunder,Projectile,9,13344622,133446225,6301,22538,3179,1069.21,Mageblood,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Perfidy, Voices"
+más de 50 div,Un objetivo (jefes),27,Chronomancer,Viper's Bite,Serpent,11,13250661,13250661,6015,13003,5414,1242.9,,área,"Bursting Decay, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),28,Titan,Earthshatter,Explosion,10,13175574,37356539,6190,21246,5022,1065.23,Giant's Blood,un objetivo,"Cradle of Blood, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),29,Chronomancer,Falling Thunder,Projectile,9,13099047,130990473,9865,19700,6592,1006.78,Mageblood + Heart of the Well + Phased Form,un objetivo,"Heart of the Well, Mageblood, Powertread, Voices"
+más de 50 div,Un objetivo (jefes),30,Infiltrator,Falling Thunder,Projectile,8,13079471,130794706,8067,18841,7205,1060.99,,área,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),31,Assassin,Viper's Bite,Serpent,17,12446468,12446468,6989,22078,5289,1030.62,,un objetivo,"Bursting Decay, Cloak of Defiance, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Un objetivo (jefes),32,Blood Mage,Falling Thunder,Projectile,8,12359457,123594571,11200,19748,9589,606.99,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood"
+más de 50 div,Un objetivo (jefes),33,Oracle,Perfect Strike,Perfect Strike,999,12031085,12031085,6127,13773,5040,583.38,Maligaro's Virtuosity,un objetivo,"Maligaro's Virtuosity, Voices, Xoph's Blood"
+más de 50 div,Un objetivo (jefes),34,Disciple of Varashta,Viper's Bite,Serpent,36,11978539,11978539,6876,16245,6272,1038.92,,un objetivo,"Bursting Decay, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Un objetivo (jefes),35,Invoker,Perfect Strike,Perfect Strike,999,11828168,11828168,6374,22918,5096,1030.88,Giant's Blood,un objetivo,"Bursting Decay, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),36,Acolyte of Chayula,Galvanic Rounds,Beam,999,11731593,23463187,6162,15730,5148,541.78,Eternal Youth,un objetivo,"Kaom's Heart, Mageblood, Original Sin"
+más de 50 div,Un objetivo (jefes),37,Assassin,Earthquake,Aftershock,14,11382431,20114417,6191,21348,5104,1048.65,Giant's Blood,un objetivo,"Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),38,Abyssal Lich,Viper's Bite,Serpent,26,11279392,11279392,7442,15507,6880,1093.6,,un objetivo,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Un objetivo (jefes),39,Pathfinder,Falling Thunder,Projectile,9,11030529,110305292,7029,16007,5877,599.05,Eternal Youth,un objetivo,"Blood of the Warrior, Voices"
+más de 50 div,Un objetivo (jefes),40,Acolyte of Chayula,Ice Shards,Shard,999,11022983,88652088,7242,18267,6966,540.6,,un objetivo,"Ghostwrithe, Mageblood, Original Sin"
 más de 50 div,Área (limpiar mapas),1,Acolyte of Chayula,Falling Thunder,Projectile,8,36832331,368323307,6096,12479,5795,1009.21,Mageblood,un objetivo,"Mageblood, Powertread, Voices"
 más de 50 div,Área (limpiar mapas),2,Invoker,Falling Thunder,Projectile,8,32871728,328717284,6708,14867,6158,1024.85,,un objetivo,"Mageblood, Voices"
 más de 50 div,Área (limpiar mapas),3,Assassin,Falling Thunder,Projectile,8,23990216,239902158,7020,16699,6502,1019.85,,un objetivo,"Mageblood, Voices"
 más de 50 div,Área (limpiar mapas),4,Infernalist,Falling Thunder,Projectile,8,23635787,236357873,6215,12776,7143,997.62,Mageblood + Grand Spectrum,un objetivo,"Grand Spectrum, Mageblood, Powertread, Redflare Conduit, Voices"
-más de 50 div,Área (limpiar mapas),5,Lich,Falling Thunder,Projectile,10,17318206,173182062,6490,12963,5913,590.67,Mageblood + Heart of the Well + Soulless Form,un objetivo,"Blood of the Warrior, Heart of the Well, Kalandra's Touch, Mageblood, Powertread"
-más de 50 div,Área (limpiar mapas),6,Martial Artist,Falling Thunder,Projectile,8,17251395,172513945,6086,15105,5556,1057.3,,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,Área (limpiar mapas),7,Amazon,Falling Thunder,Projectile,12,16486440,164864396,6262,15416,5572,584.47,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Voices"
-más de 50 div,Área (limpiar mapas),8,Ritualist,Falling Thunder,Projectile,8,16374472,163744719,6019,13927,4464,1028.52,,un objetivo,"Mageblood, Voices"
-más de 50 div,Área (limpiar mapas),9,Titan,Falling Thunder,Projectile,10,16366265,163662653,6618,13345,5249,602.63,,un objetivo,"Cradle of Blood, Voices"
-más de 50 div,Área (limpiar mapas),10,Gemling Legionnaire,Falling Thunder,Projectile,8,15134112,151341119,6024,9757,3587,1011.12,Adaptive Capability + Enhanced Effectiveness + Oasis,un objetivo,"Blood of the Warrior, Cloak of Flame, Mageblood, Nightscale, Voices"
-más de 50 div,Área (limpiar mapas),11,Shaman,Falling Thunder,Projectile,8,14210958,142109582,6885,15079,4933,557.07,,un objetivo,"Cradle of Blood, Kaom's Heart, Mageblood"
-más de 50 div,Área (limpiar mapas),12,Oracle,Falling Thunder,Projectile,9,13761544,137615444,6038,12594,4767,130.94,Maligaro's Virtuosity,un objetivo,Maligaro's Virtuosity
-más de 50 div,Área (limpiar mapas),13,Witchhunter,Falling Thunder,Projectile,9,13344622,133446225,6301,22538,3179,1069.21,Mageblood,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Perfidy, Voices"
-más de 50 div,Área (limpiar mapas),14,Chronomancer,Falling Thunder,Projectile,9,13099047,130990473,9865,19700,6592,1006.78,Mageblood + Heart of the Well + Phased Form,un objetivo,"Heart of the Well, Mageblood, Powertread, Voices"
-más de 50 div,Área (limpiar mapas),15,Blood Mage,Falling Thunder,Projectile,8,12359457,123594571,11200,19748,9589,606.99,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood"
-más de 50 div,Área (limpiar mapas),16,Pathfinder,Falling Thunder,Projectile,9,11030529,110305292,7029,16007,5877,599.05,Eternal Youth,un objetivo,"Blood of the Warrior, Voices"
-más de 50 div,Área (limpiar mapas),17,Stormweaver,Falling Thunder,Projectile,13,10311371,103113711,8014,15824,7184,555.45,Mageblood + Heart of the Well + Force of Will,un objetivo,"Heart of the Well, Mageblood, Powertread"
-más de 50 div,Área (limpiar mapas),18,Abyssal Lich,Falling Thunder,Projectile,9,9072571,90725712,10091,19513,9558,1019.79,Mageblood,un objetivo,"Mageblood, Voices"
-más de 50 div,Área (limpiar mapas),19,Warbringer,Falling Thunder,Projectile,12,9051822,90518219,6007,11593,4413,117.45,,un objetivo,"Leopold's Applause, Melting Maelstrom, Xoph's Blood"
-más de 50 div,Área (limpiar mapas),20,Tactician,Falling Thunder,Projectile,10,9002351,90023513,6521,14246,3783,571.96,Mageblood + Heart of the Well + Mind Over Matter,un objetivo,"Heart of the Well, Mageblood, Melting Maelstrom"
-más de 50 div,Área (limpiar mapas),21,Acolyte of Chayula,Ice Shards,Shard,999,11022983,88652088,7242,18267,6966,540.6,,un objetivo,"Ghostwrithe, Mageblood, Original Sin"
-más de 50 div,Área (limpiar mapas),22,Smith of Kitava,Falling Thunder,Projectile,8,8737569,87375685,6462,15653,4426,562.82,,un objetivo,"Cradle of Blood, Mageblood, Vow of Naoma"
-más de 50 div,Área (limpiar mapas),23,Spirit Walker,Falling Thunder,Projectile,8,8221929,82219291,6031,11991,4116,128.52,Powertread,un objetivo,"Blood of the Warrior, Powertread"
-más de 50 div,Área (limpiar mapas),24,Deadeye,Falling Thunder,Projectile,11,8183115,81831155,6779,13450,4543,147.22,,un objetivo,Melting Maelstrom
-más de 50 div,Área (limpiar mapas),25,Master at Arms,Falling Thunder,Projectile,11,8179440,81794397,6933,11733,4157,552.14,Mageblood + Grand Spectrum + Blood Magic,un objetivo,"Blood of the Warrior, Cloak of Flame, Cradle of Blood, Grand Spectrum, Mageblood, Powertread"
-más de 50 div,Área (limpiar mapas),26,Titan,Earthquake,Aftershock,8,10169242,76754150,6152,14218,4718,172.85,Giant's Blood,un objetivo,Cradle of Blood
-más de 50 div,Área (limpiar mapas),27,Blood Mage,Explosive Spear,Frenzy-Charged,55,7418630,74186300,10334,18770,8646,989.67,Fireflower,un objetivo,"Blackflame, Fireflower, Mageblood, Sacred Flame, Voices"
-más de 50 div,Área (limpiar mapas),28,Infiltrator,Falling Thunder,Projectile,8,7134346,71343458,7260,13836,6651,557.12,Mageblood + Megalomaniac + Iron Reflexes,un objetivo,"Mageblood, Megalomaniac, Melting Maelstrom, Powertread"
-más de 50 div,Área (limpiar mapas),29,Titan,Spiral Volley,,11,7090789,70907889,6643,15710,5013,621.24,Mageblood + Mind Over Matter + Crimson Assault,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood"
-más de 50 div,Área (limpiar mapas),30,Martial Artist,Earthquake,Aftershock,9,10310008,68099650,6383,22609,5411,1047.37,Giant's Blood,un objetivo,"Mageblood, Voices"
-más de 50 div,Área (limpiar mapas),31,Lich,Spiral Volley,,9,6292003,62920028,7231,14932,6689,560.82,Mageblood + Reins of the Lord + Crimson Assault,un objetivo,"Bursting Decay, Cradle of Blood, Mageblood, Reins of the Lord"
-más de 50 div,Área (limpiar mapas),32,Acolyte of Chayula,Siege Cascade,Explosion,18,6575892,59703861,6882,17727,6524,1021.51,,un objetivo,"Mageblood, Voices"
-más de 50 div,Área (limpiar mapas),33,Invoker,Earthquake,Aftershock,9,9337567,57496269,6463,13227,5191,619.69,,un objetivo,Voices
-más de 50 div,Área (limpiar mapas),34,Blood Mage,Earthquake,Aftershock,14,5572372,55723718,7865,13178,6039,612.2,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood, Mask of the Sanguimancer"
-más de 50 div,Área (limpiar mapas),35,Gemling Legionnaire,Earthquake,Aftershock,13,9024064,55565872,6253,14362,5385,1036.45,,un objetivo,"Mageblood, Voices"
-más de 50 div,Área (limpiar mapas),36,Titan,Wind Blast,,13,5358283,53582831,6773,24051,4536,991.79,Mageblood + Crimson Assault + Mind Over Matter,un objetivo,"Cradle of Blood, Kaom's Roots, Mageblood, Perfidy, Voices"
-más de 50 div,Área (limpiar mapas),37,Ritualist,Plasma Blast,Projectile,43,17749138,53247415,6261,14058,4844,1006.01,Mageblood + Mind of the Council + Mind Over Matter,un objetivo,"Cradle of Blood, Mageblood, Mind of the Council, Voices"
-más de 50 div,Área (limpiar mapas),38,Knight,Falling Thunder,Projectile,8,5254526,52545262,7129,17970,6170,600.5,,un objetivo,Voices
-más de 50 div,Área (limpiar mapas),39,Pathfinder,Earthquake,Aftershock,15,9114076,52183120,6864,19893,3999,1015.11,Giant's Blood,un objetivo,"Cloak of Flame, Mageblood, Nightscale, Voices"
-más de 50 div,Área (limpiar mapas),40,Deadeye,Earthquake,Aftershock,16,8962761,51316761,6827,18408,3999,1015.11,Giant's Blood,un objetivo,"Cloak of Flame, Mageblood, Nightscale, Voices"
+más de 50 div,Área (limpiar mapas),5,Disciple of Varashta,Falling Thunder,Projectile,12,17764783,177647834,7939,19768,7679,991.23,Mageblood + Ghostwrithe + Heart of the Well,área,"Ghostwrithe, Heart of the Well, Mageblood, Melting Maelstrom, Powertread, Voices"
+más de 50 div,Área (limpiar mapas),6,Lich,Falling Thunder,Projectile,10,17318206,173182062,6490,12963,5913,590.67,Mageblood + Heart of the Well + Soulless Form,un objetivo,"Blood of the Warrior, Heart of the Well, Kalandra's Touch, Mageblood, Powertread"
+más de 50 div,Área (limpiar mapas),7,Martial Artist,Falling Thunder,Projectile,8,17251395,172513945,6086,15105,5556,1057.3,,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Área (limpiar mapas),8,Amazon,Falling Thunder,Projectile,12,16486440,164864396,6262,15416,5572,584.47,Bursting Decay,un objetivo,"Blood of the Warrior, Bursting Decay, Voices"
+más de 50 div,Área (limpiar mapas),9,Ritualist,Falling Thunder,Projectile,8,16374472,163744719,6019,13927,4464,1028.52,,un objetivo,"Mageblood, Voices"
+más de 50 div,Área (limpiar mapas),10,Titan,Falling Thunder,Projectile,10,16366265,163662653,6618,13345,5249,602.63,,un objetivo,"Cradle of Blood, Voices"
+más de 50 div,Área (limpiar mapas),11,Gemling Legionnaire,Falling Thunder,Projectile,8,15134112,151341119,6024,9757,3587,1011.12,Adaptive Capability + Enhanced Effectiveness + Oasis,un objetivo,"Blood of the Warrior, Cloak of Flame, Mageblood, Nightscale, Voices"
+más de 50 div,Área (limpiar mapas),12,Shaman,Falling Thunder,Projectile,8,14210958,142109582,6885,15079,4933,557.07,,un objetivo,"Cradle of Blood, Kaom's Heart, Mageblood"
+más de 50 div,Área (limpiar mapas),13,Oracle,Falling Thunder,Projectile,9,13761544,137615444,6038,12594,4767,130.94,Maligaro's Virtuosity,un objetivo,Maligaro's Virtuosity
+más de 50 div,Área (limpiar mapas),14,Witchhunter,Falling Thunder,Projectile,9,13344622,133446225,6301,22538,3179,1069.21,Mageblood,un objetivo,"Blood of the Warrior, Kalandra's Touch, Mageblood, Perfidy, Voices"
+más de 50 div,Área (limpiar mapas),15,Chronomancer,Falling Thunder,Projectile,9,13099047,130990473,9865,19700,6592,1006.78,Mageblood + Heart of the Well + Phased Form,un objetivo,"Heart of the Well, Mageblood, Powertread, Voices"
+más de 50 div,Área (limpiar mapas),16,Infiltrator,Falling Thunder,Projectile,8,13079471,130794706,8067,18841,7205,1060.99,,área,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Área (limpiar mapas),17,Blood Mage,Falling Thunder,Projectile,8,12359457,123594571,11200,19748,9589,606.99,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood"
+más de 50 div,Área (limpiar mapas),18,Pathfinder,Falling Thunder,Projectile,9,11030529,110305292,7029,16007,5877,599.05,Eternal Youth,un objetivo,"Blood of the Warrior, Voices"
+más de 50 div,Área (limpiar mapas),19,Stormweaver,Falling Thunder,Projectile,13,10311371,103113711,8014,15824,7184,555.45,Mageblood + Heart of the Well + Force of Will,un objetivo,"Heart of the Well, Mageblood, Powertread"
+más de 50 div,Área (limpiar mapas),20,Acolyte of Chayula,Spiral Volley,,16,10155535,101555347,6821,16231,4717,1078.45,Grand Spectrum,área,"Grand Spectrum, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Área (limpiar mapas),21,Acolyte of Chayula,Ice Shards,Shard,999,10087352,100873524,7248,18494,6978,539.26,,área,"Ghostwrithe, Mageblood, Original Sin"
+más de 50 div,Área (limpiar mapas),22,Titan,Stampede,Slam,10,9668930,96689302,6155,13858,4838,613.52,Giant's Blood,área,"Cradle of Blood, Voices"
+más de 50 div,Área (limpiar mapas),23,Abyssal Lich,Falling Thunder,Projectile,9,9072571,90725712,10091,19513,9558,1019.79,Mageblood,un objetivo,"Mageblood, Voices"
+más de 50 div,Área (limpiar mapas),24,Warbringer,Falling Thunder,Projectile,12,9051822,90518219,6007,11593,4413,117.45,,un objetivo,"Leopold's Applause, Melting Maelstrom, Xoph's Blood"
+más de 50 div,Área (limpiar mapas),25,Tactician,Falling Thunder,Projectile,10,9002351,90023513,6521,14246,3783,571.96,Mageblood + Heart of the Well + Mind Over Matter,un objetivo,"Heart of the Well, Mageblood, Melting Maelstrom"
+más de 50 div,Área (limpiar mapas),26,Ritualist,Plasma Blast,Projectile,999,14842579,89055474,6071,15964,4661,1010.51,Mageblood + Mind of the Council + Iron Reflexes,área,"Cradle of Blood, Mageblood, Mind of the Council, Voices"
+más de 50 div,Área (limpiar mapas),27,Shaman,Explosive Spear,Frenzy-Charged,23,8811315,88113150,7582,19049,5624,1005.02,Mageblood + Heart of the Well + Wisdom of the Maji,área,"Heart of the Well, Mageblood, Sacred Flame, Voices, Xoph's Blood"
+más de 50 div,Área (limpiar mapas),28,Master at Arms,Earthquake,Aftershock,14,8771093,87710925,6266,23536,4986,1047.76,Giant's Blood,área,"Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Área (limpiar mapas),29,Smith of Kitava,Falling Thunder,Projectile,8,8737569,87375685,6462,15653,4426,562.82,,un objetivo,"Cradle of Blood, Mageblood, Vow of Naoma"
+más de 50 div,Área (limpiar mapas),30,Assassin,Earthquake,Aftershock,9,8504901,85049012,6512,16110,4814,1028.36,Mageblood,área,"Mageblood, Voices, Vow of Naoma"
+más de 50 div,Área (limpiar mapas),31,Acolyte of Chayula,Explosive Spear,Frenzy-Charged,15,8478238,84782384,6697,16471,5611,538.3,Mageblood + Blackflame + Chayula's Gift,área,"Blackflame, Ghostwrithe, Mageblood, Sacred Flame"
+más de 50 div,Área (limpiar mapas),32,Oracle,Ice Shards,Shard,999,8418998,84189982,8075,23212,9087,587.28,Maligaro's Virtuosity,área,"Maligaro's Virtuosity, Voices"
+más de 50 div,Área (limpiar mapas),33,Deadeye,Earthquake,Aftershock,10,8396748,83967482,6827,18408,3999,1015.11,Giant's Blood,área,"Cloak of Flame, Mageblood, Nightscale, Voices"
+más de 50 div,Área (limpiar mapas),34,Spirit Walker,Falling Thunder,Projectile,8,8221929,82219291,6031,11991,4116,128.52,Powertread,un objetivo,"Blood of the Warrior, Powertread"
+más de 50 div,Área (limpiar mapas),35,Deadeye,Falling Thunder,Projectile,11,8183115,81831155,6779,13450,4543,147.22,,un objetivo,Melting Maelstrom
+más de 50 div,Área (limpiar mapas),36,Master at Arms,Falling Thunder,Projectile,11,8179440,81794397,6933,11733,4157,552.14,Mageblood + Grand Spectrum + Blood Magic,un objetivo,"Blood of the Warrior, Cloak of Flame, Cradle of Blood, Grand Spectrum, Mageblood, Powertread"
+más de 50 div,Área (limpiar mapas),37,Acolyte of Chayula,Earthquake,Aftershock,9,8083210,80832098,6048,13275,4906,168.4,,área,
+más de 50 div,Área (limpiar mapas),38,Deadeye,Spiral Volley,,9,7930113,79301126,6439,18514,5847,1021.23,Mageblood + Kaom's Roots + Heart of the Well,área,"Heart of the Well, Kaom's Roots, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,Área (limpiar mapas),39,Chronomancer,Explosive Spear,Frenzy-Charged,161,7778618,77786180,12762,25692,8372,1005.82,Sacred Flame + Heart of the Well + Phased Form,área,"Blackflame, Heart of the Well, Mageblood, Sacred Flame, Voices"
+más de 50 div,Área (limpiar mapas),40,Titan,Earthquake,Aftershock,8,10169242,76754150,6152,14218,4718,172.85,Giant's Blood,un objetivo,Cradle of Blood
 más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),1,Blood Mage,Firestorm,Lightning Bolts,999,2833685,2833685,16916,208054,14950,574.77,Mageblood,un objetivo,"Cradle of Blood, Mageblood"
 más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),2,Acolyte of Chayula,Vulnerability,,8,2547464,23128946,15519,36710,15004,1167.56,,un objetivo,"Kalandra's Touch, Lavianga's Spirits, Mageblood, Voices"
-más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),3,Lich,Flameblast,,9,1458621,1458621,15565,29739,15053,645.49,,un objetivo,"Kalandra's Touch, Lavianga's Spirits, Mageblood"
-más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),4,Infernalist,Flameblast,,8,1386366,1386366,15544,30703,15430,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
-más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),5,Abyssal Lich,Flameblast,,8,1007938,1007938,15084,28829,14576,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
+más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),3,Lich,Repulsion,,999,1716643,17166429,15122,30284,14628,1064.29,,área,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),4,Lich,Flameblast,,9,1458621,1458621,15565,29739,15053,645.49,,un objetivo,"Kalandra's Touch, Lavianga's Spirits, Mageblood"
+más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),5,Infernalist,Flameblast,,8,1386366,1386366,15544,30703,15430,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
+más de 50 div,Daño con defensa (aguanta golpes de 15 k o más),6,Abyssal Lich,Flameblast,,8,1007938,1007938,15084,28829,14576,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
 más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",1,Blood Mage,Firestorm,Lightning Bolts,999,2833685,2833685,16916,208054,14950,574.77,Mageblood,un objetivo,"Cradle of Blood, Mageblood"
 más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",2,Lich,Flameblast,,9,1458621,1458621,15565,29739,15053,645.49,,un objetivo,"Kalandra's Touch, Lavianga's Spirits, Mageblood"
 más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",3,Infernalist,Flameblast,,8,1386366,1386366,15544,30703,15430,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
 más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",4,Acolyte of Chayula,Vulnerability,,8,2547464,23128946,15519,36710,15004,1167.56,,un objetivo,"Kalandra's Touch, Lavianga's Spirits, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",5,Abyssal Lich,Flameblast,,8,1007938,1007938,15084,28829,14576,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",6,Blood Mage,Temporal Chains,,8,2616792,19750701,13599,208054,11957,1171.43,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",7,Shaman,Rapid Shot,Projectile,999,5160302,5160302,13348,31832,12831,555.52,,un objetivo,"Ghostwrithe, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",8,Lich,Apocalypse,Meteor,999,566272,1000686,13158,27946,12937,546.55,Fireflower + Mageblood + Ghostwrithe,un objetivo,"Blackflame, Doedre's Tenure, Fireflower, Ghostwrithe, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",9,Blood Mage,Acidic Concoction,Explosion,999,1260967,1260967,13115,208054,11040,591.01,,un objetivo,"Kalandra's Touch, Mageblood, Sacred Flame"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",10,Blood Mage,Storm Wave,,8,1176834,11768343,13020,208054,11294,572.83,Mageblood,un objetivo,"Cradle of Blood, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",11,Shaman,Galvanic Rounds,Beam,999,3813880,7627760,12810,32077,11966,558.55,,un objetivo,"Ghostwrithe, Lavianga's Spirits, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",12,Oracle,Storm Lance,Frenzy-Charged,999,1297633,5870353,12370,31395,11663,578.56,Mageblood + Maligaro's Virtuosity + Kalandra's Touch,un objetivo,"Cradle of Blood, Ghostwrithe, Guiding Palm of the Mind, Kalandra's Touch, Mageblood, Maligaro's Virtuosity"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",13,Acolyte of Chayula,Despair,,9,3329616,32034656,12212,30614,12798,1156.37,,un objetivo,"Kalandra's Touch, Lavianga's Spirits, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",14,Acolyte of Chayula,Ice Shards,Shard,999,5881215,47299534,12211,28105,11557,527.92,Astramentis + Mageblood,un objetivo,"Astramentis, Mageblood, Maligaro's Virtuosity, Original Sin"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",15,Acolyte of Chayula,Enfeeble,,8,2333796,23337958,12069,29330,12398,1155.53,,un objetivo,"Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",16,Acolyte of Chayula,Incinerate,Ignited Ground,999,1866085,18660848,11984,29157,12767,155.91,Heart of the Well,un objetivo,"Ghostwrithe, Heart of the Well, Ingenuity"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",17,Chronomancer,Perfect Strike,Perfect Strike,999,4030743,4030743,11944,23411,7783,591.41,Mageblood + Heart of the Well + Phased Form,un objetivo,"Heart of the Well, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",18,Blood Mage,Falling Thunder,Projectile,8,11458976,114589759,11904,155985,10537,556.6,Mageblood,un objetivo,"Cradle of Blood, Mageblood, Powertread"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",19,Disciple of Varashta,Incinerate,Ignited Ground,999,910954,9109541,11884,24460,11534,579.39,Fireflower + Mageblood + Megalomaniac,un objetivo,"Doedre's Tenure, Fireflower, Mageblood, Megalomaniac"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",20,Infernalist,Falling Thunder,Projectile,8,8407681,84076807,11853,23558,12873,570.83,,un objetivo,Mageblood
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",21,Chronomancer,Bloodstalker,Death's Dagger,999,4924125,4924125,11762,22939,7692,568.77,Mageblood + Phased Form + Crimson Assault,un objetivo,Mageblood
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",22,Stormweaver,Falling Thunder,Projectile,11,6544250,65442502,11752,24483,11204,605.87,,un objetivo,"Kalandra's Touch, Mageblood, Melting Maelstrom"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",23,Infernalist,Bitter Dead,Core,9,736324,1301192,11430,23993,11522,170.09,Beidat's Gaze,un objetivo,"Leopold's Applause, Melting Maelstrom"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",24,Oracle,Spear of Solaris,Pulse,999,2185511,5561447,11382,29295,10622,544.61,Mageblood + Maligaro's Virtuosity + Heart of the Well,un objetivo,"Cradle of Blood, Ghostwrithe, Heart of the Well, Mageblood, Maligaro's Virtuosity, Sacred Flame"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",25,Disciple of Varashta,Bloodstalker,Death's Dagger,999,1500848,1500848,11286,31662,10003,587.6,Mageblood + Mind Over Matter,un objetivo,Mageblood
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",26,Infernalist,Arohongui's Bloodmoon,Impact,4,535278,535278,11239,22246,10994,613.64,,un objetivo,"Cradle of Blood, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",27,Invoker,Falling Thunder,Projectile,9,9969839,99698386,11210,22344,10893,555.44,Mageblood + Heart of the Well,un objetivo,"Heart of the Well, Mageblood, Powertread"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",28,Stormweaver,Pestilent Volley,Gas Explosion,9,4624693,6937039,11163,21337,10672,572.61,,un objetivo,"Mageblood, Sacred Flame"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",29,Shaman,Gathering Storm,Perfect Dash,134,3045548,5381928,11040,27930,10000,555.64,,un objetivo,"Ghostwrithe, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",30,Blood Mage,Explosive Spear,Frenzy-Charged,30,6951756,69517556,10875,19576,8982,1004.5,,un objetivo,"Blackflame, Mageblood, Sacred Flame, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",31,Abyssal Lich,Falling Thunder,Projectile,12,5557630,55576303,10817,24110,10596,540.13,Ghostwrithe + Essentia Sanguis,un objetivo,"Essentia Sanguis, Ghostwrithe, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",32,Infernalist,Ice Nova,Cold-Infused,6,834763,8347630,10809,21447,10829,1051.45,,un objetivo,"Cradle of Blood, Leopold's Applause, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",33,Blood Mage,Elemental Weakness,,7,3283846,32838458,10779,18840,9435,1183.54,,un objetivo,"Cradle of Blood, Grand Spectrum, Kalandra's Touch, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",34,Acolyte of Chayula,Repulsion,,999,4915062,20420883,10710,24734,10219,1165.12,,un objetivo,"Kalandra's Touch, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",35,Blood Mage,Earthquake,Aftershock,9,3614663,36146632,10709,18262,8323,630.26,Mageblood + Heart of the Well,un objetivo,"Cradle of Blood, Heart of the Well, Kalandra's Touch, Mageblood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",36,Blood Mage,Bloodstalker,Death's Dagger,999,4584237,4584237,10666,18303,8652,569.73,Mageblood + Crimson Assault,un objetivo,Mageblood
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",37,Blood Mage,Perfect Strike,Perfect Strike,999,4401765,4401765,10656,17605,7493,575.89,Xoph's Blood + Mageblood + Heart of the Well,un objetivo,"Heart of the Well, Mageblood, Xoph's Blood"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",38,Oracle,Shattering Palm,Explosion,999,1848311,1848311,10625,27500,10358,1047.39,,un objetivo,"Ghostwrithe, Mageblood, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",39,Blood Mage,Pestilent Volley,Gas Explosion,9,8644695,12967043,10577,18621,8860,1057.5,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood, Sacred Flame, Voices"
-más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",40,Chronomancer,Pestilent Volley,Gas Explosion,8,3450517,5175776,10474,20561,8818,555.01,Mageblood + Wake of Destruction,un objetivo,"Mageblood, Sacred Flame, Wake of Destruction"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",5,Lich,Repulsion,,999,1716643,17166429,15122,30284,14628,1064.29,,área,"Kalandra's Touch, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",6,Abyssal Lich,Flameblast,,8,1007938,1007938,15084,28829,14576,643.52,,un objetivo,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",7,Blood Mage,Temporal Chains,,8,2616792,19750701,13599,208054,11957,1171.43,,un objetivo,"Cradle of Blood, Kalandra's Touch, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",8,Shaman,Rapid Shot,Projectile,999,5160302,5160302,13348,31832,12831,555.52,,un objetivo,"Ghostwrithe, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",9,Lich,Apocalypse,Meteor,999,566272,1000686,13158,27946,12937,546.55,Fireflower + Mageblood + Ghostwrithe,un objetivo,"Blackflame, Doedre's Tenure, Fireflower, Ghostwrithe, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",10,Blood Mage,Acidic Concoction,Explosion,999,1260967,1260967,13115,208054,11040,591.01,,un objetivo,"Kalandra's Touch, Mageblood, Sacred Flame"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",11,Blood Mage,Storm Wave,,8,1176834,11768343,13020,208054,11294,572.83,Mageblood,un objetivo,"Cradle of Blood, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",12,Lich,Incinerate,Ignited Ground,999,1381032,13810321,12937,24640,12601,579.07,Fireflower + Mageblood + Megalomaniac,área,"Doedre's Tenure, Fireflower, Mageblood, Megalomaniac"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",13,Lich,Explosive Spear,Frenzy-Charged,158,2236694,22366944,12879,25147,11835,571.49,Sacred Flame + Mageblood + Mind Over Matter,área,"Mageblood, Sacred Flame"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",14,Blood Mage,Eye of Winter,,15,689848,6898482,12843,23952,8945,1035.8,,área,"Cradle of Blood, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",15,Shaman,Galvanic Rounds,Beam,999,3813880,7627760,12810,32077,11966,558.55,,un objetivo,"Ghostwrithe, Lavianga's Spirits, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",16,Chronomancer,Explosive Spear,Frenzy-Charged,161,7778618,77786180,12762,25692,8372,1005.82,Sacred Flame + Heart of the Well + Phased Form,área,"Blackflame, Heart of the Well, Mageblood, Sacred Flame, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",17,Infernalist,Ice Nova,Cold-Infused,9,787261,7872605,12690,24750,12451,615.5,Mageblood,área,"Cradle of Blood, Heart of the Well, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",18,Acolyte of Chayula,Despair,,10,3101083,31010825,12391,24018,11886,1110.47,Mageblood,área,"Crown of the Victor, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",19,Oracle,Storm Lance,Frenzy-Charged,999,1297633,5870353,12370,31395,11663,578.56,Mageblood + Maligaro's Virtuosity + Kalandra's Touch,un objetivo,"Cradle of Blood, Ghostwrithe, Guiding Palm of the Mind, Kalandra's Touch, Mageblood, Maligaro's Virtuosity"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",20,Acolyte of Chayula,Ice Shards,Shard,999,5881215,47299534,12211,28105,11557,527.92,Astramentis + Mageblood,un objetivo,"Astramentis, Mageblood, Maligaro's Virtuosity, Original Sin"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",21,Acolyte of Chayula,Enfeeble,,8,2333796,23337958,12069,29330,12398,1155.53,,un objetivo,"Kalandra's Touch, Mageblood, Melting Maelstrom, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",22,Blood Mage,Incinerate,Ignited Ground,999,1808037,18080368,12002,208054,10639,1034.55,Mageblood + Blackflame + Heart of the Well,área,"Blackflame, Doedre's Tenure, Heart of the Well, Mageblood, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",23,Acolyte of Chayula,Temporal Chains,,10,1909843,19098434,12002,23248,11474,705.46,,área,"Kalandra's Touch, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",24,Acolyte of Chayula,Incinerate,Ignited Ground,999,1866085,18660848,11984,29157,12767,155.91,Heart of the Well,un objetivo,"Ghostwrithe, Heart of the Well, Ingenuity"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",25,Chronomancer,Perfect Strike,Perfect Strike,999,4030743,4030743,11944,23411,7783,591.41,Mageblood + Heart of the Well + Phased Form,un objetivo,"Heart of the Well, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",26,Blood Mage,Falling Thunder,Projectile,8,11458976,114589759,11904,155985,10537,556.6,Mageblood,un objetivo,"Cradle of Blood, Mageblood, Powertread"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",27,Blood Mage,Thrashing Vines,,9,510475,5104751,11893,21050,10072,600.26,Mageblood + Crimson Assault + Crimson Power,área,"Cradle of Blood, Mageblood"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",28,Disciple of Varashta,Incinerate,Ignited Ground,999,910954,9109541,11884,24460,11534,579.39,Fireflower + Mageblood + Megalomaniac,un objetivo,"Doedre's Tenure, Fireflower, Mageblood, Megalomaniac"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",29,Infernalist,Falling Thunder,Projectile,8,8407681,84076807,11853,23558,12873,570.83,,un objetivo,Mageblood
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",30,Oracle,Conduit of the Stormy Seas,Brinerot Arc,999,602062,5418554,11780,23878,10652,540.26,Astramentis + Mageblood + Mind Over Matter,área,"Astramentis, Mageblood, Maligaro's Virtuosity"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",31,Chronomancer,Bloodstalker,Death's Dagger,999,4924125,4924125,11762,22939,7692,568.77,Mageblood + Phased Form + Crimson Assault,un objetivo,Mageblood
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",32,Stormweaver,Falling Thunder,Projectile,11,6544250,65442502,11752,24483,11204,605.87,,un objetivo,"Kalandra's Touch, Mageblood, Melting Maelstrom"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",33,Blood Mage,Pestilent Volley,Gas Explosion,8,3239041,24292805,11644,20702,9552,577.52,Mageblood,área,"Cradle of Blood, Mageblood, Sacred Flame"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",34,Stormweaver,Pestilent Volley,Gas Explosion,11,2036285,15272139,11568,22189,11215,558.83,Leopold's Applause,área,"Leopold's Applause, Mageblood, Melting Maelstrom, Sacred Flame"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",35,Infernalist,Bitter Dead,Core,9,736324,1301192,11430,23993,11522,170.09,Beidat's Gaze,un objetivo,"Leopold's Applause, Melting Maelstrom"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",36,Oracle,Spear of Solaris,Pulse,999,2185511,5561447,11382,29295,10622,544.61,Mageblood + Maligaro's Virtuosity + Heart of the Well,un objetivo,"Cradle of Blood, Ghostwrithe, Heart of the Well, Mageblood, Maligaro's Virtuosity, Sacred Flame"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",37,Lich,Explosive Concoction,Flask,999,769129,7691290,11339,22048,10630,554.81,,área,"Mageblood, Sacred Flame"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",38,Disciple of Varashta,Pestilent Volley,Gas Explosion,11,3487165,26153740,11288,23441,10770,1024.12,,área,"Mageblood, Melting Maelstrom, Sacred Flame, Voices"
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",39,Disciple of Varashta,Bloodstalker,Death's Dagger,999,1500848,1500848,11286,31662,10003,587.6,Mageblood + Mind Over Matter,un objetivo,Mageblood
+más de 50 div,"Inmortal (golpe máximo, DPS ≥ 100 k)",40,Infernalist,Arohongui's Bloodmoon,Impact,4,535278,535278,11239,22246,10994,613.64,,un objetivo,"Cradle of Blood, Mageblood"
