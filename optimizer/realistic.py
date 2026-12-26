@@ -28,11 +28,22 @@ GLORY_CD = 0.5           # s entre ganancias de Gloria del mismo monstruo con la
 
 # Escenarios de jefe: aturdimientos fuertes por segundo, cadáveres por segundo y radio del jefe.
 SCENARIOS = {
-    "pesimista": {"heavyStun": 1 / 30, "corpses": 0.0, "bossRadius": 10},
-    "medio": {"heavyStun": 1 / 15, "corpses": 0.5, "bossRadius": 15},
-    "optimista": {"heavyStun": 1 / 8, "corpses": 1.0, "bossRadius": 20},
+    "pesimista": {"heavyStun": 1 / 30, "corpses": 0.0, "bossRadius": 10, "charges": 1.0, "rolls": 0.2},
+    "medio": {"heavyStun": 1 / 15, "corpses": 0.5, "bossRadius": 15, "charges": 2.0, "rolls": 0.4},
+    "optimista": {"heavyStun": 1 / 8, "corpses": 1.0, "bossRadius": 20, "charges": 4.0, "rolls": 0.8},
 }
 DEFAULT = "medio"
+
+# Partes que gastan cargas: PoB supone las cargas llenas en cada uso. (cargas por «uso» de PoB, daño que queda sin cargas).
+# Con «charges» cargas recuperadas por segundo (estimación nuestra) solo una parte de los usos sale cargada.
+#   Falling Thunder: sin cargas no hay proyectiles; gasta todas (3). Eviscerate: PoB cuenta golpes, 3 por carga.
+CHARGE_PARTS = {"Falling Thunder/Projectile": (3, 0.0), "Eviscerate": (1 / 3, 0.0), "Flicker Strike": (3, 0.3),
+                "Spiral Volley": (3, 0.5), "Wind Serpent's Fury": (3, 0.3), "Explosive Spear/Frenzy-Charged": (1, 0.3),
+                "Glacial Lance/Explosion": (1, 0.3), "Storm Lance/Frenzy-Charged": (1, 0.3)}
+# Solo salen al matar (o rematar) a un enemigo: contra un jefe, nada.
+ON_KILL_PARTS = {"Crushing Fear/Shockwave", "Bloodstalker/Death's Dagger", "Lightning Warp", "Devour", "Detonate Living/Explosion"}
+# Explota la sombra que deja cada voltereta, si un enemigo la golpea.
+ROLL_PARTS = {"Void Illusion", "Shadow Illusion"}
 
 
 # Arohongui's Bloodmoon: relanzar hace crecer la misma luna, que sale al acabar su duración (1,3 s base).
@@ -89,11 +100,25 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
     rest = max(0.0, comb - hit - bleed - poison - ignite)
     kind, note, hit_ratio, u = None, "", 1.0, s
 
+    part = f'{d.get("gem")}/{d.get("part")}'
     gu = _glory_uses(d, sc)
     if gu is not None and s > 0:
         u = min(s, gu)
         kind = "gloria"
         note = f"Gloria: {u:.3g} usos/s (PoB {s:.3g})"
+    elif (part in ON_KILL_PARTS or d.get("gem") in ON_KILL_PARTS) and s > 0:
+        u, kind, note = 0.0, "al matar", "solo sale al matar: nada contra un jefe"
+    elif d.get("gem") in ROLL_PARTS and s > 0:
+        u = min(s, sc["rolls"])
+        kind = "voltereta"
+        note = f"una explosión por voltereta: {u:.3g}/s (PoB {s:.3g})"
+    elif (part in CHARGE_PARTS or d.get("gem") in CHARGE_PARTS) and s > 0:
+        per, rest_frac = CHARGE_PARTS.get(part) or CHARGE_PARTS[d["gem"]]
+        full = min(1.0, sc["charges"] / (per * s))
+        u = s * (full + (1 - full) * rest_frac)
+        if u < s * 0.999:
+            kind = "cargas"
+            note = f"gasta {per * s:.3g} cargas/s y se recuperan unas {sc['charges']:g}/s"
     elif d.get("gem") in GROWING_MOON and s > 0:
         u = moon_rate(s)
         kind = "luna"
@@ -118,7 +143,7 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
         kind = "lluvia"
         note = f"lluvia: {real:.3g} golpes/s al jefe (PoB {d['HitSpeed']:.3g}; {frac:.0%} de las flechas)"
         u = s * hit_ratio
-    if kind in ("gloria", "cadáver", "aturdimiento", "luna"):
+    if kind in ("gloria", "cadáver", "aturdimiento", "luna", "cargas", "al matar", "voltereta"):
         hit_ratio = u / s if s else 0.0
     if kind is None:
         return {"dps": comb, "ratio": 1.0, "kind": None, "note": ""}

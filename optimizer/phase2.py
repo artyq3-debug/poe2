@@ -136,7 +136,7 @@ def part_factor(r: dict) -> float:
 
 
 # Muy jugadas en poe.ninja: se rehacen siempre aunque no estén entre las 150.
-POPULAR = ("Sandblast", "Shield Wall")
+POPULAR = ("Sandblast", "Shield Wall", "Infernal Step")
 
 
 def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:

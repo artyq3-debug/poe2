@@ -258,6 +258,12 @@ Segunda revisión (25-12, noche; la cadena lanzada antes se canceló):
 18. (26-12) Habilidades de arma única con base rara (Starborn Onslaught, Graven Stakes, Azmerian Swarms, Batwing Brume, Perfect
     Draw) fallaban en la fase 2: arreglado con la fase 2 en marcha → hay que relanzarla al final para esas (los errores no
     cuentan como hechos). Partes que piden jefe congelado/aturdido llevan `rate`; Bitter Dead cuenta como cadáveres.
+19. (26-12) TERMINADO con PoB 0.28.0: las tres reconstrucciones están en results/final, final_area y final_tank.
+    `python3 -m optimizer.final_report` y `python3 -m optimizer.phase2_html` rehacen las listas y la web (4 listas × 3 presupuestos).
+    `realistic.py` recorta además las partes que gastan cargas (2/s supuestas), las que solo salen al matar y las de voltereta.
+    Infernal Step (la build de Hugo, Duelist) se rehízo aparte en local: puesto ~530 de 570 a 10–50 div.
+    PENDIENTE: modelar gritos de guerra (condición Empowered: sin ella Rakiata's Flow no hace nada), estandartes y marcas;
+    las 5 habilidades de arma única que fallaron en la fase 2 (máx. ~115 k, no entrarían arriba); comparar con poe.ninja.
 17. Los errores del cribado ya no se callan (salen en el registro) y `results/screen/sin_dano.json` lista lo que queda a 0.
 Sigue sin modelar: elecciones de campaña, joyas con radio en los mejores huecos, varias maldiciones, desgaste de frascos.
 

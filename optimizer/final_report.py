@@ -78,16 +78,19 @@ def sustain(r):
     return "—" if s is None else "sin límite" if s >= 60 else f"{s:.0f} s"
 
 
+def lists_for(b):
+    return {
+        "Un objetivo (jefes)": lambda r: r["DPS"] if worst_hit(r) >= MIN_HIT else -1,
+        "Área (limpiar mapas)": lambda r: r["areaDPS"] if worst_hit(r) >= MIN_HIT else -1,
+        f"Daño con defensa (aguanta golpes de {DEF_HIT[b] // 1000} k o más)":
+            lambda r: r["DPS"] if worst_hit(r) >= DEF_HIT[b] else -1,
+        "Inmortal (golpe máximo, DPS ≥ 100 k)": lambda r: worst_hit(r) if r["DPS"] >= MIN_DPS else -1,
+    }
+
+
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     rows = load()
-    def lists_for(b):
-        return {
-            "Un objetivo (jefes)": lambda r: r["DPS"] if worst_hit(r) >= MIN_HIT else -1,
-            "Área (limpiar mapas)": lambda r: r["areaDPS"] if worst_hit(r) >= MIN_HIT else -1,
-            f"Daño con defensa (aguanta golpes de {DEF_HIT[b] // 1000} k o más)":
-                lambda r: r["DPS"] if worst_hit(r) >= DEF_HIT[b] else -1,
-            "Inmortal (golpe máximo, DPS ≥ 100 k)": lambda r: worst_hit(r) if r["DPS"] >= MIN_DPS else -1,
-        }
     md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
           "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista, de cualquiera de las tres pasadas.",
           "Golpe = el golpe más grande que aguanta del tipo de daño que peor lleva; en las listas de daño se exigen 6 k.",

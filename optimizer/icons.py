@@ -61,9 +61,9 @@ def _bc1_decode(block_bytes: bytes, w: int, h: int) -> np.ndarray:
     return img.transpose(0, 2, 1, 3, 4).reshape(h, w, 4)
 
 
-def gem_icons(wanted: dict[str, int]) -> dict[str, Image.Image]:
+def gem_icons(wanted: dict[str, int], sheet: str = "Data/Skills/gem-icons_64_64_BC1.dds.zst") -> dict[str, Image.Image]:
     import zstandard
-    raw = zstandard.ZstdDecompressor().stream_reader(open(SRC / "Data/Skills/gem-icons_64_64_BC1.dds.zst", "rb")).read()
+    raw = zstandard.ZstdDecompressor().stream_reader(open(SRC / sheet, "rb")).read()
     h, w, mips = struct.unpack("<I", raw[12:16])[0], struct.unpack("<I", raw[16:20])[0], struct.unpack("<I", raw[28:32])[0]
     off = 148 if raw[84:88] == b"DX10" else 128
     per_slice, s = 0, w
@@ -75,6 +75,17 @@ def gem_icons(wanted: dict[str, int]) -> dict[str, Image.Image]:
         start = off + (i - 1) * per_slice
         arr = _bc1_decode(raw[start:start + (w // 4) * (h // 4) * 8], w, h)
         out[icon] = Image.fromarray(arr, "RGBA")
+    return out
+
+
+def node_icons(wanted: set[str]) -> dict[str, Image.Image]:
+    """Nodos del árbol desde PoB 0.27+: texturas BC1 en capas, con su índice en tree.lua (ddsCoords)."""
+    text = (SRC / "TreeData/1_0/tree.lua").read_text()
+    out = {}
+    for sheet in re.findall(r'\["(skills_\d+_\d+_BC1\.dds\.zst)"\]=\{', text):
+        sec = text.split(f'["{sheet}"]={{', 1)[1].split("}", 1)[0]
+        idx = {m.group(1): int(m.group(2)) for m in re.finditer(r'\["([^"]+)"\]=(\d+)', sec)}
+        out.update(gem_icons({k: v for k, v in idx.items() if k in wanted and k not in out}, f"TreeData/1_0/{sheet}"))
     return out
 
 
@@ -145,14 +156,17 @@ def main() -> int:
         return sh.crop((x, y, x + w, y + h))
 
     # Todos los keystones y notables de ascensión (la fase 3 prueba los que la build no tiene).
-    used_nodes |= {nid for nid, n in a["nodes"].items() if n.get("type") == "Keystone" or n.get("asc")}
+    used_nodes |= {nid for nid, n in a["nodes"].items() if n.get("type") in ("Keystone", "Notable") or n.get("asc")}
+    for k, im in node_icons({a["nodes"][x].get("icon") for x in used_nodes if x in a["nodes"]}).items():
+        icons.setdefault(k, data_uri(im, 32))
     for nid in used_nodes:
         n = a["nodes"].get(nid)
         if n and n.get("icon") and n["icon"] not in icons:
             im = crop(n["icon"])
             if im:
                 icons[n["icon"]] = data_uri(im)
-    portraits = {}
+    old = WEB / "icons.json"   # PoB 0.27+ ya no trae los retratos en webp: se conservan los que había
+    portraits = json.loads(old.read_text())["portraits"] if old.exists() else {}
     for asc in used_asc:
         info = a["ascendancies"].get(asc) or {}
         im = crop(info.get("image") or "", zoom=0.6)

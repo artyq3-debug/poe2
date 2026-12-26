@@ -44,7 +44,7 @@ def ratios() -> dict:
 def boss_factor(r: dict, rat: dict | None = None) -> tuple[float, str | None]:
     """Uso real contra un jefe con la cadencia de ESTA build; sin detalle, el medido en el cribado."""
     if r.get("detail"):
-        a = adjust(r["detail"])
+        a = adjust(dict(r["detail"], part=(r.get("variant") or {}).get("label")))
         return (a["ratio"], a["kind"]) if a["kind"] else (1.0, None)
     return (rat or {}).get((r["ascendancy"], r["gem"]), (1.0, None))
 
