@@ -135,6 +135,10 @@ def part_factor(r: dict) -> float:
             "Siphoning Strike/Shockwave": .5}.get(f'{r["gem"]}/{v.get("label")}', 1.0)
 
 
+# Muy jugadas en poe.ninja: se rehacen siempre aunque no estén entre las 150.
+POPULAR = ("Sandblast", "Shield Wall")
+
+
 def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     """Fase 5: reconstruir builds alrededor de sus mejores combos (results/combos) en los 3 presupuestos.
 
@@ -180,7 +184,8 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     # Además, las 150 mejores habilidades distintas, cada una con su mejor ascensión: si no, cuatro o cinco
     # habilidades llenan los huecos de todas las ascensiones y builds como Sandblast nunca se rehacen.
     have = {c["key"] for c in chosen}
-    extra = [c for _, c in sorted(by_skill.values(), key=lambda x: -x[0])[:150] if c["key"] not in have]
+    top = sorted(by_skill.values(), key=lambda x: -x[0])
+    extra = [c for i, (_, c) in enumerate(top) if (i < 150 or c["gem"] in POPULAR) and c["key"] not in have]
     extra_keys = {c["key"] for c in extra}
     chosen += extra
     jobs = []
