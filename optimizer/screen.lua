@@ -325,6 +325,8 @@ local function chooseSupports(poolIn)
   fullRecalc()
   local active = mainActiveSkill()
   if not active then return {}, 0, {} end
+  local old = {}
+  for i = 2, #mainGroup().gemList do old[#old + 1] = mainGroup().gemList[i].gemData end
   local cands = {}
   for _, g in ipairs(allSupports()) do
     if calcLib.canGrantedEffectSupportActiveSkill(g.grantedEffect, active) then cands[#cands + 1] = g end
@@ -359,6 +361,28 @@ local function chooseSupports(poolIn)
     chosen[#chosen + 1] = bestG
     used[family(bestG)] = true
     cur = bestV
+  end
+  -- Los que ya llevaba compiten con los nuevos, y se prueba a cambiar uno a uno (hay soportes que solo valen juntos).
+  if #old > 0 then
+    local v = evalWithSupports(old)
+    if v > cur + 1e-6 then chosen, cur = old, v end
+    local moved = true
+    for _ = 1, 2 do
+      if not moved then break end
+      moved = false
+      for i = 1, #chosen do
+        local fam = {}
+        for k, g in ipairs(chosen) do if k ~= i then fam[family(g)] = true end end
+        for _, g in ipairs(pool) do
+          if g ~= chosen[i] and not fam[family(g)] then
+            local trial = { unpack(chosen) }
+            trial[i] = g
+            local v2 = evalWithSupports(trial)
+            if v2 > cur + 1e-4 then chosen, cur, moved = trial, v2, true end
+          end
+        end
+      end
+    end
   end
   setSupports(chosen)
   fullRecalc()
@@ -400,15 +424,23 @@ end
 local function greedyTree()
   local budget = treeBudget()
   local spec = build.spec
-  local gainCache, sinceRefresh = {}, REFRESH_EVERY
+  local gainCache, sinceRefresh, nRefresh = {}, REFRESH_EVERY, 0
   local evals = 0
   while true do
     local remaining = budget - usedPoints()
     if remaining <= 0 then break end
+    -- Los puntos que quedan pasarán por nodos de atributo (~1 de cada 3): no se gastan puntos solo en atributos.
+    if HOOK.attrSlack then HOOK.attrSlack = 5 * 0.3 * remaining end
     local calcFunc0, baseOut = freshCalc()
     local calcFunc = function(o) return calcFunc0(o, HOOK.full, TREE_FAST) end
     local baseObj = objective(baseOut)
-    if sinceRefresh >= REFRESH_EVERY then gainCache, sinceRefresh = {}, 0 end
+    if sinceRefresh >= REFRESH_EVERY then
+      -- Los nodos que no aportaban nada solo se vuelven a medir una de cada tres veces.
+      nRefresh = nRefresh + 1
+      local keep = {}
+      if nRefresh % 3 ~= 0 then for k, g in pairs(gainCache) do if math.abs(g) < 1e-6 then keep[k] = g end end end
+      gainCache, sinceRefresh = keep, 0
+    end
     -- Ganancia de cada nodo por separado (caché por modKey; se refresca cada pocas asignaciones).
     local cands = {}
     for _, node in pairs(spec.nodes) do
@@ -453,6 +485,137 @@ local function greedyTree()
   end
   fullRecalc()
   return evals
+end
+
+-- Guardar y volver a poner un árbol entero (con los atributos elegidos en cada nodo).
+local function saveTree()
+  local t = { nodes = {}, attr = HOOK.nodeAttrs() }
+  for id, n in pairs(build.spec.allocNodes) do t.nodes[id] = true end
+  return t
+end
+local function loadTree(t)
+  local spec = build.spec
+  local keep = {}
+  for id, n in pairs(spec.allocNodes) do keep[#keep + 1] = id end
+  for _, id in ipairs(keep) do
+    if not t.nodes[id] then spec.nodes[id].alloc = false; spec.allocNodes[id] = nil end
+  end
+  for id in pairs(t.nodes) do
+    local a = t.attr[tostring(id)]
+    if a then spec:SwitchAttributeNode(id, a) end
+    local n = spec.nodes[id]
+    if n then n.alloc = true; spec.allocNodes[id] = n end
+  end
+  spec:BuildAllDependsAndPaths()
+  fullRecalc()
+end
+-- Reparte los nodos de atributo entre Fuerza, Destreza e Inteligencia según lo que falte para llevar equipo y gemas;
+-- lo que sobre va al atributo que más sube el objetivo.
+local ATTR = { "Str", "Dex", "Int" }
+local function balanceAttrs()
+  local spec = build.spec
+  local function shift(from, to, k)
+    local ids = {}
+    for id, a in pairs(HOOK.nodeAttrs()) do if a == from then ids[#ids + 1] = tonumber(id) end end
+    table.sort(ids)
+    local n = 0
+    for i = 1, math.min(k, #ids) do
+      spec:SwitchAttributeNode(ids[i], to)
+      local nd = spec.nodes[ids[i]]
+      nd.alloc = true; spec.allocNodes[ids[i]] = nd
+      n = n + 1
+    end
+    if n > 0 then spec:BuildAllDependsAndPaths(); fullRecalc() end
+    return n
+  end
+  local slack = HOOK.attrSlack
+  HOOK.attrSlack = nil
+  for _ = 1, 8 do
+    local o, need, give = build.calcsTab.mainOutput
+    for i, a in ipairs(ATTR) do
+      local d = (o[a] or 0) - (o["Req" .. a] or 0)
+      if d < 0 and (not need or d < need.d) then need = { i = i, d = d } end
+      if d >= 5 and (not give or d > give.d) then give = { i = i, d = d } end
+    end
+    if not need or not give then break end
+    if shift(give.i, need.i, math.ceil(math.min(-need.d, give.d) / 5)) == 0 then break end
+  end
+  local cur = objective(build.calcsTab.mainOutput)
+  for _, k in ipairs({ 8, 3 }) do
+    local best = { v = cur }
+    local t0 = saveTree()
+    for from = 1, 3 do for to = 1, 3 do if from ~= to then
+      if shift(from, to, k) > 0 then
+        local v = objective(build.calcsTab.mainOutput)
+        if v > best.v + 1e-4 then best = { v = v, t = saveTree() } end
+        loadTree(t0)
+      end
+    end end end
+    if best.t then loadTree(best.t); cur = best.v end
+  end
+  HOOK.attrSlack = slack
+end
+-- Podar y volver a crecer: se quitan las ramas que menos dan por punto y se reparten esos puntos otra vez con el equipo
+-- actual. Mejor (y más barato) que rehacer el árbol de cero, que se perdía buscando atributos.
+local function refineTree(locked, sizes)
+  local spec = build.spec
+  local bestT, bestV
+  local tc = os.clock()
+  local function dbg(m) if os.getenv("DBG") then io.stderr:write(string.format("REF %-8s %.1f s obj %.3f\n", m, os.clock() - tc, objective(build.calcsTab.mainOutput))) end tc = os.clock() end
+  local function check()
+    balanceAttrs()
+    dbg("atributos")
+    local v = objective(build.calcsTab.mainOutput)
+    if usedPoints() > treeBudget() then return false end   -- árbol del cribado + nodo forzado: sobran puntos
+    if not bestV or v > bestV + 1e-4 then bestT, bestV = saveTree(), v return true end
+  end
+  HOOK.attrSlack = nil
+  fullRecalc()
+  check()
+  for _, size in ipairs(sizes) do
+    size = size + math.max(0, usedPoints() - treeBudget())
+    local calcFunc0, baseOut = freshCalc()
+    local base = objective(baseOut)
+    local l = {}
+    for _, n in pairs(spec.allocNodes) do
+      if not n.ascendancyName and n.type ~= "ClassStart" and n.depends and #n.depends > 0 and #n.depends <= 9 then
+        local set, ok, k = {}, true, 0
+        for _, d in ipairs(n.depends) do
+          set[d] = true; k = k + 1
+          if locked[d.id] or d.isFreeAllocate or d.ascendancyName or d.isQuestReward then ok = false end
+        end
+        if ok then
+          local v = base - objective(calcFunc0({ removeNodes = set }, true, TREE_FAST))
+          l[#l + 1] = { n = n, v = v / k, k = k }
+        end
+      end
+    end
+    table.sort(l, function(a, b) return a.v < b.v or (a.v == b.v and a.n.id < b.n.id) end)
+    local gone = 0
+    for _, e in ipairs(l) do
+      if gone >= size then break end
+      if e.n.alloc and gone + e.k <= size + 3 then
+        local d = {}
+        for _, x in ipairs(e.n.depends) do d[#d + 1] = x end
+        for _, x in ipairs(d) do
+          if x.alloc then
+            spec.hashOverrides[x.id] = nil
+            x.alloc = false; spec.allocNodes[x.id] = nil; gone = gone + 1
+          end
+        end
+      end
+    end
+    spec:BuildAllDependsAndPaths()
+    fullRecalc()
+    dbg("poda " .. gone)
+    HOOK.attrSlack = 0
+    local ev = greedyTree()
+    HOOK.attrSlack = nil
+    dbg("crece " .. ev)
+    if not check() and bestT then loadTree(bestT) end
+  end
+  if bestT then loadTree(bestT) end
+  return bestV
 end
 
 local function greedyAscendancy()
@@ -511,6 +674,38 @@ local function grantFor(gem)
   return GRANT[gem.grantedEffect.id]
 end
 
+-- Configuración de PoB con las reglas públicas de poe.ninja (https://poe.ninja/docs/pob-rules-poe2, leídas el 26-12-2026).
+-- Lo que depende de tener una fuente (rabia, marchitar, exposición, debilidad crítica) solo cuenta si la build la tiene.
+local patchedConfig
+local function applyConfig()
+  local inp = build.configTab.input
+  if not patchedConfig then
+    patchedConfig = true
+    local need = { multiplierWitheredStackCount = "CanWither", conditionEnemyCriticalWeakness = "ApplyCriticalWeakness" }
+    for i = 1, 60 do
+      local name, list = debug.getupvalue(build.configTab.BuildModList, i)
+      if not name then break end
+      if name == "varList" then
+        for _, v in ipairs(list) do
+          if v.var == "multiplierWitheredStackCount" then
+            v.apply = function(val, modList, enemyModList)
+              enemyModList:NewMod("Multiplier:WitheredStack", "BASE", math.max(math.min(val, 10), 0), "Config",
+                { type = "Condition", var = "Effective" }, { type = "ActorCondition", actor = "enemy", var = "CanWither" })
+            end
+          end
+        end
+      end
+    end
+  end
+  inp.multiplierRage = 1000                -- PoB la limita a la máxima, y solo si algo la genera (CanGainRage)
+  inp.multiplierWitheredStackCount = 10
+  inp.bannerPlanted, inp.bannerValour = true, 50
+  inp.conditionBeenHitRecently, inp.conditionCritRecently = true, true
+  inp.conditionEnemyBleeding, inp.conditionEnemyChilled, inp.conditionEnemyIgnited = true, true, true
+  inp.multiplierNearbyEnemies, inp.multiplierNearbyRareOrUniqueEnemies = 1, 1
+  inp.conditionEnemyFireExposure, inp.conditionEnemyColdExposure, inp.conditionEnemyLightningExposure = true, true, true
+end
+
 local function newBase(classId, gem, weaponBase)
   partRate = 1
   newBuild()
@@ -527,6 +722,7 @@ local function newBase(classId, gem, weaponBase)
     build.configTab.input.usePowerCharges = true
     build.configTab.input.useEnduranceCharges = true
   end
+  applyConfig()
   build.configTab:BuildModList()
   local gr = grantFor(gem)
   if gr and gr.slot == "Weapon 1" then weaponBase = gr.item.base end
@@ -604,6 +800,8 @@ local function nodeAttrs()
   end
   return t
 end
+
+HOOK.nodeAttrs = nodeAttrs
 
 local function names(list)
   local t = {}
@@ -894,7 +1092,7 @@ end
 ---------------------------------------------------------------------------
 if SCREEN_LIB then
   -- Modo librería (optimizer/phase2.lua): se exportan las funciones sin ejecutar ningún modo.
-  return { weaponBasesFor = weaponBasesFor, realismDetail = realismDetail, bestVariant = bestVariant, applyVariant = applyVariant, needsShield = needsShield, needsDual = needsDual, nodeAttrs = nodeAttrs, mainDps = mainDps, oddBase = oddBase, grantFor = grantFor, CAND = CAND,
+  return { weaponBasesFor = weaponBasesFor, realismDetail = realismDetail, bestVariant = bestVariant, applyVariant = applyVariant, needsShield = needsShield, needsDual = needsDual, family = family, applyConfig = applyConfig, nodeAttrs = nodeAttrs, refineTree = refineTree, balanceAttrs = balanceAttrs, saveTree = saveTree, loadTree = loadTree, mainDps = mainDps, oddBase = oddBase, grantFor = grantFor, CAND = CAND,
     newBase = newBase, equipStandardGear = equipStandardGear, makeItem = makeItem, topBase = topBase,
     fullRecalc = fullRecalc, dpsOf = dpsOf, poolOf = poolOf, objective = objective, freshCalc = freshCalc,
     mainGroup = mainGroup, mainActiveSkill = mainActiveSkill, allSupports = allSupports, family = family,

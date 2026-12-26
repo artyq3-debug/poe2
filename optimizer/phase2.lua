@@ -21,17 +21,18 @@ NO_JEWELS = os.getenv("P2_NO_JEWELS") == "1"
 local ILVL = 82
 -- Tier de cada mod según presupuesto (1 = el mejor que sale a nivel de objeto 82).
 -- Presupuestos: barato = 0–10 div, medio = 10–50 div, caro = más de 50 div.
-local TIER = { barato = 4, medio = 3, caro = 2 }
+-- «caro» no tiene techo (de 50 div a infinito): lo mejor que sale, como las builds de arriba de poe.ninja.
+local TIER = { barato = 4, medio = 3, caro = 1 }
 -- Valor del rango del mod: mínimo, medio o máximo.
-local ROLL = { barato = 0.5, medio = 0.5, caro = 0.7 }
+local ROLL = { barato = 0.5, medio = 0.5, caro = 0.8 }
 -- Mods útiles por raro (un raro con los 6 mods perfectos vale cientos de divines): el resto se dan por perdidos.
 local NMODS = { barato = 4, medio = 5, caro = 6 }
 local NMODS_JEWEL = { barato = 3, medio = 3, caro = 4 }
 -- Tope de gasto en únicos (divines). Los raros no tienen precio de mercado: se supone que un
 -- raro barato cuesta ~0, uno medio ~0,3 y uno caro ~3 divines por pieza (orientativo).
 local CAP = { barato = 10, medio = 50, caro = 1e9 }
-local RARE_PRICE = { barato = 0.3, medio = 2, caro = 15 }
-local RARE_JEWEL_PRICE = { barato = 0.2, medio = 1, caro = 5 }
+local RARE_PRICE = { barato = 0.3, medio = 2, caro = 50 }
+local RARE_JEWEL_PRICE = { barato = 0.2, medio = 1, caro = 15 }
 
 local SLOTS = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Belt", "Amulet", "Ring 1", "Ring 2" }
 -- Frascos y charms: solo únicos, activos (se asume que se mantienen activos, como en la config de poe.ninja).
@@ -48,9 +49,9 @@ local function attrPenalty(out)
   local p = 0
   for _, a in ipairs({ "Str", "Dex", "Int" }) do
     local need = out["Req" .. a] or 0
-    if need > (out[a] or 0) then p = p + (need - (out[a] or 0)) / 20 end
+    if need > (out[a] or 0) then p = p + (need - (out[a] or 0)) end
   end
-  return p
+  return math.max(0, p - (S.HOOK.attrSlack or 0)) / 20
 end
 -- Soportes cuya habilidad creada depende de algo que contra un jefe no pasa o que la build no
 -- controla, y que PoB 0.26 cuenta como si saliera sin parar (revisado a mano, 20-12-2026):
@@ -102,8 +103,9 @@ local function resPenalty(out)
   return p
 end
 -- Espíritu: reservar más del que hay no es una build válida.
+local SPIRIT_SLACK = 0   -- en la 1.ª vuelta se deja pasarse para que los raros de la 2.ª busquen mods de Espíritu
 local function spiritPenalty(out)
-  local u = out.SpiritUnreserved
+  local u = (out.SpiritUnreserved or 0) + SPIRIT_SLACK
   if u and u < 0 then return 2 + (-u) / 30 end
   return 0
 end
@@ -253,8 +255,15 @@ local function pickTier(group, budget)
 end
 
 local RUNES_ON = {}   -- ranura → líneas "Sockets:"/"Rune:" de las runas ya elegidas
-local function rareItem(base, mods, budget, slot)
+-- Catalizadores (calidad 20 en anillos, amuletos y joyas): suben un 20 % los mods de su tipo. Son baratos.
+local CATALYSTS = { "Flesh", "Carapace", "Uul-Netol's", "Xoph's", "Tul's", "Esh's", "Chayula's", "Reaver", "Sibilant", "Skittering", "Adaptive" }
+local CATALYST_TYPE = { Amulet = true, Ring = true, Jewel = true }
+local CAT_ON = {}   -- ranura → catalizador elegido
+local function rareItem(base, mods, budget, slot, cat)
   local lines = { "Rarity: RARE", "Fase2", base.name }
+  cat = cat or CAT_ON[slot]
+  if not CATALYST_TYPE[base.type] then cat = nil end
+  if cat then lines[#lines + 1] = "Catalyst: " .. cat; lines[#lines + 1] = "CatalystQuality: 20" end
   if base.weapon or base.armour then lines[#lines + 1] = "Quality: 20" end
   for _, l in ipairs(RUNES_ON[slot] or {}) do lines[#lines + 1] = l end
   local imp = {}
@@ -266,7 +275,8 @@ local function rareItem(base, mods, budget, slot)
     for _, l in ipairs(imp) do lines[#lines + 1] = l end
   end
   for _, m in ipairs(mods) do
-    for _, l in ipairs(modLines(m, budget)) do lines[#lines + 1] = l end
+    local tag = cat and m.modTags and #m.modTags > 0 and "{tags:" .. table.concat(m.modTags, ",") .. "}" or ""
+    for _, l in ipairs(modLines(m, budget)) do lines[#lines + 1] = tag .. l end
   end
   return S.makeItem(table.concat(lines, "\n"))
 end
@@ -321,6 +331,96 @@ local function findBase(name)
   return baseByName[name] or nil
 end
 
+---------------------------------------------------------------------------
+-- Variantes de los únicos (legados de Mageblood, habilidad de Prism of Belief…): se elige la mejor
+-- para esta build. PoB los trae con la primera variante.
+---------------------------------------------------------------------------
+local ALTS = { "variantAlt", "variantAlt2", "variantAlt3", "variantAlt4", "variantAlt5" }
+local ALT_HAS = { "hasAltVariant", "hasAltVariant2", "hasAltVariant3", "hasAltVariant4", "hasAltVariant5" }
+local PRICE_FLOOR = { ["Prism of Belief"] = 5 }   -- el precio de poe.ninja es el de cualquier habilidad; la buena cuesta más (estimado)
+local function realVariants(it)
+  local l = {}
+  for i, n in ipairs(it.variantList or {}) do
+    if not n:match("^Pre ") and not n:match("^Current") then l[#l + 1] = i end
+  end
+  return l
+end
+local VCACHE = {}   -- por trabajo: variantes que cuentan para esta build y la última elección
+local TOPV = 10
+local function bestVariantItem(slot, it, v0)
+  local vars = realVariants(it)
+  if #vars < 2 or #vars > 150 and it.title ~= "Prism of Belief" then return it, v0 end
+  if it.title == "Prism of Belief" then
+    local want
+    for _, i in ipairs(vars) do if it.variantList[i] == (S.mainGroup().gemList[1].nameSpec) then want = i end end
+    if not want then return it, v0 end
+    vars = { want }
+  end
+  local new = S.makeItem(it.raw)
+  local keys = { "variant" }
+  for i, h in ipairs(ALT_HAS) do if new[h] then keys[#keys + 1] = ALTS[i] end end
+  local function set(k, i) new[k] = i; new:BuildAndParseRaw() end
+  if #vars == 1 then
+    set("variant", vars[1]); return new, evalItem(slot, new)
+  end
+  local dup = it.raw:match("Allow Duplicate Variants: true")
+  local function kindOf(i) return it.variantList[i]:match("^(Prefix)") or it.variantList[i]:match("^(Suffix)") end
+  local function legal(k, i)
+    local same = 0
+    for _, o in ipairs(keys) do
+      if o ~= k then
+        if new[o] == i and not dup then return false end
+        if kindOf(i) and kindOf(new[o]) == kindOf(i) then same = same + 1 end
+      end
+    end
+    return same < 2
+  end
+  local c = VCACHE[it.title]
+  if not c then
+    c = { top = vars }
+    if #vars > TOPV then
+      local l = {}
+      for _, i in ipairs(vars) do set("variant", i); l[#l + 1] = { i = i, v = evalItem(slot, new) } end
+      table.sort(l, function(a, b) return a.v > b.v or (a.v == b.v and a.i < b.i) end)
+      c.top = {}
+      -- los mejores de cada clase (prefijo/sufijo), para que siempre haya con qué rellenar
+      local cnt = {}
+      for _, e in ipairs(l) do
+        local k = kindOf(e.i) or "x"
+        if (cnt[k] or 0) < (k == "x" and TOPV or 6) then cnt[k] = (cnt[k] or 0) + 1; c.top[#c.top + 1] = e.i end
+      end
+      -- salida legal: los mejores sin repetir y con 2 prefijos y 2 sufijos como mucho
+      for _, k in ipairs(keys) do new[k] = 0 end
+      for _, k in ipairs(keys) do
+        for _, i in ipairs(c.top) do
+          local used = 0
+          for _, o in ipairs(keys) do if new[o] ~= 0 and kindOf(i) and kindOf(new[o]) == kindOf(i) then used = used + 1 end; if new[o] == i and not dup then used = 9 end end
+          if used < 2 then new[k] = i break end
+        end
+      end
+      c.sel = {}
+      for _, k in ipairs(keys) do c.sel[k] = new[k] ~= 0 and new[k] or it[k] end
+    end
+    VCACHE[it.title] = c
+  end
+  if c.sel then for k, i in pairs(c.sel) do new[k] = i end; new:BuildAndParseRaw() end
+  local bestV = evalItem(slot, new)
+  for _, k in ipairs(keys) do
+    local keep = new[k]
+    for _, i in ipairs(c.top) do
+      if i ~= keep and (not kindOf(i) and dup or legal(k, i)) then
+        set(k, i)
+        local v = evalItem(slot, new)
+        if v > bestV + 1e-6 then bestV, keep = v, i end
+      end
+    end
+    set(k, keep)
+  end
+  c.sel = {}
+  for _, k in ipairs(keys) do c.sel[k] = new[k] end
+  return new, bestV
+end
+
 local TOPK = tonumber(os.getenv("P2_TOPK") or "10")
 local function optimiseRare(slot, budget, baseName)
   -- Greedy: 3 prefijos + 3 sufijos. Para no evaluar todos los grupos en cada paso, primero se
@@ -360,7 +460,19 @@ local function optimiseRare(slot, budget, baseName)
     if bestM.type == "Prefix" then nPre = nPre + 1 else nSuf = nSuf + 1 end
     cur = bestV
   end
-  return rareItem(base, chosen, budget, slot), cur, chosen
+  local out = rareItem(base, chosen, budget, slot)
+  if CATALYST_TYPE[base.type] and #chosen > 0 then
+    local bestC = CAT_ON[slot]
+    for _, c in ipairs(CATALYSTS) do
+      if c ~= bestC then
+        local it = rareItem(base, chosen, budget, slot, c)
+        local v = evalItem(slot, it)
+        if v > cur + 1e-6 then out, cur, bestC = it, v, c end
+      end
+    end
+    CAT_ON[slot] = bestC
+  end
+  return out, cur, chosen
 end
 
 ---------------------------------------------------------------------------
@@ -444,7 +556,8 @@ local function bestRareJewel(budget)
   local bestBase, bestMods, bestV
   for _, bn in ipairs(jewelBases()) do
     local it, v, mods = optimiseRare("Jewel " .. sock.id, budget, bn)
-    if it and (not bestV or v > bestV) then bestBase, bestMods, bestV = bn, mods, v end
+    local c = CAT_ON["Jewel " .. sock.id]
+    if it and (not bestV or v > bestV) then bestBase, bestMods, bestV, CAT_ON.Jewel = bn, mods, v, c end
   end
   if tmp then build.spec:DeallocNode(tmp) end
   if not bestBase then return nil end
@@ -483,8 +596,10 @@ local function chooseUniqueJewels(budget, prices, spent, log)
       for _, it in ipairs(uniqueJewelList()) do
         local p = prices[it.title]
         local cost = p or (budget == "caro" and 0 or nil)
+        if cost then cost = math.max(cost, PRICE_FLOOR[it.title] or 0) end
         if cost and not used[it.title] and spent + cost <= CAP[budget] and build.itemsTab:IsItemValidForSlot(it, slot) then
-          local v = evalItem(slot, it)
+          local v
+          it, v = bestVariantItem(slot, it, evalItem(slot, it))
           if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
         end
       end
@@ -498,6 +613,75 @@ local function chooseUniqueJewels(budget, prices, spent, log)
     end
   end
   return spent, got
+end
+-- Antes de rehacer el árbol: las mejores joyas únicas van a los huecos más cercanos, para que el árbol
+-- valore cada hueco con lo que de verdad llevará (una joya rara media casi nunca paga el camino).
+local function seedJewels(budget, prices, spent, proto)
+  local sock, tmp
+  for _, n in ipairs(socketNodes()) do if n.alloc then sock = n break end end
+  if not sock then
+    for _, n in ipairs(socketNodes()) do
+      if n.path and #n.path > 0 and (not sock or #n.path < #sock.path) then sock = n end
+    end
+    if not sock then return end
+    build.spec:AllocNode(sock); tmp = sock
+  end
+  local slot = "Jewel " .. sock.id
+  resetCalc()
+  local ref = evalItem(slot, rareItem(proto.base, proto.mods, budget, "Jewel"))
+  local held = {}
+  for _, n in ipairs(socketNodes()) do
+    local it = build.itemsTab.items[build.itemsTab.slots["Jewel " .. n.id].selItemId or 0]
+    if it and it.rarity == "UNIQUE" then held[it.title] = true end
+  end
+  local l = {}
+  for _, it in ipairs(uniqueJewelList()) do
+    local cost = prices[it.title] or (budget == "caro" and 0 or nil)
+    if cost then cost = math.max(cost, PRICE_FLOOR[it.title] or 0) end
+    if cost and not held[it.title] and spent + cost <= CAP[budget] and build.itemsTab:IsItemValidForSlot(it, slot) then
+      local b, v = bestVariantItem(slot, it, evalItem(slot, it))
+      if v > ref + 0.01 then l[#l + 1] = { it = b, v = v, p = cost } end
+    end
+  end
+  table.sort(l, function(a, b) return a.v > b.v or (a.v == b.v and a.it.title < b.it.title) end)
+  if os.getenv("DBG") then for i = 1, math.min(8, #l) do io.stderr:write("SEED ", l[i].it.title, " ", l[i].v - ref, "\n") end io.stderr:write("SEED rara ", ref - S.objective(calcBase), "\n") end
+  if tmp then build.spec:DeallocNode(tmp) end
+  local socks = {}
+  for _, n in ipairs(socketNodes()) do
+    local it = build.itemsTab.items[build.itemsTab.slots["Jewel " .. n.id].selItemId or 0]
+    if not (it and it.rarity == "UNIQUE") and (n.alloc or n.path and #n.path > 0) then socks[#socks + 1] = { n = n, d = n.alloc and 0 or #n.path } end
+  end
+  table.sort(socks, function(a, b) return a.d < b.d or (a.d == b.d and a.n.id < b.n.id) end)
+  local k = 1
+  for _, c in ipairs(l) do
+    if not socks[k] then break end
+    if spent + c.p <= CAP[budget] then
+      equip("Jewel " .. socks[k].n.id, S.makeItem(c.it.raw))
+      spent = spent + c.p; k = k + 1
+    end
+  end
+end
+-- Las joyas sembradas en huecos que el árbol no cogió se quitan; las demás se cuentan.
+local function countSeeded(prices, before)
+  local cost, got = 0, {}
+  for _, n in ipairs(socketNodes()) do
+    local sl = build.itemsTab.slots["Jewel " .. n.id]
+    local it = build.itemsTab.items[sl.selItemId or 0]
+    if it and it.rarity == "UNIQUE" and not before[it.title] then
+      if n.alloc then
+        cost = cost + math.max(prices[it.title] or 0, PRICE_FLOOR[it.title] or 0); got[#got + 1] = it.title
+      else sl:SetSelItemId(0) end
+    end
+  end
+  return cost, got
+end
+local function heldJewels()
+  local l = {}
+  for _, n in ipairs(socketNodes()) do
+    local it = build.itemsTab.items[build.itemsTab.slots["Jewel " .. n.id].selItemId or 0]
+    if it and it.rarity == "UNIQUE" then l[it.title] = true end
+  end
+  return l
 end
 local function jewelSummary()
   local nRare, uniq = 0, {}
@@ -568,37 +752,226 @@ local function evalNow()
 end
 
 local spiritGroups = {}
-local function chooseSpirit(maxGroups)
+-- La calculadora rápida guarda la configuración de cuando se creó: tras cambiarla hay que rehacerla.
+local function configChanged()
+  build.configTab:BuildModList()
+  build.calcsTab.miscCalculator = { S.freshCalc() }
+end
+-- Habilidades de apoyo que no gastan Espíritu: una marca, una maldición lanzada a mano y un grito de guerra.
+local WARCRIES = { "Infernal Cry", "Seismic Cry", "Ancestral Cry", "Fortifying Cry" }
+local MARKS = { "Sniper's Mark", "Freezing Mark", "Voltaic Mark" }
+local GROUP_SUPPORTS = { barato = 2, medio = 3, caro = 5 }
+local function isLineage(g) return g.tags and g.tags.lineage end
+local function setWarcry()
+  local on
+  for _, g in ipairs(build.skillsTab.socketGroupList) do
+    local d = g.gemList[1] and g.gemList[1].gemData
+    if d and d.tags and d.tags.warcry and g.enabled then on = true end
+  end
+  if (build.configTab.input.conditionUsedWarcryRecently or false) ~= (on or false) then
+    build.configTab.input.conditionUsedWarcryRecently = on
+    configChanged()
+  end
+end
+-- Grupos que crea un nodo de ascensión (Into the Breach…): también admiten soportes.
+local function treeGroups()
+  local l = {}
+  for _, g in ipairs(build.skillsTab.socketGroupList) do
+    if tostring(g.source or ""):match("^Tree") and g ~= S.mainGroup() and g.gemList[1] then l[#l + 1] = g end
+  end
+  return l
+end
+local function clearTreeSupports()
+  for _, g in ipairs(treeGroups()) do
+    for i = #g.gemList, 2, -1 do g.gemList[i] = nil end
+    build.skillsTab:ProcessSocketGroup(g)
+  end
+end
+local function describe(grp, tree)
+  local nm = {}
+  for i, e in ipairs(grp.gemList) do nm[i] = (e.nameSpec or "?") .. " (nv. " .. (e.level or 1) .. ")" end
+  return (tree and "@" or "") .. table.concat(nm, " + ")
+end
+-- Soportes de un grupo de apoyo que suben el objetivo (Direstrike, Dialla's Desire, Uhtred's Omen…).
+local function supportGroup(grp, n, usedLineage)
+  S.fullRecalc()
+  local act = grp.displaySkillList and grp.displaySkillList[1]
+  if not act then return end
+  local fam, pool = {}, {}
+  for i = 2, #grp.gemList do if grp.gemList[i].gemData then fam[S.family(grp.gemList[i].gemData)] = true; n = n - 1 end end
+  local base = evalNow()
+  local function try(g)
+    grp.gemList[#grp.gemList + 1] = S.gemEntry(g)
+    build.skillsTab:ProcessSocketGroup(grp)
+    local ok, v = pcall(evalNow)
+    grp.gemList[#grp.gemList] = nil
+    build.skillsTab:ProcessSocketGroup(grp)
+    return ok and v or -math.huge
+  end
+  for _, g in ipairs(S.allSupports()) do
+    if not (isLineage(g) and usedLineage[g.name]) and calcLib.canGrantedEffectSupportActiveSkill(g.grantedEffect, act) then
+      local v = try(g)
+      if v > base + 0.003 then pool[#pool + 1] = { g = g, v = v } end
+    end
+  end
+  table.sort(pool, function(a, b) return a.v > b.v or (a.v == b.v and a.g.name < b.g.name) end)
+  for _ = 1, n do
+    local best, bestV
+    for k = 1, math.min(8, #pool) do
+      local g = pool[k].g
+      if not fam[S.family(g)] then
+        local v = try(g)
+        if v > base + 0.003 and (not bestV or v > bestV) then best, bestV = g, v end
+      end
+    end
+    if not best then break end
+    grp.gemList[#grp.gemList + 1] = S.gemEntry(best)
+    build.skillsTab:ProcessSocketGroup(grp)
+    fam[S.family(best)] = true
+    if isLineage(best) then usedLineage[best.name] = true end
+    base = bestV
+  end
+end
+
+-- Cargas: solo valen si algo las genera. Fuente general: Sniper's Mark o Combat Frenzy (frenesí) y, con Charge
+-- Profusion II, cargas de los tres tipos (así las sacan las builds reales con Engage). Lo que no se use se apaga.
+local CHARGES = { "useFrenzyCharges", "usePowerCharges", "useEnduranceCharges" }
+local GENERATORS = { ["Sniper's Mark"] = true, ["Combat Frenzy"] = true, ["Engage"] = true, ["Siphoning Strike"] = true,
+  ["Killing Palm"] = true, ["Lingering Illusion"] = true, ["Magma Barrier"] = true, ["Disengage"] = true }
+local function setCharge(k, on)
+  build.configTab.input[k] = on or nil
+  configChanged()
+end
+local function justifyCharges(kind, have)
+  local base, worth = evalNow(), {}
+  for _, k in ipairs(CHARGES) do
+    if build.configTab.input[k] then
+      setCharge(k, false)
+      worth[k] = base - evalNow() > 0.01
+      setCharge(k, worth[k])
+    end
+  end
+  if not (worth.useFrenzyCharges or worth.usePowerCharges or worth.useEnduranceCharges) then return end
+  local grp
+  for _, g in ipairs(spiritGroups) do if GENERATORS[g.gemList[1].nameSpec] then grp = g end end
+  if not grp then
+    local names = kind.mark and { "Combat Frenzy" } or { "Sniper's Mark", "Combat Frenzy" }
+    local bv
+    for _, nm in ipairs(names) do
+      local g = addGroup({ S.gemByName(nm) })
+      local v = evalNow()
+      removeGroup(g)
+      if not bv or v > bv then bv, grp = v, nm end
+    end
+    local off = {}
+    for _, k in ipairs(CHARGES) do off[k] = build.configTab.input[k]; build.configTab.input[k] = nil end
+    configChanged()
+    local without = evalNow()
+    for k, v in pairs(off) do build.configTab.input[k] = v end
+    configChanged()
+    if bv <= without then
+      for _, k in ipairs(CHARGES) do setCharge(k, false) end
+      return
+    end
+    have[grp] = true
+    grp = addGroup({ S.gemByName(grp) })
+    spiritGroups[#spiritGroups + 1] = grp
+  end
+  if worth.usePowerCharges or worth.useEnduranceCharges then
+    grp.gemList[#grp.gemList + 1] = S.gemEntry(S.gemByName("Charge Profusion II"))
+    build.skillsTab:ProcessSocketGroup(grp)
+  end
+end
+
+local function searchSpirit(maxGroups, budget)
+  for _, k in ipairs(CHARGES) do build.configTab.input[k] = true end
+  configChanged()
   for _, g in ipairs(spiritGroups) do removeGroup(g) end
   spiritGroups = {}
+  clearTreeSupports()
+  setWarcry()
   local persist, curses = persistentLists()
   local blas = S.gemByName("Blasphemy")
-  local have = {}
-  local picked = {}
+  local have, kind = {}, {}
   for _ = 1, maxGroups do
     local base = evalNow()
-    local best, bestV
+    local best, bestV, bestK
     local cands = {}
     for _, g in ipairs(persist) do if not have[g.name] then cands[#cands + 1] = { g } end end
-    if blas and not have["Blasphemy"] then
-      for _, c in ipairs(curses) do cands[#cands + 1] = { blas, c } end
+    if not kind.curse then
+      for _, c in ipairs(curses) do
+        cands[#cands + 1] = { c, kind = "curse" }
+        if blas then cands[#cands + 1] = { blas, c, kind = "curse" } end
+      end
+    end
+    for k, list in pairs({ mark = MARKS, warcry = WARCRIES }) do
+      if not kind[k] then for _, nm in ipairs(list) do local g = S.gemByName(nm); if g then cands[#cands + 1] = { g, kind = k } end end end
     end
     for _, cand in ipairs(cands) do
       local grp = addGroup(cand)
+      setWarcry()
       local ok, v = pcall(evalNow)
       removeGroup(grp)
-      if ok and v > base + 0.005 and (not bestV or v > bestV) then best, bestV = cand, v end
+      setWarcry()
+      if ok and v > base + 0.005 and (not bestV or v > bestV) then best, bestV, bestK = cand, v, cand.kind end
     end
     if not best then break end
     spiritGroups[#spiritGroups + 1] = addGroup(best)
+    setWarcry()
     for _, g in ipairs(best) do have[g.name] = true end
-    have[best[1].name] = true
-    local nm = {}
-    for i, e in ipairs(spiritGroups[#spiritGroups].gemList) do nm[i] = best[i].name .. " (nv. " .. e.level .. ")" end
-    picked[#picked + 1] = table.concat(nm, " + ")
+    if bestK then kind[bestK] = true end
   end
+  justifyCharges(kind, have)
+  local used = {}
+  for i = 2, #S.mainGroup().gemList do
+    local g = S.mainGroup().gemList[i].gemData
+    if g and isLineage(g) then used[g.name] = true end
+  end
+  local picked = {}
+  local tg = treeGroups()
+  for _, g in ipairs(tg) do supportGroup(g, GROUP_SUPPORTS[budget] or 3, used) end
+  for _, g in ipairs(spiritGroups) do supportGroup(g, GROUP_SUPPORTS[budget] or 3, used) end
+  for _, g in ipairs(spiritGroups) do picked[#picked + 1] = describe(g) end
+  for _, g in ipairs(tg) do if #g.gemList > 1 then picked[#picked + 1] = describe(g, true) end end
   return picked
 end
+-- Lo que ya llevaba solo se cambia si la búsqueda nueva es mejor.
+local lastPicked
+local function chooseSpirit(maxGroups, budget)
+  local before, v0 = {}, nil
+  local tg = {}
+  if #spiritGroups > 0 and lastPicked then
+    build.calcsTab.miscCalculator = { S.freshCalc() }
+    v0 = evalNow()
+    for _, g in ipairs(spiritGroups) do before[#before + 1] = { g = g, gems = { unpack(g.gemList) } } end
+    for _, g in ipairs(treeGroups()) do tg[#tg + 1] = { g = g, gems = { unpack(g.gemList) } } end
+    for _, k in ipairs(CHARGES) do before[k] = build.configTab.input[k] end
+  end
+  local old = lastPicked
+  local picked = searchSpirit(maxGroups, budget)
+  if v0 then
+    S.fullRecalc()
+    build.calcsTab.miscCalculator = { S.freshCalc() }
+    if evalNow() < v0 - 1e-4 then
+      for _, g in ipairs(spiritGroups) do removeGroup(g) end
+      spiritGroups = {}
+      for _, b in ipairs(before) do
+        b.g.gemList = b.gems
+        table.insert(build.skillsTab.socketGroupList, b.g)
+        build.skillsTab:ProcessSocketGroup(b.g)
+        spiritGroups[#spiritGroups + 1] = b.g
+      end
+      for _, b in ipairs(tg) do b.g.gemList = b.gems; build.skillsTab:ProcessSocketGroup(b.g) end
+      for _, k in ipairs(CHARGES) do build.configTab.input[k] = before[k] end
+      setWarcry()
+      configChanged()
+      picked = old
+    end
+  end
+  lastPicked = picked
+  return picked
+end
+
 
 ---------------------------------------------------------------------------
 -- Mano secundaria: carcaj con arco; escudo, foco o una segunda arma del mismo tipo con armas de
@@ -751,6 +1124,50 @@ local function chooseRunes(budget, runePrices, log, skipSlot)
   return total
 end
 
+-- Corrupción de los raros: un implícito de corrupción (+1 a cargas de frenesí máximas, +1 a gemas…) en presupuestos
+-- medio y caro. El precio es una estimación: una pieza ya corrompida con el implícito bueno.
+local CORR_PRICE = { medio = 3, caro = 10 }
+local function corrupted(raw, line)
+  local it = S.makeItem(raw)
+  table.insert(it.enchantModLines, { line = line, enchant = true, modTags = {} })
+  it.corrupted = true
+  it:BuildAndParseRaw()
+  return S.makeItem(it.raw)
+end
+local function chooseCorruptions(budget, spent, log)
+  local price, total = CORR_PRICE[budget], 0
+  if not price then return 0 end
+  local left = budget == "caro" and #SLOTS or 3
+  local l = {}
+  for _, slot in ipairs(SLOTS) do
+    local s = build.itemsTab.slots[slot]
+    local cur = s and build.itemsTab.items[s.selItemId]
+    if cur and (cur.rarity == "RARE" or cur.rarity == "UNIQUE" and budget == "caro") and not cur.corrupted then
+      resetCalc()
+      local v0, best = S.objective(calcBase), nil
+      for id, m in pairs(data.itemMods.Corruption) do
+        if modWeight(m, cur.base.tags or {}) > 0 then
+          local ok, it = pcall(corrupted, cur.raw, rollLine(m[1], 0.5))
+          if ok then
+            local v = evalItem(slot, it)
+            if v > v0 + 0.02 and (not best or v > best.v) then best = { slot = slot, it = it, v = v, g = v - v0, line = m[1] } end
+          end
+        end
+      end
+      if best then l[#l + 1] = best end
+    end
+  end
+  table.sort(l, function(a, b) return a.g > b.g or (a.g == b.g and a.slot < b.slot) end)
+  for _, b in ipairs(l) do
+    if left > 0 and spent + total + price <= CAP[budget] then
+      equip(b.slot, b.it)
+      total, left = total + price, left - 1
+      log[#log + 1] = string.format("corrupción %s: %s (+%.3f)", b.slot, b.line, b.g)
+    end
+  end
+  return total
+end
+
 -- Ungüento: un notable del árbol en el amuleto (sin gastar puntos).
 local function chooseAnoint(log)
   local s = build.itemsTab.slots["Amulet"]
@@ -818,6 +1235,38 @@ local function filterLineage(budget, lp)
   end
 end
 
+-- Una clave (Giant's Blood…) puede salir de la joya Flesh Crucible en un hueco cercano en vez de ir a buscarla al árbol.
+function keystoneJewel(name, dist, budget, prices)
+  local price = prices["Flesh Crucible"]
+  if not price or price > CAP[budget] / 2 then return nil end
+  for _, it in pairs(main.uniqueDB.list) do
+    if it.title == "Flesh Crucible" then
+      local v, mal
+      for i, vn in ipairs(it.variantList or {}) do
+        if vn == name then v = i end
+        if vn:match("less Movement Speed") then mal = i end
+      end
+      if not v then return nil end
+      local best
+      for _, n in ipairs(socketNodes()) do
+        local d = n.alloc and 0 or n.path and #n.path > 0 and #n.path or 99
+        if d < 99 and (not best or d < best.d) then best = { n = n, d = d } end
+      end
+      if not best or best.d >= dist then return nil end
+      if not best.n.alloc then build.spec:AllocNode(best.n) end
+      local new = S.makeItem(it.raw)
+      new.variant, new.variantAlt = mal, v; new:BuildAndParseRaw()
+      equip("Jewel " .. best.n.id, S.makeItem(new.raw))
+      return { id = best.n.id, price = price }
+    end
+  end
+end
+local T_LAST
+local function mark(name)
+  local t = os.clock()
+  if os.getenv("DBG") then io.stderr:write(string.format("TIME %-14s %6.1f s  obj %.3f puntos %d/%d\n", name, t - (T_LAST or t), S.objective(build.calcsTab.mainOutput), build.spec:CountAllocNodes(), S.LEVEL - 1 + build.acts[build.maxActs].questPoints)) end
+  T_LAST = t
+end
 local function runJob(job)
   local t0 = os.clock()
   filterLineage(job.budget or "medio", job.lineagePrices)
@@ -836,6 +1285,9 @@ local function runJob(job)
   for k, v in pairs(baseNames) do rareBase[k] = v end
   local log = {}
   forcedNodes, spiritGroups = {}, {}
+  lastPicked = nil
+  VCACHE = {}
+  for k in pairs(CAT_ON) do CAT_ON[k] = nil end
   for k in pairs(RUNES_ON) do RUNES_ON[k] = nil end
   local runeSpent, anoint = 0, nil
   -- Sin soportes todavía (maldiciones): el equipo se elegiría a ciegas, solo por vida. Soportes primero y dos vueltas.
@@ -860,9 +1312,17 @@ local function runJob(job)
       if x.dn == name and (not x.ascendancyName or x.ascendancyName == build.spec.curAscendClassName) then n = x break end
     end
     if not n then error("nodo forzado no encontrado: " .. name) end
-    if not n.alloc then build.spec:AllocNode(n) end
-    forcedNodes[n.id] = true
-    log[#log + 1] = "forzado: " .. name
+    local jw = not n.alloc and keystoneJewel(name, #(n.path or {}), budget, prices)
+    if jw then
+      forcedNodes[jw.id] = true
+      spent = spent + jw.price
+      uniques["Joya: Flesh Crucible"] = "Flesh Crucible"
+      log[#log + 1] = "forzado: " .. name .. " (con Flesh Crucible)"
+    else
+      if not n.alloc then build.spec:AllocNode(n) end
+      forcedNodes[n.id] = true
+      log[#log + 1] = "forzado: " .. name
+    end
   end
   if #(forced.nodes or {}) > 0 then S.fullRecalc() end   -- p. ej. Giant's Blood antes que la segunda arma
   for _, f in ipairs(forced.items or {}) do
@@ -972,8 +1432,16 @@ local function runJob(job)
       end
       if bestB then
         if bestGB then
-          build.spec:AllocNode(nodeByName("Giant's Blood"))
-          forcedNodes[nodeByName("Giant's Blood").id] = true
+          local gb = nodeByName("Giant's Blood")
+          local jw = keystoneJewel("Giant's Blood", #(gb.path or {}), budget, prices)
+          if jw then
+            forcedNodes[jw.id] = true
+            spent = spent + jw.price
+            uniques["Joya: Flesh Crucible"] = "Flesh Crucible"
+          else
+            build.spec:AllocNode(gb)
+            forcedNodes[gb.id] = true
+          end
           S.fullRecalc()
         end
         baseNames["Weapon 2"], rareBase["Weapon 2"] = bestB, bestB
@@ -982,6 +1450,7 @@ local function runJob(job)
       end
       resetCalc()
     end
+    mark("raros")
     -- 2) Únicos: cada uno se compara con la pieza actual, dentro del presupuesto (también frascos y charms)
     local uSlots = {}
     for _, sl in ipairs(SLOTS) do uSlots[#uSlots + 1] = sl end
@@ -1006,7 +1475,8 @@ local function runJob(job)
         local other = (slot == "Ring 1" and uniques["Ring 2"] == it.title) or (slot == "Ring 2" and uniques["Ring 1"] == it.title)
         for _, sl in ipairs(EXTRA_SLOTS) do if sl ~= slot and uniques[sl] == it.title then other = true end end
         if cost and not other and spent - freed + cost + reserve <= CAP[budget] then
-          local v = evalItem(slot, it)
+          local v
+          it, v = bestVariantItem(slot, it, evalItem(slot, it))
           if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
         end
       end
@@ -1023,18 +1493,26 @@ local function runJob(job)
       end
       end
     end
+    mark("únicos")
     if round < rounds then runeSpent = chooseRunes(budget, job.runePrices or {}, log, gr and gr.slot) end
     -- 3) Soportes (con linaje), 4) árbol desde cero con el equipo nuevo, 5) ascensión
     S.fullRecalc()
     -- Con equipo de verdad puede ganar otra parte de la habilidad que con el arma blanca del cribado.
     if job.variant then job.variant = S.bestVariant() or job.variant; resetCalc() end
+    mark("runas")
     local _, _, supPool = S.chooseSupports()
-    spiritPicked = chooseSpirit(5)
+    mark("soportes")
+    SPIRIT_SLACK = round < math.min(rounds, 3) and 60 or 0
+    spiritPicked = chooseSpirit(8, budget)
+    SPIRIT_SLACK = 0
     S.fullRecalc()
+    mark("espíritu")
     -- El árbol del cribado ya es greedy para esta habilidad: se rehace desde cero solo en la
     -- última vuelta (con el equipo definitivo) o si el trabajo no trae árbol (maldiciones).
-    if round == rounds or noTree and round == 1 then
-    local proto = round == rounds and NO_JEWELS ~= true and bestRareJewel(budget)
+    if round >= math.min(2, rounds) or noTree and round == 1 then
+    local proto = round >= math.min(2, rounds) and NO_JEWELS ~= true and bestRareJewel(budget)
+    local scratch = round <= 2
+    if scratch then
     for id, node in pairs(build.spec.allocNodes) do
       if node ~= build.spec.nodes[build.spec.curClass.startNodeId] and not node.isAscendancyStart
          and not node.ascendancyName then   -- la ascensión se queda puesta para que el árbol la aproveche
@@ -1055,11 +1533,30 @@ local function runJob(job)
         if lack > worst then worst = lack; build.spec.attributeIndex = i end
       end
     end
-    if proto then fillSockets(proto, budget); S.CAND.sockets = true end
-    S.greedyTree()
+    end
+    mark("joya rara")
+    local held = heldJewels()
+    if proto then seedJewels(budget, prices, spent, proto); fillSockets(proto, budget); S.CAND.sockets = true end
+    mark("joyas")
+    if scratch then S.HOOK.attrSlack = 0; S.greedyTree(); S.HOOK.attrSlack = nil; mark("árbol cero") end
+    S.refineTree(forcedNodes, round == rounds and { 25, 15, 10 } or { 25, 12 })
+    if os.getenv("DBG") then
+      local c, o = S.freshCalc()
+      local b0 = S.objective(o)
+      for _, n in ipairs(socketNodes()) do
+        local it = build.itemsTab.items[build.itemsTab.slots["Jewel " .. n.id].selItemId or 0]
+        if n.path and (n.alloc or #n.path < 9) then
+          io.stderr:write("SOCK ", n.id, " ", tostring(n.alloc), " ", #n.path, " ", it and it.title or "vacio", " ",
+            n.alloc and 0 or S.objective(c({ addNodes = { [n] = true } }, true, S.TREE_FAST)) - b0, " cand ", tostring(S.CAND.sockets), " ", tostring(n.containJewelSocket), " ", tostring(n.isMultipleChoiceOption), " ", tostring(proto and proto.base and proto.base.name), "\n")
+        end
+      end
+    end
     S.CAND.sockets = false
+    mark("árbol")
     if proto then
-      local got
+      local cost, got = countSeeded(prices, held)
+      spent = spent + cost
+      for _, t in ipairs(got) do uniques["Joya: " .. t] = t; log[#log + 1] = "joya única (con el árbol): " .. t end
       spent, got = chooseUniqueJewels(budget, prices, spent, log)
       for _, t in ipairs(got) do uniques["Joya: " .. t] = t end
     end
@@ -1075,18 +1572,21 @@ local function runJob(job)
       end
     end
     S.greedyAscendancy()
+    mark("ascendencia")
     if round == rounds then
       runeSpent = chooseRunes(budget, job.runePrices or {}, log, gr and gr.slot)
       if rounds > 1 and not (gr and gr.slot == "Amulet") then anoint = chooseAnoint(log) end
+      runeSpent = runeSpent + chooseCorruptions(budget, spent + runeSpent, log)
     end
+    mark("runas/corr")
     S.chooseSupports(supPool)
-    if round == rounds then spiritPicked = chooseSpirit(5) end
+    if round == rounds then spiritPicked = chooseSpirit(8, budget) end
     end
   end
   -- Legalidad: nada de Espíritu negativo ni únicos que en realidad no están puestos.
   S.fullRecalc()
   while (build.calcsTab.mainOutput.SpiritUnreserved or 0) < 0 and #spiritGroups > 0 do
-    removeGroup(table.remove(spiritGroups)); table.remove(spiritPicked)
+    removeGroup(table.remove(spiritGroups, #spiritGroups)); table.remove(spiritPicked, #spiritGroups + 1)
     S.fullRecalc()
   end
   local illegal
@@ -1129,6 +1629,11 @@ local function runJob(job)
       return l
     end)()), tree = S.allocatedIds(false), nodeAttr = S.nodeAttrs(), ascNodes = S.allocatedIds(true), items = snapshotItems(),
     seconds = os.clock() - t0, log = log, spirit = spiritPicked, offhand = baseNames["Weapon 2"],
+    config = (function()
+      local c = {}
+      for _, k in ipairs(CHARGES) do c[k] = build.configTab.input[k] == true end
+      return c
+    end)(),
     SpiritUnreserved = out.SpiritUnreserved, Spirit = out.Spirit,
   }
   -- Fallo de PoB 0.26 con Grasping Wounds (Blood Mage): EHP con el tope de iteraciones. Igual que
@@ -1175,12 +1680,14 @@ end
 
 if PHASE2_LIB then
   -- Modo librería (optimizer/phase3.lua)
-  return { S = S, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, canGiantsBlood = canGiantsBlood, uniquesFor = uniquesFor, findBase = findBase,
+  return { S = S, optimiseRare = optimiseRare, chooseSpirit = chooseSpirit, evalItem = evalItem, resetCalc = resetCalc, worstHit = worstHit, SLOTS = SLOTS, ITEM_FAST = ITEM_FAST, equip = equip, canGiantsBlood = canGiantsBlood, uniquesFor = uniquesFor, findBase = findBase,
            resPenalty = resPenalty, attrPenalty = attrPenalty, refreshRequirements = function() end, worstHit = worstHit, targetsOf = targetsOf,
            snapshotItems = snapshotItems, EXTRA_SLOTS = EXTRA_SLOTS, updateExclude = updateExclude, socketNodes = socketNodes,
            uniqueJewelList = uniqueJewelList, uniqueOK = uniqueOK, CAP = CAP, restoreSpirit = function(list)
              for _, entry in ipairs(list or {}) do
                local gems, levels = {}, {}
+               local tree = tostring(entry):sub(1, 1) == "@"
+               entry = tostring(entry):gsub("^@", "")
                for nm in tostring(entry):gmatch("[^+]+") do
                  local lv = nm:match("%(nv%. (%d+)%)")
                  nm = nm:gsub("%s*%(nv%. %d+%)", "")
@@ -1188,8 +1695,16 @@ if PHASE2_LIB then
                  local g = S.gemByName((nm:gsub("^%s+", ""):gsub("%s+$", "")))
                  if g then gems[#gems + 1] = g end
                end
-               if #gems > 0 then addGroup(gems, #levels == #gems and levels or nil) end
+               if tree then
+                 for _, g in ipairs(treeGroups()) do
+                   if gems[1] and g.gemList[1].nameSpec == gems[1].name then
+                     for i = 2, #gems do g.gemList[i] = S.gemEntry(gems[i]) end
+                     build.skillsTab:ProcessSocketGroup(g)
+                   end
+                 end
+               elseif #gems > 0 then addGroup(gems, #levels == #gems and levels or nil) end
              end
+             setWarcry()
            end }
 end
 for line in io.lines(ARGS[1]) do
