@@ -325,3 +325,11 @@ Siguiente paso: cadena completa relanzada (cribado → fase 2 → combos → rec
 - Variante Treefingers para armas a dos manos (Giant's Blood sin gastar puntos, 0,1 div).
 - `tests/builds/eviscerate_acolyte_agnar.xml`: tercera build real, 21.469.700 DPS exactos, unos 55 div en piezas con precio más los raros.
 - Pendiente: Whispers of the Damned da daño extra de caos y PoB 0.28 no lo calcula (sale igual con y sin el grito).
+
+### 27-12: soportes con condición que PoB regala
+
+`CONDITIONAL` en `screen.lua`: Zerphi's Infamy (50 de Gloria por uso = 1.000 de vida gastada), Garukhan's Resolve (12 de combo), Hit and Run,
+Meginord's Pride, Ambrosia, Dauntless. PoB suma su daño sin descontar la condición. Fuera de la búsqueda. La fase 2 completa del 27-12 SÍ los
+lleva (Zerphi's en el 43 % de las builds): sus DPS están inflados; `support_factor` lo corrige al elegir qué reconstruir.
+Validación corregida (sustituye a la tabla del 26-12): Acolyte 70 M (justo: 202 M), Master at Arms 32 M (justo: 54,5 M).
+En las habilidades que ya usan Gloria (Sandblast) Zerphi's sí tiene sentido: pendiente de modelar.

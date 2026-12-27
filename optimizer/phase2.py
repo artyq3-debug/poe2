@@ -139,6 +139,17 @@ def part_factor(r: dict) -> float:
 POPULAR = ("Sandblast", "Shield Wall", "Infernal Step")
 
 
+# Lo que inflaban en la fase 2 los soportes con condición de uso que PoB no descuenta (ver CONDITIONAL en screen.lua).
+FREE_SUPPORTS = {"Zerphi's Infamy": 1.5, "Garukhan's Resolve": 1.28, "Hit and Run": 1.4}
+
+
+def support_factor(r):
+    f = 1.0
+    for s in r.get("supports") or []:
+        f /= FREE_SUPPORTS.get(s, 1.0)
+    return f
+
+
 def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     """Fase 5: reconstruir builds alrededor de sus mejores combos (results/combos) en los 3 presupuestos.
 
@@ -167,7 +178,7 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
         def best(c, key, field):
             l = c.get(key) or []
             return max([x.get(field) or 0 for x in l] + [0])
-        real = lambda c: max(boss_factor(p2[c["key"]])[0] * part_factor(p2[c["key"]]), 1e-3)   # uso real contra un jefe
+        real = lambda c: max(boss_factor(p2[c["key"]])[0] * part_factor(p2[c["key"]]) * support_factor(p2[c["key"]]), 1e-3)   # uso real contra un jefe
         picks = {}
         for c in sorted(lst, key=lambda c: -(c["baseObj"] + math.log(real(c)) + max(best(c, "topGain", "gain"), 0)))[:per_gain]:
             picks[c["key"]] = c

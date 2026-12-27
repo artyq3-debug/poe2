@@ -261,12 +261,18 @@ end
 -- Soportes
 ---------------------------------------------------------------------------
 local supportList
+-- Soportes que añaden una condición de uso que PoB no descuenta: daría su daño gratis en cada golpe.
+--   Zerphi's Infamy: 50 de Gloria por uso, y se gana el 5 % de la vida gastada (1.000 de vida por uso).
+--   Meginord's Pride: 30 de Gloria. Garukhan's Resolve: 12 de combo. Hit and Run: moverse 10 m antes de cada uso.
+--   Ambrosia II: gasta cargas del frasco de maná. Dauntless: llevar 1,5 s quieto.
+local CONDITIONAL = { ["Zerphi's Infamy"] = true, ["Meginord's Pride"] = true, ["Garukhan's Resolve"] = true,
+  ["Hit and Run"] = true, ["Ambrosia II"] = true, ["Ambrosia I"] = true, ["Dauntless"] = true }
 local function allSupports()
   if supportList then return supportList end
   supportList = {}
   for id, g in pairs(data.gems) do
     local ge = g.grantedEffect
-    if ge.support and not ge.fromItem and (LINEAGE or not g.tags.lineage) then supportList[#supportList + 1] = g end
+    if ge.support and not ge.fromItem and (LINEAGE or not g.tags.lineage) and not CONDITIONAL[g.name] then supportList[#supportList + 1] = g end
   end
   table.sort(supportList, function(a, b) return a.name < b.name end)
   return supportList
@@ -959,7 +965,7 @@ local function rebuildRow(r)
   end
   spec:BuildAllDependsAndPaths()
   local sup = {}
-  for _, nm in ipairs(r.supports or {}) do sup[#sup + 1] = gemByName(nm) end
+  for _, nm in ipairs(r.supports or {}) do if not CONDITIONAL[nm] then sup[#sup + 1] = gemByName(nm) end end
   setSupports(sup)
   for k, v in pairs(r.config or {}) do build.configTab.input[k] = v end
   build.configTab:BuildModList()
