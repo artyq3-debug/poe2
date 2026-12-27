@@ -33,7 +33,9 @@ def load():
                 r["pass"] = tag
                 rows.append(r)
     rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK") and r.get("reqOK") and r.get("costOK")
-            and not r.get("overBudget") and not r.get("illegal")]
+            and not r.get("overBudget") and not r.get("illegal")
+            # Quedarse sin maná (o vida) antes de 5 s no es una build: Flame Breath salía primera en área vaciándose en 1 s.
+            and (r.get("manaSecs") is None or r["manaSecs"] >= 5)]
     for r in rows:
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
         f, kind = boss_factor(r)

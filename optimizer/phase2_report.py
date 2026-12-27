@@ -41,7 +41,24 @@ def ratios() -> dict:
     return out
 
 
+CHARGES_PER_S = 2.0   # frenesí que una build normal recupera contra un jefe (mismo supuesto que realistic.py)
+
+
+def ferocity_factor(r: dict) -> float:
+    """Ferocity gasta una carga de frenesí por uso para dar +40 % de velocidad; PoB lo da en todos los usos."""
+    s = r.get("Speed") or 0
+    if "Ferocity" not in (r.get("supports") or []) or s <= 0:
+        return 1.0
+    return (1 + 0.4 * min(1.0, CHARGES_PER_S / s)) / 1.4
+
+
 def boss_factor(r: dict, rat: dict | None = None) -> tuple[float, str | None]:
+    f, kind = _use_factor(r, rat)
+    c = ferocity_factor(r)
+    return f * c, kind or ("cargas" if c < 0.999 else None)
+
+
+def _use_factor(r: dict, rat: dict | None = None) -> tuple[float, str | None]:
     """Uso real contra un jefe con la cadencia de ESTA build; sin detalle, el medido en el cribado."""
     if r.get("detail"):
         a = adjust(dict(r["detail"], part=(r.get("variant") or {}).get("label")))
