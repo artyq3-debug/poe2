@@ -37,6 +37,7 @@ jobs:
       - run: ./setup.sh
       - name: Fase 2 completa (trozo ${{ matrix.shard }})
         timeout-minutes: 320
+        continue-on-error: true   # si no acaba a tiempo, sube lo hecho y la cadena sigue
         run: |
           mkdir -p results/phase2_all && rm -f results/phase2_all/raw.jsonl
           touch results/phase2_all/raw.jsonl

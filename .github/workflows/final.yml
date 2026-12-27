@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   shard:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -38,6 +38,7 @@ jobs:
       - run: ./setup.sh
       - name: Reconstrucción (trozo ${{ matrix.shard }})
         timeout-minutes: 320
+        continue-on-error: true   # si no acaba a tiempo, sube lo hecho y la cadena sigue
         run: |
           mkdir -p results/final && rm -f results/final/raw.jsonl
           touch results/final/raw.jsonl
