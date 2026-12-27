@@ -142,7 +142,7 @@ local function sustainPenalty(out)
   if os.getenv("NOSUS") then return 0 end
   return 0.4 * math.max(0, math.log(8 / math.max(manaSecs(out), 0.02)))
 end
--- Modos (P2_MODE): single = un objetivo, area = DPS × enemigos alcanzados, defense = daño con defensa.
+-- Modos (P2_MODE): single = un objetivo, area = rapidez limpiando un grupo de mapa, defense = daño con defensa.
 -- En todos, aguantar menos de P2_MINHIT del peor tipo de daño penaliza mucho (no es una build jugable).
 local MODE = os.getenv("P2_MODE") or "single"
 local MINHIT = tonumber(os.getenv("P2_MINHIT") or "6000")
@@ -179,6 +179,13 @@ local function targetsOf(out)
   end
   return math.min(t, 10)
 end
+-- Segundos en limpiar un grupo tipo (25 normales y un raro); misma fórmula y supuestos que optimizer/realistic.py.
+local PACK, PACK_LIFE, RARE_LIFE = 25, 32956 * 3, 32956 * 40
+local function clearTime(dps, speed, t)
+  speed = math.min(math.max(speed or 1, 0.1), 30)
+  t = math.min(math.max(t or 1, 1), 10)
+  return PACK / t * math.max(1, PACK_LIFE / (dps / speed)) / speed + math.max(1 / speed, RARE_LIFE / dps)
+end
 local function survival(out)
   local function m(x) return -math.log(1 - math.min(math.max(x, 0), 0.9)) end
   return 0.5 * m((out.EvadeChance or 0) / 100) + m((out.EffectiveBlockChance or out.BlockChance or 0) / 100)
@@ -199,7 +206,10 @@ S.HOOK.objective = function(out)
   if MODE == "defense" then
     return v + S.LAMBDA * math.log(S.poolOf(out) + 1) + 1.5 * math.log(w) + survival(out)
   end
-  if MODE == "area" then v = v + math.log(targetsOf(out)) end
+  if MODE == "area" then
+    local dps = S.dpsOf(out) + 1
+    v = v - 0.85 * math.log(dps) - math.log(clearTime(dps, out.Speed, targetsOf(out)))
+  end
   return v + S.LAMBDA * math.log(S.poolOf(out) + 1)
 end
 
@@ -344,6 +354,10 @@ local function realVariants(it)
     if not n:match("^Pre ") and not n:match("^Current") then l[#l + 1] = i end
   end
   return l
+end
+-- Un único caro tiene que notarse: Mageblood (440 div) por un 0,3 % no lo compra nadie. 440 div piden al menos un 6 %.
+local function worthIt(cost)
+  return cost > 5 and 0.01 * math.log(1 + cost) or 1e-6
 end
 local VCACHE = {}   -- por trabajo: variantes que cuentan para esta build y la última elección
 local TOPV = 10
@@ -600,7 +614,7 @@ local function chooseUniqueJewels(budget, prices, spent, log)
         if cost and not used[it.title] and spent + cost <= CAP[budget] and build.itemsTab:IsItemValidForSlot(it, slot) then
           local v
           it, v = bestVariantItem(slot, it, evalItem(slot, it))
-          if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
+          if v > cur + worthIt(cost) and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
         end
       end
       if bestIt then
@@ -1502,7 +1516,7 @@ local function runJob(job)
         if cost and not other and spent - freed + cost + reserve <= CAP[budget] then
           local v
           it, v = bestVariantItem(slot, it, evalItem(slot, it))
-          if v > cur + 1e-6 and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
+          if v > cur + worthIt(cost) and (not bestV or v > bestV) then bestIt, bestV, bestP = it, v, cost end
         end
       end
       if bestIt then

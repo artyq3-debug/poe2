@@ -23,6 +23,7 @@ DEF_HIT = {"barato": 9000, "medio": 12000, "caro": 15000}   # mínimo en «daño
 
 def load():
     from optimizer.phase2_report import boss_factor
+    from optimizer.realistic import map_clear
     rows = []
     for tag, d in (("un objetivo", "final"), ("área", "final_area"), ("defensa", "final_tank")):
         path = OUT.parent / d / "raw.jsonl.gz"
@@ -37,8 +38,7 @@ def load():
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
         f, kind = boss_factor(r)
         r["pobDPS"], r["DPS"], r["kind"] = r["DPS"], r["DPS"] * f, kind
-        # Área: DPS × enemigos alcanzados por uso. Lluvia, luna y demás ya llevan su cadencia real.
-        r["areaDPS"] = r["DPS"] * (r.get("targets") or 1)
+        r["clear"] = map_clear(dict(r, DPS=r["pobDPS"]), f)   # segundos en limpiar un grupo de mapa
         fz = r.get("forced") or {}
         names = [i["name"] for i in fz.get("items") or []] + list(fz.get("nodes") or [])
         r["combo"] = " + ".join(names) if names else None
@@ -81,7 +81,7 @@ def sustain(r):
 def lists_for(b):
     return {
         "Un objetivo (jefes)": lambda r: r["DPS"] if worst_hit(r) >= MIN_HIT else -1,
-        "Área (limpiar mapas)": lambda r: r["areaDPS"] if worst_hit(r) >= MIN_HIT else -1,
+        "Área (limpiar mapas)": lambda r: 1 / r["clear"] if worst_hit(r) >= MIN_HIT else -1,
         f"Daño con defensa (aguanta golpes de {DEF_HIT[b] // 1000} k o más)":
             lambda r: r["DPS"] if worst_hit(r) >= DEF_HIT[b] else -1,
         "Inmortal (golpe máximo, DPS ≥ 100 k)": lambda r: worst_hit(r) if r["DPS"] >= MIN_DPS else -1,
@@ -94,8 +94,8 @@ def main():
     md = ["# Clasificación final: builds reconstruidas alrededor de sus combos", "",
           "Cada fila es la mejor variante de esa ascensión y habilidad para esa lista, de cualquiera de las tres pasadas.",
           "Golpe = el golpe más grande que aguanta del tipo de daño que peor lleva; en las listas de daño se exigen 6 k.",
-          "Área = DPS × enemigos alcanzados por uso (0,25 enemigos/m² en el radio, o proyectiles con perforación y cadenas; "
-          "tope 10). Es una estimación para comparar, no un DPS real.",
+          "Limpiar grupo = segundos en matar 25 enemigos normales y un raro de mapa cargado (vida estimada), según enemigos por golpe, "
+          "velocidad y daño; el daño que sobra no cuenta. Es una estimación para comparar.",
           "DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Arohongui's Bloodmoon o que salen tras aturdir se aplica "
           "su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.",
           "Recurso = segundos atacando sin parar hasta quedarse sin maná (o vida, si el coste es en vida), contando regeneración, robo y un frasco.",
@@ -106,19 +106,19 @@ def main():
         md += [f"## Presupuesto {BUDGET_NAME[b]} ({len(rb)} builds)", ""]
         for title, score in lists_for(b).items():
             top = [r for r in best_per_pair(rb, score) if score(r) > 0][:N]
-            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |",
+            md += [f"### {title}", "", "| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |",
                    "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
             for i, r in enumerate(top, 1):
                 uniq = ", ".join(sorted(set((r.get("uniques") or {}).values())))
                 if r.get("unpriced"):
                     uniq += f' (sin precio conocido: {", ".join(r["unpriced"])})'
                 cond = f' ({r["kind"]}; PoB {fmt(r["pobDPS"])})' if r.get("kind") else ""
-                md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]}{part(r)} | {fmt(r["DPS"])}{cond} | {fmt(r["areaDPS"])} | '
+                md.append(f'| {i} | {r["ascendancy"]} | {r["gem"]}{part(r)} | {fmt(r["DPS"])}{cond} | {r["clear"]:.1f} s | '
                           f'{round((r.get("Life") or 0) + (r.get("EnergyShield") or 0))} | {fmt(r.get("TotalEHP") or 0)} | '
                           f'{fmt(worst_hit(r)) if any(r.get(k) for k in ("PhysMaxHit", "ChaosMaxHit")) else "—"} | '
                           f'{r.get("price", 0):.1f} | {r.get("combo") or "—"} | {r["pass"]} | {sustain(r)} | {uniq} |')
                 out_csv.append({"presupuesto": BUDGET_NAME[b], "lista": title, "puesto": i, "ascension": r["ascendancy"],
-                                 "habilidad": r["gem"], "parte": (r.get("variant") or {}).get("label") or "", "recurso_s": round(r.get("manaSecs") or 0), "DPS": round(r["DPS"]), "area": round(r["areaDPS"]), "golpe": round(worst_hit(r)), "EHP": round(r.get("TotalEHP") or 0),
+                                 "habilidad": r["gem"], "parte": (r.get("variant") or {}).get("label") or "", "recurso_s": round(r.get("manaSecs") or 0), "DPS": round(r["DPS"]), "segundos_grupo": round(r["clear"], 2), "golpe": round(worst_hit(r)), "EHP": round(r.get("TotalEHP") or 0),
                                  "vida_ee": round((r.get("Life") or 0) + (r.get("EnergyShield") or 0)),
                                  "precio": round(r.get("price", 0), 2), "combo": r.get("combo") or "", "pasada": r["pass"],
                                  "unicos": uniq})

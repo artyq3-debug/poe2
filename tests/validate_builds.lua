@@ -1,6 +1,6 @@
 SCREEN_LIB=true
 local S=dofile("../../../optimizer/screen.lua")
-for _,f in ipairs({"eviscerate_master_at_arms","eviscerate_acolyte"}) do
+for _,f in ipairs({"eviscerate_master_at_arms","eviscerate_acolyte","eviscerate_acolyte_agnar"}) do
  local h=io.open("../../../tests/builds/"..f..".xml"); local x=h:read("*a"); h:close()
  loadBuildFromXML(x,"z"); build.buildFlag=true; runCallback("OnFrame"); local a=build.calcsTab.mainOutput.TotalDPS
  for _,on in ipairs({1,0}) do

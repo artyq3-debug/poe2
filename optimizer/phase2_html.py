@@ -51,6 +51,7 @@ h3{font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}.ch{display
 <h2 style="font-size:17px">Cómo leerlo</h2><ul class="notes">__NOTES__</ul></div>
 <script>
 const R=__ROWS__,LS=__LISTS__,IC=__ICONS__,N=__NODES__;
+const sec=x=>(x<10?x.toFixed(1):Math.round(x)).toString().replace('.',',')+' s';
 const LN={st:'Un objetivo',area:'Área',def:'Con defensa',tank:'Inmortal'},BN={barato:'0–10 div',medio:'10–50 div',caro:'+50 div'};
 const INFO=__INFO__;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -62,11 +63,11 @@ seg('L',LN,0,k=>l=k);seg('B',BN,0,k=>b=k);
 [...new Set(R.map(r=>r.a))].sort().forEach(a=>{const o=document.createElement('option');o.value=o.textContent=a;$('a').appendChild(o)});
 const nb=id=>{const n=N[id];if(!n)return'';const s=IC.icons[n.icon];return `<button data-n="${id}">${s?`<img src="${s}" alt="">`:''}${esc(n.dn)}</button>`};
 function card(i,rk){const r=R[i],p=IC.portraits[r.a],s=r.i&&IC.icons[r.i];
- const main=l==='area'?[fmt(r.ar),fmt(r.d)+' a uno']:l==='tank'?[fmt(r.h),fmt(r.d)+' DPS']:[fmt(r.d),fmt(r.h)+' golpe'];
+ const main=l==='area'?[sec(r.cl),fmt(r.d)+' DPS']:l==='tank'?[fmt(r.h),fmt(r.d)+' DPS']:[fmt(r.d),fmt(r.h)+' golpe'];
  return `<details class="b" data-i="${i}"><summary><span class="rk">${rk}</span><span class="ic">${s?`<img class="s" src="${s}" alt="">`:'<span class="ph"></span>'}${p?`<img class="a" src="${p}" alt="">`:''}</span>
  <span class="nm"><b>${esc(r.s)}</b><small>${esc(r.a)}${r.p?' · '+esc(r.p):''}</small></span><span class="v"><b>${main[0]}</b><small>${main[1]}</small></span></summary><div class="body"></div></details>`}
 function body(r){const kv=(k,v)=>`<div><span>${k}</span>${v}</div>`,ch=(a,c)=>a.map(x=>`<span class="${c||''}">${esc(x)}</span>`).join('');
- return (r.n?`<p class="w">DPS recortado: ${esc(r.n)}. Path of Building da ${fmt(r.pob)}.</p>`:'')+'<div class="g">'+kv('DPS contra un jefe',fmt(r.d))+kv('DPS en área',fmt(r.ar))+kv('Enemigos por uso','unos '+String(r.t).replace('.',','))+
+ return (r.n?`<p class="w">DPS recortado: ${esc(r.n)}. Path of Building da ${fmt(r.pob)}.</p>`:'')+'<div class="g">'+kv('DPS contra un jefe',fmt(r.d))+kv('Limpiar un grupo',sec(r.cl))+kv('Enemigos por uso','unos '+String(r.t).replace('.',','))+
  kv('Mayor golpe que aguanta',fmt(r.h))+kv('Vida',fmt(r.l))+kv('Escudo de energía',fmt(r.e))+kv('Aguante sin parar',r.m==null?'—':r.m>=60?'sin límite':Math.round(r.m)+' s')+kv('Precio aproximado',String(r.c).replace('.',',')+' div')+'</div>'+
  `<h3>Arma</h3><div class="ch"><span>${esc(r.w||'Sin arma')}</span></div>`+(r.u.length?`<h3>Únicos</h3><div class="ch">${ch(r.u,'u')}</div>`:'')+(r.x.length?`<p class="w" style="margin-top:8px">Sin precio conocido: ${esc(r.x.join(', '))}</p>`:'')+
  `<h3>Soportes</h3><div class="ch">${ch(r.sup)}</div>`+(r.o.length?`<h3>Espíritu y otras gemas</h3><div class="ch">${ch(r.o)}</div>`:'')+
@@ -86,7 +87,7 @@ NOTES = [
     "El DPS sale de Path of Building 0.28.0 (parche 1.0.1) contra un jefe final, con cargas llenas y resistencias al 75 %.",
     "Las habilidades que gastan cargas, piden cadáveres, Gloria o aturdir llevan el DPS recortado a lo que calculo que se "
     "puede mantener (2 cargas por segundo, por ejemplo). Es una estimación mía y al abrir la build sale también el dato de Path of Building.",
-    "Área es el DPS multiplicado por los enemigos que alcanza cada uso, con un tope de 10. Sirve para comparar, no es daño real.",
+    "Área son los segundos en limpiar un grupo de mapa (25 enemigos normales y un raro, con vida estimada). El daño que sobra no cuenta.",
     "Golpe es el mayor golpe que aguantas del tipo de daño que peor llevas.",
     "No cuento gritos de guerra, estandartes, marcas ni varias maldiciones a la vez. A las builds cuerpo a cuerpo que viven de eso las deja más bajas de lo que son.",
     "Precio: únicos, runas y soportes de linaje según poe.ninja; los raros son una estimación.",
@@ -113,7 +114,7 @@ def main() -> int:
         out.append({
             "a": r["ascendancy"], "s": r["gem"], "p": v if v not in ("Base", r["gem"]) else "",
             "i": gems.get(r.get("gemId"), {}).get("icon"), "d": round(r["DPS"]), "pob": round(r["pobDPS"]), "n": note,
-            "ar": round(r["areaDPS"]), "t": round(r.get("targets") or 1, 1), "h": round(worst_hit(r)), "l": r.get("Life"),
+            "cl": round(r["clear"], 2), "t": round(r.get("targets") or 1, 1), "h": round(worst_hit(r)), "l": r.get("Life"),
             "e": r.get("EnergyShield"), "m": r.get("manaSecs"), "c": round(r.get("price") or 0, 1), "w": w.get("name") or w.get("base"),
             "u": sorted(set((r.get("uniques") or {}).values())), "x": r.get("unpriced") or [], "sup": sup,
             "o": [x.lstrip("@") for x in r["spirit"]] if isinstance(r.get("spirit"), list) else [],

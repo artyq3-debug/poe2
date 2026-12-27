@@ -157,6 +157,7 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
         if k in p2:
             by_asc.setdefault(c["ascendancy"], []).append(c)
     from optimizer.phase2_report import boss_factor
+    from optimizer.realistic import map_clear
     wtype = {}
     for f in ("sword", "axe", "mace"):
         txt = (SRC / "Data" / "Bases" / f"{f}.lua").read_text()
@@ -172,7 +173,8 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
             picks[c["key"]] = c
         dps = lambda c: c["baseDPS"] * max(best(c, "topDPS", "dpsRatio"), 1) * real(c)
         hit = lambda c: c["basePool"] * max(best(c, "topPool", "poolRatio"), 1)   # golpe máximo del peor tipo
-        score = {"single": dps, "area": lambda c: dps(c) * (c.get("targets") or 1),
+        score = {"single": dps, "area": lambda c: 1 / map_clear({"gem": c["gem"], "DPS": dps(c) / real(c), "Speed": p2[c["key"]].get("Speed"),
+                                                          "targets": c.get("targets")}, real(c)),
                  "defense": lambda c: dps(c) * hit(c) ** 1.5}[MODE]
         for c in sorted(lst, key=lambda c: -score(c))[:per_mode]:
             picks[c["key"]] = c
@@ -204,6 +206,8 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
         # build entera, así que se prueba siempre como variante propia.
         if wtype.get((r["items"].get("Weapon 1") or {}).get("base")) in ("Two Hand Sword", "Two Hand Axe", "Two Hand Mace"):
             variants.append({"pieces": ["Giant's Blood"], "items": [], "nodes": ["Giant's Blood"]})
+            # Treefingers da Giant's Blood sin gastar puntos y quita el requisito de Fuerza del arma principal (0,1 div).
+            variants.append({"pieces": ["Treefingers"], "items": [{"slot": "Gloves", "name": "Treefingers"}], "nodes": []})
         base = {k: r.get(k) for k in ("class", "ascendancy", "gem", "gemId", "supports", "tree", "ascNodes", "grantedBy", "variant", "nodeAttr")}
         base["classId"] = cid.get(r["class"])
         base["weapon"] = r["items"].get("Weapon 1", {}).get("base") or "ninguna"

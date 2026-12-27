@@ -315,3 +315,13 @@ Infernal Step (Master at Arms): 1,69 M caro, 0,88 M medio (antes 0,185 M medio).
 Límites: entre ejecuciones el resultado varía ~±40 % (óptimos locales); no se modelan objetos espejo, doble corrupción ni guantes con joya.
 
 Siguiente paso: cadena completa relanzada (cribado → fase 2 → combos → reconstrucción ×3, ~24 h estimadas). Al acabar: informe, web, comparar con poe.ninja.
+
+### 27-12 (mañana): limpiar mapas, Treefingers y precio de los únicos caros
+
+- Lista de área: ya no es DPS × enemigos, sino segundos en limpiar un grupo tipo (25 normales y un raro de mapa cargado; vida ESTIMADA:
+  32.956 × 3 y × 40). Fórmula única en `realistic.py` (`clear_time`) y `phase2.lua` (`clearTime`). Eviscerate no se queda sin cargas en mapas
+  (cada muerte alarga el uso). Salió de una guía que enseñó Hugo: antes contaba como habilidad de un solo objetivo.
+- `worthIt`: un único de más de 5 div tiene que mejorar algo de verdad (440 div → al menos un 6 %).
+- Variante Treefingers para armas a dos manos (Giant's Blood sin gastar puntos, 0,1 div).
+- `tests/builds/eviscerate_acolyte_agnar.xml`: tercera build real, 21.469.700 DPS exactos, unos 55 div en piezas con precio más los raros.
+- Pendiente: Whispers of the Damned da daño extra de caos y PoB 0.28 no lo calcula (sale igual con y sin el grito).

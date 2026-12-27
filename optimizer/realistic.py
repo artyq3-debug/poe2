@@ -157,3 +157,29 @@ def adjust(d: dict, scenario: str = DEFAULT) -> dict:
 
 def all_scenarios(d: dict) -> dict:
     return {k: adjust(d, k) for k in SCENARIOS}
+
+
+# --- Limpiar mapas -------------------------------------------------------------------------------------------------
+# Tiempo en limpiar un grupo tipo: 25 enemigos normales y uno raro. Vida base de un monstruo de nivel 82 (tabla del juego,
+# en PoB): 32.956; ×3 los normales y ×40 el raro por mapa cargado (ESTIMADO). Sobrar daño no limpia más rápido: cuentan
+# los enemigos por golpe y la velocidad. Así Eviscerate, que salta de enemigo en enemigo a 15–30 golpes por segundo y se
+# alarga con cada muerte, deja de contar como «un solo objetivo». Misma fórmula en phase2.lua (clearTime).
+PACK, PACK_LIFE, RARE_LIFE = 25, 32956 * 3, 32956 * 40
+
+
+def clear_time(dps, speed, targets):
+    if not dps:
+        return 1e6
+    speed = min(max(speed or 1, 0.1), 30)
+    t = min(max(targets or 1, 1), 10)
+    uses = PACK / t * max(1, PACK_LIFE / (dps / speed))
+    return uses / speed + max(1 / speed, RARE_LIFE / dps)
+
+
+# Habilidades que en mapas no se quedan sin cargas: cada muerte alarga el uso (Eviscerate: +1 golpe por normal, +2 mágico, +3 raro).
+KILL_CHAIN = {"Eviscerate"}
+
+
+def map_clear(r, factor=1.0):
+    f = 1.0 if r.get("gem") in KILL_CHAIN else max(factor, 1e-3)
+    return clear_time((r.get("DPS") or 0) * f, (r.get("Speed") or 1) * f, r.get("targets"))
