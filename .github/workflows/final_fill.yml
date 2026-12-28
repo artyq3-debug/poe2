@@ -1,0 +1,124 @@
+# Relleno: builds que quedaron sin calcular el 27/28-12 porque la lista de trabajos cambió con los trozos en marcha
+# (un cambio del informe altera la selección). Las claves están en optimizer/fill_keys.json.
+name: Relleno
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [optimizer/final_fill.trigger]
+
+permissions:
+  contents: write
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: single, shard: 0, n: 14}
+          - {mode: single, shard: 1, n: 14}
+          - {mode: single, shard: 2, n: 14}
+          - {mode: single, shard: 3, n: 14}
+          - {mode: single, shard: 4, n: 14}
+          - {mode: single, shard: 5, n: 14}
+          - {mode: single, shard: 6, n: 14}
+          - {mode: single, shard: 7, n: 14}
+          - {mode: single, shard: 8, n: 14}
+          - {mode: single, shard: 9, n: 14}
+          - {mode: single, shard: 10, n: 14}
+          - {mode: single, shard: 11, n: 14}
+          - {mode: single, shard: 12, n: 14}
+          - {mode: single, shard: 13, n: 14}
+          - {mode: area, shard: 0, n: 24}
+          - {mode: area, shard: 1, n: 24}
+          - {mode: area, shard: 2, n: 24}
+          - {mode: area, shard: 3, n: 24}
+          - {mode: area, shard: 4, n: 24}
+          - {mode: area, shard: 5, n: 24}
+          - {mode: area, shard: 6, n: 24}
+          - {mode: area, shard: 7, n: 24}
+          - {mode: area, shard: 8, n: 24}
+          - {mode: area, shard: 9, n: 24}
+          - {mode: area, shard: 10, n: 24}
+          - {mode: area, shard: 11, n: 24}
+          - {mode: area, shard: 12, n: 24}
+          - {mode: area, shard: 13, n: 24}
+          - {mode: area, shard: 14, n: 24}
+          - {mode: area, shard: 15, n: 24}
+          - {mode: area, shard: 16, n: 24}
+          - {mode: area, shard: 17, n: 24}
+          - {mode: area, shard: 18, n: 24}
+          - {mode: area, shard: 19, n: 24}
+          - {mode: area, shard: 20, n: 24}
+          - {mode: area, shard: 21, n: 24}
+          - {mode: area, shard: 22, n: 24}
+          - {mode: area, shard: 23, n: 24}
+          - {mode: defense, shard: 0, n: 4}
+          - {mode: defense, shard: 1, n: 4}
+          - {mode: defense, shard: 2, n: 4}
+          - {mode: defense, shard: 3, n: 4}
+    env:
+      P2_ROUNDS: "3"
+      P2_FILL: optimizer/fill_keys.json
+      P2_DIR: fill_${{ matrix.mode }}
+      P2_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}   # todos los trozos con la misma lista de trabajos
+      - uses: actions/cache@v4
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('setup.sh') }}
+      - run: ./setup.sh
+      - name: ${{ matrix.mode }} (trozo ${{ matrix.shard }})
+        timeout-minutes: 320
+        continue-on-error: true   # si no acaba a tiempo, sube lo hecho y la cadena sigue
+        run: |
+          mkdir -p results/$P2_DIR && rm -f results/$P2_DIR/raw.jsonl
+          touch results/$P2_DIR/raw.jsonl
+          python3 -m optimizer.phase2 --combos --jobs "$(nproc)" --shard "${{ matrix.shard }}/${{ matrix.n }}"
+          touch results/$P2_DIR/raw.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fill-${{ matrix.mode }}-${{ matrix.shard }}
+          path: results/fill_${{ matrix.mode }}/raw.jsonl
+
+  merge:
+    needs: shard
+    if: always() && needs.shard.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fill-single-*
+          path: parts/single
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fill-area-*
+          path: parts/area
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fill-defense-*
+          path: parts/defense
+      - name: Juntar y generar el informe
+        run: |
+          P2_DIR=fill_single python3 -m optimizer.phase2 --merge parts/single
+          P2_DIR=fill_area python3 -m optimizer.phase2 --merge parts/area
+          P2_DIR=fill_defense python3 -m optimizer.phase2 --merge parts/defense
+          python3 -m optimizer.final_report
+          python3 -m optimizer.phase2_html || true
+      - name: Subir resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -A results/final results/fill_single results/fill_area results/fill_defense
+          git commit -m "Relleno: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 5; done

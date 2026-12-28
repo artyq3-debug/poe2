@@ -318,6 +318,15 @@ def main(argv=None) -> int:
     if args.merge:
         return merge(Path(args.merge), args.update)
     jobs = all_pairs() if args.all else combo_jobs() if args.combos else candidates()
+    fill = os.environ.get("P2_FILL")   # lista de claves que faltan por calcular, por modo (ver final_fill.yml)
+    if fill:
+        global REST
+        REST = True
+        known = {j["key"] for j in jobs}
+        jobs += [j for j in (combo_jobs() if MODE != "defense" else []) if j["key"] not in known]
+        REST = False
+        keys = set(json.loads((ROOT / fill).read_text())[MODE])
+        jobs = sorted((j for j in jobs if j["key"] in keys), key=lambda j: j["key"])
     if args.gems:
         want = {g.strip() for g in args.gems.split(",")}
         jobs = [j for j in jobs if j["gem"] in want]
