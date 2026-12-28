@@ -6,8 +6,10 @@ cortar en las 40 primeras: buscando una habilidad se ve su puesto aunque sea baj
 from __future__ import annotations
 
 import json
+import os
 
 from optimizer.final_report import BUDGET_NAME, OUT, best_per_pair, lists_for, load, worst_hit
+from optimizer.phase2_report import ferocity_factor
 from optimizer.realistic import adjust
 from optimizer.screen import OUT as SCREEN_OUT
 from optimizer.screen_html import WEB
@@ -89,7 +91,9 @@ NOTES = [
     "puede mantener (2 cargas por segundo, por ejemplo). Es una estimación mía y al abrir la build sale también el dato de Path of Building.",
     "Área son los segundos en limpiar un grupo de mapa (25 enemigos normales y un raro, con vida estimada). El daño que sobra no cuenta.",
     "Golpe es el mayor golpe que aguantas del tipo de daño que peor llevas.",
-    "No cuento gritos de guerra, estandartes, marcas ni varias maldiciones a la vez. A las builds cuerpo a cuerpo que viven de eso las deja más bajas de lo que son.",
+    "poe.ninja no recorta nada, así que sus cifras se comparan con la de Path of Building, no con la mía.",
+    "Cuento auras, un estandarte, una marca, una maldición y un grito si caben en el Espíritu. No cuento varias maldiciones a la vez ni objetos espejo.",
+    "Fuera quedan las builds que se quedan sin maná o sin vida en menos de 5 segundos atacando.",
     "Precio: únicos, runas y soportes de linaje según poe.ninja; los raros son una estimación.",
     "La búsqueda es aproximada: puede haber versiones mejores de cada build.",
 ]
@@ -108,6 +112,8 @@ def main() -> int:
         typ = lambda ids, t: [str(x) for x in ids if nodes_all.get(str(x), {}).get("type") == t]
         v = (r.get("variant") or {}).get("label") or ""
         note = adjust(dict(r["detail"], part=v))["note"] if r.get("kind") else ""
+        if ferocity_factor(r) < 0.999:
+            note = "; ".join(x for x in (note, "Ferocity gasta una carga por uso y solo se recuperan unas 2 por segundo") if x)
         index[id(r)] = len(out)
         w = (r.get("items") or {}).get("Weapon 1", {})
         sup = r.get("supports", [])
@@ -139,6 +145,7 @@ def main() -> int:
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     summary = (f"{len(data):,}".replace(",", ".") + " builds con equipo realista (raros, únicos y gemas 18–20), ordenadas de cuatro maneras y por presupuesto. "
                "Toca una para ver el equipo, los soportes y el árbol.")
+    summary += os.environ.get("WEB_NOTE", "")
     html = TEMPLATE
     for k, v in (("SUMMARY", summary), ("NOTES", "".join(f"<li>{n}</li>" for n in NOTES)), ("ROWS", dump(out)), ("LISTS", dump(lists)),
                  ("ICONS", dump(ic)), ("NODES", dump(nodes)), ("INFO", dump(info))):
