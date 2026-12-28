@@ -7,7 +7,7 @@ DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Aro
 Recurso = segundos atacando sin parar hasta quedarse sin maná (o vida, si el coste es en vida), contando regeneración, robo y un frasco.
 Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.
 
-## Presupuesto 0–10 div (2962 builds)
+## Presupuesto 0–10 div (2991 builds)
 
 ### Un objetivo (jefes)
 
@@ -189,7 +189,7 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 39 | Master at Arms | Spiral Volley | 2.03 M (cargas; PoB 2.13 M) | 2.6 s | 3866 | 48 k | 16 k | 3.0 | — | defensa | 10 s | Grip of Kulemak, Rearguard, Uhtred's Chalice |
 | 40 | Blood Mage | Wing Blast (Shockwave) | 1.41 M | 12.5 s | 10421 | 208 k | 15 k | 5.1 | — | defensa | 16 s | Cradle of Blood |
 
-## Presupuesto 10–50 div (3086 builds)
+## Presupuesto 10–50 div (3118 builds)
 
 ### Un objetivo (jefes)
 
@@ -371,7 +371,7 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 39 | Lich | Snipe (Explosion) | 3.81 M | 10.5 s | 15899 | 49 k | 23 k | 33.6 | — | defensa | 17 s | Against the Darkness, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
 | 40 | Blood Mage | Stampede (Slam) | 1.62 M | 4.6 s | 13833 | 221 k | 23 k | 33.2 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Cradle of Blood, Flesh Crucible, Grip of Kulemak |
 
-## Presupuesto más de 50 div (4356 builds)
+## Presupuesto más de 50 div (4392 builds)
 
 ### Un objetivo (jefes)
 
