@@ -8,13 +8,13 @@ from __future__ import annotations
 import json
 import os
 
-from optimizer.final_report import BUDGET_NAME, OUT, best_per_pair, lists_for, load, worst_hit
+from optimizer.final_report import MIN_HIT, BUDGET_NAME, OUT, best_per_pair, lists_for, load, worst_hit
 from optimizer.phase2_report import ferocity_factor
 from optimizer.realistic import adjust
 from optimizer.screen import OUT as SCREEN_OUT
 from optimizer.screen_html import WEB
 
-KEYS = ("st", "area", "def", "tank")
+KEYS = ("pn", "st", "area", "def", "tank")
 
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -44,6 +44,7 @@ h3{font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}.ch{display
 .sd{margin:6px 0 0;padding:8px 10px;background:#151a20;border-radius:8px;font-size:13px;color:var(--mut)}.sd b{color:var(--txt)}
 .w{color:var(--warn);font-size:13px;margin:0 0 10px}#more{width:100%;min-height:46px;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;font:inherit;cursor:pointer}
 .notes{color:var(--mut);font-size:14px;max-width:70ch}.notes li{margin-bottom:6px}
+#L{flex-wrap:wrap}#L button{flex:1 1 30%}
 @media(max-width:480px){summary{grid-template-columns:24px 42px 1fr auto;gap:8px;padding:9px 8px}.seg button{font-size:12.5px;padding:4px 2px}}
 </style></head><body><div class="wrap">
 <h1>Clasificación de builds de PoE2</h1><p class="sub">__SUMMARY__</p>
@@ -54,18 +55,18 @@ h3{font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}.ch{display
 <script>
 const R=__ROWS__,LS=__LISTS__,IC=__ICONS__,N=__NODES__;
 const sec=x=>(x<10?x.toFixed(1):Math.round(x)).toString().replace('.',',')+' s';
-const LN={st:'Un objetivo',area:'Área',def:'Con defensa',tank:'Inmortal'},BN={barato:'0–10 div',medio:'10–50 div',caro:'+50 div'};
+const LN={pn:'Como poe.ninja',st:'Jefe real',area:'Área',def:'Con defensa',tank:'Inmortal'},BN={barato:'0–10 div',medio:'10–50 div',caro:'+50 div'};
 const INFO=__INFO__;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=v=>v==null?'—':v>=1e6?(v/1e6).toFixed(v>=1e7?1:2).replace('.',',')+' M':v>=1e3?Math.round(v/1e3)+' k':String(Math.round(v));
 const top0=()=>{const y=document.querySelector('.bar').offsetTop;const t=$('L').parentNode.previousElementSibling;const z=t.offsetTop+t.offsetHeight+8;if(scrollY>z)scrollTo(0,z)};
-let l='st',b='medio',lim=40;
+let l='pn',b='medio',lim=40;
 function seg(el,o,get,set){for(const k in o){const x=document.createElement('button');x.textContent=o[k];x.onclick=()=>{set(k);lim=40;draw();top0()};x.dataset.k=k;$(el).appendChild(x)}}
 seg('L',LN,0,k=>l=k);seg('B',BN,0,k=>b=k);
 [...new Set(R.map(r=>r.a))].sort().forEach(a=>{const o=document.createElement('option');o.value=o.textContent=a;$('a').appendChild(o)});
 const nb=id=>{const n=N[id];if(!n)return'';const s=IC.icons[n.icon];return `<button data-n="${id}">${s?`<img src="${s}" alt="">`:''}${esc(n.dn)}</button>`};
 function card(i,rk){const r=R[i],p=IC.portraits[r.a],s=r.i&&IC.icons[r.i];
- const main=l==='area'?[sec(r.cl),fmt(r.d)+' DPS']:l==='tank'?[fmt(r.h),fmt(r.d)+' DPS']:[fmt(r.d),fmt(r.h)+' golpe'];
+ const main=l==='pn'?[fmt(r.pob),fmt(r.d)+' real']:l==='area'?[sec(r.cl),fmt(r.d)+' DPS']:l==='tank'?[fmt(r.h),fmt(r.d)+' DPS']:[fmt(r.d),fmt(r.h)+' golpe'];
  return `<details class="b" data-i="${i}"><summary><span class="rk">${rk}</span><span class="ic">${s?`<img class="s" src="${s}" alt="">`:'<span class="ph"></span>'}${p?`<img class="a" src="${p}" alt="">`:''}</span>
  <span class="nm"><b>${esc(r.s)}</b><small>${esc(r.a)}${r.p?' · '+esc(r.p):''}</small></span><span class="v"><b>${main[0]}</b><small>${main[1]}</small></span></summary><div class="body"></div></details>`}
 function body(r){const kv=(k,v)=>`<div><span>${k}</span>${v}</div>`,ch=(a,c)=>a.map(x=>`<span class="${c||''}">${esc(x)}</span>`).join('');
@@ -91,7 +92,7 @@ NOTES = [
     "puede mantener (2 cargas por segundo, por ejemplo). Es una estimación mía y al abrir la build sale también el dato de Path of Building.",
     "Área son los segundos en limpiar un grupo de mapa (25 enemigos normales y un raro, con vida estimada). El daño que sobra no cuenta.",
     "Golpe es el mayor golpe que aguantas del tipo de daño que peor llevas.",
-    "poe.ninja no recorta nada, así que sus cifras se comparan con la de Path of Building, no con la mía.",
+    "poe.ninja no recorta nada, así que compara sus cifras con la pestaña «Como poe.ninja».",
     "Cuento auras, un estandarte, una marca, una maldición y un grito si caben en el Espíritu. No cuento varias maldiciones a la vez ni objetos espejo.",
     "Fuera quedan las builds que se quedan sin maná o sin vida en menos de 5 segundos atacando.",
     "Precio: únicos, runas y soportes de linaje según poe.ninja; los raros son una estimación.",
@@ -131,10 +132,11 @@ def main() -> int:
     for b in ("barato", "medio", "caro"):
         rb = [r for r in data if r["budget"] == b]
         lists[b] = {}
-        for k, (title, score) in zip(KEYS, lists_for(b).items()):
+        for k, (title, score) in zip(KEYS, [("", lambda r: r["pobDPS"] if worst_hit(r) >= MIN_HIT else -1), *lists_for(b).items()]):
             lists[b][k] = [add(r) for r in best_per_pair(rb, score) if score(r) > 0]
             hit = title.split("golpes de ")[-1].split(" k")[0]
-            info[k][b] = {"st": "Más daño a un jefe, aguantando golpes de casi 6 k.",
+            info[k][b] = {"pn": "Ordenadas por el DPS de Path of Building, sin descontar cargas, como hace poe.ninja. Debajo, lo que calculo que se mantiene contra un jefe.",
+                          "st": "Más daño a un jefe descontando las cargas que no da tiempo a recuperar, aguantando golpes de casi 6 k.",
                           "area": "Más daño repartido entre grupos, para limpiar mapas, aguantando golpes de casi 6 k.",
                           "def": f"Más daño a un jefe entre las que aguantan golpes de {hit} k o más.",
                           "tank": "Las que aguantan el golpe más grande, con 100 k de DPS como mínimo."}[k]
@@ -143,7 +145,7 @@ def main() -> int:
     need = {n["icon"] for n in nodes.values()} | {r["i"] for r in out}
     ic = {"icons": {k: v for k, v in icons["icons"].items() if k in need}, "portraits": icons["portraits"]}
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    summary = (f"{len(data):,}".replace(",", ".") + " builds con equipo realista (raros, únicos y gemas 18–20), ordenadas de cuatro maneras y por presupuesto. "
+    summary = (f"{len(data):,}".replace(",", ".") + " builds con equipo realista (raros, únicos y gemas 18–20), ordenadas de cinco maneras y por presupuesto. "
                "Toca una para ver el equipo, los soportes y el árbol.")
     summary += os.environ.get("WEB_NOTE", "")
     html = TEMPLATE

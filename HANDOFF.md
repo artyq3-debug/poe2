@@ -351,3 +351,11 @@ Oil Barrage «Empowered» queda fuera del informe: gasta cargas de poder y ningu
 buscador pueda añadirle un generador de cargas de poder (pide solo 0,67/s) o medir la parte normal.
 Los trozos repetidos dan resultados algo distintos con la misma clave: el que queda es el último, no el mejor.
 Siguientes ideas: Zerphi's en habilidades con Gloria propia, Whispers of the Damned, raros con precio real, varias maldiciones a la vez.
+
+### 28-12 (noche): por qué Eviscerate no salía arriba
+
+- La lista de jefes descuenta cargas (2/s supuestas): Eviscerate gasta 1 carga cada 3 golpes y se queda en ~22 % de lo que da PoB. poe.ninja no descuenta.
+  Pestaña nueva «Como poe.ninja» (orden por `pobDPS`): Eviscerate 5.º (Oracle) y 8.º (Acolyte) en +50 div, 31.º en 10–50.
+- El buscador se queda corto: la build real de Acolyte con nuestros raros da 202 M y la nuestra 137 M (el primero de la lista tiene 175 M).
+- Las cinco builds reales menos una llevan Engage (3 cargas de golpe a un enemigo con Parry); dos llevan además runas de +50 % de carga extra. Nosotros no lo buscamos.
+Siguiente paso propuesto: modelar Engage + Charge Profusion II como fuente de cargas y sembrar la búsqueda con la estructura de las builds reales.
