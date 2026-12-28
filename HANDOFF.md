@@ -333,3 +333,16 @@ Meginord's Pride, Ambrosia, Dauntless. PoB suma su daño sin descontar la condic
 lleva (Zerphi's en el 43 % de las builds): sus DPS están inflados; `support_factor` lo corrige al elegir qué reconstruir.
 Validación corregida (sustituye a la tabla del 26-12): Acolyte 70 M (justo: 202 M), Master at Arms 32 M (justo: 54,5 M).
 En las habilidades que ya usan Gloria (Sandblast) Zerphi's sí tiene sentido: pendiente de modelar.
+
+### 28-12: resultado casi final, segunda tanda y relleno
+
+- Informe: Ferocity cuenta solo las cargas recuperables (~2/s); fuera las builds que se vacían en menos de 5 s.
+- «Segunda tanda» (`final_rest.yml`, `P2_REST=1`): las 60 mejores habilidades en sus otras ascensiones buenas y `REAL_PAIRS`.
+- FALLO: los trozos usaban `ref: main`; un cambio en `phase2_report.py` con la reconstrucción en marcha cambió la lista de trabajos y unos
+  trozos repitieron builds y otras (2.174) no se calcularon. Arreglado: los trozos usan `github.sha`. «Relleno» (`final_fill.yml`,
+  `optimizer/fill_keys.json`) calcula las que faltan → `results/fill_*`.
+- `git pull --rebase` fallaba en el merge por cambios sin añadir → `--autostash`.
+- Eviscerate, +50 div (PoB / descontando cargas): Oracle 144 M / 33 M (~1.410 div), Acolyte 137 M / 31 M (~560 div), Master at Arms 113 M / 25 M (~1.090 div).
+  10–50 div: Acolyte 16,7 M, Oracle 12,9 M, Master at Arms 7,7 M (la real de los dos Agnar: 21,5 M con ~55 div).
+- Infernal Step: mejor en Titan (11,8 M) y Shaman; Master at Arms 5,3 M / 0,55 M / 0,46 M.
+Siguiente paso: al acabar Relleno, informe y web definitivos (`python3 -m optimizer.final_report && python3 -m optimizer.phase2_html`).
