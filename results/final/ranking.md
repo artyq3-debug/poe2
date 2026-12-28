@@ -2,553 +2,553 @@
 
 Cada fila es la mejor variante de esa ascensión y habilidad para esa lista, de cualquiera de las tres pasadas.
 Golpe = el golpe más grande que aguanta del tipo de daño que peor lleva; en las listas de daño se exigen 6 k.
-Área = DPS × enemigos alcanzados por uso (0,25 enemigos/m² en el radio, o proyectiles con perforación y cadenas; tope 10). Es una estimación para comparar, no un DPS real.
+Limpiar grupo = segundos en matar 25 enemigos normales y un raro de mapa cargado (vida estimada), según enemigos por golpe, velocidad y daño; el daño que sobra no cuenta. Es una estimación para comparar.
 DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Arohongui's Bloodmoon o que salen tras aturdir se aplica su uso real (escenario medio, `optimizer/realistic.py`); entre paréntesis, lo que da PoB.
 Recurso = segundos atacando sin parar hasta quedarse sin maná (o vida, si el coste es en vida), contando regeneración, robo y un frasco.
 Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.
 
-## Presupuesto 0–10 div (1905 builds)
+## Presupuesto 0–10 div (2566 builds)
 
 ### Un objetivo (jefes)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Oracle | Perfect Strike | 2.94 M | 2.94 M | 3764 | 12 k | 6 k | 4.9 | Maligaro's Virtuosity | un objetivo | sin límite | Maligaro's Virtuosity, Xoph's Blood |
-| 2 | Oracle | Oil Barrage (Empowered) | 2.45 M | 6.24 M | 4579 | 14 k | 6 k | 6.9 | Maligaro's Virtuosity | un objetivo | sin límite | Cradle of Blood, Maligaro's Virtuosity |
-| 3 | Titan | Hammer of the Gods | 1.82 M (gloria; PoB 3.65 M) | 18.19 M | 4400 | 13 k | 6 k | 7.1 | Apron of Emiran | área | sin límite | Apron of Emiran, Cradle of Blood |
-| 4 | Infernalist | Living Bomb | 1.69 M | 3.84 M | 4456 | 12 k | 6 k | 5.0 | Leopold's Applause | un objetivo | 4 s | Cradle of Blood, Leopold's Applause |
-| 5 | Blood Mage | Viper's Bite (Serpent) | 1.63 M | 1.63 M | 5250 | 11 k | 6 k | 8.0 | — | un objetivo | 16 s | Blood of the Warrior, Cradle of Blood |
-| 6 | Blood Mage | Perfect Strike | 1.62 M | 1.62 M | 4430 | 10 k | 6 k | 5.3 | Giant's Blood | un objetivo | sin límite | Sacred Flame, Xoph's Blood |
-| 7 | Acolyte of Chayula | Incinerate (Ignited Ground) | 1.61 M | 16.11 M | 5312 | 13 k | 7 k | 2.8 | Fireflower | área | sin límite | Fireflower |
-| 8 | Lich | Viper's Bite (Serpent) | 1.55 M | 1.55 M | 5711 | 12 k | 6 k | 6.5 | — | área | 19 s | Blood of the Warrior, Ghostwrithe |
-| 9 | Titan | Supercharged Slam (Impact) | 1.54 M | 4.85 M | 3903 | 17 k | 6 k | 6.0 | Giant's Blood | un objetivo | sin límite |  |
-| 10 | Lich | Falling Thunder (Projectile) | 1.51 M (cargas; PoB 3.75 M) | 15.11 M | 4387 | 12 k | 6 k | 5.4 | Redflare Conduit | área | 8 s | Blood of the Warrior, Redflare Conduit |
-| 11 | Oracle | Ice Shards (Shard) | 1.45 M | 14.55 M | 4052 | 13 k | 6 k | 4.9 | Maligaro's Virtuosity | área | sin límite | Maligaro's Virtuosity |
-| 12 | Titan | Earthshatter (Explosion) | 1.40 M | 3.57 M | 3576 | 16 k | 6 k | 6.8 | Giant's Blood | un objetivo | 12 s | Cradle of Blood, Ryslatha's Coil, The Hollow Mask |
-| 13 | Titan | Sunder (Wave) | 1.39 M | 1.39 M | 4245 | 19 k | 6 k | 7.5 | Giant's Blood | un objetivo | 11 s | Apron of Emiran, Cradle of Blood |
-| 14 | Oracle | Rapid Shot (Projectile) | 1.36 M | 1.36 M | 4281 | 22 k | 6 k | 2.2 | Perfidy | un objetivo | sin límite | Maligaro's Virtuosity, Perfidy, Vestige of Darkness |
-| 15 | Stormweaver | Perfect Strike | 1.36 M | 1.36 M | 3301 | 15 k | 6 k | 7.5 | Giant's Blood | un objetivo | sin límite | Heart of the Well, The Hallowed Monarch, Xoph's Blood |
-| 16 | Chronomancer | Perfect Strike | 1.35 M | 1.35 M | 3301 | 15 k | 6 k | 7.5 | Giant's Blood | un objetivo | sin límite | Heart of the Well, The Hallowed Monarch, Xoph's Blood |
-| 17 | Blood Mage | Pestilent Volley (Gas Explosion) | 1.33 M | 2.00 M | 4957 | 11 k | 6 k | 5.7 | Glancing Blows | un objetivo | 9 s | Sacred Flame, Xoph's Blood |
-| 18 | Titan | Earthquake (Aftershock) | 1.33 M | 10.01 M | 5450 | 18 k | 6 k | 8.0 | Giant's Blood | área | 55 s | Cradle of Blood, Kaom's Heart |
-| 19 | Chronomancer | Explosive Spear (Frenzy-Charged) | 1.32 M | 13.25 M | 5051 | 17 k | 8 k | 6.7 | Sacred Flame + Heart of the Well + Phased Form | área | sin límite | Blackflame, Heart of the Well, Sacred Flame, Xoph's Blood |
-| 20 | Blood Mage | Explosive Spear (Frenzy-Charged) | 1.30 M | 13.00 M | 4752 | 11 k | 7 k | 5.7 | — | un objetivo | sin límite | Sacred Flame, Xoph's Blood |
-| 21 | Oracle | Falling Thunder (Projectile) | 1.29 M (cargas; PoB 3.93 M) | 12.85 M | 2873 | 11 k | 6 k | 10.8 | Maligaro's Virtuosity + Safrin's Resolve + Mind Over Matter | un objetivo | 13 s | Maligaro's Virtuosity, Melting Maelstrom, Safrin's Resolve, The Hollow Mask, Xoph's Blood |
-| 22 | Smith of Kitava | Falling Thunder (Projectile) | 1.25 M (cargas; PoB 2.16 M) | 12.52 M | 3346 | 12 k | 6 k | 5.0 | Powertread | un objetivo | 15 s | Powertread, Xoph's Blood |
-| 23 | Titan | Stampede (Slam) | 1.25 M | 8.84 M | 5753 | 13 k | 6 k | 8.2 | — | un objetivo | 8 s | Cradle of Blood, Kaom's Heart |
-| 24 | Assassin | Perfect Strike | 1.23 M | 1.23 M | 3403 | 18 k | 6 k | 11.0 | Giant's Blood | un objetivo | sin límite | Grand Spectrum, Vow of Naoma, Xoph's Blood |
-| 25 | Shaman | Oil Barrage (Empowered) | 1.22 M | 3.12 M | 3648 | 12 k | 6 k | 5.9 | Leopold's Applause | un objetivo | sin límite | Heart of the Well, Leopold's Applause, Xoph's Blood |
-| 26 | Infiltrator | Earthquake (Aftershock) | 1.22 M | 4.23 M | 3663 | 18 k | 6 k | 6.0 | Giant's Blood | un objetivo | 47 s |  |
-| 27 | Acolyte of Chayula | Perfect Strike | 1.21 M | 1.21 M | 3866 | 29 k | 7 k | 5.1 | Giant's Blood | defensa | sin límite | Vow of Naoma |
-| 28 | Oracle | Flame Breath | 1.17 M | 11.75 M | 4756 | 14 k | 6 k | 6.6 | Maligaro's Virtuosity | área | 3 s | Cradle of Blood, Fury of the King, Maligaro's Virtuosity |
-| 29 | Shaman | Snipe (Explosion) | 1.15 M | 5.22 M | 3664 | 12 k | 6 k | 5.4 | — | un objetivo | sin límite | The Flame of Hope, Xoph's Blood |
-| 30 | Blood Mage | Rapid Shot (Projectile) | 1.15 M | 1.15 M | 3631 | 10 k | 6 k | 2.8 | — | un objetivo | sin límite | Blood of the Warrior, Xoph's Blood |
-| 31 | Acolyte of Chayula | Pestilent Volley (Gas Explosion) | 1.14 M | 1.71 M | 4178 | 15 k | 6 k | 7.0 | — | un objetivo | 9 s | Heart of the Well, Melting Maelstrom |
-| 32 | Titan | Eviscerate | 1.13 M (cargas; PoB 2.68 M) | 1.13 M | 3903 | 15 k | 6 k | 7.7 | Giant's Blood | un objetivo | 46 s | Cradle of Blood, Goregirdle, Sable Edge |
-| 33 | Acolyte of Chayula | Earthquake (Aftershock) | 1.12 M | 1.98 M | 3764 | 21 k | 6 k | 6.5 | Giant's Blood | un objetivo | sin límite | Heart of the Well, The Pandemonius, Vow of Naoma |
-| 34 | Infernalist | Explosive Spear (Frenzy-Charged) | 1.11 M | 11.13 M | 4916 | 11 k | 6 k | 5.5 | Sacred Flame | área | sin límite | Blackflame, Sacred Flame, Xoph's Blood |
-| 35 | Blood Mage | Galvanic Rounds (Beam) | 1.11 M | 2.21 M | 5374 | 11 k | 7 k | 8.1 | — | un objetivo | sin límite | Blood of the Warrior, Cradle of Blood, Heart of the Well |
-| 36 | Shaman | Perfect Strike | 1.10 M | 1.10 M | 4253 | 18 k | 6 k | 4.9 | Giant's Blood | un objetivo | sin límite | The Pandemonius, Vow of Naoma |
-| 37 | Acolyte of Chayula | Oil Barrage (Empowered) | 1.10 M | 2.80 M | 3503 | 12 k | 6 k | 10.8 | — | un objetivo | sin límite | Fury of the King, Grand Spectrum |
-| 38 | Acolyte of Chayula | Galvanic Rounds (Beam) | 1.10 M | 2.19 M | 4186 | 12 k | 6 k | 6.3 | Eternal Youth | un objetivo | sin límite | Heart of the Well |
-| 39 | Acolyte of Chayula | Stampede (Slam) | 1.09 M | 10.89 M | 3464 | 16 k | 6 k | 6.0 | Giant's Blood | área | 8 s | Melting Maelstrom |
-| 40 | Titan | Perfect Strike | 1.08 M | 1.08 M | 3656 | 46 k | 6 k | 4.9 | Giant's Blood | defensa | sin límite | Perfidy, Xoph's Blood |
+| 1 | Titan | Perfect Strike | 15.88 M | 52.3 s | 3991 | 13 k | 7 k | 5.7 | — | defensa | sin límite | Enfolding Dawn, Flesh Crucible, Grip of Kulemak, Twisted Empyrean, Xoph's Blood |
+| 2 | Titan | Falling Thunder (Projectile) | 14.27 M (cargas; PoB 17.12 M) | 3.7 s | 3762 | 14 k | 6 k | 5.5 | — | defensa | sin límite | Alpha's Howl, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Xoph's Blood, Zaida's Longevity |
+| 3 | Acolyte of Chayula | Snipe (Explosion) | 9.13 M | 8.3 s | 4132 | 15 k | 6 k | 7.8 | — | defensa | 41 s | Asphyxia's Wrath, Prism of Belief, Voltaxic Rift |
+| 4 | Stormweaver | Perfect Strike | 8.58 M | 44.0 s | 3558 | 14 k | 6 k | 7.1 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, The Hallowed Monarch, Twisted Empyrean, Xoph's Blood |
+| 5 | Acolyte of Chayula | Viper Strike | 8.52 M | 10.7 s | 3042 | 10 k | 6 k | 4.1 | Heart of the Well + Chayula's Gift | un objetivo | 36 s | Cloak of Flame, Heart of the Well |
+| 6 | Gemling Legionnaire | Spiral Volley | 7.94 M (cargas; PoB 8.23 M) | 2.9 s | 3278 | 19 k | 7 k | 7.9 | Hinekora's Sight + Veilpiercer + Grand Spectrum | un objetivo | 17 s | Alpha's Howl, Asphyxia's Wrath, Grand Spectrum, Grip of Kulemak, Hinekora's Sight, Veilpiercer |
+| 7 | Shaman | Falling Thunder (Projectile) | 7.93 M (cargas; PoB 8.87 M) | 3.5 s | 3868 | 13 k | 6 k | 9.7 | Redflare Conduit | un objetivo | 25 s | Alpha's Howl, Berek's Grip, Heart of the Well, Redflare Conduit, Safrin's Resolve, Xoph's Blood |
+| 8 | Acolyte of Chayula | Spiral Volley | 7.69 M (cargas; PoB 10.51 M) | 3.2 s | 3921 | 13 k | 6 k | 4.8 | Eternal Youth | defensa | 9 s | Asphyxia's Wrath, Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 9 | Titan | Spiral Volley | 7.20 M (cargas; PoB 7.39 M) | 2.9 s | 3780 | 13 k | 6 k | 9.0 | Heart of the Well + Crimson Assault | un objetivo | 9 s | Asphyxia's Wrath, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 10 | Titan | Explosive Spear (Frenzy-Charged) | 7.14 M | 2.0 s | 4155 | 28 k | 7 k | 9.1 | Chernobog's Pillar + Grand Spectrum + Mind Over Matter | defensa | sin límite | Chernobog's Pillar, Flesh Crucible, Grand Spectrum, Grip of Kulemak, Xoph's Blood |
+| 11 | Titan | Gathering Storm (Perfect Dash) | 6.78 M | 21.7 s | 3401 | 13 k | 6 k | 5.0 | — | un objetivo | sin límite | Alpha's Howl, Grip of Kulemak, The Taming, Xoph's Blood |
+| 12 | Chronomancer | Snipe (Explosion) | 6.70 M | 5.2 s | 4063 | 17 k | 7 k | 3.3 | Hinekora's Sight + Megalomaniac + Phased Form | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Silks of Veneration |
+| 13 | Chronomancer | Perfect Strike | 6.49 M | 44.6 s | 3202 | 12 k | 6 k | 7.3 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, The Hallowed Monarch, Twisted Empyrean |
+| 14 | Acolyte of Chayula | Plasma Blast (Projectile) | 6.44 M | 14.8 s | 4915 | 20 k | 9 k | 8.2 | Kaom's Heart | defensa | 22 s | Kaom's Heart, Prism of Belief |
+| 15 | Disciple of Varashta | Perfect Strike | 6.25 M | 50.2 s | 4164 | 20 k | 7 k | 6.1 | Treefingers | un objetivo | sin límite | Heart of the Well, Prism Guardian, The Taming, Treefingers, Veilpiercer, Xoph's Blood |
+| 16 | Gemling Legionnaire | Wing Blast (Shockwave) | 6.13 M | 11.6 s | 3590 | 14 k | 6 k | 6.0 | Bristleboar | un objetivo | 25 s | Bristleboar, Grip of Kulemak, The Taming |
+| 17 | Master at Arms | Snipe (Explosion) | 6.12 M | 9.6 s | 3031 | 16 k | 6 k | 7.8 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Prism of Belief, Uhtred's Chalice |
+| 18 | Witchhunter | Void Illusion | 6.07 M (voltereta; PoB 6.78 M) | 3.3 s | 3726 | 13 k | 6 k | 4.0 | Apron of Emiran | un objetivo | sin límite | Apron of Emiran, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Sable Edge |
+| 19 | Infernalist | Perfect Strike | 6.07 M | 41.5 s | 4934 | 11 k | 6 k | 8.8 | — | un objetivo | sin límite | Flesh Crucible, Heart of the Well, Twisted Empyrean, Zaida's Longevity |
+| 20 | Gemling Legionnaire | Gas Arrow (Explosion) | 6.03 M | 8.8 s | 4293 | 22 k | 8 k | 2.7 | Kaom's Heart | defensa | 10 s | Asphyxia's Wrath, Grip of Kulemak, Kaom's Heart, The Bringer of Rain, The Flame of Hope, Xoph's Blood |
+| 21 | Acolyte of Chayula | Cross Slash (Shockwave) | 5.91 M | 13.3 s | 3265 | 12 k | 6 k | 7.7 | — | un objetivo | 28 s | Grip of Kulemak, Prism of Belief |
+| 22 | Assassin | Spiral Volley | 5.82 M (cargas; PoB 7.15 M) | 2.9 s | 3681 | 13 k | 6 k | 8.8 | — | un objetivo | 13 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Prism of Belief |
+| 23 | Disciple of Varashta | Spiral Volley | 5.78 M (cargas; PoB 7.93 M) | 3.3 s | 4639 | 15 k | 6 k | 3.3 | Megalomaniac | un objetivo | 9 s | Asphyxia's Wrath, Grip of Kulemak, Megalomaniac, Silks of Veneration, Voltaxic Rift |
+| 24 | Titan | Void Illusion | 5.78 M (voltereta; PoB 6.87 M) | 6.2 s | 4559 | 17 k | 7 k | 3.0 | Giant's Blood | defensa | sin límite | Flesh Crucible, Grip of Kulemak |
+| 25 | Ritualist | Plasma Blast (Projectile) | 5.72 M | 11.7 s | 3853 | 15 k | 6 k | 4.3 | — | defensa | 9 s | Alpha's Howl, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 26 | Oracle | Oil Barrage (Empowered) | 5.72 M (cargas; PoB 7.64 M) | 0.6 s | 2968 | 12 k | 6 k | 5.3 | Maligaro's Virtuosity | área | 20 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
+| 27 | Gemling Legionnaire | Viper's Bite (Serpent) | 5.68 M (cargas; PoB 6.36 M) | 9.1 s | 4362 | 30 k | 9 k | 6.2 | — | defensa | 9 s | Cradle of Blood, Heart of the Well, Hinekora's Sight, Prism Guardian |
+| 28 | Deadeye | Spiral Volley | 5.63 M (cargas; PoB 6.46 M) | 3.0 s | 3747 | 13 k | 6 k | 7.7 | — | un objetivo | 12 s | Asphyxia's Wrath, Grip of Kulemak, Prism of Belief |
+| 29 | Oracle | Gathering Storm (Perfect Dash) | 5.62 M | 13.0 s | 3686 | 13 k | 6 k | 9.4 | Maligaro's Virtuosity | un objetivo | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Maligaro's Virtuosity, Prism of Belief |
+| 30 | Disciple of Varashta | Snipe (Explosion) | 5.54 M | 9.4 s | 4188 | 14 k | 6 k | 9.7 | — | un objetivo | sin límite | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Prism of Belief, Silks of Veneration, The Hallowed Monarch |
+| 31 | Abyssal Lich | Perfect Strike | 5.48 M | 39.9 s | 3809 | 13 k | 7 k | 9.1 | — | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, The Hallowed Monarch, Twisted Empyrean, Xoph's Blood |
+| 32 | Titan | Pestilent Volley (Gas Explosion) | 5.42 M | 6.6 s | 3966 | 12 k | 6 k | 6.4 | Sacred Flame + Heart of the Well + Mind Over Matter | un objetivo | 8 s | Cradle of Blood, Flesh Crucible, Grip of Kulemak, Heart of the Well, Sacred Flame |
+| 33 | Titan | Snipe (Explosion) | 5.38 M | 9.5 s | 3658 | 14 k | 6 k | 2.7 | — | un objetivo | sin límite | Asphyxia's Wrath, Grip of Kulemak |
+| 34 | Gemling Legionnaire | Earthshatter (Explosion) | 5.33 M | 10.4 s | 3822 | 14 k | 6 k | 9.7 | Giant's Blood | un objetivo | 15 s | Enfolding Dawn, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 35 | Titan | Wing Blast (Shockwave) | 5.27 M | 13.6 s | 4310 | 14 k | 7 k | 3.0 | — | defensa | sin límite | Grip of Kulemak |
+| 36 | Assassin | Earthquake (Aftershock) | 5.25 M | 16.2 s | 3176 | 12 k | 6 k | 3.7 | Bristleboar | un objetivo | sin límite | Blood of the Warrior, Bristleboar, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 37 | Chronomancer | Spiral Volley | 5.17 M (cargas; PoB 7.12 M) | 3.3 s | 3026 | 11 k | 6 k | 3.9 | Yoke of Suffering + Megalomaniac + Phased Form | un objetivo | 8 s | Megalomaniac, Voltaxic Rift, Yoke of Suffering |
+| 38 | Smith of Kitava | Explosive Spear (Frenzy-Charged) | 5.15 M | 1.9 s | 3101 | 12 k | 6 k | 3.1 | Sacred Flame | un objetivo | sin límite | Grip of Kulemak, Sacred Flame, Xoph's Blood |
+| 39 | Tactician | Viper's Bite (Serpent) | 5.12 M | 11.9 s | 3332 | 16 k | 6 k | 10.6 | Bursting Decay | un objetivo | 10 s | Bursting Decay, Heart of the Well |
+| 40 | Martial Artist | Snipe (Explosion) | 5.10 M | 4.8 s | 3643 | 19 k | 6 k | 8.3 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Hinekora's Sight, Lavianga's Spirits, Prism of Belief |
 
 ### Área (limpiar mapas)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Titan | Hammer of the Gods | 1.82 M (gloria; PoB 3.65 M) | 18.19 M | 4400 | 13 k | 6 k | 7.1 | Apron of Emiran | área | sin límite | Apron of Emiran, Cradle of Blood |
-| 2 | Acolyte of Chayula | Incinerate (Ignited Ground) | 1.61 M | 16.11 M | 5312 | 13 k | 7 k | 2.8 | Fireflower | área | sin límite | Fireflower |
-| 3 | Lich | Falling Thunder (Projectile) | 1.51 M (cargas; PoB 3.75 M) | 15.11 M | 4387 | 12 k | 6 k | 5.4 | Redflare Conduit | área | 8 s | Blood of the Warrior, Redflare Conduit |
-| 4 | Oracle | Ice Shards (Shard) | 1.45 M | 14.55 M | 4052 | 13 k | 6 k | 4.9 | Maligaro's Virtuosity | área | sin límite | Maligaro's Virtuosity |
-| 5 | Chronomancer | Explosive Spear (Frenzy-Charged) | 1.32 M | 13.25 M | 5051 | 17 k | 8 k | 6.7 | Sacred Flame + Heart of the Well + Phased Form | área | sin límite | Blackflame, Heart of the Well, Sacred Flame, Xoph's Blood |
-| 6 | Blood Mage | Explosive Spear (Frenzy-Charged) | 1.30 M | 13.00 M | 4752 | 11 k | 7 k | 5.7 | — | un objetivo | sin límite | Sacred Flame, Xoph's Blood |
-| 7 | Oracle | Falling Thunder (Projectile) | 1.29 M (cargas; PoB 3.93 M) | 12.85 M | 2873 | 11 k | 6 k | 10.8 | Maligaro's Virtuosity + Safrin's Resolve + Mind Over Matter | un objetivo | 13 s | Maligaro's Virtuosity, Melting Maelstrom, Safrin's Resolve, The Hollow Mask, Xoph's Blood |
-| 8 | Smith of Kitava | Falling Thunder (Projectile) | 1.25 M (cargas; PoB 2.16 M) | 12.52 M | 3346 | 12 k | 6 k | 5.0 | Powertread | un objetivo | 15 s | Powertread, Xoph's Blood |
-| 9 | Oracle | Flame Breath | 1.17 M | 11.75 M | 4756 | 14 k | 6 k | 6.6 | Maligaro's Virtuosity | área | 3 s | Cradle of Blood, Fury of the King, Maligaro's Virtuosity |
-| 10 | Infernalist | Explosive Spear (Frenzy-Charged) | 1.11 M | 11.13 M | 4916 | 11 k | 6 k | 5.5 | Sacred Flame | área | sin límite | Blackflame, Sacred Flame, Xoph's Blood |
-| 11 | Acolyte of Chayula | Stampede (Slam) | 1.09 M | 10.89 M | 3464 | 16 k | 6 k | 6.0 | Giant's Blood | área | 8 s | Melting Maelstrom |
-| 12 | Titan | Explosive Spear (Frenzy-Charged) | 1.08 M | 10.80 M | 3408 | 17 k | 6 k | 5.1 | — | área | sin límite | Blackflame, Vow of Naoma, Xoph's Blood |
-| 13 | Acolyte of Chayula | Earthquake (Aftershock) | 1.07 M | 10.74 M | 3753 | 20 k | 6 k | 6.5 | Giant's Blood | área | 15 s | Heart of the Well, The Pandemonius, Vow of Naoma |
-| 14 | Shaman | Snipe (Explosion) | 1.07 M | 10.69 M | 3790 | 11 k | 6 k | 5.3 | — | área | sin límite | The Flame of Hope, Xoph's Blood |
-| 15 | Infernalist | Living Bomb | 1.09 M | 10.53 M | 4724 | 12 k | 6 k | 5.0 | Leopold's Applause | área | 4 s | Cradle of Blood, Leopold's Applause |
-| 16 | Amazon | Earthquake (Aftershock) | 1.05 M | 10.52 M | 3431 | 19 k | 6 k | 6.7 | Giant's Blood | un objetivo | 24 s | Heart of the Well, Vow of Naoma |
-| 17 | Titan | Earthquake (Aftershock) | 1.30 M | 10.46 M | 5937 | 13 k | 6 k | 8.0 | — | área | 46 s | Cradle of Blood, Kaom's Heart |
-| 18 | Stormweaver | Explosive Spear (Frenzy-Charged) | 1.02 M | 10.16 M | 4465 | 13 k | 6 k | 5.5 | Sacred Flame | área | sin límite | Blackflame, Sacred Flame, Xoph's Blood |
-| 19 | Witchhunter | Earthquake (Aftershock) | 992 k | 9.92 M | 4655 | 14 k | 6 k | 6.9 | — | área | sin límite | Kaom's Heart |
-| 20 | Blood Mage | Earthquake (Aftershock) | 970 k | 9.70 M | 3685 | 13 k | 6 k | 7.7 | Giant's Blood | área | 59 s | Cradle of Blood |
-| 21 | Assassin | Earthquake (Aftershock) | 958 k | 9.58 M | 3630 | 21 k | 6 k | 6.5 | Giant's Blood | área | 30 s | Heart of the Well, The Pandemonius, Vow of Naoma |
-| 22 | Titan | Spiral Volley | 947 k (cargas; PoB 965 k) | 9.47 M | 4187 | 21 k | 6 k | 6.3 | Heart of the Well + Crimson Assault | un objetivo | 28 s | Cradle of Blood, Heart of the Well, Perfidy |
-| 23 | Lich | Incinerate (Ignited Ground) | 929 k | 9.29 M | 7150 | 16 k | 8 k | 2.8 | — | área | sin límite | Fireflower |
-| 24 | Titan | Earthshatter (Explosion) | 929 k | 9.29 M | 3501 | 16 k | 6 k | 7.1 | Giant's Blood | área | 17 s | Cradle of Blood, The Hollow Mask |
-| 25 | Shaman | Incinerate (Ignited Ground) | 924 k | 9.24 M | 3755 | 11 k | 6 k | 2.4 | Crown of the Victor | área | sin límite | Crown of the Victor, Xoph's Blood |
-| 26 | Blood Mage | Stampede (Slam) | 888 k | 8.88 M | 5257 | 11 k | 6 k | 7.7 | Giant's Blood | área | 9 s | Cradle of Blood, Sacred Flame |
-| 27 | Titan | Stampede (Slam) | 1.25 M | 8.84 M | 5753 | 13 k | 6 k | 8.2 | — | un objetivo | 8 s | Cradle of Blood, Kaom's Heart |
-| 28 | Shaman | Earthquake (Aftershock) | 882 k | 8.82 M | 5146 | 18 k | 6 k | 7.7 | Giant's Blood | área | 29 s | Cradle of Blood, Kaom's Heart |
-| 29 | Disciple of Varashta | Explosive Spear (Frenzy-Charged) | 879 k | 8.79 M | 6334 | 20 k | 7 k | 5.6 | — | área | sin límite | Blackflame, Xoph's Blood |
-| 30 | Assassin | Explosive Spear (Frenzy-Charged) | 871 k | 8.71 M | 3813 | 13 k | 6 k | 6.8 | Heart of the Well + Sacred Flame | área | sin límite | Heart of the Well, Sacred Flame, Xoph's Blood |
-| 31 | Lich | Explosive Spear (Frenzy-Charged) | 859 k | 8.59 M | 4104 | 11 k | 6 k | 5.4 | Sacred Flame + Mind Over Matter | área | sin límite | Sacred Flame, Tetzlapokal's Desire, Xoph's Blood |
-| 32 | Witchhunter | Spiral Volley | 838 k (cargas; PoB 900 k) | 8.38 M | 2527 | 26 k | 7 k | 8.9 | Bursting Decay | área | 8 s | Bursting Decay, Murkshaft, Perfidy |
-| 33 | Oracle | Glacial Lance (Explosion) | 836 k (cargas; PoB 931 k) | 8.36 M | 4033 | 18 k | 6 k | 9.5 | — | área | 8 s | Cradle of Blood, Heart of the Well, Maligaro's Virtuosity, The Hallowed Monarch |
-| 34 | Infernalist | Earthquake (Aftershock) | 830 k | 8.30 M | 6344 | 17 k | 6 k | 8.1 | Giant's Blood | área | sin límite | Cradle of Blood, Kaom's Heart |
-| 35 | Smith of Kitava | Incinerate (Ignited Ground) | 822 k | 8.22 M | 3252 | 12 k | 6 k | 2.6 | Blackflame | área | sin límite | Blackflame, Xoph's Blood |
-| 36 | Shaman | Explosive Spear (Frenzy-Charged) | 821 k | 8.21 M | 3914 | 12 k | 6 k | 5.7 | Sacred Flame | área | sin límite | Sacred Flame, Xoph's Blood |
-| 37 | Assassin | Incinerate (Ignited Ground) | 819 k | 8.19 M | 6387 | 14 k | 7 k | 3.5 | Fireflower + Heart of the Well + Mind Over Matter | área | sin límite | Fireflower, Heart of the Well, Scold's Bridle |
-| 38 | Titan | Leap Slam | 817 k | 8.17 M | 5563 | 18 k | 6 k | 8.0 | Giant's Blood | área | 10 s | Cradle of Blood, Kaom's Heart |
-| 39 | Oracle | Explosive Spear (Frenzy-Charged) | 805 k | 8.05 M | 3687 | 12 k | 6 k | 5.7 | Sacred Flame | área | sin límite | Sacred Flame, Xoph's Blood |
-| 40 | Blood Mage | Incinerate (Ignited Ground) | 802 k | 8.02 M | 8173 | 15 k | 8 k | 2.8 | — | área | sin límite | Fireflower |
+| 1 | Oracle | Oil Barrage (Empowered) | 5.72 M (cargas; PoB 7.64 M) | 0.6 s | 2968 | 12 k | 6 k | 5.3 | Maligaro's Virtuosity | área | 20 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
+| 2 | Oracle | Ice Shards (Shard) | 2.45 M (cargas; PoB 3.31 M) | 0.8 s | 3908 | 13 k | 6 k | 8.6 | Maligaro's Virtuosity | área | 27 s | Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 3 | Shaman | Incinerate (Ignited Ground) | 3.14 M | 0.8 s | 3888 | 12 k | 6 k | 8.9 | Fireflower + Mind Over Matter + Wisdom of the Maji | área | sin límite | Fireflower, Flesh Crucible, Heart of the Well, Prism of Belief |
+| 4 | Acolyte of Chayula | Oil Barrage (Empowered) | 3.02 M | 0.8 s | 3150 | 13 k | 6 k | 8.8 | Yoke of Suffering | área | sin límite | Heart of the Well, Prism of Belief, Yoke of Suffering |
+| 5 | Deadeye | Rapid Shot (Projectile) | 2.45 M (cargas; PoB 3.34 M) | 0.8 s | 3327 | 14 k | 6 k | 9.1 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief, Xoph's Blood |
+| 6 | Oracle | Rapid Shot (Projectile) | 3.34 M (cargas; PoB 4.52 M) | 0.9 s | 3301 | 13 k | 6 k | 4.1 | Maligaro's Virtuosity | área | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Maligaro's Virtuosity |
+| 7 | Titan | Explosive Spear (Frenzy-Charged) | 5.24 M (cargas; PoB 5.24 M) | 0.9 s | 4354 | 12 k | 6 k | 4.1 | Sacred Flame | área | 10 s | Grip of Kulemak, Heart of the Well, Sacred Flame, Xoph's Blood |
+| 8 | Shaman | Oil Barrage (Empowered) | 2.34 M (cargas; PoB 3.10 M) | 0.9 s | 3504 | 13 k | 6 k | 8.7 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 9 | Master at Arms | Ice Shards (Shard) | 1.98 M (cargas; PoB 2.67 M) | 1.0 s | 2971 | 17 k | 6 k | 3.8 | Hinekora's Sight | área | sin límite | Blood of the Warrior, Heart of the Well, Hinekora's Sight, Uhtred's Chalice |
+| 10 | Titan | Incinerate (Ignited Ground) | 2.37 M | 1.0 s | 4476 | 12 k | 6 k | 8.7 | Fireflower + Grand Spectrum + Mind Over Matter | área | sin límite | Blackflame, Fireflower, Flesh Crucible, Grand Spectrum |
+| 11 | Witchhunter | Rapid Shot (Projectile) | 2.27 M (cargas; PoB 3.08 M) | 1.0 s | 3018 | 15 k | 6 k | 8.1 | — | área | sin límite | Alpha's Howl, Berek's Respite, Grip of Kulemak, Heart of the Well, Prism of Belief, Thunderstep, Xoph's Blood |
+| 12 | Witchhunter | Oil Barrage (Empowered) | 2.20 M | 1.0 s | 2123 | 17 k | 6 k | 7.3 | Irongrasp | área | 33 s | Alpha's Howl, Astramentis, Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Heart of the Well, Irongrasp, Valako's Vice |
+| 13 | Gemling Legionnaire | Oil Barrage (Empowered) | 2.28 M (cargas; PoB 3.01 M) | 1.0 s | 4406 | 14 k | 7 k | 5.4 | — | área | 22 s | Cradle of Blood, Enfolding Dawn, Heart of the Well, Thunderstep |
+| 14 | Spirit Walker | Rapid Shot (Projectile) | 2.02 M (cargas; PoB 2.75 M) | 1.1 s | 3544 | 14 k | 6 k | 8.8 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 15 | Infiltrator | Explosive Spear (Frenzy-Charged) | 3.76 M (cargas; PoB 3.76 M) | 1.1 s | 2990 | 12 k | 6 k | 4.9 | Sacred Flame | área | 18 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Sacred Flame, Xoph's Blood |
+| 16 | Titan | Oil Barrage (Empowered) | 2.03 M (cargas; PoB 2.67 M) | 1.1 s | 4088 | 12 k | 6 k | 3.9 | Yoke of Suffering | área | 21 s | Berek's Pass, Cradle of Blood, Enfolding Dawn, Grip of Kulemak, Yoke of Suffering |
+| 17 | Spirit Walker | Ice Shards (Shard) | 1.59 M (cargas; PoB 2.15 M) | 1.1 s | 3411 | 14 k | 6 k | 4.5 | — | área | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 18 | Disciple of Varashta | Incinerate (Ignited Ground) | 1.69 M | 1.1 s | 6957 | 14 k | 6 k | 2.8 | — | área | sin límite | Fireflower |
+| 19 | Pathfinder | Oil Barrage (Empowered) | 1.83 M (cargas; PoB 2.42 M) | 1.1 s | 2821 | 17 k | 6 k | 3.8 | Hinekora's Sight | área | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Lavianga's Spirits, The Prisoner's Manacles |
+| 20 | Blood Mage | Oil Barrage (Empowered) | 1.80 M (cargas; PoB 2.39 M) | 1.1 s | 7166 | 14 k | 7 k | 4.7 | Leopold's Applause | área | 29 s | Cradle of Blood, Leopold's Applause |
+| 21 | Gemling Legionnaire | Eviscerate | 1.35 M (cargas; PoB 6.04 M) | 1.1 s | 4260 | 17 k | 6 k | 5.7 | Hinekora's Sight + Sable Edge + Advanced Thaumaturgy | área | 13 s | Alpha's Howl, Cradle of Blood, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Sable Edge |
+| 22 | Spirit Walker | Oil Barrage (Empowered) | 1.75 M (cargas; PoB 2.31 M) | 1.2 s | 3071 | 12 k | 6 k | 3.5 | Yoke of Suffering | área | sin límite | Grip of Kulemak, Heart of the Well, Yoke of Suffering |
+| 23 | Deadeye | Ice Shards (Shard) | 1.58 M (cargas; PoB 2.14 M) | 1.2 s | 3565 | 13 k | 6 k | 3.6 | — | área | sin límite | Grip of Kulemak, Heart of the Well |
+| 24 | Master at Arms | Oil Barrage (Empowered) | 2.08 M (cargas; PoB 2.76 M) | 1.2 s | 3045 | 21 k | 10 k | 8.5 | — | área | sin límite | Alpha's Howl, Enfolding Dawn, Glowswarm, Heart of the Well, Prism of Belief, Uhtred's Chalice, Xoph's Blood |
+| 25 | Invoker | Ice Shards (Shard) | 1.65 M | 1.2 s | 3667 | 14 k | 6 k | 9.5 | — | área | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief, Zerphi's Serape |
+| 26 | Infernalist | Incinerate (Ignited Ground) | 1.56 M | 1.2 s | 6102 | 13 k | 7 k | 3.9 | Heart of the Well + Beidat's Gaze + Pain Attunement | área | sin límite | Fireflower, Flesh Crucible, Heart of the Well |
+| 27 | Blood Mage | Incinerate (Ignited Ground) | 1.52 M | 1.2 s | 6339 | 14 k | 7 k | 2.1 | Radiant Grief | área | sin límite | Radiant Grief, Solerai's Radiance, The Pandemonius |
+| 28 | Stormweaver | Incinerate (Ignited Ground) | 1.60 M | 1.2 s | 7978 | 15 k | 6 k | 2.8 | — | área | sin límite | Fireflower |
+| 29 | Abyssal Lich | Incinerate (Ignited Ground) | 1.56 M | 1.2 s | 7306 | 15 k | 6 k | 8.0 | — | área | sin límite | Fireflower, Prism of Belief |
+| 30 | Lich | Incinerate (Ignited Ground) | 1.63 M | 1.2 s | 4830 | 12 k | 6 k | 2.5 | Radiant Grief | área | sin límite | Fireflower, Radiant Grief |
+| 31 | Warbringer | Ice Shards (Shard) | 1.40 M (cargas; PoB 1.88 M) | 1.3 s | 3423 | 13 k | 6 k | 3.7 | — | área | sin límite | Grip of Kulemak, Heart of the Well |
+| 32 | Smith of Kitava | Oil Barrage (Empowered) | 1.56 M (cargas; PoB 2.06 M) | 1.3 s | 3408 | 12 k | 6 k | 4.6 | — | área | 19 s | Cradle of Blood, Grip of Kulemak |
+| 33 | Pathfinder | Ice Shards (Shard) | 1.45 M (cargas; PoB 1.95 M) | 1.3 s | 3679 | 15 k | 6 k | 8.8 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 34 | Knight | Rapid Shot (Projectile) | 1.70 M (cargas; PoB 2.31 M) | 1.3 s | 3468 | 13 k | 6 k | 9.4 | — | área | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 35 | Pathfinder | Rapid Shot (Projectile) | 1.68 M (cargas; PoB 2.29 M) | 1.3 s | 3640 | 15 k | 6 k | 8.8 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 36 | Knight | Explosive Spear (Frenzy-Charged) | 2.45 M (cargas; PoB 2.45 M) | 1.3 s | 3315 | 12 k | 6 k | 4.9 | Sacred Flame | área | 12 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Sacred Flame, Xoph's Blood |
+| 37 | Smith of Kitava | Ice Shards (Shard) | 1.41 M (cargas; PoB 1.89 M) | 1.3 s | 3587 | 14 k | 6 k | 8.7 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 38 | Chronomancer | Incinerate (Ignited Ground) | 1.31 M | 1.3 s | 6849 | 16 k | 7 k | 8.0 | — | área | sin límite | Fireflower, Prism of Belief |
+| 39 | Infernalist | Oil Barrage (Empowered) | 1.44 M (cargas; PoB 1.90 M) | 1.3 s | 5005 | 14 k | 7 k | 2.0 | Leopold's Applause | área | sin límite | Grip of Kulemak, Leopold's Applause, Soul Mantle |
+| 40 | Stormweaver | Rapid Shot (Projectile) | 1.60 M (cargas; PoB 2.17 M) | 1.3 s | 3291 | 12 k | 6 k | 10.0 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief, The Hallowed Monarch |
 
 ### Daño con defensa (aguanta golpes de 9 k o más)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Blood Mage | Rapid Shot (Projectile) | 827 k | 827 k | 9753 | 23 k | 12 k | 4.9 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 2 | Master at Arms | Perfect Strike | 726 k | 726 k | 3342 | 27 k | 11 k | 9.9 | — | defensa | sin límite | Eshtera's Path, Uhtred's Chalice, Vow of Naoma, Xoph's Blood |
-| 3 | Blood Mage | Earthquake (Aftershock) | 706 k | 1.25 M | 7391 | 26 k | 10 k | 7.7 | Giant's Blood | defensa | 54 s | Cradle of Blood, Doomgate |
-| 4 | Infernalist | Perfect Strike | 576 k | 576 k | 8415 | 27 k | 9 k | 5.3 | Giant's Blood | defensa | sin límite | Xoph's Blood |
-| 5 | Acolyte of Chayula | Gas Arrow (Explosion) | 573 k | 1.46 M | 3215 | 34 k | 11 k | 11.0 | — | defensa | 8 s | Blood of the Warrior, Glowswarm, Grand Spectrum, Rearguard, Uhtred's Chalice, Voltaxic Rift, Vow of Naoma |
-| 6 | Blood Mage | Pestilent Volley (Gas Explosion) | 567 k | 851 k | 8002 | 27 k | 11 k | 5.4 | Glancing Blows | defensa | 9 s | Doomgate, Melting Maelstrom, Xoph's Blood |
-| 7 | Shaman | Perfect Strike | 547 k | 547 k | 6116 | 46 k | 10 k | 4.8 | Giant's Blood | defensa | sin límite | Vow of Naoma, Wondertrap, Xoph's Blood |
-| 8 | Blood Mage | Firestorm (Lightning Bolts) | 533 k | 533 k | 12715 | 208 k | 15 k | 5.0 | — | defensa | sin límite | Cradle of Blood |
-| 9 | Witchhunter | Earthquake (Aftershock) | 530 k | 3.03 M | 3022 | 43 k | 9 k | 9.9 | — | defensa | sin límite | Against the Darkness, Heart of the Well, Perfidy |
-| 10 | Shaman | Rapid Shot (Projectile) | 527 k | 527 k | 13272 | 34 k | 16 k | 5.1 | Ghostwrithe | defensa | sin límite | Ghostwrithe, Heart of the Well, The Hallowed Monarch |
-| 11 | Blood Mage | Perfect Strike | 523 k | 523 k | 7907 | 30 k | 12 k | 5.0 | Giant's Blood | defensa | sin límite | Doomgate, Xoph's Blood |
-| 12 | Lich | Supercharged Slam (Impact) | 521 k | 692 k | 7331 | 36 k | 9 k | 5.8 | Giant's Blood | defensa | 18 s |  |
-| 13 | Blood Mage | Galvanic Rounds (Beam) | 518 k | 1.04 M | 9369 | 23 k | 12 k | 7.1 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 14 | Blood Mage | Viper's Bite (Serpent) | 514 k | 514 k | 7828 | 30 k | 11 k | 7.1 | — | defensa | 10 s | Blood of the Warrior, Cradle of Blood, Doomgate |
-| 15 | Infiltrator | Eviscerate | 510 k (cargas; PoB 1.01 M) | 510 k | 9522 | 23 k | 11 k | 6.5 | Ghostwrithe | defensa | 17 s | Ghostwrithe, Sable Edge, The Hallowed Monarch |
-| 16 | Chronomancer | Earthquake (Aftershock) | 491 k | 867 k | 3851 | 20 k | 10 k | 8.5 | Heart of the Well + Crimson Assault | defensa | sin límite | Cradle of Blood, Heart of the Well, Vow of Naoma |
-| 17 | Pathfinder | Viper's Bite (Serpent) | 484 k | 484 k | 3073 | 51 k | 12 k | 5.5 | Oasis | defensa | 8 s | Blood of the Warrior, Glowswarm, Uhtred's Chalice, Vow of Naoma |
-| 18 | Lich | Viper's Bite (Serpent) | 481 k | 481 k | 11836 | 40 k | 13 k | 5.4 | — | defensa | 8 s | Blood of the Warrior, Ghostwrithe |
-| 19 | Acolyte of Chayula | Repulsion | 454 k | 1.89 M | 12587 | 41 k | 18 k | 2.8 | — | defensa | sin límite | Screamcatcher |
-| 20 | Blood Mage | Ice Shards (Shard) | 452 k | 3.19 M | 10241 | 25 k | 14 k | 7.1 | — | defensa | sin límite | Cradle of Blood |
-| 21 | Disciple of Varashta | Perfect Strike | 432 k | 432 k | 6109 | 17 k | 9 k | 5.2 | — | defensa | sin límite | Xoph's Blood |
-| 22 | Blood Mage | Falling Thunder (Projectile) | 426 k (cargas; PoB 1.86 M) | 4.26 M | 10611 | 24 k | 13 k | 7.3 | — | defensa | 8 s | Cradle of Blood |
-| 23 | Blood Mage | Oil Barrage (Empowered) | 423 k | 1.08 M | 7319 | 20 k | 11 k | 7.1 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 24 | Chronomancer | Viper's Bite (Serpent) | 423 k | 423 k | 6766 | 38 k | 12 k | 8.7 | — | defensa | 8 s | Against the Darkness, Melting Maelstrom |
-| 25 | Abyssal Lich | Viper's Bite (Serpent) | 417 k | 417 k | 8005 | 30 k | 9 k | 5.7 | — | defensa | 10 s | Melting Maelstrom |
-| 26 | Master at Arms | Falling Thunder (Projectile) | 411 k (cargas; PoB 1.82 M) | 4.11 M | 3488 | 25 k | 12 k | 5.3 | — | defensa | 8 s | Blood of the Warrior, Uhtred's Chalice |
-| 27 | Gemling Legionnaire | Falling Thunder (Projectile) | 406 k (cargas; PoB 958 k) | 4.06 M | 3208 | 29 k | 13 k | 4.8 | Adaptive Capability + Enhanced Effectiveness + Oasis | defensa | 8 s | Blood of the Warrior, Glowswarm, Uhtred's Chalice, Vow of Naoma, Xoph's Blood |
-| 28 | Oracle | Rapid Shot (Projectile) | 406 k | 406 k | 10921 | 28 k | 13 k | 3.2 | Ghostwrithe | defensa | sin límite | Doedre's Damning, Ghostwrithe, Heart of the Well, Vestige of Darkness |
-| 29 | Witchhunter | Earthshatter (Explosion) | 404 k | 1.03 M | 2862 | 84 k | 10 k | 6.9 | Giant's Blood | defensa | 14 s | Heart of the Well, Perfidy |
-| 30 | Lich | Flameblast | 401 k | 401 k | 12134 | 29 k | 15 k | 3.9 | — | defensa | 11 s | Lavianga's Spirits |
-| 31 | Infernalist | Earthquake (Aftershock) | 401 k | 709 k | 8109 | 42 k | 11 k | 7.1 | Giant's Blood | defensa | sin límite | Cloak of Defiance, Cradle of Blood |
-| 32 | Lich | Incinerate (Ignited Ground) | 394 k | 3.94 M | 12849 | 30 k | 16 k | 2.9 | — | defensa | sin límite |  |
-| 33 | Infernalist | Falling Thunder (Projectile) | 391 k (cargas; PoB 1.54 M) | 3.91 M | 12645 | 28 k | 15 k | 5.5 | — | defensa | 8 s |  |
-| 34 | Disciple of Varashta | Viper's Bite (Serpent) | 390 k | 390 k | 8631 | 33 k | 10 k | 5.4 | — | defensa | 8 s |  |
-| 35 | Lich | Spiral Volley | 387 k (cargas; PoB 440 k) | 3.87 M | 9148 | 19 k | 9 k | 5.7 | — | un objetivo | 11 s | Cradle of Blood |
-| 36 | Lich | Falling Thunder (Projectile) | 384 k (cargas; PoB 1.66 M) | 3.84 M | 7888 | 20 k | 9 k | 5.2 | — | defensa | 9 s | Blood of the Warrior, Melting Maelstrom |
-| 37 | Chronomancer | Sunder (Wave) | 381 k | 381 k | 6582 | 50 k | 13 k | 7.5 | Giant's Blood | defensa | sin límite | Cloak of Defiance, Cradle of Blood |
-| 38 | Infernalist | Viper's Bite (Serpent) | 381 k | 381 k | 8573 | 31 k | 11 k | 5.2 | — | defensa | 8 s | Cloak of Defiance, Melting Maelstrom |
-| 39 | Shaman | Gathering Storm (Perfect Dash) | 380 k | 671 k | 6797 | 23 k | 11 k | 4.5 | — | defensa | sin límite | Veilpiercer, Vestige of Darkness, Xoph's Blood |
-| 40 | Blood Mage | Eviscerate | 376 k (cargas; PoB 383 k) | 376 k | 10597 | 39 k | 14 k | 8.4 | — | defensa | sin límite | Astramentis, Cradle of Blood, Doomgate |
+| 1 | Master at Arms | Spiral Volley | 4.66 M (cargas; PoB 4.88 M) | 2.9 s | 2480 | 24 k | 11 k | 8.9 | Darkray Vectors + Megalomaniac + Mind Over Matter | defensa | 8 s | Blood of the Warrior, Darkray Vectors, Enfolding Dawn, Eshtera's Path, Flesh Crucible, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Megalomaniac, Spinehail, Uhtred's Chalice, Yoke of Suffering |
+| 2 | Acolyte of Chayula | Viper Strike | 3.69 M | 11.1 s | 3957 | 32 k | 12 k | 3.9 | Heart of the Well + Chayula's Gift | defensa | sin límite | Cloak of Flame, Doomgate, Heart of the Well |
+| 3 | Blood Mage | Perfect Strike | 3.68 M | 43.1 s | 9136 | 20 k | 11 k | 4.4 | — | defensa | 46 s | Flesh Crucible, Heart of the Well |
+| 4 | Chronomancer | Perfect Strike | 3.24 M | 46.3 s | 4437 | 42 k | 11 k | 4.0 | Treefingers | defensa | sin límite | Blackflame, Blood of the Warrior, Flesh Crucible, Lavianga's Spirits, Svalinn, Treefingers |
+| 5 | Chronomancer | Earthquake (Aftershock) | 3.03 M | 14.5 s | 3452 | 18 k | 9 k | 9.9 | Giant's Blood | defensa | 10 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 6 | Master at Arms | Snipe (Explosion) | 2.97 M | 5.5 s | 3692 | 34 k | 15 k | 7.8 | — | defensa | 21 s | Asphyxia's Wrath, Grip of Kulemak, Prism of Belief, Uhtred's Chalice |
+| 7 | Disciple of Varashta | Spiral Volley | 2.95 M (cargas; PoB 4.16 M) | 3.0 s | 8617 | 26 k | 12 k | 4.5 | — | defensa | 8 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Voltaxic Rift |
+| 8 | Acolyte of Chayula | Cross Slash (Shockwave) | 2.74 M | 12.4 s | 5082 | 20 k | 9 k | 8.9 | Kaom's Heart | defensa | 26 s | Blood of the Warrior, Grip of Kulemak, Kaom's Heart, Lavianga's Spirits, Prism of Belief |
+| 9 | Gemling Legionnaire | Wing Blast (Shockwave) | 2.73 M (cargas; PoB 2.77 M) | 8.3 s | 5748 | 22 k | 10 k | 9.5 | — | defensa | 18 s | Heart of the Well, Prism of Belief |
+| 10 | Acolyte of Chayula | Viper's Bite (Serpent) | 2.72 M (cargas; PoB 3.00 M) | 9.7 s | 6783 | 64 k | 13 k | 3.5 | — | defensa | 10 s | Blood of the Warrior, Grip of Kulemak, Melting Maelstrom |
+| 11 | Chronomancer | Spiral Volley | 2.69 M (cargas; PoB 3.76 M) | 3.0 s | 6153 | 29 k | 14 k | 4.5 | — | defensa | 9 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Voltaxic Rift |
+| 12 | Infernalist | Perfect Strike | 2.52 M | 37.5 s | 8478 | 28 k | 11 k | 3.8 | Treefingers | defensa | sin límite | Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism Guardian, Treefingers |
+| 13 | Chronomancer | Snipe (Explosion) | 2.50 M | 9.5 s | 7310 | 55 k | 13 k | 3.3 | Hinekora's Sight + Heart of the Well + Phased Form | defensa | sin límite | Heart of the Well, Hinekora's Sight, Rearguard, Silks of Veneration |
+| 14 | Shaman | Explosive Spear (Frenzy-Charged) | 2.45 M | 1.9 s | 7777 | 40 k | 10 k | 5.1 | Megalomaniac + Wisdom of the Maji | defensa | sin límite | Heart of the Well, Megalomaniac, Xoph's Blood |
+| 15 | Lich | Snipe (Explosion) | 2.28 M | 5.2 s | 8144 | 29 k | 12 k | 3.3 | Mind Over Matter | defensa | 29 s | Asphyxia's Wrath, Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, Silks of Veneration |
+| 16 | Master at Arms | Viper's Bite (Serpent) | 2.25 M (cargas; PoB 2.42 M) | 10.7 s | 2602 | 41 k | 10 k | 4.9 | Kaom's Heart | defensa | 9 s | Berek's Pass, Blood of the Warrior, Essentia Sanguis, Heart of the Well, Kaom's Heart, Prism Guardian, The Bringer of Rain, Uhtred's Chalice |
+| 17 | Blood Mage | Explosive Spear (Frenzy-Charged) | 2.21 M (cargas; PoB 2.21 M) | 1.7 s | 7844 | 29 k | 11 k | 3.9 | — | defensa | 28 s | Doomgate, Heart of the Well, Xoph's Blood |
+| 18 | Disciple of Varashta | Explosive Spear (Frenzy-Charged) | 2.17 M | 2.0 s | 7379 | 43 k | 10 k | 9.0 | Heart of the Well | defensa | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 19 | Witchhunter | Snipe (Explosion) | 2.10 M | 10.0 s | 3192 | 38 k | 9 k | 9.0 | — | defensa | 37 s | Grip of Kulemak, Heart of the Well, Prism of Belief, Rearguard |
+| 20 | Master at Arms | Oil Barrage (Empowered) | 2.08 M (cargas; PoB 2.76 M) | 1.2 s | 3045 | 21 k | 10 k | 8.5 | — | área | sin límite | Alpha's Howl, Enfolding Dawn, Glowswarm, Heart of the Well, Prism of Belief, Uhtred's Chalice, Xoph's Blood |
+| 21 | Stormweaver | Spiral Volley | 2.01 M (cargas; PoB 2.68 M) | 3.4 s | 7640 | 33 k | 12 k | 7.7 | Heart of the Well | defensa | 19 s | Against the Darkness, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Rearguard, Voltaxic Rift |
+| 22 | Gemling Legionnaire | Earthshatter (Explosion) | 1.98 M | 10.0 s | 5852 | 21 k | 9 k | 4.5 | — | defensa | 19 s | Flesh Crucible, Heart of the Well, Kaom's Roots |
+| 23 | Abyssal Lich | Sunder (Wave) | 1.91 M | 29.1 s | 6511 | 20 k | 10 k | 9.3 | — | defensa | 20 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Prism of Belief |
+| 24 | Lich | Pestilent Volley (Gas Explosion) | 1.89 M (cargas; PoB 2.20 M) | 5.6 s | 9721 | 29 k | 13 k | 9.3 | Yoke of Suffering | defensa | 7 s | Heart of the Well, Melting Maelstrom, Prism of Belief, Yoke of Suffering |
+| 25 | Disciple of Varashta | Snipe (Explosion) | 1.83 M | 9.5 s | 8253 | 40 k | 11 k | 9.5 | Heart of the Well | defensa | sin límite | Blood of the Warrior, Eshtera's Path, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Rearguard, Silks of Veneration, The Hallowed Monarch |
+| 26 | Invoker | Comet (Fire-Infused) | 1.79 M | 13.7 s | 10355 | 29 k | 14 k | 8.5 | — | defensa | 9 s | Grip of Kulemak, Lavianga's Spirits, Prism of Belief, Xoph's Blood |
+| 27 | Infernalist | Earthquake (Aftershock) | 1.78 M | 6.9 s | 7166 | 22 k | 12 k | 5.5 | Giant's Blood | defensa | 52 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, The Hallowed Monarch |
+| 28 | Stormweaver | Perfect Strike | 1.76 M | 38.8 s | 9583 | 67 k | 15 k | 3.7 | Treefingers | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, Prism Guardian, Silks of Veneration, Treefingers |
+| 29 | Acolyte of Chayula | Detonate Dead | 1.74 M (cadáver; PoB 4.30 M) | 11.7 s | 4503 | 24 k | 9 k | 4.0 | — | defensa | 9 s | Grip of Kulemak, Heart of the Well, Melting Maelstrom |
+| 30 | Shaman | Spiral Volley | 1.71 M (cargas; PoB 2.05 M) | 3.3 s | 5964 | 22 k | 10 k | 6.0 | Megalomaniac + Wisdom of the Maji + Crimson Assault | defensa | 11 s | Asphyxia's Wrath, Blood of the Warrior, Cradle of Blood, Flesh Crucible, Grip of Kulemak, Megalomaniac |
+| 31 | Oracle | Spiral Volley | 1.70 M (cargas; PoB 2.14 M) | 3.4 s | 6401 | 24 k | 10 k | 3.5 | — | defensa | 14 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 32 | Chronomancer | Viper's Bite (Serpent) | 1.70 M (cargas; PoB 1.88 M) | 10.0 s | 5611 | 39 k | 14 k | 6.7 | — | defensa | 11 s | Cradle of Blood, Heart of the Well |
+| 33 | Blood Mage | Viper's Bite (Serpent) | 1.68 M (cargas; PoB 1.94 M) | 8.4 s | 8628 | 29 k | 9 k | 10.5 | Bursting Decay | área | 8 s | Bursting Decay, Heart of the Well, Silks of Veneration |
+| 34 | Abyssal Lich | Explosive Spear (Frenzy-Charged) | 1.67 M | 2.1 s | 8399 | 32 k | 10 k | 3.9 | Megalomaniac | defensa | sin límite | Doomgate, Megalomaniac, Xoph's Blood |
+| 35 | Stormweaver | Comet (Fire-Infused) | 1.65 M | 12.2 s | 10332 | 27 k | 14 k | 7.7 | — | defensa | 14 s | Blood of the Warrior, Grip of Kulemak, Melting Maelstrom, Prism of Belief, Xoph's Blood |
+| 36 | Oracle | Gathering Storm (Perfect Dash) | 1.61 M | 16.0 s | 6160 | 21 k | 10 k | 9.6 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 37 | Disciple of Varashta | Viper's Bite (Serpent) | 1.60 M (cargas; PoB 1.73 M) | 10.7 s | 10735 | 54 k | 15 k | 3.0 | Ghostwrithe | defensa | 9 s | Ghostwrithe, Hinekora's Sight |
+| 38 | Invoker | Viper's Bite (Serpent) | 1.56 M (cargas; PoB 1.75 M) | 9.6 s | 7014 | 44 k | 9 k | 4.2 | Tetzlapokal's Desire | defensa | 8 s | Heart of the Well, Hinekora's Sight, Melting Maelstrom, Tetzlapokal's Desire |
+| 39 | Stormweaver | Snipe (Explosion) | 1.55 M | 5.1 s | 6103 | 29 k | 10 k | 8.4 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Prism of Belief, Rearguard |
+| 40 | Disciple of Varashta | Comet (Fire-Infused) | 1.54 M | 13.0 s | 11674 | 37 k | 16 k | 8.7 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Prism of Belief, Xoph's Blood |
 
 ### Inmortal (golpe máximo, DPS ≥ 100 k)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Chronomancer | Eviscerate | 131 k (cargas; PoB 240 k) | 131 k | 13877 | 98 k | 25 k | 6.4 | Giant's Blood | defensa | 37 s | Astramentis, Ghostwrithe |
-| 2 | Chronomancer | Incinerate (Ignited Ground) | 241 k | 2.41 M | 13068 | 44 k | 23 k | 2.9 | Phased Form | defensa | sin límite |  |
-| 3 | Chronomancer | Detonate Dead | 137 k (cadáver; PoB 696 k) | 473 k | 12242 | 42 k | 22 k | 4.8 | — | defensa | 8 s | Cradle of Blood |
-| 4 | Chronomancer | Frostbolt (Explosion) | 110 k | 250 k | 11815 | 41 k | 21 k | 3.2 | — | defensa | 7 s | Melting Maelstrom |
-| 5 | Lich | Earthquake (Aftershock) | 313 k | 1.54 M | 14734 | 39 k | 21 k | 7.1 | Giant's Blood | defensa | sin límite | Cradle of Blood, Ghostwrithe |
-| 6 | Chronomancer | Pestilent Volley (Gas Explosion) | 269 k | 403 k | 11890 | 59 k | 20 k | 5.3 | Phased Form | defensa | 8 s | Doomgate, Melting Maelstrom |
-| 7 | Infernalist | Comet (Fire-Infused) | 318 k | 1.32 M | 13924 | 35 k | 20 k | 5.0 | — | defensa | 8 s | Cradle of Blood, Xoph's Blood |
-| 8 | Infernalist | Bitter Dead (Core) | 164 k (cadáver; PoB 1.31 M) | 164 k | 15162 | 37 k | 20 k | 3.1 | Beidat's Gaze | defensa | sin límite |  |
-| 9 | Acolyte of Chayula | Enfeeble | 261 k | 2.10 M | 13051 | 40 k | 19 k | 3.4 | — | defensa | 11 s | Melting Maelstrom |
-| 10 | Acolyte of Chayula | Vulnerability | 270 k | 2.04 M | 13153 | 40 k | 19 k | 3.1 | — | defensa | 10 s | Melting Maelstrom, Screamcatcher |
-| 11 | Infernalist | Living Bomb | 295 k | 670 k | 14167 | 35 k | 19 k | 5.1 | — | defensa | 7 s | Cradle of Blood |
-| 12 | Lich | Ember Fusillade (Projectile) | 182 k | 182 k | 12879 | 35 k | 18 k | 5.0 | — | defensa | 10 s | Cradle of Blood |
-| 13 | Lich | Ball Lightning (Fire-Infused) | 206 k | 206 k | 12868 | 35 k | 18 k | 5.0 | — | defensa | 15 s | Cradle of Blood |
-| 14 | Infernalist | Flameblast | 268 k | 268 k | 13680 | 34 k | 18 k | 3.1 | — | defensa | 23 s |  |
-| 15 | Disciple of Varashta | Viper's Bite (Serpent) | 118 k | 118 k | 14602 | 43 k | 18 k | 5.7 | Mind Over Matter | defensa | 9 s | Ghostwrithe |
-| 16 | Acolyte of Chayula | Repulsion | 454 k | 1.89 M | 12587 | 41 k | 18 k | 2.8 | — | defensa | sin límite | Screamcatcher |
-| 17 | Shaman | Rapid Shot (Projectile) | 356 k | 356 k | 15509 | 37 k | 18 k | 8.6 | Grand Spectrum | defensa | sin límite | Ghostwrithe, Grand Spectrum |
-| 18 | Lich | Elemental Storm (Fire) | 176 k | 199 k | 12381 | 34 k | 18 k | 2.9 | — | defensa | sin límite |  |
-| 19 | Stormweaver | Eviscerate | 131 k (cargas; PoB 255 k) | 131 k | 13877 | 60 k | 18 k | 6.4 | Giant's Blood | defensa | sin límite | Astramentis, Ghostwrithe |
-| 20 | Lich | Viper's Bite (Serpent) | 140 k | 140 k | 12503 | 51 k | 17 k | 5.5 | Mind Over Matter | defensa | 12 s | Blood of the Warrior, Doomgate |
-| 21 | Shaman | Galvanic Rounds (Beam) | 316 k | 632 k | 15219 | 36 k | 17 k | 6.6 | Ghostwrithe | defensa | sin límite | Ghostwrithe, Heart of the Well, Lavianga's Spirits |
-| 22 | Infernalist | Ice Nova (Cold-Infused) | 180 k | 1.54 M | 12308 | 31 k | 17 k | 8.1 | — | defensa | 10 s | Against the Darkness, Cradle of Blood |
-| 23 | Disciple of Varashta | Eviscerate | 170 k (cargas; PoB 240 k) | 170 k | 13742 | 64 k | 17 k | 5.1 | Ghostwrithe | defensa | 36 s | Ghostwrithe |
-| 24 | Disciple of Varashta | Incinerate (Ignited Ground) | 270 k | 2.70 M | 13324 | 39 k | 17 k | 2.9 | — | defensa | sin límite |  |
-| 25 | Lich | Apocalypse (Meteor) | 142 k | 142 k | 13240 | 32 k | 17 k | 3.0 | — | defensa | sin límite |  |
-| 26 | Chronomancer | Falling Thunder (Projectile) | 278 k (cargas; PoB 1.02 M) | 2.78 M | 11041 | 32 k | 17 k | 5.2 | Phased Form | defensa | 8 s | Melting Maelstrom |
-| 27 | Infernalist | Firestorm (Lightning Bolts) | 287 k | 287 k | 14616 | 31 k | 17 k | 4.0 | — | defensa | sin límite | Lavianga's Spirits |
-| 28 | Blood Mage | Despair | 225 k | 1.93 M | 12293 | 221 k | 16 k | 5.1 | — | defensa | 33 s | Cradle of Blood, Idol of Uldurn |
-| 29 | Oracle | Eviscerate | 191 k (cargas; PoB 312 k) | 191 k | 13204 | 78 k | 16 k | 8.4 | Giant's Blood | defensa | 30 s | Astramentis, Cradle of Blood, Ghostwrithe |
-| 30 | Lich | Incinerate (Ignited Ground) | 394 k | 3.94 M | 12849 | 30 k | 16 k | 2.9 | — | defensa | sin límite |  |
-| 31 | Disciple of Varashta | Pestilent Volley (Gas Explosion) | 273 k | 409 k | 10914 | 51 k | 16 k | 5.1 | Mind Over Matter | defensa | 9 s | Doomgate, Melting Maelstrom, Xoph's Blood |
-| 32 | Lich | Skyfall | 210 k | 726 k | 12886 | 31 k | 16 k | 2.6 | — | defensa | sin límite | Screamcatcher |
-| 33 | Stormweaver | Incinerate (Ignited Ground) | 295 k | 2.95 M | 12718 | 30 k | 16 k | 2.9 | — | defensa | sin límite |  |
-| 34 | Chronomancer | Killing Palm | 194 k | 194 k | 8808 | 33 k | 15 k | 5.7 | — | defensa | sin límite |  |
-| 35 | Oracle | Perforate (Sand Disks) | 269 k | 269 k | 13202 | 35 k | 15 k | 9.7 | — | defensa | sin límite | Cradle of Blood, Ghostwrithe, The Hallowed Monarch, Zaida's Longevity |
-| 36 | Lich | Flameblast | 360 k | 360 k | 12184 | 29 k | 15 k | 3.9 | Mind Over Matter | defensa | 10 s | Lavianga's Spirits |
-| 37 | Disciple of Varashta | Firestorm (Lightning Bolts) | 275 k | 275 k | 11867 | 34 k | 15 k | 3.8 | — | defensa | sin límite | Lavianga's Spirits |
-| 38 | Abyssal Lich | Living Bomb | 272 k | 546 k | 11981 | 29 k | 15 k | 6.1 | Heart of the Well | defensa | 8 s | Cradle of Blood, Heart of the Well |
-| 39 | Lich | Spiral Volley | 208 k (cargas; PoB 231 k) | 2.08 M | 11111 | 45 k | 15 k | 5.3 | — | defensa | sin límite | Cradle of Blood, Rearguard |
-| 40 | Abyssal Lich | Flameblast | 288 k | 288 k | 12144 | 29 k | 15 k | 3.1 | — | defensa | 20 s |  |
+| 1 | Chronomancer | Incinerate (Ignited Ground) | 453 k | 3.5 s | 13702 | 51 k | 27 k | 3.9 | — | defensa | sin límite | Heart of the Well |
+| 2 | Infernalist | Ball Lightning (Fire-Infused) | 352 k | 21.7 s | 16922 | 46 k | 24 k | 9.1 | — | defensa | 8 s | Heart of the Well, Prism of Belief |
+| 3 | Infernalist | Essence Drain (Damage over Time) | 123 k | 260.7 s | 14282 | 44 k | 24 k | 7.9 | — | defensa | sin límite | Prism of Belief |
+| 4 | Infernalist | Profane Ritual | 158 k | 75.8 s | 14282 | 44 k | 24 k | 7.9 | — | defensa | sin límite | Prism of Belief |
+| 5 | Chronomancer | Living Bomb | 435 k | 7.2 s | 11050 | 46 k | 24 k | 10.9 | — | defensa | 8 s | Cradle of Blood, Heart of the Well, Prism of Belief |
+| 6 | Lich | Shadow Extraction (Backstab) | 412 k (cargas; PoB 486 k) | 10.1 s | 15476 | 45 k | 23 k | 5.4 | Rathpith Globe | defensa | sin límite | Heart of the Well, Rathpith Globe |
+| 7 | Infernalist | Spiral Volley | 586 k (cargas; PoB 660 k) | 4.7 s | 15700 | 60 k | 23 k | 2.7 | Ghostwrithe | defensa | 24 s | Ghostwrithe, Rearguard |
+| 8 | Lich | Elemental Storm (Fire) | 466 k | 41.5 s | 13679 | 42 k | 22 k | 4.1 | — | defensa | sin límite | Heart of the Well |
+| 9 | Blood Mage | Apocalypse (Meteor) | 315 k | 29.2 s | 12744 | 221 k | 21 k | 5.1 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 10 | Blood Mage | Despair | 498 k | 4.5 s | 12990 | 170 k | 21 k | 10.9 | — | defensa | 8 s | Cradle of Blood, Heart of the Well, Prism of Belief, Windscream |
+| 11 | Acolyte of Chayula | Temporal Chains | 706 k | 3.4 s | 13886 | 43 k | 21 k | 9.9 | — | defensa | 11 s | Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 12 | Disciple of Varashta | Pestilent Volley (Gas Explosion) | 1.01 M | 10.0 s | 12937 | 46 k | 21 k | 8.9 | Ghostwrithe | defensa | 10 s | Ghostwrithe, Heart of the Well, Prism of Belief, Xoph's Blood |
+| 13 | Infernalist | Perfect Strike | 647 k | 37.6 s | 12736 | 37 k | 20 k | 3.3 | Ghostwrithe | defensa | sin límite | Blood of the Warrior, Chober Chaber, Flesh Crucible, Ghostwrithe, Grip of Kulemak, Lavianga's Spirits |
+| 14 | Lich | Spiral Volley | 795 k (cargas; PoB 911 k) | 4.1 s | 11948 | 48 k | 20 k | 9.7 | — | defensa | sin límite | Blood of the Warrior, Bursting Decay, Lavianga's Spirits, Silks of Veneration |
+| 15 | Blood Mage | Firestorm (Lightning Bolts) | 504 k | 260.0 s | 12384 | 221 k | 20 k | 5.0 | — | defensa | sin límite | Cradle of Blood |
+| 16 | Stormweaver | Elemental Weakness | 257 k | 8.4 s | 12913 | 37 k | 19 k | 9.4 | Ghostwrithe | defensa | sin límite | Ghostwrithe, Heart of the Well, Lavianga's Spirits, Prism of Belief, The Watcher in the Dark |
+| 17 | Disciple of Varashta | Rapid Shot (Projectile) | 432 k (cargas; PoB 582 k) | 8.8 s | 14314 | 48 k | 19 k | 4.5 | Ghostwrithe | defensa | sin límite | Ancestral Arbalest, Ghostwrithe, Heart of the Well, The Hallowed Monarch |
+| 18 | Lich | Shadow Assault (Shade Dash) | 358 k (cargas; PoB 411 k) | 11.5 s | 12096 | 54 k | 19 k | 3.0 | Price of Power | defensa | sin límite | Doomgate |
+| 19 | Infernalist | Elemental Storm (Fire) | 459 k | 47.1 s | 12477 | 35 k | 19 k | 2.8 | — | defensa | sin límite | Yoke of Suffering |
+| 20 | Stormweaver | Rapid Shot (Projectile) | 843 k (cargas; PoB 1.13 M) | 4.5 s | 12802 | 38 k | 18 k | 5.5 | Ghostwrithe | defensa | sin límite | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, The Hallowed Monarch |
+| 21 | Master at Arms | Void Illusion | 414 k (voltereta; PoB 1.80 M) | 16.5 s | 5049 | 40 k | 18 k | 3.6 | Kaom's Heart | defensa | sin límite | Kaom's Heart, Sable Edge, Uhtred's Chalice |
+| 22 | Abyssal Lich | Firestorm (Lightning Bolts) | 503 k | 260.0 s | 11915 | 34 k | 18 k | 8.8 | — | defensa | sin límite | Lavianga's Spirits, Prism of Belief |
+| 23 | Blood Mage | Spiral Volley | 1.13 M (cargas; PoB 1.30 M) | 3.3 s | 11143 | 221 k | 17 k | 8.0 | Against the Darkness | defensa | 18 s | Against the Darkness, Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Rearguard |
+| 24 | Acolyte of Chayula | Viper Strike | 1.80 M | 11.9 s | 10219 | 60 k | 17 k | 5.3 | — | defensa | sin límite | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Lavianga's Spirits, Zaida's Longevity |
+| 25 | Oracle | Eviscerate | 1.32 M (cargas; PoB 2.50 M) | 2.7 s | 12961 | 40 k | 17 k | 8.1 | Heart of the Well | defensa | 12 s | Eshtera's Path, Ghostwrithe, Heart of the Well, Sable Edge, Yoke of Suffering |
+| 26 | Chronomancer | Rapid Shot (Projectile) | 661 k (cargas; PoB 889 k) | 5.7 s | 8120 | 38 k | 17 k | 4.9 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, The Hallowed Monarch |
+| 27 | Acolyte of Chayula | Vulnerability | 783 k | 3.7 s | 13823 | 36 k | 17 k | 10.0 | — | defensa | 8 s | Cradle of Blood, Prism of Belief, Screamcatcher |
+| 28 | Chronomancer | Detonating Arrow (Explosion) | 922 k | 28.0 s | 11345 | 33 k | 17 k | 7.8 | — | defensa | sin límite | Asphyxia's Wrath, Prism of Belief, The Flame of Hope |
+| 29 | Master at Arms | Viper's Bite (Serpent) | 1.75 M (cargas; PoB 1.91 M) | 10.4 s | 3757 | 52 k | 17 k | 4.9 | Manifold Master | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Uhtred's Chalice |
+| 30 | Blood Mage | Shadow Assault (Shade Dash) | 306 k (cargas; PoB 342 k) | 13.1 s | 11998 | 221 k | 17 k | 6.2 | Against the Darkness | defensa | sin límite | Against the Darkness, Doomgate |
+| 31 | Abyssal Lich | Oil Barrage (Empowered) | 740 k (cargas; PoB 963 k) | 3.5 s | 12541 | 32 k | 17 k | 2.9 | — | defensa | sin límite |  |
+| 32 | Oracle | Gas Grenade (Gas Cloud) | 690 k | 27.1 s | 11319 | 41 k | 16 k | 10.7 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood, Ghostwrithe, Grip of Kulemak, Prism of Belief, The Hallowed Monarch |
+| 33 | Disciple of Varashta | Comet (Fire-Infused) | 1.54 M | 13.0 s | 11674 | 37 k | 16 k | 8.7 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Prism of Belief, Xoph's Blood |
+| 34 | Disciple of Varashta | Walking Calamity (Large Meteor) | 946 k (gloria; PoB 1.27 M) | 18.0 s | 11382 | 37 k | 16 k | 9.1 | — | defensa | sin límite | Heart of the Well, Prism of Belief |
+| 35 | Invoker | Void Illusion | 1.14 M (voltereta; PoB 2.98 M) | 11.3 s | 11807 | 39 k | 16 k | 4.5 | — | defensa | sin límite | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 36 | Chronomancer | Perfect Strike | 1.03 M | 37.7 s | 8110 | 37 k | 16 k | 3.9 | — | defensa | sin límite | Chober Chaber, Flesh Crucible, Heart of the Well, Silks of Veneration |
+| 37 | Oracle | Armour Piercing Rounds (Projectile) | 1.50 M (cargas; PoB 1.96 M) | 3.6 s | 12572 | 39 k | 16 k | 5.6 | Ghostwrithe | defensa | sin límite | Cradle of Blood, Ghostwrithe, Maligaro's Virtuosity, The Hallowed Monarch |
+| 38 | Infernalist | Comet (Fire-Infused) | 814 k | 15.2 s | 12068 | 30 k | 16 k | 9.3 | Mind Over Matter | defensa | 46 s | Flesh Crucible, Melting Maelstrom, Safrin's Resolve, Xoph's Blood |
+| 39 | Master at Arms | Spiral Volley | 2.03 M (cargas; PoB 2.13 M) | 2.6 s | 3866 | 48 k | 16 k | 3.0 | — | defensa | 10 s | Grip of Kulemak, Rearguard, Uhtred's Chalice |
+| 40 | Blood Mage | Wing Blast (Shockwave) | 1.41 M | 12.5 s | 10421 | 208 k | 15 k | 5.1 | — | defensa | 16 s | Cradle of Blood |
 
-## Presupuesto 10–50 div (2199 builds)
+## Presupuesto 10–50 div (2694 builds)
 
 ### Un objetivo (jefes)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Lich | Viper's Bite (Serpent) | 4.71 M | 4.71 M | 6243 | 13 k | 7 k | 27.1 | — | un objetivo | 10 s | Blood of the Warrior |
-| 2 | Oracle | Oil Barrage (Empowered) | 4.32 M | 10.99 M | 6700 | 16 k | 7 k | 29.9 | Maligaro's Virtuosity | un objetivo | sin límite | Cradle of Blood, Ghostwrithe, Grand Spectrum, Maligaro's Virtuosity |
-| 3 | Oracle | Perfect Strike | 4.30 M | 4.30 M | 4052 | 13 k | 6 k | 24.2 | Maligaro's Virtuosity | un objetivo | sin límite | Astramentis, Maligaro's Virtuosity, Vow of Naoma |
-| 4 | Blood Mage | Rapid Shot (Projectile) | 3.66 M | 3.66 M | 6781 | 13 k | 6 k | 25.2 | — | un objetivo | sin límite | Blood of the Warrior, Cradle of Blood |
-| 5 | Titan | Hammer of the Gods | 3.48 M (gloria; PoB 5.99 M) | 34.80 M | 4916 | 13 k | 6 k | 25.9 | Apron of Emiran | área | sin límite | Apron of Emiran, Cradle of Blood |
-| 6 | Acolyte of Chayula | Viper's Bite (Serpent) | 3.46 M | 3.46 M | 3709 | 20 k | 6 k | 30.0 | Bursting Decay | un objetivo | 12 s | Blood of the Warrior, Bursting Decay, Melting Maelstrom, Vow of Naoma |
-| 7 | Invoker | Pestilent Volley (Gas Explosion) | 3.40 M | 5.10 M | 3294 | 13 k | 6 k | 24.1 | Sacred Flame | un objetivo | 7 s | Blood of the Warrior, Heart of the Well, Kaom's Roots, Melting Maelstrom, Sacred Flame, Vow of Naoma |
-| 8 | Acolyte of Chayula | Perfect Strike | 3.32 M | 3.32 M | 4097 | 21 k | 6 k | 28.9 | Giant's Blood | un objetivo | sin límite | Vow of Naoma |
-| 9 | Disciple of Varashta | Perfect Strike | 3.30 M | 3.30 M | 6032 | 15 k | 6 k | 24.6 | Giant's Blood | un objetivo | sin límite | Sacred Flame, Silks of Veneration |
-| 10 | Blood Mage | Viper's Bite (Serpent) | 3.29 M | 3.29 M | 5515 | 11 k | 7 k | 26.9 | — | un objetivo | 9 s | Atsak's Sight, Blood of the Warrior, Cradle of Blood |
-| 11 | Acolyte of Chayula | Earthquake (Aftershock) | 3.19 M | 16.92 M | 3995 | 20 k | 6 k | 28.6 | Giant's Blood | un objetivo | 18 s | Vow of Naoma |
-| 12 | Acolyte of Chayula | Galvanic Rounds (Beam) | 3.13 M | 6.26 M | 4057 | 12 k | 6 k | 25.1 | Eternal Youth | un objetivo | sin límite |  |
-| 13 | Blood Mage | Earthquake (Aftershock) | 3.12 M | 10.81 M | 6695 | 13 k | 7 k | 27.4 | Giant's Blood | un objetivo | 9 s | Cradle of Blood, Sacred Flame |
-| 14 | Shaman | Perfect Strike | 3.11 M | 3.11 M | 4410 | 18 k | 6 k | 29.0 | Giant's Blood | un objetivo | sin límite | Xoph's Blood |
-| 15 | Titan | Perfect Strike | 3.05 M | 3.05 M | 4302 | 18 k | 6 k | 34.1 | Giant's Blood | un objetivo | sin límite | Grand Spectrum, Heart of the Well, Kaom's Roots, Xoph's Blood |
-| 16 | Blood Mage | Pestilent Volley (Gas Explosion) | 2.97 M | 4.45 M | 6652 | 13 k | 8 k | 27.3 | Glancing Blows | un objetivo | 8 s | Cradle of Blood, Sacred Flame |
-| 17 | Titan | Sunder (Wave) | 2.90 M | 2.90 M | 4593 | 30 k | 7 k | 31.0 | Giant's Blood | defensa | 9 s | Apron of Emiran, Cradle of Blood |
-| 18 | Oracle | Ice Shards (Shard) | 2.89 M | 21.80 M | 5462 | 14 k | 6 k | 23.5 | Maligaro's Virtuosity | área | sin límite | Maligaro's Virtuosity |
-| 19 | Titan | Earthquake (Aftershock) | 2.86 M | 5.75 M | 6235 | 18 k | 6 k | 28.6 | Giant's Blood | un objetivo | 17 s | Cradle of Blood, Gifts from Above, Heart of the Well, Kaom's Heart, Kaom's Roots |
-| 20 | Blood Mage | Perfect Strike | 2.85 M | 2.85 M | 6279 | 12 k | 6 k | 23.4 | Giant's Blood | un objetivo | sin límite | Atsak's Sight, Sacred Flame |
-| 21 | Abyssal Lich | Perfect Strike | 2.80 M | 2.80 M | 4502 | 17 k | 6 k | 29.4 | Giant's Blood | un objetivo | sin límite | Heart of the Well, Xoph's Blood |
-| 22 | Assassin | Viper's Bite (Serpent) | 2.76 M | 2.76 M | 4152 | 13 k | 6 k | 34.5 | Bursting Decay | área | 9 s | Bursting Decay, Melting Maelstrom |
-| 23 | Acolyte of Chayula | Incinerate (Ignited Ground) | 2.74 M | 27.41 M | 8548 | 19 k | 7 k | 21.1 | Fireflower | área | sin límite | Fireflower |
-| 24 | Assassin | Earthquake (Aftershock) | 2.73 M | 9.47 M | 4078 | 19 k | 6 k | 27.9 | Giant's Blood | un objetivo | 15 s | Vow of Naoma |
-| 25 | Oracle | Rapid Shot (Projectile) | 2.68 M | 2.68 M | 5553 | 15 k | 6 k | 19.1 | — | un objetivo | sin límite | Choir of the Storm, Maligaro's Virtuosity |
-| 26 | Titan | Earthshatter (Explosion) | 2.68 M | 21.52 M | 4296 | 18 k | 6 k | 28.3 | Giant's Blood | área | 6 s | Cradle of Blood, Heart of the Well, Kaom's Roots, Vow of Naoma |
-| 27 | Infernalist | Living Bomb | 2.65 M | 6.02 M | 8298 | 18 k | 8 k | 23.5 | Leopold's Applause | un objetivo | 3 s | Cradle of Blood, Leopold's Applause |
-| 28 | Blood Mage | Stampede (Slam) | 2.61 M | 26.08 M | 6285 | 13 k | 8 k | 26.1 | Giant's Blood | área | 5 s | Cradle of Blood, Crown of Eyes, Sacred Flame |
-| 29 | Infernalist | Viper's Bite (Serpent) | 2.55 M | 2.55 M | 6575 | 13 k | 6 k | 27.1 | — | un objetivo | 9 s | Melting Maelstrom |
-| 30 | Infernalist | Perfect Strike | 2.54 M | 2.54 M | 4633 | 11 k | 6 k | 30.0 | Giant's Blood | un objetivo | sin límite | Heart of the Well, Xoph's Blood |
-| 31 | Stormweaver | Perfect Strike | 2.52 M | 2.52 M | 5150 | 12 k | 6 k | 27.0 | Giant's Blood | un objetivo | sin límite | Xoph's Blood |
-| 32 | Titan | Spiral Volley | 2.44 M (cargas; PoB 2.67 M) | 24.36 M | 5682 | 13 k | 6 k | 25.9 | — | un objetivo | 15 s | Cradle of Blood, Kaom's Heart |
-| 33 | Amazon | Earthquake (Aftershock) | 2.41 M | 8.35 M | 3770 | 21 k | 6 k | 29.9 | Giant's Blood | un objetivo | 13 s | Heart of the Well, Vow of Naoma |
-| 34 | Blood Mage | Explosive Spear (Frenzy-Charged) | 2.39 M (cargas; PoB 2.39 M) | 23.89 M | 6731 | 14 k | 8 k | 24.0 | — | un objetivo | 46 s | Sacred Flame, Xoph's Blood |
-| 35 | Shaman | Oil Barrage (Empowered) | 2.38 M | 6.05 M | 5560 | 14 k | 7 k | 25.1 | Leopold's Applause | un objetivo | sin límite | Cradle of Blood, Heart of the Well, Leopold's Applause |
-| 36 | Acolyte of Chayula | Supercharged Slam (Impact) | 2.37 M | 3.14 M | 4046 | 20 k | 6 k | 26.5 | Giant's Blood | un objetivo | sin límite | Vow of Naoma |
-| 37 | Infiltrator | Earthquake (Aftershock) | 2.37 M | 23.66 M | 4132 | 18 k | 6 k | 28.5 | Giant's Blood | un objetivo | 15 s |  |
-| 38 | Lich | Earthquake (Aftershock) | 2.35 M | 12.50 M | 5037 | 13 k | 6 k | 25.2 | Giant's Blood | un objetivo | 7 s | Atsak's Sight, Cradle of Blood, Gifts from Above |
-| 39 | Martial Artist | Earthquake (Aftershock) | 2.34 M | 23.36 M | 4069 | 19 k | 6 k | 26.6 | Giant's Blood | un objetivo | 17 s | Vow of Naoma |
-| 40 | Invoker | Perfect Strike | 2.33 M | 2.33 M | 4559 | 20 k | 6 k | 32.3 | Giant's Blood | un objetivo | sin límite | Grand Spectrum, Heart of the Well, Kaom's Roots, Xoph's Blood |
+| 1 | Acolyte of Chayula | Snipe (Explosion) | 29.32 M | 8.9 s | 3652 | 13 k | 6 k | 36.1 | — | un objetivo | 14 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 2 | Gemling Legionnaire | Snipe (Explosion) | 25.01 M | 10.3 s | 4572 | 15 k | 6 k | 41.1 | Apron of Emiran | un objetivo | 15 s | Alpha's Howl, Apron of Emiran, Prism of Belief |
+| 3 | Acolyte of Chayula | Spiral Volley | 24.07 M (cargas; PoB 33.44 M) | 3.1 s | 3887 | 14 k | 6 k | 27.5 | Bristleboar | un objetivo | 8 s | Asphyxia's Wrath, Blood of the Warrior, Bristleboar, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 4 | Titan | Perfect Strike | 23.74 M | 58.8 s | 4978 | 13 k | 6 k | 30.0 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, Kaom's Roots |
+| 5 | Acolyte of Chayula | Viper's Bite (Serpent) | 22.65 M | 9.2 s | 5209 | 14 k | 6 k | 39.4 | Bulwark | un objetivo | 13 s | Flesh Crucible, Heart of the Well, Melting Maelstrom |
+| 6 | Titan | Spiral Volley | 21.98 M (cargas; PoB 22.60 M) | 2.8 s | 4295 | 14 k | 6 k | 35.2 | Heart of the Well + Crimson Assault | un objetivo | 8 s | Asphyxia's Wrath, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 7 | Disciple of Varashta | Perfect Strike | 21.57 M | 49.9 s | 6210 | 14 k | 6 k | 29.8 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak |
+| 8 | Stormweaver | Perfect Strike | 20.09 M | 50.5 s | 5681 | 12 k | 6 k | 27.8 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, Ingenuity |
+| 9 | Blood Mage | Perfect Strike | 18.18 M | 37.7 s | 6771 | 14 k | 8 k | 33.5 | Giant's Blood | un objetivo | 27 s | Flesh Crucible, Grip of Kulemak, Heart of the Well, Yoke of Suffering |
+| 10 | Titan | Gathering Storm (Perfect Dash) | 17.83 M | 26.4 s | 4052 | 12 k | 6 k | 30.7 | — | un objetivo | 16 s |  |
+| 11 | Gemling Legionnaire | Spiral Volley | 17.18 M (cargas; PoB 17.82 M) | 2.9 s | 3491 | 17 k | 6 k | 19.9 | Hinekora's Sight + Veilpiercer + Megalomaniac | un objetivo | 9 s | Alpha's Howl, Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Veilpiercer, Ventor's Gamble |
+| 12 | Oracle | Gathering Storm (Perfect Dash) | 17.17 M (cargas; PoB 17.92 M) | 10.3 s | 3601 | 13 k | 6 k | 39.4 | Maligaro's Virtuosity | un objetivo | 25 s | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 13 | Acolyte of Chayula | Viper Strike | 16.76 M | 10.6 s | 4698 | 13 k | 6 k | 31.4 | — | un objetivo | 10 s |  |
+| 14 | Deadeye | Spiral Volley | 16.31 M (cargas; PoB 18.61 M) | 2.9 s | 3848 | 13 k | 6 k | 37.1 | — | un objetivo | 31 s | Asphyxia's Wrath, Darkray Vectors, Grand Spectrum |
+| 15 | Disciple of Varashta | Snipe (Explosion) | 16.03 M | 10.5 s | 6337 | 17 k | 7 k | 32.6 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Prism of Belief |
+| 16 | Gemling Legionnaire | Viper's Bite (Serpent) | 15.86 M (cargas; PoB 17.85 M) | 8.9 s | 4425 | 13 k | 6 k | 32.5 | — | un objetivo | 8 s | Blood of the Warrior, Heart of the Well, Kaom's Roots, Melting Maelstrom |
+| 17 | Assassin | Spiral Volley | 15.63 M (cargas; PoB 18.64 M) | 2.9 s | 3660 | 12 k | 6 k | 37.6 | Megalomaniac | un objetivo | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac, Prism of Belief |
+| 18 | Ritualist | Plasma Blast (Projectile) | 15.45 M | 11.7 s | 4222 | 14 k | 6 k | 35.3 | — | un objetivo | sin límite | Heart of the Well, Kaom's Roots |
+| 19 | Blood Mage | Explosive Spear (Frenzy-Charged) | 15.08 M (cargas; PoB 15.08 M) | 1.7 s | 4984 | 11 k | 7 k | 32.8 | Solerai's Radiance | un objetivo | 22 s | Grip of Kulemak, Prism of Belief, Sacred Flame, Solerai's Radiance |
+| 20 | Titan | Shadow Extraction (Backstab) | 14.96 M (cargas; PoB 19.34 M) | 3.5 s | 3981 | 12 k | 6 k | 31.0 | — | un objetivo | sin límite | Blackflame, Heart of the Well, Kaom's Roots, Sacred Flame, Xoph's Blood |
+| 21 | Gemling Legionnaire | Wing Blast (Shockwave) | 14.73 M | 10.5 s | 4605 | 15 k | 6 k | 31.3 | Bristleboar | un objetivo | 8 s | Bristleboar, Grip of Kulemak, Heart of the Well |
+| 22 | Oracle | Viper's Bite (Serpent) | 14.72 M | 6.8 s | 4323 | 13 k | 6 k | 46.2 | — | un objetivo | 8 s | Bursting Decay, Cradle of Blood |
+| 23 | Oracle | Rapid Shot (Projectile) | 14.10 M (cargas; PoB 19.20 M) | 1.3 s | 3932 | 13 k | 6 k | 34.7 | Maligaro's Virtuosity | un objetivo | 28 s | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 24 | Tactician | Viper's Bite (Serpent) | 14.07 M | 8.7 s | 3945 | 16 k | 6 k | 42.7 | Bursting Decay | un objetivo | 6 s | Bursting Decay, Cradle of Blood, Heart of the Well |
+| 25 | Assassin | Earthquake (Aftershock) | 14.00 M | 13.3 s | 3586 | 13 k | 7 k | 39.0 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief, Ryslatha's Coil |
+| 26 | Acolyte of Chayula | Plasma Blast (Projectile) | 14.00 M | 11.7 s | 6054 | 19 k | 8 k | 34.2 | Kaom's Heart | defensa | sin límite | Kaom's Heart, Prism of Belief |
+| 27 | Chronomancer | Perfect Strike | 13.73 M | 48.3 s | 5541 | 13 k | 6 k | 29.6 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak |
+| 28 | Invoker | Snipe (Explosion) | 13.63 M | 9.9 s | 3971 | 14 k | 6 k | 36.3 | Heart of the Well + I am the Thunder... | un objetivo | 19 s | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 29 | Chronomancer | Spiral Volley | 13.22 M (cargas; PoB 17.65 M) | 3.5 s | 3417 | 12 k | 6 k | 28.6 | Yoke of Suffering + Megalomaniac + Phased Form | un objetivo | 9 s | Grip of Kulemak, Megalomaniac, Yoke of Suffering |
+| 30 | Amazon | Spiral Volley | 12.99 M (cargas; PoB 15.04 M) | 3.1 s | 4088 | 13 k | 6 k | 33.9 | Megalomaniac | un objetivo | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac |
+| 31 | Stormweaver | Spiral Volley | 12.85 M (cargas; PoB 16.51 M) | 3.5 s | 5628 | 12 k | 6 k | 33.7 | Megalomaniac | un objetivo | 9 s | Heart of the Well, Megalomaniac |
+| 32 | Infiltrator | Snipe (Explosion) | 12.68 M | 9.7 s | 3710 | 15 k | 6 k | 33.6 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Prism of Belief |
+| 33 | Chronomancer | Snipe (Explosion) | 12.63 M | 5.2 s | 5045 | 18 k | 7 k | 28.3 | Hinekora's Sight + Megalomaniac + Phased Form | un objetivo | 56 s | Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Silks of Veneration |
+| 34 | Deadeye | Viper's Bite (Serpent) | 12.50 M | 10.6 s | 3734 | 16 k | 6 k | 41.4 | Bursting Decay | un objetivo | 8 s | Bursting Decay, Cradle of Blood, Heart of the Well |
+| 35 | Titan | Explosive Spear (Frenzy-Charged) | 12.23 M | 2.0 s | 4997 | 32 k | 8 k | 35.3 | Chernobog's Pillar + Grand Spectrum + Mind Over Matter | defensa | sin límite | Chernobog's Pillar, Flesh Crucible, Grand Spectrum, Grip of Kulemak, Kaom's Roots, Xoph's Blood |
+| 36 | Disciple of Varashta | Viper's Bite (Serpent) | 12.09 M | 7.2 s | 6517 | 19 k | 7 k | 38.1 | — | un objetivo | 8 s | Atsak's Sight, Cradle of Blood, Heart of the Well, Hinekora's Sight |
+| 37 | Oracle | Plasma Blast (Projectile) | 12.05 M | 10.0 s | 4023 | 13 k | 6 k | 30.7 | Maligaro's Virtuosity | un objetivo | 22 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
+| 38 | Acolyte of Chayula | Cross Slash (Shockwave) | 11.80 M | 12.4 s | 4264 | 12 k | 6 k | 34.4 | — | un objetivo | 9 s | Prism of Belief |
+| 39 | Smith of Kitava | Gathering Storm (Perfect Dash) | 11.75 M | 12.8 s | 3677 | 13 k | 7 k | 29.9 | Blackflame + Megalomaniac + Mind Over Matter | defensa | 22 s | Blackflame, Flesh Crucible, Megalomaniac |
+| 40 | Spirit Walker | Spiral Volley | 11.73 M (cargas; PoB 13.65 M) | 3.1 s | 3667 | 13 k | 6 k | 30.4 | — | un objetivo | 8 s | Grip of Kulemak |
 
 ### Área (limpiar mapas)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Titan | Hammer of the Gods | 3.48 M (gloria; PoB 5.99 M) | 34.80 M | 4916 | 13 k | 6 k | 25.9 | Apron of Emiran | área | sin límite | Apron of Emiran, Cradle of Blood |
-| 2 | Acolyte of Chayula | Incinerate (Ignited Ground) | 2.74 M | 27.41 M | 8548 | 19 k | 7 k | 21.1 | Fireflower | área | sin límite | Fireflower |
-| 3 | Titan | Earthquake (Aftershock) | 2.72 M | 27.18 M | 6730 | 14 k | 7 k | 28.2 | — | área | 8 s | Cradle of Blood, Kaom's Heart, Kaom's Roots |
-| 4 | Blood Mage | Stampede (Slam) | 2.61 M | 26.08 M | 6285 | 13 k | 8 k | 26.1 | Giant's Blood | área | 5 s | Cradle of Blood, Crown of Eyes, Sacred Flame |
-| 5 | Titan | Spiral Volley | 2.44 M (cargas; PoB 2.67 M) | 24.36 M | 5682 | 13 k | 6 k | 25.9 | — | un objetivo | 15 s | Cradle of Blood, Kaom's Heart |
-| 6 | Blood Mage | Explosive Spear (Frenzy-Charged) | 2.39 M (cargas; PoB 2.39 M) | 23.89 M | 6731 | 14 k | 8 k | 24.0 | — | un objetivo | 46 s | Sacred Flame, Xoph's Blood |
-| 7 | Infiltrator | Earthquake (Aftershock) | 2.37 M | 23.66 M | 4132 | 18 k | 6 k | 28.5 | Giant's Blood | un objetivo | 15 s |  |
-| 8 | Amazon | Earthquake (Aftershock) | 2.36 M | 23.59 M | 3775 | 21 k | 6 k | 28.6 | Giant's Blood | área | 13 s | Heart of the Well, Vow of Naoma |
-| 9 | Martial Artist | Earthquake (Aftershock) | 2.34 M | 23.36 M | 4069 | 19 k | 6 k | 26.6 | Giant's Blood | un objetivo | 17 s | Vow of Naoma |
-| 10 | Assassin | Explosive Spear (Frenzy-Charged) | 2.29 M | 22.86 M | 3629 | 13 k | 6 k | 23.3 | Heart of the Well + Sacred Flame | área | 56 s | Heart of the Well, Sacred Flame, Vow of Naoma, Xoph's Blood |
-| 11 | Disciple of Varashta | Explosive Spear (Frenzy-Charged) | 2.28 M | 22.79 M | 7164 | 15 k | 8 k | 23.9 | Heart of the Well + Sacred Flame | área | sin límite | Blackflame, Heart of the Well, Sacred Flame |
-| 12 | Assassin | Earthquake (Aftershock) | 2.26 M | 22.62 M | 4263 | 21 k | 6 k | 26.6 | Giant's Blood | área | 15 s | Vow of Naoma |
-| 13 | Oracle | Ice Shards (Shard) | 2.89 M | 21.80 M | 5462 | 14 k | 6 k | 23.5 | Maligaro's Virtuosity | área | sin límite | Maligaro's Virtuosity |
-| 14 | Smith of Kitava | Falling Thunder (Projectile) | 2.17 M (cargas; PoB 4.90 M) | 21.68 M | 3536 | 12 k | 6 k | 24.4 | — | un objetivo | 8 s | Xoph's Blood |
-| 15 | Titan | Earthshatter (Explosion) | 2.68 M | 21.52 M | 4296 | 18 k | 6 k | 28.3 | Giant's Blood | área | 6 s | Cradle of Blood, Heart of the Well, Kaom's Roots, Vow of Naoma |
-| 16 | Shaman | Incinerate (Ignited Ground) | 2.14 M | 21.42 M | 4848 | 12 k | 6 k | 18.4 | Crown of the Victor | área | sin límite | Crown of the Victor, Xoph's Blood |
-| 17 | Oracle | Explosive Spear (Frenzy-Charged) | 2.06 M | 20.60 M | 3988 | 11 k | 6 k | 24.0 | Sacred Flame | área | sin límite | Sacred Flame, Xoph's Blood |
-| 18 | Acolyte of Chayula | Stampede (Slam) | 2.05 M | 20.46 M | 3890 | 20 k | 6 k | 29.5 | Giant's Blood | área | 8 s | Heart of the Well, Melting Maelstrom, Vow of Naoma |
-| 19 | Titan | Void Illusion | 2.02 M (voltereta; PoB 2.19 M) | 20.17 M | 5036 | 14 k | 6 k | 16.6 | Ryslatha's Coil | área | sin límite | Apron of Emiran, Ryslatha's Coil |
-| 20 | Chronomancer | Explosive Spear (Frenzy-Charged) | 1.99 M | 19.85 M | 8187 | 24 k | 10 k | 24.9 | Sacred Flame + Heart of the Well + Phased Form | área | sin límite | Blackflame, Heart of the Well, Sacred Flame |
-| 21 | Shaman | Snipe (Explosion) | 1.92 M | 19.20 M | 4017 | 12 k | 6 k | 23.0 | — | área | sin límite | The Flame of Hope, Xoph's Blood |
-| 22 | Infernalist | Explosive Spear (Frenzy-Charged) | 1.91 M | 19.07 M | 6224 | 13 k | 7 k | 21.9 | Sacred Flame | área | sin límite | Sacred Flame, Xoph's Blood |
-| 23 | Titan | Explosive Spear (Frenzy-Charged) | 1.90 M | 19.02 M | 3935 | 18 k | 6 k | 25.2 | — | área | sin límite | Blackflame, Vow of Naoma |
-| 24 | Shaman | Explosive Spear (Frenzy-Charged) | 1.89 M | 18.88 M | 4725 | 13 k | 6 k | 21.3 | Sacred Flame | área | sin límite | Blackflame, Sacred Flame |
-| 25 | Lich | Explosive Spear (Frenzy-Charged) | 1.87 M | 18.73 M | 5485 | 12 k | 6 k | 22.7 | — | área | sin límite | Sacred Flame, Xoph's Blood |
-| 26 | Infiltrator | Explosive Spear (Frenzy-Charged) | 1.85 M | 18.51 M | 4349 | 14 k | 6 k | 21.4 | Sacred Flame | área | sin límite | Sacred Flame, Xoph's Blood |
-| 27 | Acolyte of Chayula | Falling Thunder (Projectile) | 1.83 M (cargas; PoB 8.55 M) | 18.30 M | 4951 | 13 k | 6 k | 34.7 | — | área | 8 s | Grand Spectrum, Heart of the Well |
-| 28 | Stormweaver | Explosive Spear (Frenzy-Charged) | 1.80 M | 18.02 M | 8285 | 17 k | 8 k | 23.9 | — | área | sin límite | Blackflame, Sacred Flame |
-| 29 | Acolyte of Chayula | Ice Shards (Shard) | 1.87 M | 17.99 M | 5065 | 17 k | 6 k | 25.7 | — | área | sin límite |  |
-| 30 | Titan | Falling Thunder (Projectile) | 1.76 M (cargas; PoB 7.31 M) | 17.61 M | 3905 | 12 k | 6 k | 23.9 | Beacon of Azis | un objetivo | 8 s | Beacon of Azis, Cradle of Blood |
-| 31 | Titan | Stampede (Slam) | 1.73 M | 17.30 M | 4614 | 14 k | 6 k | 29.9 | — | área | 10 s | Cradle of Blood, Vow of Naoma |
-| 32 | Blood Mage | Earthquake (Aftershock) | 2.59 M | 17.09 M | 5342 | 12 k | 7 k | 27.7 | Giant's Blood | área | 19 s | Cradle of Blood, Sacred Flame |
-| 33 | Martial Artist | Falling Thunder (Projectile) | 1.69 M (cargas; PoB 4.43 M) | 16.94 M | 4909 | 13 k | 6 k | 25.8 | — | un objetivo | 8 s | Blood of the Warrior, Melting Maelstrom, Xoph's Blood |
-| 34 | Acolyte of Chayula | Earthquake (Aftershock) | 3.19 M | 16.92 M | 3995 | 20 k | 6 k | 28.6 | Giant's Blood | un objetivo | 18 s | Vow of Naoma |
-| 35 | Infernalist | Living Bomb | 2.08 M | 16.75 M | 8837 | 20 k | 8 k | 25.0 | — | área | 2 s | Cradle of Blood, Fireflower |
-| 36 | Master at Arms | Earthquake (Aftershock) | 1.67 M | 16.74 M | 4310 | 20 k | 6 k | 28.1 | Giant's Blood | área | 9 s | Heart of the Well, Kaom's Roots, Uhtred's Chalice |
-| 37 | Pathfinder | Earthquake (Aftershock) | 1.65 M | 16.55 M | 3769 | 40 k | 6 k | 27.8 | Giant's Blood | defensa | 17 s | Vow of Naoma |
-| 38 | Oracle | Falling Thunder (Projectile) | 1.63 M (cargas; PoB 6.67 M) | 16.30 M | 3949 | 13 k | 6 k | 23.3 | Maligaro's Virtuosity | un objetivo | 11 s | Maligaro's Virtuosity, Melting Maelstrom |
-| 39 | Oracle | Flame Breath | 1.63 M | 16.29 M | 5442 | 13 k | 6 k | 23.6 | Maligaro's Virtuosity | área | 4 s | Cradle of Blood, Kaom's Heart, Maligaro's Virtuosity |
-| 40 | Acolyte of Chayula | Frozen Locus (Explosion) | 1.60 M | 16.03 M | 7343 | 16 k | 7 k | 28.2 | — | área | 8 s | Melting Maelstrom |
+| 1 | Oracle | Ice Shards (Shard) | 8.21 M (cargas; PoB 11.13 M) | 0.3 s | 3868 | 13 k | 6 k | 37.0 | Maligaro's Virtuosity | área | 27 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 2 | Acolyte of Chayula | Rapid Shot (Projectile) | 9.00 M (cargas; PoB 12.25 M) | 0.3 s | 4751 | 18 k | 6 k | 41.2 | — | área | sin límite | Alpha's Howl, Heart of the Well, Prism of Belief |
+| 3 | Oracle | Rapid Shot (Projectile) | 4.93 M (cargas; PoB 6.71 M) | 0.5 s | 4077 | 14 k | 6 k | 40.7 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 4 | Acolyte of Chayula | Ice Shards (Shard) | 6.22 M (cargas; PoB 8.39 M) | 0.5 s | 4321 | 17 k | 6 k | 31.7 | — | área | sin límite | Alpha's Howl |
+| 5 | Shaman | Rapid Shot (Projectile) | 4.83 M (cargas; PoB 6.58 M) | 0.5 s | 5118 | 14 k | 6 k | 36.8 | — | área | sin límite | Heart of the Well |
+| 6 | Spirit Walker | Rapid Shot (Projectile) | 4.64 M (cargas; PoB 6.31 M) | 0.5 s | 4254 | 13 k | 6 k | 40.0 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 7 | Lich | Rapid Shot (Projectile) | 3.79 M | 0.5 s | 4076 | 14 k | 6 k | 35.3 | — | área | sin límite | Alpha's Howl, Heart of the Well |
+| 8 | Witchhunter | Rapid Shot (Projectile) | 4.22 M (cargas; PoB 5.75 M) | 0.5 s | 3508 | 15 k | 6 k | 42.8 | — | área | sin límite | Heart of the Well, Prism of Belief |
+| 9 | Titan | Ice Shards (Shard) | 4.13 M (cargas; PoB 5.57 M) | 0.5 s | 4687 | 13 k | 6 k | 33.8 | — | área | sin límite | Cradle of Blood |
+| 10 | Pathfinder | Rapid Shot (Projectile) | 3.60 M | 0.5 s | 3942 | 15 k | 6 k | 37.6 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 11 | Smith of Kitava | Rapid Shot (Projectile) | 3.91 M (cargas; PoB 5.33 M) | 0.5 s | 3796 | 14 k | 6 k | 35.8 | — | área | sin límite | Grip of Kulemak, Heart of the Well |
+| 12 | Deadeye | Rapid Shot (Projectile) | 4.82 M (cargas; PoB 6.56 M) | 0.5 s | 4052 | 14 k | 6 k | 35.7 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 13 | Gemling Legionnaire | Oil Barrage (Empowered) | 5.98 M (cargas; PoB 8.00 M) | 0.5 s | 4531 | 14 k | 6 k | 38.5 | — | área | 16 s | Cradle of Blood, Enfolding Dawn, Heart of the Well, Prism of Belief |
+| 14 | Oracle | Oil Barrage (Empowered) | 5.56 M (cargas; PoB 7.45 M) | 0.5 s | 3783 | 13 k | 6 k | 26.3 | Yoke of Suffering + Heart of the Well + Mind Over Matter | área | 18 s | Cradle of Blood, Flesh Crucible, Grip of Kulemak, Heart of the Well, Kaom's Roots, Yoke of Suffering |
+| 15 | Blood Mage | Armour Piercing Rounds (Projectile) | 4.10 M (cargas; PoB 5.57 M) | 0.5 s | 5346 | 13 k | 7 k | 43.1 | — | área | sin límite | Blood of the Warrior, Cradle of Blood, Heart of the Well, Prism of Belief, Silks of Veneration |
+| 16 | Spirit Walker | Ice Shards (Shard) | 3.92 M (cargas; PoB 5.30 M) | 0.5 s | 3582 | 14 k | 6 k | 35.1 | — | área | sin límite | Prism of Belief, The Infinite Pursuit |
+| 17 | Infernalist | Incinerate (Ignited Ground) | 4.46 M | 0.6 s | 8623 | 15 k | 7 k | 36.6 | Heart of the Well + Beidat's Gaze + Pain Attunement | área | sin límite | Fireflower, Flesh Crucible, Heart of the Well, Prism of Belief |
+| 18 | Blood Mage | Ice Shards (Shard) | 4.30 M (cargas; PoB 5.80 M) | 0.6 s | 6905 | 16 k | 8 k | 33.5 | — | área | sin límite | Alpha's Howl, Blood of the Warrior, Cradle of Blood, Heart of the Well, Zaida's Longevity |
+| 19 | Shaman | Incinerate (Ignited Ground) | 4.94 M | 0.6 s | 4118 | 12 k | 6 k | 32.0 | — | área | sin límite |  |
+| 20 | Pathfinder | Ice Shards (Shard) | 3.99 M (cargas; PoB 5.41 M) | 0.6 s | 3683 | 15 k | 6 k | 43.1 | Bursting Decay | área | sin límite | Bursting Decay, Heart of the Well, Prism of Belief |
+| 21 | Tactician | Ice Shards (Shard) | 3.60 M (cargas; PoB 4.88 M) | 0.6 s | 4625 | 13 k | 6 k | 29.7 | — | área | sin límite | Atziri's Disdain, Blood of the Warrior |
+| 22 | Titan | Oil Barrage (Empowered) | 5.17 M (cargas; PoB 6.92 M) | 0.6 s | 4223 | 12 k | 6 k | 33.9 | — | área | 18 s | Cradle of Blood |
+| 23 | Deadeye | Ice Shards (Shard) | 4.01 M (cargas; PoB 5.44 M) | 0.6 s | 3668 | 14 k | 6 k | 42.1 | Bursting Decay | área | sin límite | Bursting Decay, Heart of the Well, Prism of Belief |
+| 24 | Titan | Incinerate (Ignited Ground) | 5.04 M | 0.6 s | 8047 | 16 k | 7 k | 30.6 | Fireflower + Megalomaniac + Mind Over Matter | área | sin límite | Fireflower, Flesh Crucible, Megalomaniac, Prism of Belief |
+| 25 | Warbringer | Rapid Shot (Projectile) | 3.37 M (cargas; PoB 4.58 M) | 0.6 s | 3882 | 14 k | 6 k | 34.8 | — | área | sin límite | Grip of Kulemak, Heart of the Well |
+| 26 | Assassin | Ice Shards (Shard) | 3.64 M (cargas; PoB 4.90 M) | 0.6 s | 4194 | 17 k | 6 k | 34.6 | — | área | sin límite | Alpha's Howl, Eshtera's Path, Heart of the Well, Prism of Belief, Zaida's Longevity |
+| 27 | Disciple of Varashta | Ice Shards (Shard) | 3.43 M (cargas; PoB 4.65 M) | 0.6 s | 4335 | 15 k | 6 k | 28.1 | Belmund's Bandolier | área | sin límite | Belmund's Bandolier, Grip of Kulemak |
+| 28 | Infernalist | Rapid Shot (Projectile) | 2.92 M | 0.6 s | 4789 | 14 k | 6 k | 40.8 | — | área | sin límite | Prism of Belief |
+| 29 | Smith of Kitava | Ice Shards (Shard) | 3.23 M (cargas; PoB 4.37 M) | 0.6 s | 3610 | 15 k | 6 k | 30.8 | Hinekora's Sight | área | sin límite | Grip of Kulemak, Heart of the Well, Hinekora's Sight, Prism of Belief |
+| 30 | Acolyte of Chayula | Galvanic Rounds (Beam) | 3.49 M (cargas; PoB 4.71 M) | 0.6 s | 4707 | 18 k | 6 k | 32.4 | — | área | sin límite | Alpha's Howl, Molten Tenet |
+| 31 | Shaman | Oil Barrage (Empowered) | 4.07 M (cargas; PoB 5.45 M) | 0.6 s | 4093 | 13 k | 6 k | 37.9 | — | área | sin límite | Heart of the Well, Prism of Belief |
+| 32 | Witchhunter | Oil Barrage (Empowered) | 4.22 M (cargas; PoB 5.63 M) | 0.6 s | 4349 | 12 k | 6 k | 43.9 | — | área | 20 s | Cradle of Blood, Heart of the Well, Prism of Belief |
+| 33 | Invoker | Ice Shards (Shard) | 3.21 M | 0.7 s | 4486 | 16 k | 6 k | 44.0 | — | área | sin límite | Grand Spectrum, Prism of Belief |
+| 34 | Assassin | Rapid Shot (Projectile) | 2.90 M (cargas; PoB 3.95 M) | 0.7 s | 3982 | 16 k | 6 k | 34.9 | — | área | sin límite | Alpha's Howl, Heart of the Well |
+| 35 | Pathfinder | Flame Breath | 2.39 M | 0.7 s | 3807 | 16 k | 6 k | 34.5 | — | área | 8 s | Alpha's Howl, Cradle of Blood, Heart of the Well, Opportunity |
+| 36 | Tactician | Rapid Shot (Projectile) | 2.90 M (cargas; PoB 3.95 M) | 0.7 s | 3966 | 14 k | 6 k | 34.1 | — | área | sin límite | Grip of Kulemak |
+| 37 | Lich | Incinerate (Ignited Ground) | 3.40 M | 0.7 s | 6908 | 17 k | 7 k | 28.4 | Radiant Grief | área | sin límite | Fireflower, Radiant Grief |
+| 38 | Martial Artist | Ice Shards (Shard) | 3.12 M (cargas; PoB 4.21 M) | 0.7 s | 4489 | 19 k | 6 k | 35.2 | — | área | sin límite | Alpha's Howl, Prism of Belief, Zaida's Longevity |
+| 39 | Blood Mage | Galvanic Rounds (Beam) | 4.05 M (cargas; PoB 5.48 M) | 0.7 s | 4455 | 12 k | 7 k | 43.5 | — | área | sin límite | Alpha's Howl, Blood of the Warrior, Cradle of Blood, Grand Spectrum, Heart of the Well |
+| 40 | Disciple of Varashta | Incinerate (Ignited Ground) | 3.52 M | 0.7 s | 8811 | 19 k | 8 k | 28.8 | — | área | sin límite | Fireflower, Ghostwrithe |
 
 ### Daño con defensa (aguanta golpes de 12 k o más)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Blood Mage | Rapid Shot (Projectile) | 1.93 M | 1.93 M | 11208 | 30 k | 15 k | 25.2 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 2 | Oracle | Oil Barrage (Empowered) | 1.33 M | 3.39 M | 12346 | 29 k | 15 k | 25.2 | — | defensa | sin límite | Atziri's Disdain, Cradle of Blood |
-| 3 | Blood Mage | Earthquake (Aftershock) | 1.29 M | 2.27 M | 9585 | 34 k | 13 k | 32.0 | Giant's Blood | defensa | 13 s | Against the Darkness, Cradle of Blood, Doomgate |
-| 4 | Lich | Viper's Bite (Serpent) | 1.22 M | 1.22 M | 12250 | 44 k | 14 k | 23.2 | — | defensa | 9 s | Blood of the Warrior, Doomgate |
-| 5 | Witchhunter | Perfect Strike | 1.20 M | 1.20 M | 3367 | 98 k | 12 k | 27.8 | Giant's Blood | defensa | sin límite | Perfidy, Xoph's Blood |
-| 6 | Blood Mage | Galvanic Rounds (Beam) | 1.07 M | 2.15 M | 13053 | 245 k | 17 k | 27.3 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 7 | Infernalist | Earthquake (Aftershock) | 1.06 M | 1.87 M | 9035 | 43 k | 12 k | 26.7 | Giant's Blood | defensa | sin límite | Apron of Emiran, Cradle of Blood |
-| 8 | Oracle | Rapid Shot (Projectile) | 959 k | 959 k | 9287 | 31 k | 12 k | 22.4 | Heart of the Well | defensa | sin límite | Heart of the Well, Xoph's Blood |
-| 9 | Lich | Supercharged Slam (Impact) | 941 k | 1.25 M | 11606 | 41 k | 14 k | 26.8 | Giant's Blood | defensa | 20 s | Doomgate |
-| 10 | Blood Mage | Oil Barrage (Empowered) | 925 k | 2.35 M | 13223 | 239 k | 18 k | 27.0 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 11 | Acolyte of Chayula | Falling Thunder (Projectile) | 906 k (cargas; PoB 3.58 M) | 9.06 M | 10022 | 36 k | 14 k | 30.9 | — | defensa | 8 s | Grand Spectrum, Melting Maelstrom |
-| 12 | Blood Mage | Perfect Strike | 896 k | 896 k | 9920 | 25 k | 15 k | 25.4 | — | defensa | sin límite | Xoph's Blood |
-| 13 | Blood Mage | Viper's Bite (Serpent) | 882 k | 882 k | 12744 | 221 k | 15 k | 25.1 | — | defensa | 8 s | Atziri's Disdain, Blood of the Warrior, Cradle of Blood, Doomgate |
-| 14 | Blood Mage | Ice Shards (Shard) | 875 k | 6.19 M | 12236 | 239 k | 16 k | 27.3 | — | defensa | sin límite | Cradle of Blood |
-| 15 | Lich | Earthquake (Aftershock) | 874 k | 1.54 M | 11303 | 46 k | 13 k | 28.7 | Giant's Blood | defensa | 11 s | Cradle of Blood, Doomgate |
-| 16 | Oracle | Eviscerate | 849 k (cargas; PoB 1.03 M) | 849 k | 11299 | 31 k | 13 k | 26.1 | — | defensa | sin límite | Atziri's Disdain, Cradle of Blood |
-| 17 | Blood Mage | Firestorm (Lightning Bolts) | 847 k | 847 k | 14360 | 208 k | 18 k | 25.3 | — | defensa | sin límite | Cradle of Blood |
-| 18 | Chronomancer | Perfect Strike | 842 k | 842 k | 10604 | 34 k | 18 k | 27.3 | Phased Form | defensa | sin límite |  |
-| 19 | Acolyte of Chayula | Repulsion | 799 k | 3.32 M | 13698 | 45 k | 18 k | 24.6 | — | defensa | sin límite |  |
-| 20 | Chronomancer | Viper's Bite (Serpent) | 794 k | 794 k | 10626 | 56 k | 17 k | 22.9 | Phased Form | defensa | 8 s | Doomgate |
-| 21 | Infernalist | Supercharged Slam (Impact) | 792 k | 1.05 M | 15259 | 53 k | 19 k | 26.4 | Giant's Blood | defensa | sin límite | Doomgate, Ghostwrithe |
-| 22 | Blood Mage | Falling Thunder (Projectile) | 791 k (cargas; PoB 2.92 M) | 7.91 M | 13578 | 248 k | 17 k | 28.4 | — | defensa | 8 s | Cradle of Blood |
-| 23 | Blood Mage | Pestilent Volley (Gas Explosion) | 782 k | 1.17 M | 10885 | 36 k | 15 k | 25.2 | Glancing Blows | defensa | 7 s | Doomgate, Xoph's Blood |
-| 24 | Disciple of Varashta | Perfect Strike | 746 k | 746 k | 10626 | 31 k | 13 k | 22.5 | — | defensa | sin límite | Silks of Veneration |
-| 25 | Invoker | Falling Thunder (Projectile) | 746 k (cargas; PoB 2.83 M) | 7.46 M | 10484 | 32 k | 13 k | 25.3 | — | defensa | 8 s | Melting Maelstrom |
-| 26 | Acolyte of Chayula | Rain of Arrows | 739 k (lluvia; PoB 916 k) | 2.22 M | 11685 | 43 k | 16 k | 28.2 | — | defensa | sin límite |  |
-| 27 | Infernalist | Viper's Bite (Serpent) | 709 k | 709 k | 9798 | 37 k | 12 k | 28.0 | The Hollow Mask | defensa | 9 s | Bursting Decay, The Hollow Mask |
-| 28 | Infernalist | Living Bomb | 701 k | 1.59 M | 16758 | 41 k | 22 k | 27.7 | — | defensa | 4 s | Cradle of Blood |
-| 29 | Abyssal Lich | Viper's Bite (Serpent) | 698 k | 698 k | 10220 | 44 k | 12 k | 29.9 | — | defensa | 9 s | Bursting Decay |
-| 30 | Master at Arms | Falling Thunder (Projectile) | 690 k (cargas; PoB 2.34 M) | 6.90 M | 5538 | 26 k | 12 k | 45.3 | — | defensa | 21 s | Atziri's Disdain, Blood of the Warrior, Heart of the Well, Redflare Conduit, Uhtred's Chalice |
-| 31 | Infernalist | Firestorm (Lightning Bolts) | 666 k | 666 k | 16917 | 34 k | 19 k | 24.1 | — | defensa | sin límite | Lavianga's Spirits |
-| 32 | Shaman | Rapid Shot (Projectile) | 665 k | 665 k | 17528 | 50 k | 23 k | 22.1 | Ghostwrithe | defensa | sin límite | Ghostwrithe, Heart of the Well |
-| 33 | Master at Arms | Stampede (Slam) | 659 k | 6.59 M | 3708 | 64 k | 14 k | 26.1 | — | defensa | 9 s | Legionstride, Perfidy, Uhtred's Chalice |
-| 34 | Lich | Incinerate (Ignited Ground) | 658 k | 6.58 M | 17333 | 41 k | 21 k | 23.1 | — | defensa | sin límite |  |
-| 35 | Lich | Falling Thunder (Projectile) | 655 k (cargas; PoB 2.84 M) | 6.55 M | 11629 | 32 k | 14 k | 24.5 | — | defensa | 8 s | Blood of the Warrior, Melting Maelstrom |
-| 36 | Lich | Perfect Strike | 652 k | 652 k | 11109 | 26 k | 13 k | 29.2 | — | defensa | sin límite |  |
-| 37 | Stormweaver | Perfect Strike | 635 k | 635 k | 9762 | 48 k | 13 k | 27.4 | Giant's Blood | defensa | sin límite | Xoph's Blood |
-| 38 | Infernalist | Comet (Fire-Infused) | 629 k | 2.61 M | 16933 | 38 k | 22 k | 25.7 | — | defensa | 8 s | Cradle of Blood, Xoph's Blood |
-| 39 | Disciple of Varashta | Viper's Bite (Serpent) | 627 k | 627 k | 11351 | 46 k | 14 k | 24.0 | — | defensa | 10 s | Doomgate |
-| 40 | Oracle | Perforate (Sand Disks) | 624 k | 624 k | 11153 | 36 k | 14 k | 29.5 | — | defensa | sin límite | Cradle of Blood |
+| 1 | Acolyte of Chayula | Viper's Bite (Serpent) | 7.35 M | 10.1 s | 7142 | 77 k | 15 k | 31.2 | Blood Magic | defensa | 8 s | Blood of the Warrior, Doomgate, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Silks of Veneration |
+| 2 | Disciple of Varashta | Spiral Volley | 6.47 M (cargas; PoB 8.53 M) | 3.3 s | 11020 | 37 k | 16 k | 33.0 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 3 | Disciple of Varashta | Perfect Strike | 6.22 M | 42.3 s | 13825 | 41 k | 18 k | 31.8 | — | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 4 | Chronomancer | Perfect Strike | 6.01 M | 42.6 s | 13643 | 46 k | 24 k | 32.8 | Giant's Blood | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 5 | Oracle | Gas Arrow (Explosion) | 5.49 M (cargas; PoB 6.01 M) | 5.8 s | 7074 | 26 k | 12 k | 41.5 | — | defensa | 9 s | Asphyxia's Wrath, Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 6 | Master at Arms | Spiral Volley | 5.39 M (cargas; PoB 5.68 M) | 2.8 s | 4336 | 43 k | 13 k | 31.5 | — | defensa | 8 s | Grip of Kulemak, Heart of the Well, Rearguard, Uhtred's Chalice |
+| 7 | Gemling Legionnaire | Wing Blast (Shockwave) | 5.36 M (cargas; PoB 5.84 M) | 6.7 s | 6453 | 34 k | 12 k | 38.1 | — | defensa | 10 s | Heart of the Well, Maligaro's Virtuosity |
+| 8 | Master at Arms | Snipe (Explosion) | 5.22 M | 10.1 s | 4103 | 39 k | 16 k | 33.9 | — | defensa | 18 s | Asphyxia's Wrath, Grip of Kulemak, Prism of Belief, Uhtred's Chalice |
+| 9 | Infernalist | Perfect Strike | 5.21 M | 39.0 s | 12626 | 53 k | 21 k | 32.3 | Treefingers | defensa | sin límite | Blackflame, Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, Prism Guardian, Treefingers |
+| 10 | Shaman | Flameblast | 5.09 M | 5.9 s | 15281 | 32 k | 16 k | 39.1 | — | defensa | 5 s | Heart of the Well, Prism of Belief |
+| 11 | Acolyte of Chayula | Viper Strike | 4.86 M | 11.5 s | 10733 | 64 k | 17 k | 32.3 | — | defensa | 32 s | Doomgate |
+| 12 | Blood Mage | Perfect Strike | 4.86 M | 38.8 s | 17679 | 254 k | 22 k | 31.9 | Treefingers | defensa | 21 s | Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism Guardian, Treefingers |
+| 13 | Chronomancer | Earthquake (Aftershock) | 4.74 M | 13.9 s | 5088 | 22 k | 12 k | 38.9 | Phased Form | defensa | 8 s | Flesh Crucible |
+| 14 | Chronomancer | Spiral Volley | 4.70 M (cargas; PoB 6.04 M) | 3.4 s | 11355 | 52 k | 24 k | 30.6 | — | defensa | 9 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 15 | Stormweaver | Perfect Strike | 4.37 M | 41.8 s | 13617 | 71 k | 19 k | 28.6 | Treefingers | defensa | sin límite | Blackflame, Flesh Crucible, Heart of the Well, Prism Guardian, Treefingers |
+| 16 | Stormweaver | Spiral Volley | 4.16 M (cargas; PoB 5.38 M) | 3.4 s | 13188 | 43 k | 20 k | 33.7 | Megalomaniac | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Megalomaniac |
+| 17 | Infernalist | Snipe (Explosion) | 3.87 M | 10.1 s | 10663 | 41 k | 17 k | 32.7 | Heart of the Well | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 18 | Lich | Snipe (Explosion) | 3.81 M | 10.5 s | 15899 | 49 k | 23 k | 33.6 | — | defensa | 17 s | Against the Darkness, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 19 | Blood Mage | Pestilent Volley (Gas Explosion) | 3.74 M | 6.0 s | 13614 | 260 k | 20 k | 37.1 | — | defensa | 8 s | Blackflame, Blood of the Warrior, Cradle of Blood, Heart of the Well, Prism of Belief, Sylvan's Effigy |
+| 20 | Oracle | Gathering Storm (Perfect Dash) | 3.70 M (cargas; PoB 3.76 M) | 11.1 s | 7487 | 30 k | 13 k | 43.0 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief, The Taming |
+| 21 | Disciple of Varashta | Snipe (Explosion) | 3.51 M | 9.5 s | 10796 | 99 k | 17 k | 27.5 | Megalomaniac | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Hinekora's Sight, Lavianga's Spirits, Megalomaniac, Rearguard |
+| 22 | Titan | Pestilent Volley (Gas Explosion) | 3.40 M (cargas; PoB 3.84 M) | 6.0 s | 7418 | 51 k | 13 k | 33.3 | — | defensa | 7 s | Cradle of Blood, Prism Guardian |
+| 23 | Acolyte of Chayula | Plasma Blast (Projectile) | 3.37 M | 14.6 s | 7955 | 45 k | 14 k | 25.3 | — | defensa | 18 s | Ancestral Arbalest, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 24 | Master at Arms | Void Illusion | 3.30 M (voltereta; PoB 7.07 M) | 8.1 s | 4340 | 30 k | 14 k | 30.3 | — | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Kaom's Roots, Uhtred's Chalice |
+| 25 | Blood Mage | Explosive Spear (Frenzy-Charged) | 3.23 M | 1.8 s | 10694 | 46 k | 16 k | 35.2 | — | defensa | 27 s | Blood of the Warrior, Cradle of Blood, Doomgate, Grip of Kulemak, Safrin's Resolve, Xoph's Blood |
+| 26 | Shaman | Rapid Shot (Projectile) | 3.22 M (cargas; PoB 4.36 M) | 1.8 s | 9563 | 33 k | 13 k | 31.0 | — | defensa | sin límite |  |
+| 27 | Shaman | Spiral Volley | 3.21 M (cargas; PoB 3.92 M) | 3.2 s | 8316 | 33 k | 13 k | 32.4 | Heart of the Well + Wisdom of the Maji + Crimson Assault | defensa | 8 s | Asphyxia's Wrath, Blood of the Warrior, Cradle of Blood, Flesh Crucible, Grip of Kulemak, Heart of the Well |
+| 28 | Infernalist | Sunder (Wave) | 3.21 M | 30.1 s | 9192 | 30 k | 15 k | 31.3 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 29 | Oracle | Blood Hunt (Explosion) | 3.19 M | 14.3 s | 10089 | 69 k | 14 k | 37.9 | — | defensa | 23 s | Cradle of Blood, Prism Guardian, Prism of Belief |
+| 30 | Chronomancer | Snipe (Explosion) | 3.18 M | 9.3 s | 12341 | 102 k | 26 k | 28.9 | Hinekora's Sight + Heart of the Well + Phased Form | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Lavianga's Spirits, Rearguard |
+| 31 | Martial Artist | Viper's Bite (Serpent) | 3.13 M (cargas; PoB 3.66 M) | 7.6 s | 6408 | 41 k | 13 k | 41.1 | — | defensa | 8 s | Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Heart of the Well |
+| 32 | Abyssal Lich | Explosive Spear (Frenzy-Charged) | 3.12 M | 1.8 s | 9854 | 43 k | 14 k | 32.5 | — | defensa | sin límite | Blood of the Warrior, Doomgate, Grip of Kulemak, Lavianga's Spirits, Safrin's Resolve, Xoph's Blood |
+| 33 | Lich | Earthshatter (Explosion) | 3.07 M | 12.8 s | 11968 | 34 k | 18 k | 30.5 | — | defensa | 9 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 34 | Shaman | Viper's Bite (Serpent) | 3.01 M (cargas; PoB 3.45 M) | 8.4 s | 7266 | 63 k | 14 k | 42.3 | Bursting Decay + Avatar of Evolution + Wisdom of the Maji | defensa | 9 s | Bursting Decay, Cradle of Blood |
+| 35 | Disciple of Varashta | Explosive Spear (Frenzy-Charged) | 3.01 M | 1.9 s | 15583 | 71 k | 20 k | 32.3 | — | defensa | sin límite | Doomgate, Grip of Kulemak, Heart of the Well |
+| 36 | Shaman | Gathering Storm (Perfect Dash) | 3.00 M | 24.6 s | 8753 | 32 k | 14 k | 29.5 | Megalomaniac + Wisdom of the Maji | defensa | 17 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac |
+| 37 | Invoker | Viper's Bite (Serpent) | 2.96 M (cargas; PoB 3.47 M) | 7.7 s | 11046 | 65 k | 16 k | 37.5 | — | defensa | 8 s | Blood of the Warrior, Doomgate, Grip of Kulemak, Heart of the Well, Melting Maelstrom |
+| 38 | Infernalist | Earthquake (Aftershock) | 2.93 M | 19.3 s | 10810 | 36 k | 18 k | 32.3 | — | defensa | 11 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 39 | Chronomancer | Rapid Shot (Projectile) | 2.82 M (cargas; PoB 3.82 M) | 1.9 s | 14599 | 55 k | 28 k | 38.5 | Phased Form | defensa | sin límite | Heart of the Well, Prism of Belief |
+| 40 | Disciple of Varashta | Viper's Bite (Serpent) | 2.81 M | 7.7 s | 14294 | 128 k | 23 k | 33.3 | — | defensa | 8 s | Blood of the Warrior, Doomgate, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Melting Maelstrom |
 
 ### Inmortal (golpe máximo, DPS ≥ 100 k)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Chronomancer | Incinerate (Ignited Ground) | 382 k | 3.82 M | 16951 | 57 k | 29 k | 21.6 | Phased Form | defensa | sin límite | Ghostwrithe |
-| 2 | Chronomancer | Glacial Cascade (Final Burst) | 178 k | 178 k | 16895 | 55 k | 28 k | 26.2 | — | defensa | 8 s |  |
-| 3 | Chronomancer | Detonate Dead | 196 k (cadáver; PoB 1.08 M) | 678 k | 15829 | 54 k | 28 k | 27.1 | — | defensa | 8 s | Cradle of Blood |
-| 4 | Acolyte of Chayula | Enfeeble | 396 k | 3.39 M | 16349 | 63 k | 26 k | 24.5 | — | defensa | 7 s |  |
-| 5 | Infernalist | Falling Thunder (Projectile) | 321 k (cargas; PoB 1.36 M) | 3.21 M | 21516 | 48 k | 26 k | 25.1 | — | defensa | 8 s | Melting Maelstrom |
-| 6 | Acolyte of Chayula | Vulnerability | 341 k | 2.92 M | 18238 | 53 k | 25 k | 25.4 | — | defensa | 9 s | Lavianga's Spirits |
-| 7 | Chronomancer | Falling Thunder (Projectile) | 390 k (cargas; PoB 1.34 M) | 3.90 M | 14878 | 49 k | 25 k | 25.0 | Phased Form | defensa | 10 s | Melting Maelstrom |
-| 8 | Chronomancer | Sunder (Wave) | 334 k | 334 k | 15294 | 48 k | 25 k | 26.8 | Phased Form | defensa | 12 s | Cradle of Blood, Ghostwrithe |
-| 9 | Infernalist | Bitter Dead (Core) | 206 k (cadáver; PoB 2.00 M) | 206 k | 19340 | 46 k | 25 k | 24.3 | Beidat's Gaze | defensa | sin límite | Melting Maelstrom |
-| 10 | Infernalist | Bone Cage | 155 k | 175 k | 18489 | 46 k | 25 k | 24.1 | — | defensa | 9 s |  |
-| 11 | Chronomancer | Frostbolt (Explosion) | 198 k | 450 k | 13484 | 48 k | 24 k | 25.5 | — | defensa | 7 s | Melting Maelstrom |
-| 12 | Infernalist | Bonestorm (Projectile) | 117 k | 117 k | 18233 | 45 k | 24 k | 26.4 | — | defensa | 11 s |  |
-| 13 | Infernalist | Flameblast | 450 k | 450 k | 17988 | 45 k | 24 k | 22.0 | — | defensa | 10 s |  |
-| 14 | Infernalist | Tornado | 107 k | 759 k | 18290 | 45 k | 24 k | 24.3 | Mastered Darkness | defensa | sin límite |  |
-| 15 | Chronomancer | Pestilent Volley (Gas Explosion) | 459 k | 689 k | 13906 | 69 k | 24 k | 27.2 | — | defensa | 9 s | Doomgate, Melting Maelstrom |
-| 16 | Lich | Ember Fusillade (Projectile) | 292 k | 292 k | 16292 | 46 k | 24 k | 27.4 | — | defensa | 7 s | Cradle of Blood |
-| 17 | Lich | Spiral Volley | 380 k (cargas; PoB 436 k) | 3.80 M | 17620 | 45 k | 23 k | 24.9 | — | defensa | sin límite | Cradle of Blood |
-| 18 | Infernalist | Ice Nova (Cold-Infused) | 237 k | 2.03 M | 17540 | 44 k | 23 k | 27.5 | — | defensa | 8 s | Cradle of Blood |
-| 19 | Lich | Ball Lightning (Fire-Infused) | 353 k | 353 k | 16239 | 45 k | 23 k | 25.2 | — | defensa | 8 s | Cradle of Blood |
-| 20 | Chronomancer | Eviscerate | 443 k (cargas; PoB 722 k) | 443 k | 14279 | 52 k | 23 k | 29.2 | Heart of the Well + Phased Form + Blood Magic | defensa | 38 s | Cradle of Blood, Heart of the Well |
-| 21 | Infernalist | Living Bomb | 550 k | 1.25 M | 17438 | 43 k | 23 k | 33.7 | Grand Spectrum | defensa | 7 s | Cradle of Blood, Grand Spectrum |
-| 22 | Blood Mage | Despair | 279 k | 2.79 M | 16943 | 221 k | 23 k | 24.5 | — | defensa | sin límite | Cradle of Blood |
-| 23 | Infernalist | Hexblast | 104 k | 159 k | 16473 | 43 k | 23 k | 25.2 | Pyromantic Pact | defensa | 8 s | Cradle of Blood |
-| 24 | Shaman | Rapid Shot (Projectile) | 665 k | 665 k | 17528 | 50 k | 23 k | 22.1 | Ghostwrithe | defensa | sin límite | Ghostwrithe, Heart of the Well |
-| 25 | Infernalist | Arohongui's Bloodmoon (Impact) | 336 k (luna; PoB 2.41 M) | 336 k | 16824 | 42 k | 22 k | 28.9 | — | defensa | 7 s | Cradle of Blood |
-| 26 | Chronomancer | Killing Palm | 320 k | 320 k | 13378 | 55 k | 22 k | 25.3 | — | defensa | sin límite |  |
-| 27 | Lich | Viper's Bite (Serpent) | 261 k | 261 k | 18496 | 64 k | 22 k | 25.4 | Mind Over Matter | defensa | 10 s | Blood of the Warrior, Doomgate |
-| 28 | Blood Mage | Parry | 103 k | 103 k | 17658 | 264 k | 22 k | 23.1 | — | defensa | sin límite | Nightfall, Soul Tether |
-| 29 | Infernalist | Frostflame Nova (Volatile Ice) | 124 k | 124 k | 16791 | 41 k | 22 k | 24.3 | — | defensa | sin límite |  |
-| 30 | Infernalist | Comet (Fire-Infused) | 629 k | 2.61 M | 16933 | 38 k | 22 k | 25.7 | — | defensa | 8 s | Cradle of Blood, Xoph's Blood |
-| 31 | Shaman | Galvanic Rounds (Beam) | 489 k | 977 k | 16714 | 48 k | 22 k | 24.2 | — | defensa | sin límite | Ghostwrithe, Lavianga's Spirits |
-| 32 | Blood Mage | Thrashing Vines | 119 k | 411 k | 17078 | 221 k | 22 k | 26.5 | — | defensa | 8 s | Cradle of Blood |
-| 33 | Infernalist | Grim Pillars (Explosion) | 111 k | 171 k | 16540 | 40 k | 22 k | 24.3 | — | defensa | sin límite |  |
-| 34 | Lich | Elemental Storm (Fire) | 341 k | 385 k | 15246 | 41 k | 21 k | 28.5 | — | defensa | sin límite | Against the Darkness |
-| 35 | Lich | Dominate | 253 k | 2.53 M | 17165 | 42 k | 21 k | 26.8 | — | defensa | 17 s | Cradle of Blood |
-| 36 | Disciple of Varashta | Viper's Bite (Serpent) | 177 k | 177 k | 16574 | 78 k | 21 k | 24.0 | Mind Over Matter | defensa | 11 s | Doomgate |
-| 37 | Blood Mage | Gathering Storm (Perfect Dash) | 403 k | 712 k | 17531 | 221 k | 21 k | 25.0 | — | defensa | sin límite |  |
-| 38 | Lich | Flameblast | 605 k | 605 k | 16559 | 41 k | 21 k | 22.7 | — | defensa | 8 s | Lavianga's Spirits |
-| 39 | Blood Mage | Temporal Chains | 278 k | 2.24 M | 16584 | 221 k | 21 k | 25.4 | — | defensa | 7 s | Cradle of Blood |
-| 40 | Lich | Incinerate (Ignited Ground) | 658 k | 6.58 M | 17333 | 41 k | 21 k | 23.1 | — | defensa | sin límite |  |
+| 1 | Chronomancer | Incinerate (Ignited Ground) | 1.08 M | 1.7 s | 18871 | 82 k | 42 k | 34.7 | Phased Form | defensa | sin límite | Ghostwrithe, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 2 | Chronomancer | Firestorm (Lightning Bolts) | 211 k | 232.5 s | 18891 | 83 k | 42 k | 35.1 | Phased Form | defensa | sin límite | Grip of Kulemak, Lavianga's Spirits, Prism of Belief, The Watcher in the Dark |
+| 3 | Chronomancer | Elemental Storm (Fire) | 218 k | 39.2 s | 18800 | 72 k | 37 k | 32.8 | — | defensa | 9 s | Ghostwrithe, Heart of the Well, The Watcher in the Dark |
+| 4 | Infernalist | Spiral Volley | 1.64 M (cargas; PoB 1.86 M) | 3.1 s | 21503 | 63 k | 34 k | 28.1 | Ghostwrithe | defensa | 9 s | Asphyxia's Wrath, Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Lavianga's Spirits |
+| 5 | Lich | Elemental Storm (Fire) | 190 k | 42.9 s | 18973 | 66 k | 33 k | 34.4 | Grand Spectrum | defensa | sin límite | Grand Spectrum, Grip of Kulemak, The Watcher in the Dark |
+| 6 | Infernalist | Profane Ritual | 356 k | 75.8 s | 19889 | 67 k | 33 k | 37.2 | — | defensa | sin límite | Prism of Belief |
+| 7 | Infernalist | Essence Drain (Damage over Time) | 344 k | 260.0 s | 19837 | 66 k | 33 k | 37.2 | — | defensa | sin límite | Prism of Belief |
+| 8 | Infernalist | Ball Lightning (Fire-Infused) | 884 k | 20.4 s | 21645 | 59 k | 32 k | 39.5 | — | defensa | 8 s | Heart of the Well, Melting Maelstrom, Prism of Belief |
+| 9 | Lich | Spiral Volley | 1.75 M (cargas; PoB 2.07 M) | 3.4 s | 18449 | 60 k | 31 k | 28.6 | Mind Over Matter | defensa | 23 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 10 | Chronomancer | Living Bomb | 1.08 M | 6.5 s | 13366 | 59 k | 31 k | 35.4 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Melting Maelstrom, Prism of Belief |
+| 11 | Chronomancer | Viper's Bite (Serpent) | 2.29 M | 8.7 s | 14363 | 143 k | 31 k | 35.1 | — | defensa | 11 s | Blood of the Warrior, Doomgate, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Lavianga's Spirits |
+| 12 | Chronomancer | Perfect Strike | 4.02 M | 44.0 s | 14267 | 58 k | 30 k | 31.8 | Phased Form | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 13 | Disciple of Varashta | Pestilent Volley (Gas Explosion) | 1.34 M (cargas; PoB 1.45 M) | 7.6 s | 19146 | 149 k | 30 k | 30.8 | Ghostwrithe | defensa | 7 s | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism Guardian |
+| 14 | Disciple of Varashta | Magma Barrier (Magma Spray) | 553 k | 7.7 s | 20183 | 141 k | 29 k | 34.7 | Heart of the Well | defensa | sin límite | Ghostwrithe, Heart of the Well, Prism Guardian, Prism of Belief |
+| 15 | Chronomancer | Detonating Arrow (Explosion) | 665 k | 30.2 s | 16627 | 54 k | 28 k | 32.9 | Heart of the Well | defensa | sin límite | Grip of Kulemak, Heart of the Well |
+| 16 | Chronomancer | Rapid Shot (Projectile) | 2.82 M (cargas; PoB 3.82 M) | 1.9 s | 14599 | 55 k | 28 k | 38.5 | Phased Form | defensa | sin límite | Heart of the Well, Prism of Belief |
+| 17 | Blood Mage | Elemental Storm (Fire) | 286 k | 40.5 s | 18333 | 221 k | 27 k | 35.4 | Megalomaniac | defensa | 29 s | Cradle of Blood, Megalomaniac, The Watcher in the Dark |
+| 18 | Blood Mage | Spiral Volley | 1.57 M (cargas; PoB 1.77 M) | 3.4 s | 17851 | 246 k | 27 k | 31.0 | — | defensa | 19 s | Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Rearguard |
+| 19 | Blood Mage | Despair | 1.37 M | 2.8 s | 16776 | 183 k | 27 k | 37.3 | — | defensa | 7 s | Cradle of Blood, Heart of the Well, Prism of Belief, Windscream |
+| 20 | Blood Mage | Firestorm (Lightning Bolts) | 333 k | 260.0 s | 16639 | 221 k | 27 k | 32.3 | — | defensa | sin límite | Cradle of Blood, The Watcher in the Dark |
+| 21 | Chronomancer | Snipe (Explosion) | 3.01 M | 5.0 s | 12505 | 104 k | 27 k | 28.9 | Hinekora's Sight + Megalomaniac + Phased Form | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Hinekora's Sight, Lavianga's Spirits, Megalomaniac, Rearguard |
+| 22 | Disciple of Varashta | Walking Calamity (Large Meteor) | 1.67 M (gloria; PoB 2.27 M) | 15.0 s | 16912 | 68 k | 27 k | 37.9 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 23 | Infernalist | Elemental Storm (Fire) | 1.30 M | 40.4 s | 17622 | 51 k | 27 k | 32.9 | — | defensa | 13 s | Heart of the Well |
+| 24 | Acolyte of Chayula | Temporal Chains | 1.19 M | 2.4 s | 16915 | 87 k | 27 k | 37.6 | — | defensa | 11 s | Melting Maelstrom, Prism of Belief |
+| 25 | Stormweaver | Elemental Weakness | 303 k | 7.5 s | 17734 | 52 k | 27 k | 36.5 | Ghostwrithe | defensa | sin límite | Berek's Pass, Ghostwrithe, Heart of the Well, Lavianga's Spirits, Prism of Belief, The Watcher in the Dark |
+| 26 | Blood Mage | Apocalypse (Meteor) | 1.22 M | 26.1 s | 16214 | 221 k | 27 k | 34.9 | — | defensa | sin límite | Heart of the Well |
+| 27 | Blood Mage | Wing Blast (Shockwave) | 1.79 M | 12.3 s | 17153 | 234 k | 26 k | 31.3 | — | defensa | 13 s | Blood of the Warrior, Cradle of Blood, Grip of Kulemak |
+| 28 | Stormweaver | Rapid Shot (Projectile) | 1.64 M (cargas; PoB 2.23 M) | 2.3 s | 16998 | 54 k | 26 k | 30.0 | Ghostwrithe | defensa | sin límite | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, The Hallowed Monarch |
+| 29 | Abyssal Lich | Firestorm (Lightning Bolts) | 261 k | 260.0 s | 16726 | 51 k | 26 k | 36.1 | — | defensa | sin límite | Lavianga's Spirits, Prism of Belief, The Watcher in the Dark |
+| 30 | Blood Mage | Elemental Weakness | 1.48 M | 2.7 s | 16263 | 221 k | 25 k | 40.7 | — | defensa | 7 s | Cradle of Blood, Heart of the Well, Prism of Belief |
+| 31 | Blood Mage | Enfeeble | 1.02 M | 3.4 s | 15062 | 221 k | 25 k | 42.7 | — | defensa | 10 s | Cradle of Blood, Heart of the Well, Prism of Belief |
+| 32 | Lich | Shadow Extraction (Backstab) | 2.07 M (cargas; PoB 2.61 M) | 5.1 s | 16407 | 49 k | 25 k | 44.0 | Rathpith Globe | defensa | sin límite | Crown of Eyes, Heart of the Well, Prism of Belief, Rathpith Globe |
+| 33 | Chronomancer | Spiral Volley | 3.98 M (cargas; PoB 5.28 M) | 3.5 s | 11046 | 52 k | 24 k | 29.6 | Phased Form | defensa | 9 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 34 | Disciple of Varashta | Viper's Bite (Serpent) | 1.60 M | 9.6 s | 17169 | 111 k | 23 k | 37.8 | Ghostwrithe | defensa | 8 s | Doomgate, Ghostwrithe |
+| 35 | Abyssal Lich | Spiral Volley | 1.08 M (cargas; PoB 1.21 M) | 3.6 s | 16019 | 70 k | 23 k | 30.7 | — | defensa | 29 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Rearguard, The Taming |
+| 36 | Infernalist | Perfect Strike | 3.66 M | 37.3 s | 15987 | 50 k | 23 k | 36.5 | Ghostwrithe | defensa | sin límite | Alpha's Howl, Flesh Crucible, Ghostwrithe, Heart of the Well |
+| 37 | Blood Mage | Furious Slam (Enraged) | 2.51 M | 6.0 s | 14176 | 221 k | 23 k | 29.7 | — | defensa | 9 s | Blood of the Warrior, Cradle of Blood, Grip of Kulemak |
+| 38 | Disciple of Varashta | Perfect Strike | 3.37 M | 40.2 s | 14262 | 81 k | 23 k | 29.4 | Treefingers | defensa | sin límite | Blood of the Warrior, Doomgate, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, Treefingers |
+| 39 | Lich | Snipe (Explosion) | 3.81 M | 10.5 s | 15899 | 49 k | 23 k | 33.6 | — | defensa | 17 s | Against the Darkness, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 40 | Blood Mage | Stampede (Slam) | 1.62 M | 4.6 s | 13833 | 221 k | 23 k | 33.2 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Cradle of Blood, Flesh Crucible, Grip of Kulemak |
 
-## Presupuesto más de 50 div (3544 builds)
+## Presupuesto más de 50 div (3853 builds)
 
 ### Un objetivo (jefes)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Lich | Viper's Bite (Serpent) | 26.04 M | 26.04 M | 6999 | 14 k | 8 k | 1094.3 | — | un objetivo | 10 s | Blood of the Warrior, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices |
-| 2 | Acolyte of Chayula | Viper's Bite (Serpent) | 21.83 M | 21.83 M | 5685 | 21 k | 7 k | 1059.4 | — | un objetivo | 8 s | Blood of the Warrior, Bursting Decay, Mageblood, Melting Maelstrom, Voices |
-| 3 | Ritualist | Plasma Blast (Projectile) | 17.75 M | 53.25 M | 4844 | 14 k | 6 k | 1006.0 | Mageblood + Mind of the Council + Mind Over Matter | un objetivo | 43 s | Cradle of Blood, Mageblood, Mind of the Council, Voices |
-| 4 | Acolyte of Chayula | Perfect Strike | 17.60 M | 17.60 M | 5174 | 22 k | 6 k | 1029.6 | Giant's Blood | un objetivo | sin límite | Bursting Decay, Mageblood, Voices |
-| 5 | Blood Mage | Viper's Bite (Serpent) | 15.27 M | 15.27 M | 6590 | 16 k | 9 k | 1081.5 | — | un objetivo | 7 s | Blood of the Warrior, Bursting Decay, Cradle of Blood, Kalandra's Touch, Mageblood, Voices |
-| 6 | Titan | Perfect Strike | 14.81 M | 14.81 M | 4528 | 25 k | 6 k | 598.1 | Giant's Blood | un objetivo | sin límite | Chernobog's Pillar, Voices, Xoph's Blood |
-| 7 | Titan | Earthquake (Aftershock) | 13.93 M | 28.00 M | 5240 | 14 k | 6 k | 614.4 | — | un objetivo | 9 s | Cradle of Blood, Voices |
-| 8 | Stormweaver | Viper's Bite (Serpent) | 13.88 M | 13.88 M | 5754 | 14 k | 6 k | 1241.5 | — | un objetivo | 15 s | Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices |
-| 9 | Acolyte of Chayula | Earthquake (Aftershock) | 13.81 M | 24.41 M | 4715 | 22 k | 6 k | 1046.1 | Giant's Blood | un objetivo | 10 s | Mageblood, Voices |
-| 10 | Infernalist | Viper's Bite (Serpent) | 13.67 M | 13.67 M | 6703 | 15 k | 7 k | 1241.2 | — | un objetivo | 12 s | Bursting Decay, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices |
-| 11 | Chronomancer | Viper's Bite (Serpent) | 13.25 M | 13.25 M | 5414 | 13 k | 6 k | 1242.9 | — | área | 11 s | Bursting Decay, Kalandra's Touch, Mageblood, Voices |
-| 12 | Titan | Earthshatter (Explosion) | 13.18 M | 37.36 M | 5022 | 21 k | 6 k | 1065.2 | Giant's Blood | un objetivo | 10 s | Cradle of Blood, Mageblood, Voices |
-| 13 | Assassin | Viper's Bite (Serpent) | 12.45 M | 12.45 M | 5289 | 22 k | 7 k | 1030.6 | — | un objetivo | 17 s | Bursting Decay, Cloak of Defiance, Mageblood, Melting Maelstrom, Voices |
-| 14 | Oracle | Perfect Strike | 12.03 M | 12.03 M | 5040 | 14 k | 6 k | 583.4 | Maligaro's Virtuosity | un objetivo | sin límite | Maligaro's Virtuosity, Voices, Xoph's Blood |
-| 15 | Disciple of Varashta | Viper's Bite (Serpent) | 11.98 M | 11.98 M | 6272 | 16 k | 7 k | 1038.9 | — | un objetivo | 36 s | Bursting Decay, Mageblood, Melting Maelstrom, Voices |
-| 16 | Invoker | Perfect Strike | 11.83 M | 11.83 M | 5096 | 23 k | 6 k | 1030.9 | Giant's Blood | un objetivo | sin límite | Bursting Decay, Mageblood, Voices |
-| 17 | Acolyte of Chayula | Galvanic Rounds (Beam) | 11.73 M | 23.46 M | 5148 | 16 k | 6 k | 541.8 | Eternal Youth | un objetivo | sin límite | Kaom's Heart, Mageblood, Original Sin |
-| 18 | Assassin | Earthquake (Aftershock) | 11.38 M | 20.11 M | 5104 | 21 k | 6 k | 1048.6 | Giant's Blood | un objetivo | 14 s | Mageblood, Voices |
-| 19 | Abyssal Lich | Viper's Bite (Serpent) | 11.28 M | 11.28 M | 6880 | 16 k | 7 k | 1093.6 | — | un objetivo | 26 s | Kalandra's Touch, Mageblood, Voices |
-| 20 | Acolyte of Chayula | Ice Shards (Shard) | 11.02 M | 88.65 M | 6966 | 18 k | 7 k | 540.6 | — | un objetivo | sin límite | Ghostwrithe, Mageblood, Original Sin |
-| 21 | Warbringer | Perfect Strike | 10.63 M | 10.63 M | 4031 | 32 k | 6 k | 1023.2 | Giant's Blood | un objetivo | sin límite | Chernobog's Pillar, Mageblood, Voices, Xoph's Blood |
-| 22 | Assassin | Perfect Strike | 10.35 M | 10.35 M | 4389 | 21 k | 6 k | 583.7 | Giant's Blood | un objetivo | sin límite | Chernobog's Pillar, Voices, Xoph's Blood |
-| 23 | Gemling Legionnaire | Perfect Strike | 10.32 M | 10.32 M | 5430 | 20 k | 6 k | 615.9 | Giant's Blood | un objetivo | sin límite | Heart of the Well, Voices |
-| 24 | Martial Artist | Earthquake (Aftershock) | 10.31 M | 68.10 M | 5411 | 23 k | 6 k | 1047.4 | Giant's Blood | un objetivo | 9 s | Mageblood, Voices |
-| 25 | Acolyte of Chayula | Supercharged Slam (Impact) | 10.23 M | 13.57 M | 4715 | 22 k | 6 k | 1046.2 | Giant's Blood | un objetivo | 30 s | Mageblood, Voices |
-| 26 | Infiltrator | Viper's Bite (Serpent) | 10.22 M | 10.22 M | 5325 | 13 k | 7 k | 633.6 | — | área | 18 s | Melting Maelstrom, Voices |
-| 27 | Amazon | Earthquake (Aftershock) | 9.99 M | 17.66 M | 4101 | 19 k | 7 k | 1050.1 | Giant's Blood | un objetivo | 14 s | Cloak of Flame, Kalandra's Touch, Mageblood, Nightscale, Voices |
-| 28 | Ritualist | Earthquake (Aftershock) | 9.85 M | 17.40 M | 5022 | 21 k | 6 k | 1063.2 | Giant's Blood | un objetivo | 17 s | Mageblood, Voices |
-| 29 | Blood Mage | Rapid Shot (Projectile) | 9.82 M | 9.82 M | 6729 | 18 k | 8 k | 606.0 | — | un objetivo | sin límite | Blood of the Warrior, Cradle of Blood, Kalandra's Touch, Mageblood |
-| 30 | Invoker | Viper's Bite (Serpent) | 9.77 M | 9.77 M | 3761 | 15 k | 6 k | 1076.4 | Palm of the Dreamer + Mind Over Matter + Iron Reflexes | un objetivo | 9 s | Blood of the Warrior, Kalandra's Touch, Mageblood, Palm of the Dreamer, Voices (sin precio conocido: Palm of the Dreamer) |
-| 31 | Acolyte of Chayula | Viper Strike | 9.74 M | 9.74 M | 4919 | 17 k | 6 k | 638.6 | Pale Sovereign's Demand | un objetivo | 13 s | Pale Sovereign's Demand, Voices |
-| 32 | Lich | Perfect Strike | 9.72 M | 9.72 M | 8041 | 17 k | 9 k | 628.8 | Giant's Blood | un objetivo | 21 s | Kalandra's Touch, Mageblood |
-| 33 | Deadeye | Viper's Bite (Serpent) | 9.69 M | 9.69 M | 4738 | 18 k | 6 k | 608.6 | Bursting Decay | un objetivo | 9 s | Bursting Decay, Kaom's Roots, Melting Maelstrom, Voices |
-| 34 | Titan | Stampede (Slam) | 9.67 M | 96.69 M | 4838 | 14 k | 6 k | 613.5 | Giant's Blood | área | 10 s | Cradle of Blood, Voices |
-| 35 | Infiltrator | Earthquake (Aftershock) | 9.66 M | 17.08 M | 5146 | 23 k | 6 k | 1039.6 | Giant's Blood | un objetivo | 13 s | Bursting Decay, Mageblood, Voices |
-| 36 | Witchhunter | Earthquake (Aftershock) | 9.66 M | 17.07 M | 4777 | 15 k | 6 k | 1030.4 | Mageblood + Crimson Assault + Blood Magic | un objetivo | sin límite | Cradle of Blood, Kaom's Roots, Mageblood, Voices |
-| 37 | Amazon | Viper's Bite (Serpent) | 9.41 M | 9.41 M | 4747 | 16 k | 6 k | 613.2 | Bursting Decay | un objetivo | 9 s | Bursting Decay, Kaom's Roots, Melting Maelstrom, Voices |
-| 38 | Smith of Kitava | Perfect Strike | 9.35 M | 9.35 M | 4166 | 22 k | 6 k | 1075.7 | Giant's Blood | un objetivo | sin límite | Kalandra's Touch, Mageblood, Voices, Xoph's Blood |
-| 39 | Gemling Legionnaire | Viper's Bite (Serpent) | 9.35 M | 9.35 M | 5203 | 19 k | 6 k | 1062.6 | Heartstopper | un objetivo | 9 s | Mageblood, Melting Maelstrom, Voices |
-| 40 | Invoker | Earthquake (Aftershock) | 9.34 M | 57.50 M | 5191 | 13 k | 6 k | 619.7 | — | un objetivo | 9 s | Voices |
+| 1 | Titan | Perfect Strike | 170.27 M | 27.4 s | 4034 | 17 k | 6 k | 1337.3 | Treefingers | un objetivo | 9 s | Blackflame, Heart of the Well, Mageblood, Treefingers, Voices |
+| 2 | Acolyte of Chayula | Rapid Shot (Projectile) | 124.98 M (cargas; PoB 170.16 M) | 1.3 s | 5734 | 19 k | 6 k | 1387.9 | — | un objetivo | sin límite | Mageblood, Voices |
+| 3 | Oracle | Gas Arrow (Explosion) | 100.48 M (cargas; PoB 114.67 M) | 4.9 s | 5844 | 14 k | 7 k | 1068.0 | — | un objetivo | 7 s | Asphyxia's Wrath, Cradle of Blood, Heart of the Well, Prism of Belief, Voices |
+| 4 | Infernalist | Perfect Strike | 94.15 M | 30.4 s | 7307 | 14 k | 7 k | 1445.2 | Giant's Blood | un objetivo | 15 s | Flesh Crucible, Heart of the Well, Mageblood, Voices |
+| 5 | Assassin | Perfect Strike | 81.42 M | 17.6 s | 4776 | 14 k | 6 k | 912.7 | Giant's Blood | un objetivo | 36 s | Blackflame, Flesh Crucible, Heart of the Well, Mageblood, Prism of Belief |
+| 6 | Titan | Shadow Assault (Shade Dash) | 79.30 M (cargas; PoB 103.20 M) | 3.2 s | 5157 | 13 k | 6 k | 1457.0 | Bulwark | un objetivo | sin límite | Flesh Crucible, Mageblood, Voices |
+| 7 | Oracle | Rapid Shot (Projectile) | 78.32 M (cargas; PoB 106.70 M) | 1.2 s | 5913 | 16 k | 7 k | 952.1 | Maligaro's Virtuosity | un objetivo | 21 s | Cradle of Blood, Heart of the Well, Maligaro's Virtuosity, Prism of Belief, Voices |
+| 8 | Oracle | Gathering Storm (Perfect Dash) | 78.22 M (cargas; PoB 83.33 M) | 9.7 s | 5662 | 15 k | 7 k | 960.0 | Maligaro's Virtuosity | un objetivo | 24 s | Heart of the Well, Maligaro's Virtuosity, Megalomaniac, Prism of Belief, Voices |
+| 9 | Stormweaver | Perfect Strike | 75.47 M | 38.4 s | 8560 | 17 k | 8 k | 1429.7 | — | un objetivo | 21 s | Flesh Crucible, Mageblood, Voices |
+| 10 | Gemling Legionnaire | Gas Arrow (Explosion) | 73.78 M | 5.5 s | 4500 | 18 k | 7 k | 854.5 | Heart of the Well + Blood Magic | un objetivo | 7 s | Blackflame, Cradle of Blood, Flesh Crucible, Heart of the Well, Mageblood, Soul Mantle |
+| 11 | Shaman | Skyfall | 72.91 M | 7.4 s | 7353 | 15 k | 7 k | 947.3 | Bristleboar | un objetivo | sin límite | Bristleboar, Heart of the Well, Prism of Belief, Voices |
+| 12 | Disciple of Varashta | Perfect Strike | 72.76 M | 36.1 s | 10546 | 22 k | 9 k | 1423.8 | — | un objetivo | 30 s | Flesh Crucible, Heart of the Well, Mageblood, Voices |
+| 13 | Oracle | Earthquake (Aftershock) | 71.79 M | 11.4 s | 4827 | 12 k | 6 k | 524.0 | Treefingers | un objetivo | 7 s | Heart of the Well, Melting Maelstrom, Treefingers |
+| 14 | Pathfinder | Rapid Shot (Projectile) | 71.21 M | 0.9 s | 4933 | 17 k | 6 k | 1338.5 | — | un objetivo | sin límite | Grip of Kulemak, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 15 | Chronomancer | Perfect Strike | 71.11 M | 37.2 s | 6231 | 13 k | 7 k | 1315.4 | Treefingers | un objetivo | 28 s | Flesh Crucible, Mageblood, Prism of Belief, Sacred Flame, Treefingers, Voices |
+| 16 | Disciple of Varashta | Pestilent Volley (Gas Explosion) | 69.42 M | 5.0 s | 10093 | 22 k | 9 k | 1394.2 | — | un objetivo | 8 s | Heart of the Well, Mageblood, Melting Maelstrom, Prism of Belief, Sacred Flame, Voices |
+| 17 | Abyssal Lich | Perfect Strike | 69.12 M | 30.7 s | 5583 | 12 k | 6 k | 1214.2 | Treefingers | un objetivo | 31 s | Blackflame, Flesh Crucible, Grip of Kulemak, Mageblood, Sacred Flame, Treefingers, Voices |
+| 18 | Blood Mage | Perfect Strike | 67.96 M | 28.7 s | 5417 | 11 k | 6 k | 955.2 | — | un objetivo | 16 s | Flesh Crucible, Heart of the Well, Mageblood |
+| 19 | Titan | Gathering Storm (Perfect Dash) | 67.34 M | 14.8 s | 4699 | 13 k | 6 k | 903.0 | — | un objetivo | 9 s | Mageblood |
+| 20 | Lich | Perfect Strike | 65.04 M | 18.0 s | 6565 | 14 k | 7 k | 955.2 | — | un objetivo | 18 s | Flesh Crucible, Heart of the Well, Mageblood |
+| 21 | Lich | Shadow Extraction (Backstab) | 64.23 M (cargas; PoB 83.23 M) | 3.4 s | 9996 | 20 k | 9 k | 1438.3 | — | un objetivo | sin límite | Heart of the Well, Mageblood, Prism of Belief, Voices, Yoke of Suffering |
+| 22 | Acolyte of Chayula | Snipe (Explosion) | 63.63 M (cargas; PoB 67.57 M) | 3.8 s | 9802 | 29 k | 7 k | 1442.8 | — | un objetivo | 12 s | Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 23 | Amazon | Rapid Shot (Projectile) | 62.19 M (cargas; PoB 84.72 M) | 1.2 s | 4266 | 13 k | 6 k | 898.2 | Bristleboar | un objetivo | sin límite | Bristleboar, Grip of Kulemak, Heart of the Well, Prism of Belief, Voices |
+| 24 | Spirit Walker | Rapid Shot (Projectile) | 61.98 M | 0.9 s | 4941 | 13 k | 6 k | 891.3 | — | un objetivo | sin límite | Heart of the Well, Mageblood |
+| 25 | Infiltrator | Perfect Strike | 61.13 M | 16.8 s | 5038 | 13 k | 6 k | 911.3 | — | un objetivo | 28 s | Flesh Crucible, Grip of Kulemak, Heart of the Well, Mageblood, Prism of Belief |
+| 26 | Oracle | Plasma Blast (Projectile) | 57.93 M | 13.5 s | 8360 | 24 k | 7 k | 1312.8 | — | un objetivo | 18 s | Heart of the Well, Mageblood, Maligaro's Virtuosity, Megalomaniac, Voices |
+| 27 | Shaman | Rapid Shot (Projectile) | 56.55 M (cargas; PoB 76.99 M) | 1.3 s | 7254 | 17 k | 7 k | 894.2 | — | un objetivo | 38 s | Cradle of Blood, Heart of the Well, Mageblood |
+| 28 | Shaman | Gathering Storm (Perfect Dash) | 56.51 M | 20.5 s | 5303 | 16 k | 7 k | 1369.6 | Mageblood + Avatar of Evolution + Wisdom of the Maji | un objetivo | 10 s | Mageblood, Voices |
+| 29 | Lich | Pestilent Volley (Gas Explosion) | 53.43 M (cargas; PoB 65.26 M) | 3.9 s | 9314 | 18 k | 8 k | 1394.2 | — | un objetivo | 7 s | Heart of the Well, Mageblood, Melting Maelstrom, Prism of Belief, Sacred Flame, Voices |
+| 30 | Titan | Shadow Extraction (Backstab) | 52.97 M (cargas; PoB 69.13 M) | 3.1 s | 5246 | 14 k | 6 k | 1455.7 | Mageblood + Mind Over Matter | un objetivo | sin límite | Flesh Crucible, Mageblood, Voices |
+| 31 | Acolyte of Chayula | Plasma Blast (Projectile) | 51.26 M | 10.8 s | 11388 | 48 k | 14 k | 1305.8 | Mageblood + Heart of the Well + Chayula's Gift | un objetivo | 27 s | Grip of Kulemak, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 32 | Witchhunter | Plasma Blast (Projectile) | 51.10 M | 15.1 s | 4346 | 14 k | 6 k | 1316.1 | Scarred Faith | un objetivo | sin límite | Blackflame, Flesh Crucible, Heart of the Well, Mageblood, Voices |
+| 33 | Oracle | Galvanic Rounds (Beam) | 50.71 M (cargas; PoB 68.71 M) | 0.8 s | 5762 | 16 k | 6 k | 846.7 | — | un objetivo | 23 s | Cradle of Blood, Heart of the Well, Mageblood, Maligaro's Virtuosity, Prism of Belief |
+| 34 | Abyssal Lich | Shadow Assault (Shade Dash) | 50.58 M (cargas; PoB 64.06 M) | 4.3 s | 7275 | 15 k | 8 k | 1383.6 | Yoke of Suffering + Mageblood + Megalomaniac | un objetivo | sin límite | Crown of Eyes, Heart of the Well, Mageblood, Megalomaniac, Prism of Belief, Voices, Yoke of Suffering |
+| 35 | Shaman | Gas Arrow (Explosion) | 50.15 M | 6.7 s | 4986 | 13 k | 6 k | 511.2 | — | un objetivo | 7 s | Asphyxia's Wrath, Heart of the Well, Melting Maelstrom |
+| 36 | Smith of Kitava | Gathering Storm (Perfect Dash) | 49.62 M | 17.0 s | 4556 | 12 k | 6 k | 465.2 | Blackflame + Heart of the Well + Mind Over Matter | un objetivo | 10 s | Blackflame, Flesh Crucible, Heart of the Well |
+| 37 | Titan | Sunder (Wave) | 49.44 M | 27.9 s | 5270 | 15 k | 7 k | 949.3 | Giant's Blood | un objetivo | 13 s | Flesh Crucible, Mageblood, Melting Maelstrom |
+| 38 | Lich | Earthshatter (Explosion) | 48.78 M | 16.9 s | 5478 | 12 k | 6 k | 957.1 | Treefingers | un objetivo | 9 s | Treefingers, Voices |
+| 39 | Warbringer | Rapid Shot (Projectile) | 48.49 M (cargas; PoB 66.01 M) | 1.3 s | 4227 | 13 k | 6 k | 832.2 | Bristleboar | un objetivo | sin límite | Bristleboar, Heart of the Well, Kalandra's Touch, Mageblood |
+| 40 | Invoker | Rapid Shot (Projectile) | 47.68 M | 0.9 s | 5018 | 13 k | 6 k | 842.5 | — | un objetivo | sin límite | Grip of Kulemak, Mageblood |
 
 ### Área (limpiar mapas)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Acolyte of Chayula | Ice Shards (Shard) | 10.09 M | 100.87 M | 6978 | 18 k | 7 k | 539.3 | — | área | sin límite | Ghostwrithe, Mageblood, Original Sin |
-| 2 | Titan | Stampede (Slam) | 9.67 M | 96.69 M | 4838 | 14 k | 6 k | 613.5 | Giant's Blood | área | 10 s | Cradle of Blood, Voices |
-| 3 | Ritualist | Plasma Blast (Projectile) | 14.84 M | 89.06 M | 4661 | 16 k | 6 k | 1010.5 | Mageblood + Mind of the Council + Iron Reflexes | área | sin límite | Cradle of Blood, Mageblood, Mind of the Council, Voices |
-| 4 | Titan | Earthquake (Aftershock) | 13.37 M | 88.31 M | 5646 | 25 k | 8 k | 1047.7 | Mageblood + Kaom's Roots + Crimson Assault | defensa | 8 s | Cradle of Blood, Kaom's Roots, Mageblood, Voices |
-| 5 | Shaman | Explosive Spear (Frenzy-Charged) | 8.81 M | 88.11 M | 5624 | 19 k | 8 k | 1005.0 | Mageblood + Heart of the Well + Wisdom of the Maji | área | 23 s | Heart of the Well, Mageblood, Sacred Flame, Voices, Xoph's Blood |
-| 6 | Master at Arms | Earthquake (Aftershock) | 8.77 M | 87.71 M | 4986 | 24 k | 6 k | 1047.8 | Giant's Blood | área | 14 s | Mageblood, Melting Maelstrom, Voices |
-| 7 | Assassin | Earthquake (Aftershock) | 8.50 M | 85.05 M | 4814 | 16 k | 7 k | 1028.4 | Mageblood | área | 9 s | Mageblood, Voices, Vow of Naoma |
-| 8 | Acolyte of Chayula | Explosive Spear (Frenzy-Charged) | 8.48 M | 84.78 M | 5611 | 16 k | 7 k | 538.3 | Mageblood + Blackflame + Chayula's Gift | área | 15 s | Blackflame, Ghostwrithe, Mageblood, Sacred Flame |
-| 9 | Oracle | Ice Shards (Shard) | 8.42 M | 84.19 M | 9087 | 23 k | 8 k | 587.3 | Maligaro's Virtuosity | área | sin límite | Maligaro's Virtuosity, Voices |
-| 10 | Deadeye | Earthquake (Aftershock) | 8.40 M | 83.97 M | 3999 | 18 k | 7 k | 1015.1 | Giant's Blood | área | 10 s | Cloak of Flame, Mageblood, Nightscale, Voices |
-| 11 | Acolyte of Chayula | Earthquake (Aftershock) | 8.08 M | 80.83 M | 4906 | 13 k | 6 k | 168.4 | — | área | 9 s |  |
-| 12 | Acolyte of Chayula | Falling Thunder (Projectile) | 8.07 M (cargas; PoB 36.83 M) | 80.75 M | 5795 | 12 k | 6 k | 1009.2 | Mageblood | un objetivo | 8 s | Mageblood, Powertread, Voices |
-| 13 | Chronomancer | Explosive Spear (Frenzy-Charged) | 7.78 M | 77.79 M | 8372 | 26 k | 13 k | 1005.8 | Sacred Flame + Heart of the Well + Phased Form | área | sin límite | Blackflame, Heart of the Well, Mageblood, Sacred Flame, Voices |
-| 14 | Deadeye | Spiral Volley | 7.67 M (cargas; PoB 7.93 M) | 76.66 M | 5847 | 19 k | 6 k | 1021.2 | Mageblood + Kaom's Roots + Heart of the Well | área | 9 s | Heart of the Well, Kaom's Roots, Mageblood, Melting Maelstrom, Voices |
-| 15 | Blood Mage | Explosive Spear (Frenzy-Charged) | 7.42 M | 74.19 M | 8646 | 19 k | 10 k | 989.7 | Fireflower | un objetivo | 55 s | Blackflame, Fireflower, Mageblood, Sacred Flame, Voices |
-| 16 | Invoker | Falling Thunder (Projectile) | 7.37 M (cargas; PoB 32.87 M) | 73.71 M | 6158 | 15 k | 7 k | 1024.8 | — | un objetivo | 8 s | Mageblood, Voices |
-| 17 | Assassin | Explosive Spear (Frenzy-Charged) | 7.21 M | 72.11 M | 4690 | 14 k | 7 k | 607.8 | Pale Sovereign's Demand + Sacred Flame | área | 41 s | Pale Sovereign's Demand, Sacred Flame, Voices, Xoph's Blood |
-| 18 | Lich | Ice Shards (Shard) | 7.19 M | 71.88 M | 6162 | 15 k | 7 k | 1003.4 | Mageblood + Heart of the Well + Silks of Veneration | área | sin límite | Heart of the Well, Mageblood, Silks of Veneration, Voices |
-| 19 | Amazon | Earthquake (Aftershock) | 7.15 M | 71.46 M | 4148 | 20 k | 7 k | 1015.1 | Giant's Blood | área | 13 s | Cloak of Flame, Mageblood, Nightscale, Voices |
-| 20 | Amazon | Spiral Volley | 7.05 M (cargas; PoB 7.39 M) | 70.55 M | 4493 | 14 k | 6 k | 585.4 | Bursting Decay | área | sin límite | Bursting Decay, Kaom's Roots, Voices |
-| 21 | Lich | Earthquake (Aftershock) | 7.02 M | 70.18 M | 6020 | 14 k | 6 k | 170.7 | Giant's Blood | área | 5 s | Cradle of Blood |
-| 22 | Acolyte of Chayula | Spiral Volley | 6.93 M (cargas; PoB 10.16 M) | 69.33 M | 4717 | 16 k | 7 k | 1078.5 | Grand Spectrum | área | 16 s | Grand Spectrum, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices |
-| 23 | Titan | Spiral Volley | 6.85 M (cargas; PoB 7.09 M) | 68.53 M | 5013 | 16 k | 7 k | 621.2 | Mageblood + Mind Over Matter + Crimson Assault | un objetivo | 11 s | Cradle of Blood, Kalandra's Touch, Mageblood |
-| 24 | Martial Artist | Earthquake (Aftershock) | 10.31 M | 68.10 M | 5411 | 23 k | 6 k | 1047.4 | Giant's Blood | un objetivo | 9 s | Mageblood, Voices |
-| 25 | Titan | Earthshatter (Explosion) | 8.26 M | 66.39 M | 6039 | 16 k | 7 k | 597.5 | Mageblood + Heart of the Well + Crimson Assault | área | 18 s | Cradle of Blood, Heart of the Well, Mageblood |
-| 26 | Infernalist | Ice Shards (Shard) | 6.51 M | 65.09 M | 7049 | 16 k | 6 k | 1004.8 | Mageblood + Megalomaniac + Beidat's Hand | área | sin límite | Mageblood, Megalomaniac, The Infinite Pursuit, Voices |
-| 27 | Witchhunter | Spiral Volley | 6.36 M (cargas; PoB 6.58 M) | 63.56 M | 2998 | 22 k | 7 k | 1037.6 | Mageblood + Mind Over Matter | área | 13 s | Darkray Vectors, Kalandra's Touch, Mageblood, Perfidy, Voices |
-| 28 | Blood Mage | Ice Shards (Shard) | 6.26 M | 62.61 M | 5307 | 16 k | 8 k | 1043.2 | — | área | sin límite | Cradle of Blood, Ezomyte Peak, Kalandra's Touch, Mageblood, Voices |
-| 29 | Titan | Leap Slam | 6.18 M | 61.83 M | 4960 | 14 k | 6 k | 175.6 | Giant's Blood | área | 5 s | Cradle of Blood |
-| 30 | Infernalist | Spiral Volley | 6.16 M (cargas; PoB 6.46 M) | 61.58 M | 8489 | 17 k | 9 k | 568.0 | Mageblood + Darkray Vectors + Crimson Assault | área | 13 s | Darkray Vectors, Mageblood |
-| 31 | Titan | Explosive Spear (Frenzy-Charged) | 6.13 M | 61.26 M | 5297 | 20 k | 6 k | 631.9 | Heart of the Well + Chernobog's Pillar + Wake of Destruction | área | 29 s | Chernobog's Pillar, Heart of the Well, Kalandra's Touch, Voices, Wake of Destruction |
-| 32 | Oracle | Earthquake (Aftershock) | 5.99 M | 59.87 M | 6220 | 14 k | 7 k | 622.4 | Mageblood + Pale Sovereign's Demand + Crimson Assault | área | 11 s | Cradle of Blood, Mageblood, Pale Sovereign's Demand |
-| 33 | Acolyte of Chayula | Siege Cascade (Explosion) | 6.58 M | 59.70 M | 6524 | 18 k | 7 k | 1021.5 | — | un objetivo | 18 s | Mageblood, Voices |
-| 34 | Witchhunter | Stampede (Slam) | 5.95 M | 59.48 M | 4012 | 16 k | 7 k | 1046.3 | — | área | 13 s | Bursting Decay, Mageblood, Voices |
-| 35 | Warbringer | Earthquake (Aftershock) | 5.94 M | 59.35 M | 5639 | 15 k | 6 k | 597.7 | Mageblood + Heart of the Well + Crimson Assault | área | 8 s | Cradle of Blood, Heart of the Well, Mageblood |
-| 36 | Acolyte of Chayula | Flame Breath | 5.85 M | 58.55 M | 4599 | 12 k | 6 k | 616.9 | Original Sin | área | 1 s | Cradle of Blood, Original Sin, Voices |
-| 37 | Stormweaver | Explosive Spear (Frenzy-Charged) | 5.83 M | 58.34 M | 7118 | 17 k | 8 k | 554.8 | Sacred Flame | área | 45 s | Blackflame, Mageblood, Sacred Flame |
-| 38 | Witchhunter | Explosive Spear (Frenzy-Charged) | 5.81 M | 58.13 M | 4246 | 12 k | 6 k | 568.1 | Wondertrap + Sacred Flame | área | sin límite | Sacred Flame, Voices, Wondertrap, Xoph's Blood |
-| 39 | Invoker | Earthquake (Aftershock) | 9.34 M | 57.50 M | 5191 | 13 k | 6 k | 619.7 | — | un objetivo | 9 s | Voices |
-| 40 | Lich | Spiral Volley | 5.59 M (cargas; PoB 6.29 M) | 55.88 M | 6689 | 15 k | 7 k | 560.8 | Mageblood + Reins of the Lord + Crimson Assault | un objetivo | 9 s | Bursting Decay, Cradle of Blood, Mageblood, Reins of the Lord |
+| 1 | Acolyte of Chayula | Ice Shards (Shard) | 36.11 M | 0.1 s | 7432 | 27 k | 9 k | 1265.6 | Mageblood + The Infinite Pursuit + Chayula's Gift | área | sin límite | Grip of Kulemak, Mageblood, Prism of Belief, The Infinite Pursuit, Voices |
+| 2 | Titan | Ice Shards (Shard) | 26.69 M | 0.2 s | 5609 | 14 k | 6 k | 841.2 | — | área | 36 s | Cradle of Blood, Grip of Kulemak, Mageblood |
+| 3 | Infernalist | Ice Shards (Shard) | 25.17 M | 0.2 s | 9945 | 17 k | 7 k | 1279.4 | Mageblood | área | sin límite | Grip of Kulemak, Heart of the Well, Mageblood, The Infinite Pursuit, Voices |
+| 4 | Amazon | Ice Shards (Shard) | 26.08 M | 0.2 s | 4883 | 12 k | 6 k | 879.0 | Grand Spectrum | área | sin límite | Grand Spectrum, Mageblood |
+| 5 | Smith of Kitava | Ice Shards (Shard) | 24.46 M | 0.2 s | 5772 | 14 k | 6 k | 1364.5 | — | área | 23 s | Cradle of Blood, Mageblood, Voices |
+| 6 | Witchhunter | Rapid Shot (Projectile) | 38.71 M | 0.2 s | 3653 | 16 k | 6 k | 1255.2 | Bristleboar | área | sin límite | Bristleboar, Grip of Kulemak, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 7 | Invoker | Ice Shards (Shard) | 28.70 M | 0.2 s | 6845 | 25 k | 7 k | 1264.8 | Heart of the Well + Sunder my Enemies... | área | sin límite | Grip of Kulemak, Heart of the Well, Idol of Uldurn, Mageblood, Prism of Belief, Voices |
+| 8 | Spirit Walker | Rapid Shot (Projectile) | 30.62 M | 0.2 s | 6176 | 15 k | 7 k | 877.6 | — | área | sin límite | Heart of the Well, Mageblood |
+| 9 | Martial Artist | Rapid Shot (Projectile) | 30.50 M | 0.2 s | 5571 | 18 k | 7 k | 880.2 | Bristleboar | área | sin límite | Bristleboar, Grip of Kulemak, Heart of the Well, Voices |
+| 10 | Pathfinder | Rapid Shot (Projectile) | 28.56 M | 0.2 s | 5619 | 16 k | 6 k | 1316.4 | Mageblood + Megalomaniac | área | sin límite | Grip of Kulemak, Heart of the Well, Mageblood, Megalomaniac, Voices |
+| 11 | Spirit Walker | Ice Shards (Shard) | 22.29 M | 0.2 s | 5097 | 14 k | 6 k | 819.6 | — | área | sin límite | Grip of Kulemak, Mageblood |
+| 12 | Oracle | Ice Shards (Shard) | 26.32 M (cargas; PoB 35.74 M) | 0.2 s | 7338 | 21 k | 8 k | 813.9 | Maligaro's Virtuosity | área | sin límite | Cradle of Blood, Heart of the Well, Mageblood, Maligaro's Virtuosity, Prism of Belief |
+| 13 | Amazon | Rapid Shot (Projectile) | 24.30 M | 0.2 s | 5569 | 15 k | 6 k | 856.5 | Mageblood + Grand Spectrum | área | sin límite | Grand Spectrum, Grip of Kulemak, Mageblood |
+| 14 | Invoker | Rapid Shot (Projectile) | 26.56 M | 0.2 s | 4688 | 14 k | 6 k | 1391.7 | Mageblood + Megalomaniac + Crimson Assault | área | sin límite | Flesh Crucible, Mageblood, Megalomaniac, Voices |
+| 15 | Lich | Ice Shards (Shard) | 17.95 M | 0.2 s | 8864 | 20 k | 7 k | 1353.8 | Yoke of Suffering | área | sin límite | Heart of the Well, Mageblood, Prism of Belief, Voices, Yoke of Suffering |
+| 16 | Shaman | Ice Shards (Shard) | 17.36 M | 0.2 s | 12355 | 29 k | 7 k | 1311.1 | — | área | sin límite | Cradle of Blood, Grip of Kulemak, Mageblood, Voices |
+| 17 | Warbringer | Rapid Shot (Projectile) | 26.32 M | 0.2 s | 4325 | 13 k | 6 k | 840.1 | Bristleboar | área | sin límite | Bristleboar, Heart of the Well, Kalandra's Touch, Mageblood |
+| 18 | Lich | Rapid Shot (Projectile) | 22.16 M | 0.2 s | 6371 | 21 k | 7 k | 1338.3 | Mageblood + Heart of the Well + Eternal Life | área | sin límite | Alpha's Howl, Heart of the Well, Mageblood, Voices |
+| 19 | Smith of Kitava | Rapid Shot (Projectile) | 23.90 M | 0.2 s | 4605 | 14 k | 6 k | 831.5 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Mageblood |
+| 20 | Deadeye | Rapid Shot (Projectile) | 16.78 M | 0.2 s | 5584 | 15 k | 6 k | 897.0 | Mageblood + Heart of the Well + Iron Reflexes | área | sin límite | Flesh Crucible, Heart of the Well, Mageblood |
+| 21 | Master at Arms | Ice Shards (Shard) | 20.44 M | 0.2 s | 6406 | 16 k | 7 k | 768.8 | — | área | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Leopold's Applause, Mageblood |
+| 22 | Infiltrator | Rapid Shot (Projectile) | 21.90 M | 0.2 s | 5340 | 16 k | 6 k | 1346.5 | Mageblood + Grand Spectrum | área | sin límite | Grand Spectrum, Grip of Kulemak, Mageblood, Voices |
+| 23 | Gemling Legionnaire | Ice Shards (Shard) | 21.12 M (cargas; PoB 28.66 M) | 0.2 s | 5720 | 14 k | 7 k | 776.8 | Grand Spectrum + Advanced Thaumaturgy + Iron Reflexes | área | sin límite | Alpha's Howl, Cradle of Blood, Flesh Crucible, Grand Spectrum, Mageblood, Wondertrap |
+| 24 | Witchhunter | Ice Shards (Shard) | 20.63 M | 0.2 s | 4938 | 14 k | 6 k | 1335.0 | Mageblood + Iron Reflexes | área | sin límite | Blood of the Warrior, Flesh Crucible, Grand Spectrum, Heart of the Well, Mageblood, The Infinite Pursuit, Voices |
+| 25 | Knight | Ice Shards (Shard) | 16.44 M | 0.2 s | 5685 | 15 k | 6 k | 820.1 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Mageblood |
+| 26 | Disciple of Varashta | Ice Shards (Shard) | 11.02 M | 0.2 s | 9236 | 21 k | 6 k | 790.4 | Yoke of Suffering | área | sin límite | Grip of Kulemak, Mageblood, Yoke of Suffering |
+| 27 | Martial Artist | Incinerate (Ignited Ground) | 23.44 M | 0.2 s | 15162 | 33 k | 10 k | 1364.2 | — | área | sin límite | Mageblood, Prism of Belief, Voices |
+| 28 | Knight | Rapid Shot (Projectile) | 16.52 M | 0.2 s | 5250 | 15 k | 6 k | 391.2 | — | área | sin límite | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 29 | Chronomancer | Incinerate (Ignited Ground) | 24.27 M | 0.2 s | 17073 | 29 k | 10 k | 1363.9 | — | área | sin límite | Mageblood, Prism of Belief, Voices |
+| 30 | Martial Artist | Ice Shards (Shard) | 17.29 M | 0.2 s | 4243 | 17 k | 6 k | 823.6 | The Coming Calamity | área | sin límite | Alpha's Howl, Heart of the Well, Prism of Belief, Soul Tether, The Coming Calamity, Voices |
+| 31 | Tactician | Ice Shards (Shard) | 17.86 M (cargas; PoB 24.21 M) | 0.2 s | 5675 | 14 k | 6 k | 817.7 | Maligaro's Virtuosity + Mageblood + Mind Over Matter | área | sin límite | Blood of the Warrior, Flesh Crucible, Mageblood, Maligaro's Virtuosity |
+| 32 | Abyssal Lich | Rapid Shot (Projectile) | 16.44 M | 0.2 s | 6143 | 16 k | 7 k | 844.2 | Mageblood + Heart of the Well + Mind Over Matter | área | sin límite | Alpha's Howl, Flesh Crucible, Heart of the Well, Kalandra's Touch, Mageblood |
+| 33 | Deadeye | Ice Shards (Shard) | 15.02 M | 0.2 s | 4811 | 16 k | 6 k | 819.6 | — | área | sin límite | Grip of Kulemak, Mageblood |
+| 34 | Oracle | Rapid Shot (Projectile) | 28.95 M (cargas; PoB 39.43 M) | 0.2 s | 11467 | 35 k | 10 k | 1269.8 | Maligaro's Virtuosity | área | sin límite | Cradle of Blood, Grip of Kulemak, Heart of the Well, Mageblood, Maligaro's Virtuosity, Prism of Belief, Voices |
+| 35 | Warbringer | Ice Shards (Shard) | 18.61 M (cargas; PoB 25.18 M) | 0.2 s | 5161 | 14 k | 6 k | 894.4 | — | área | sin límite | Cradle of Blood, Mageblood |
+| 36 | Chronomancer | Ice Shards (Shard) | 11.40 M | 0.2 s | 8794 | 18 k | 6 k | 790.4 | Yoke of Suffering | área | sin límite | Grip of Kulemak, Mageblood, Yoke of Suffering |
+| 37 | Ritualist | Ice Shards (Shard) | 10.69 M | 0.2 s | 3708 | 15 k | 6 k | 802.4 | Yoke of Suffering | área | sin límite | Blood of the Warrior, Grand Spectrum, Heart of the Well, Mageblood, The Infinite Pursuit, Yoke of Suffering |
+| 38 | Deadeye | Galvanic Rounds (Beam) | 20.43 M (cargas; PoB 27.76 M) | 0.2 s | 4847 | 15 k | 6 k | 1370.5 | — | área | sin límite | Mageblood, Voices |
+| 39 | Titan | Rapid Shot (Projectile) | 26.53 M (cargas; PoB 36.11 M) | 0.2 s | 6794 | 15 k | 7 k | 856.9 | — | área | sin límite | Mageblood |
+| 40 | Pathfinder | Flame Breath | 8.44 M | 0.2 s | 4890 | 17 k | 6 k | 1343.3 | Heart of the Well + Iron Reflexes | área | 8 s | Alpha's Howl, Cradle of Blood, Flesh Crucible, Heart of the Well, Kalandra's Touch, Mageblood, Opportunity, Voices |
 
 ### Daño con defensa (aguanta golpes de 15 k o más)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Acolyte of Chayula | Earthquake (Aftershock) | 7.02 M | 12.40 M | 6603 | 69 k | 18 k | 1031.5 | Giant's Blood | defensa | 20 s | Cloak of Flame, Mageblood, Melting Maelstrom, Voices |
-| 2 | Acolyte of Chayula | Viper's Bite (Serpent) | 5.60 M | 5.60 M | 10002 | 66 k | 16 k | 624.4 | — | defensa | 12 s | Blood of the Warrior, Melting Maelstrom, Voices |
-| 3 | Oracle | Oil Barrage (Empowered) | 4.91 M | 12.49 M | 14582 | 42 k | 17 k | 123.3 | — | defensa | sin límite | Cradle of Blood, Eshtera's Path, Maligaro's Virtuosity |
-| 4 | Acolyte of Chayula | Supercharged Slam (Impact) | 4.87 M | 6.47 M | 6487 | 29 k | 16 k | 1037.5 | Mageblood | defensa | 33 s | Cloak of Flame, Mageblood, Voices |
-| 5 | Shaman | Earthquake (Aftershock) | 4.76 M | 9.56 M | 6477 | 29 k | 17 k | 1021.4 | — | defensa | 9 s | Cloak of Flame, Cradle of Blood, Mageblood, Voices |
-| 6 | Acolyte of Chayula | Gas Arrow (Explosion) | 4.37 M | 11.12 M | 5429 | 27 k | 16 k | 1063.0 | Mageblood + Oasis | defensa | 6 s | Blood of the Warrior, Cloak of Flame, Kalandra's Touch, Mageblood, Melting Maelstrom, Voices |
-| 7 | Ritualist | Plasma Blast (Projectile) | 4.17 M | 12.51 M | 15458 | 35 k | 18 k | 1008.2 | Mageblood + Astramentis + Mind Over Matter | defensa | sin límite | Astramentis, Mageblood, Voices |
-| 8 | Lich | Viper's Bite (Serpent) | 3.79 M | 3.79 M | 14119 | 55 k | 16 k | 576.0 | Eventide Petals | defensa | 11 s | Blood of the Warrior, Bursting Decay, Doomgate, Eventide Petals, Voices |
-| 9 | Blood Mage | Rapid Shot (Projectile) | 3.60 M | 3.60 M | 12915 | 54 k | 18 k | 576.4 | Mageblood + Megalomaniac | defensa | sin límite | Blood of the Warrior, Cradle of Blood, Mageblood, Megalomaniac |
-| 10 | Gemling Legionnaire | Perfect Strike | 3.38 M | 3.38 M | 9583 | 34 k | 17 k | 1031.6 | Mageblood + Enhanced Effectiveness | defensa | sin límite | Cloak of Flame, Mageblood, Voices |
-| 11 | Oracle | Rapid Shot (Projectile) | 3.31 M | 3.31 M | 13669 | 57 k | 17 k | 1023.7 | Heart of the Well | defensa | sin límite | Heart of the Well, Mageblood, Voices |
-| 12 | Master at Arms | Earthquake (Aftershock) | 3.21 M | 7.29 M | 4532 | 33 k | 17 k | 587.5 | — | defensa | 10 s | Cloak of Flame, Mageblood, Uhtred's Chalice |
-| 13 | Witchhunter | Perfect Strike | 3.15 M | 3.15 M | 4011 | 176 k | 15 k | 1033.0 | Giant's Blood | defensa | sin límite | Grand Spectrum, Heart of the Well, Mageblood, Perfidy, Voices |
-| 14 | Master at Arms | Spiral Volley | 3.14 M (cargas; PoB 3.26 M) | 31.36 M | 4091 | 34 k | 20 k | 556.9 | Mageblood + Darkray Vectors + Weapon Mastery: Conviction | defensa | 8 s | Cloak of Flame, Darkray Vectors, Mageblood, Uhtred's Chalice |
-| 15 | Acolyte of Chayula | Armour Piercing Rounds (Projectile) | 3.10 M | 3.10 M | 5956 | 35 k | 16 k | 558.6 | Crimson Assault | defensa | sin límite | Cloak of Flame, Mageblood |
-| 16 | Infernalist | Viper's Bite (Serpent) | 2.99 M | 2.99 M | 13531 | 43 k | 25 k | 1009.1 | Mageblood + Palm of the Dreamer | defensa | 9 s | Cloak of Flame, Mageblood, Palm of the Dreamer, Voices (sin precio conocido: Palm of the Dreamer) |
-| 17 | Shaman | Perfect Strike | 2.95 M | 2.95 M | 11784 | 34 k | 16 k | 598.2 | — | defensa | sin límite | Voices, Xoph's Blood |
-| 18 | Blood Mage | Firestorm (Lightning Bolts) | 2.83 M | 2.83 M | 14950 | 208 k | 17 k | 574.8 | Mageblood | un objetivo | sin límite | Cradle of Blood, Mageblood |
-| 19 | Oracle | Eviscerate | 2.83 M (cargas; PoB 4.69 M) | 2.83 M | 13738 | 51 k | 16 k | 650.0 | Mageblood + Heart of the Well + Blood Magic | defensa | sin límite | Cradle of Blood, Heart of the Well, Mageblood |
-| 20 | Blood Mage | Earthquake (Aftershock) | 2.76 M | 4.87 M | 14058 | 234 k | 19 k | 604.7 | Giant's Blood | defensa | 9 s | Cradle of Blood, Doomgate, Voices |
-| 21 | Blood Mage | Viper's Bite (Serpent) | 2.73 M | 2.73 M | 15327 | 262 k | 20 k | 1023.1 | Mageblood | defensa | 10 s | Blood of the Warrior, Cradle of Blood, Doomgate, Mageblood, Voices |
-| 22 | Acolyte of Chayula | Siphoning Strike (Shockwave) | 2.62 M | 2.62 M | 5536 | 27 k | 16 k | 1015.2 | — | defensa | 15 s | Blood of the Warrior, Cloak of Flame, Grand Spectrum, Mageblood, Melting Maelstrom, Voices |
-| 23 | Disciple of Varashta | Earthquake (Aftershock) | 2.58 M | 4.56 M | 16033 | 56 k | 20 k | 572.2 | Mageblood + Gifts from Above + Crimson Assault | defensa | 22 s | Cradle of Blood, Gifts from Above, Mageblood |
-| 24 | Chronomancer | Earthquake (Aftershock) | 2.57 M | 4.54 M | 9643 | 35 k | 17 k | 624.6 | — | defensa | 12 s | Cradle of Blood, Voices |
-| 25 | Stormweaver | Perfect Strike | 2.55 M | 2.55 M | 15000 | 31 k | 16 k | 592.7 | Mageblood + Heart of the Well + Force of Will | defensa | sin límite | Heart of the Well, Mageblood |
-| 26 | Acolyte of Chayula | Vulnerability | 2.55 M | 23.13 M | 15004 | 37 k | 16 k | 1167.6 | — | un objetivo | 8 s | Kalandra's Touch, Lavianga's Spirits, Mageblood, Voices |
-| 27 | Blood Mage | Galvanic Rounds (Beam) | 2.53 M | 5.06 M | 12526 | 43 k | 16 k | 148.2 | — | defensa | sin límite | Blood of the Warrior, Cradle of Blood |
-| 28 | Blood Mage | Pestilent Volley (Gas Explosion) | 2.52 M | 3.78 M | 13791 | 221 k | 18 k | 150.8 | Glancing Blows | defensa | 8 s | Cradle of Blood, Doomgate |
-| 29 | Lich | Spiral Volley | 2.49 M (cargas; PoB 2.68 M) | 24.94 M | 13364 | 37 k | 17 k | 570.9 | Mageblood + Reins of the Lord + Crimson Assault | defensa | 8 s | Cradle of Blood, Mageblood, Reins of the Lord |
-| 30 | Shaman | Rapid Shot (Projectile) | 2.46 M | 2.46 M | 20787 | 61 k | 26 k | 616.8 | — | defensa | sin límite | Ghostwrithe, Kalandra's Touch, Voices |
-| 31 | Blood Mage | Eviscerate | 2.46 M (cargas; PoB 4.10 M) | 2.46 M | 14806 | 56 k | 18 k | 628.7 | Mageblood + Darkray Vectors + Blood Magic | defensa | 44 s | Cradle of Blood, Darkray Vectors, Mageblood |
-| 32 | Blood Mage | Oil Barrage (Empowered) | 2.45 M | 6.24 M | 16081 | 263 k | 21 k | 575.2 | Mageblood + Heart of the Well | defensa | sin límite | Blood of the Warrior, Cradle of Blood, Heart of the Well, Mageblood |
-| 33 | Stormweaver | Viper's Bite (Serpent) | 2.45 M | 2.45 M | 15304 | 62 k | 17 k | 1160.7 | Mageblood + Gifts from Above | defensa | 9 s | Doomgate, Gifts from Above, Mageblood, Voices |
-| 34 | Acolyte of Chayula | Viper Strike | 2.43 M | 2.43 M | 9755 | 55 k | 15 k | 165.0 | — | defensa | 17 s |  |
-| 35 | Acolyte of Chayula | Eviscerate | 2.39 M (cargas; PoB 6.76 M) | 2.39 M | 13219 | 49 k | 18 k | 757.5 | Ghostwrithe | defensa | 14 s | Atziri's Disdain, Ghostwrithe, Voices |
-| 36 | Disciple of Varashta | Viper's Bite (Serpent) | 2.39 M | 2.39 M | 16811 | 61 k | 18 k | 594.6 | — | defensa | 15 s | Doomgate, Voices |
-| 37 | Acolyte of Chayula | Rain of Arrows | 2.38 M (lluvia; PoB 2.95 M) | 7.14 M | 15374 | 63 k | 21 k | 612.6 | — | defensa | sin límite | Voices |
-| 38 | Chronomancer | Viper's Bite (Serpent) | 2.36 M | 2.36 M | 16230 | 100 k | 25 k | 1179.7 | Mageblood | defensa | 10 s | Doomgate, Mageblood, Voices |
-| 39 | Witchhunter | Supercharged Slam (Impact) | 2.29 M | 6.49 M | 4446 | 156 k | 15 k | 1071.4 | Giant's Blood | defensa | sin límite | Mageblood, Voices |
-| 40 | Acolyte of Chayula | Oil Barrage (Empowered) | 2.29 M | 5.82 M | 8003 | 31 k | 20 k | 599.0 | Mageblood + Grand Spectrum + Iron Reflexes | defensa | sin límite | Cloak of Flame, Grand Spectrum, Kalandra's Touch, Mageblood |
+| 1 | Acolyte of Chayula | Rapid Shot (Projectile) | 48.81 M (cargas; PoB 66.45 M) | 1.3 s | 11082 | 231 k | 19 k | 1401.2 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Prism of Belief, Voices |
+| 2 | Shaman | Skyfall | 43.53 M | 13.6 s | 13228 | 34 k | 15 k | 962.0 | — | defensa | sin límite | Prism of Belief, Safrin's Resolve, Soul Mantle, Voices |
+| 3 | Witchhunter | Plasma Blast (Projectile) | 42.00 M | 20.8 s | 4688 | 172 k | 19 k | 1361.6 | — | defensa | 8 s | Grip of Kulemak, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 4 | Gemling Legionnaire | Snipe (Explosion) | 41.38 M | 9.6 s | 11466 | 76 k | 22 k | 1442.3 | Mageblood + Valako's Vice + Integrated Efficiency | defensa | 13 s | Heart of the Well, Mageblood, Prism of Belief, Silks of Veneration, Valako's Vice, Voices |
+| 5 | Acolyte of Chayula | Snipe (Explosion) | 40.62 M | 5.7 s | 13588 | 118 k | 24 k | 972.4 | — | defensa | 23 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Voices |
+| 6 | Invoker | Snipe (Explosion) | 39.17 M | 8.0 s | 10395 | 209 k | 15 k | 1430.1 | Heart of the Well + I am the Thunder... | defensa | 35 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Mageblood, Voices |
+| 7 | Ritualist | Snipe (Explosion) | 38.34 M | 6.8 s | 11826 | 82 k | 17 k | 1407.7 | Mageblood + Asphyxia's Wrath + Wildwood Persistence | defensa | 49 s | Asphyxia's Wrath, Mageblood, Voices |
+| 8 | Master at Arms | Snipe (Explosion) | 38.14 M | 10.1 s | 4942 | 130 k | 19 k | 1447.9 | — | defensa | 14 s | Mageblood, Uhtred's Chalice, Voices |
+| 9 | Martial Artist | Snipe (Explosion) | 38.13 M | 7.3 s | 9791 | 126 k | 16 k | 1429.2 | — | defensa | 18 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 10 | Gemling Legionnaire | Spiral Volley | 37.01 M (cargas; PoB 38.03 M) | 2.9 s | 6357 | 76 k | 18 k | 849.2 | Hinekora's Sight + Veilpiercer + Grand Spectrum | defensa | 7 s | Alpha's Howl, Asphyxia's Wrath, Blood of the Warrior, Grand Spectrum, Grip of Kulemak, Hinekora's Sight, Lavianga's Spirits, Veilpiercer, Voices |
+| 11 | Gemling Legionnaire | Viper's Bite (Serpent) | 36.04 M | 8.5 s | 8375 | 226 k | 20 k | 1612.5 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Mageblood, Melting Maelstrom, Voices |
+| 12 | Shaman | Explosive Spear (Frenzy-Charged) | 35.79 M (cargas; PoB 35.79 M) | 1.7 s | 16161 | 37 k | 15 k | 1281.7 | Megalomaniac + Wisdom of the Maji | un objetivo | 14 s | Ghostwrithe, Mageblood, Megalomaniac, Sacred Flame, Voices |
+| 13 | Infiltrator | Snipe (Explosion) | 34.81 M | 4.3 s | 10759 | 182 k | 17 k | 1412.1 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Prism of Belief, Voices |
+| 14 | Gemling Legionnaire | Explosive Spear (Frenzy-Charged) | 34.35 M (cargas; PoB 34.35 M) | 1.6 s | 7527 | 121 k | 16 k | 935.4 | Mageblood + Heart of the Well | defensa | 27 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Mageblood |
+| 15 | Assassin | Spiral Volley | 33.74 M (cargas; PoB 39.04 M) | 2.9 s | 12099 | 76 k | 20 k | 1033.8 | — | defensa | 9 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Voices |
+| 16 | Shaman | Flameblast | 32.68 M | 5.9 s | 19670 | 81 k | 23 k | 1019.1 | Silks of Veneration + Sacred Flow + Wisdom of the Maji | defensa | 5 s | Prism of Belief, Silks of Veneration, Voices |
+| 17 | Abyssal Lich | Perfect Strike | 32.67 M | 37.5 s | 11581 | 36 k | 16 k | 1435.4 | Mageblood + Mind Over Matter | defensa | 35 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 18 | Acolyte of Chayula | Viper's Bite (Serpent) | 31.47 M (cargas; PoB 36.65 M) | 7.7 s | 17019 | 238 k | 29 k | 1438.2 | — | defensa | 11 s | Doomgate, Mageblood, Melting Maelstrom, Voices |
+| 19 | Amazon | Snipe (Explosion) | 31.31 M | 4.8 s | 13166 | 246 k | 19 k | 1409.9 | — | defensa | 11 s | Blood of the Warrior, Grip of Kulemak, Mageblood, Melting Maelstrom, Voices |
+| 20 | Acolyte of Chayula | Spiral Volley | 31.29 M (cargas; PoB 42.55 M) | 3.0 s | 10879 | 171 k | 19 k | 1391.2 | — | defensa | 14 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Mageblood, Melting Maelstrom, Voices |
+| 21 | Tactician | Viper's Bite (Serpent) | 30.36 M | 7.0 s | 14111 | 195 k | 24 k | 1498.5 | — | defensa | 7 s | Heart of the Well, Lavianga's Spirits, Mageblood, Voices |
+| 22 | Oracle | Gas Arrow (Explosion) | 30.28 M (cargas; PoB 32.80 M) | 6.0 s | 14515 | 160 k | 23 k | 1379.4 | — | defensa | 8 s | Against the Darkness, Asphyxia's Wrath, Cradle of Blood, Grip of Kulemak, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 23 | Invoker | Spiral Volley | 30.23 M (cargas; PoB 36.14 M) | 2.8 s | 10954 | 99 k | 19 k | 1052.3 | — | defensa | 10 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Voices |
+| 24 | Master at Arms | Spiral Volley | 28.98 M (cargas; PoB 29.89 M) | 2.6 s | 5214 | 142 k | 16 k | 1418.2 | — | defensa | 9 s | Blood of the Warrior, Grip of Kulemak, Mageblood, Uhtred's Chalice, Voices |
+| 25 | Disciple of Varashta | Snipe (Explosion) | 28.75 M | 9.0 s | 16946 | 303 k | 27 k | 1438.2 | — | defensa | 27 s | Mageblood, Silks of Veneration, Voices |
+| 26 | Gemling Legionnaire | Wing Blast (Shockwave) | 28.20 M | 8.9 s | 12317 | 243 k | 24 k | 1458.9 | — | defensa | 11 s | Mageblood, Voices |
+| 27 | Stormweaver | Earthquake (Aftershock) | 28.01 M | 3.9 s | 10683 | 75 k | 18 k | 1421.9 | — | defensa | 8 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 28 | Oracle | Eviscerate | 27.95 M (cargas; PoB 77.76 M) | 1.6 s | 15842 | 180 k | 24 k | 1429.1 | Treefingers | defensa | 41 s | Mageblood, Melting Maelstrom, Prism of Belief, Treefingers, Voices |
+| 29 | Gemling Legionnaire | Earthshatter (Explosion) | 27.89 M | 7.7 s | 9793 | 54 k | 18 k | 1487.5 | Mageblood | defensa | 11 s | Flesh Crucible, Mageblood, Prism of Belief, Voices |
+| 30 | Acolyte of Chayula | Cross Slash (Shockwave) | 27.83 M | 12.4 s | 9909 | 49 k | 18 k | 1056.0 | — | defensa | 8 s | Voices |
+| 31 | Titan | Pestilent Volley (Gas Explosion) | 27.40 M | 5.3 s | 7976 | 97 k | 16 k | 1078.6 | — | defensa | 8 s | Cradle of Blood, Heart of the Well, Prism of Belief, Voices |
+| 32 | Tactician | Spiral Volley | 26.69 M (cargas; PoB 27.62 M) | 2.6 s | 8845 | 133 k | 16 k | 1421.9 | — | defensa | 9 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 33 | Lich | Snipe (Explosion) | 26.67 M | 9.3 s | 22528 | 235 k | 38 k | 1418.7 | — | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 34 | Shaman | Gas Arrow (Explosion) | 26.39 M | 7.8 s | 13727 | 110 k | 22 k | 1448.9 | — | defensa | 8 s | Asphyxia's Wrath, Heart of the Well, Mageblood, Melting Maelstrom, Voices |
+| 35 | Gemling Legionnaire | Siege Cascade (Explosion) | 26.35 M | 3.4 s | 11217 | 178 k | 18 k | 1400.2 | — | defensa | sin límite | Mageblood, Voices |
+| 36 | Oracle | Rapid Shot (Projectile) | 26.31 M (cargas; PoB 35.82 M) | 1.3 s | 17042 | 72 k | 20 k | 1438.1 | Mageblood | defensa | sin límite | Cradle of Blood, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 37 | Spirit Walker | Viper's Bite (Serpent) | 25.69 M (cargas; PoB 29.81 M) | 7.8 s | 8359 | 91 k | 18 k | 1148.9 | — | defensa | 7 s | Heart of the Well, Melting Maelstrom, Voices |
+| 38 | Disciple of Varashta | Spiral Volley | 24.81 M (cargas; PoB 33.51 M) | 3.4 s | 12468 | 49 k | 21 k | 693.2 | — | defensa | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 39 | Stormweaver | Perfect Strike | 24.69 M | 34.3 s | 18585 | 68 k | 28 k | 1478.7 | Giant's Blood | defensa | 21 s | Flesh Crucible, Mageblood, Voices |
+| 40 | Disciple of Varashta | Comet (Fire-Infused) | 24.62 M | 11.4 s | 23584 | 85 k | 26 k | 1433.3 | — | defensa | 6 s | Mageblood, Melting Maelstrom, Prism of Belief, Voices |
 
 ### Inmortal (golpe máximo, DPS ≥ 100 k)
 
-| # | Ascensión | Habilidad | DPS | Área | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
+| # | Ascensión | Habilidad | DPS | Limpiar grupo | Vida+EE | EHP | Golpe máx. (peor tipo) | Precio | Combo | Pasada | Recurso | Únicos |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Infernalist | Tornado | 136 k | 960 k | 28841 | 77 k | 38 k | 596.5 | — | defensa | sin límite | Voices |
-| 2 | Infernalist | Profane Ritual | 146 k | 557 k | 29091 | 73 k | 38 k | 149.0 | Pyromantic Pact | defensa | sin límite |  |
-| 3 | Chronomancer | Falling Thunder (Projectile) | 755 k (cargas; PoB 2.59 M) | 7.55 M | 21743 | 69 k | 36 k | 597.1 | — | defensa | 8 s | Voices |
-| 4 | Chronomancer | Detonate Dead | 295 k (cadáver; PoB 1.97 M) | 1.02 M | 19997 | 67 k | 35 k | 150.3 | — | defensa | 8 s | Cradle of Blood |
-| 5 | Acolyte of Chayula | Enfeeble | 1.21 M | 11.01 M | 21490 | 84 k | 34 k | 697.2 | — | defensa | 9 s | Voices |
-| 6 | Chronomancer | Incinerate (Ignited Ground) | 399 k | 3.99 M | 18826 | 66 k | 34 k | 186.8 | — | defensa | sin límite |  |
-| 7 | Infernalist | Bitter Dead (Core) | 247 k (cadáver; PoB 1.77 M) | 436 k | 24987 | 64 k | 34 k | 638.6 | — | defensa | sin límite | Voices |
-| 8 | Infernalist | Bonestorm (Projectile) | 140 k | 140 k | 23688 | 67 k | 33 k | 1098.0 | — | defensa | 9 s | Kalandra's Touch, Mageblood, Voices |
-| 9 | Lich | Incinerate (Ignited Ground) | 459 k | 4.59 M | 23715 | 64 k | 33 k | 187.0 | — | defensa | sin límite |  |
-| 10 | Chronomancer | Frostbolt (Explosion) | 271 k | 1.23 M | 18447 | 64 k | 33 k | 639.9 | — | defensa | 8 s | Melting Maelstrom, Voices |
-| 11 | Infernalist | Bone Cage | 449 k | 507 k | 24518 | 63 k | 33 k | 143.9 | — | defensa | 10 s |  |
-| 12 | Acolyte of Chayula | Vulnerability | 1.12 M | 8.42 M | 23096 | 80 k | 32 k | 703.3 | — | defensa | 9 s | Melting Maelstrom, Voices |
-| 13 | Infernalist | Shattering Palm (Explosion) | 377 k | 377 k | 25128 | 61 k | 31 k | 146.2 | — | defensa | sin límite |  |
-| 14 | Lich | Ember Fusillade (Projectile) | 524 k | 524 k | 21392 | 60 k | 31 k | 640.3 | — | defensa | 6 s | Cradle of Blood, Voices |
-| 15 | Lich | Apocalypse (Meteor) | 227 k | 401 k | 22004 | 59 k | 31 k | 185.7 | — | defensa | sin límite |  |
-| 16 | Blood Mage | Parry | 100 k | 100 k | 24612 | 284 k | 31 k | 164.2 | — | defensa | sin límite |  |
-| 17 | Chronomancer | Pestilent Volley (Gas Explosion) | 859 k | 1.29 M | 16986 | 140 k | 31 k | 571.3 | Mageblood + Wake of Destruction + Avatar of Fire | defensa | 9 s | Mageblood, Melting Maelstrom, Wake of Destruction |
-| 18 | Blood Mage | Despair | 1.55 M | 11.71 M | 22740 | 234 k | 31 k | 704.1 | — | defensa | 10 s | Cradle of Blood, Voices |
-| 19 | Chronomancer | Snap (Lightning) | 106 k | 213 k | 16984 | 59 k | 31 k | 190.7 | — | defensa | 7 s | Cradle of Blood |
-| 20 | Infernalist | Arohongui's Bloodmoon (Impact) | 542 k (luna; PoB 4.46 M) | 542 k | 22849 | 57 k | 30 k | 600.0 | — | defensa | 8 s | Cradle of Blood, Voices |
-| 21 | Chronomancer | Eviscerate | 818 k (cargas; PoB 1.71 M) | 818 k | 18154 | 75 k | 30 k | 291.3 | — | defensa | 14 s | Ghostwrithe |
-| 22 | Infernalist | Frostflame Nova (Volatile Ice) | 194 k | 194 k | 23596 | 59 k | 30 k | 643.5 | — | defensa | sin límite | Voices |
-| 23 | Infernalist | Grim Pillars (Explosion) | 127 k | 400 k | 23485 | 59 k | 30 k | 1063.5 | Mageblood + Pyromantic Pact | defensa | 12 s | Mageblood, Voices |
-| 24 | Lich | Flameblast | 593 k | 593 k | 21688 | 58 k | 30 k | 187.2 | — | defensa | 10 s | Melting Maelstrom |
-| 25 | Chronomancer | Viper's Bite (Serpent) | 801 k | 801 k | 17194 | 93 k | 30 k | 604.8 | Bulwark | defensa | 10 s | Doomgate, Melting Maelstrom, Voices |
-| 26 | Chronomancer | Killing Palm | 965 k | 965 k | 17562 | 78 k | 30 k | 581.4 | — | defensa | 27 s | Ryslatha's Coil, Voices |
-| 27 | Chronomancer | Glacial Cascade (Final Burst) | 641 k | 641 k | 16331 | 70 k | 30 k | 1024.3 | Mageblood + Megalomaniac | defensa | 7 s | Mageblood, Megalomaniac, Voices |
-| 28 | Infernalist | Hexblast | 111 k | 350 k | 22045 | 54 k | 29 k | 189.2 | — | defensa | 7 s | Cradle of Blood |
-| 29 | Chronomancer | Explosive Concoction (Flask) | 344 k | 782 k | 19423 | 114 k | 29 k | 588.1 | — | defensa | sin límite | Doomgate, Voices |
-| 30 | Lich | Skyfall | 1.45 M | 5.01 M | 20127 | 59 k | 29 k | 610.7 | — | defensa | 18 s | Voices |
-| 31 | Lich | Perfect Strike | 1.81 M | 1.81 M | 21965 | 56 k | 29 k | 611.7 | — | defensa | sin límite | Voices |
-| 32 | Lich | Spark (Cold-Infused) | 176 k | 1.76 M | 20429 | 56 k | 29 k | 188.7 | — | defensa | 9 s | Cradle of Blood |
-| 33 | Infernalist | Ice Nova (Cold-Infused) | 528 k | 5.28 M | 21329 | 53 k | 29 k | 1069.3 | Mageblood + Pyromantic Pact | defensa | 7 s | Cradle of Blood, Mageblood, Voices |
-| 34 | Infernalist | Flameblast | 615 k | 615 k | 22658 | 55 k | 28 k | 183.5 | — | defensa | 9 s |  |
-| 35 | Blood Mage | Entangle (Fissures) | 124 k | 1.24 M | 21757 | 234 k | 28 k | 638.0 | — | defensa | 8 s | Cradle of Blood, Voices |
-| 36 | Blood Mage | Thrashing Vines | 256 k | 888 k | 21761 | 234 k | 28 k | 178.8 | — | defensa | 12 s | Cradle of Blood |
-| 37 | Lich | Chayula's Grasp (Crushing Vacuum) | 137 k | 673 k | 20333 | 61 k | 28 k | 630.1 | — | defensa | sin límite | Dreamer's Benediction, Kalandra's Touch, Mageblood |
-| 38 | Lich | Spiral Volley | 815 k (cargas; PoB 959 k) | 8.15 M | 19892 | 53 k | 28 k | 160.9 | Eternal Life | defensa | sin límite | Cradle of Blood |
-| 39 | Acolyte of Chayula | Repulsion | 1.84 M | 6.98 M | 19728 | 89 k | 28 k | 699.4 | — | defensa | sin límite | Voices |
-| 40 | Lich | Ball Lightning (Fire-Infused) | 467 k | 467 k | 19218 | 53 k | 28 k | 1050.2 | Mageblood + Leopold's Applause + Heart of the Well | defensa | 7 s | Cradle of Blood, Heart of the Well, Leopold's Applause, Mageblood, Voices |
+| 1 | Infernalist | Profane Ritual | 1.10 M | 75.8 s | 29684 | 330 k | 62 k | 1415.2 | — | defensa | sin límite | Mageblood, Prism of Belief, Voices |
+| 2 | Chronomancer | Incinerate (Ignited Ground) | 11.55 M | 0.7 s | 23961 | 241 k | 61 k | 1421.2 | — | defensa | sin límite | Mageblood, Voices |
+| 3 | Infernalist | Essence Drain (Damage over Time) | 1.76 M | 260.0 s | 29498 | 325 k | 60 k | 1516.3 | — | defensa | sin límite | Mageblood, Prism of Belief, Voices |
+| 4 | Lich | Elemental Storm (Fire) | 5.46 M | 34.7 s | 26350 | 99 k | 52 k | 1034.4 | — | defensa | sin límite | Cradle of Blood, Heart of the Well, Voices |
+| 5 | Acolyte of Chayula | Detonate Dead | 4.46 M (cadáver; PoB 12.05 M) | 14.4 s | 13521 | 132 k | 51 k | 1329.4 | Mageblood + Chayula's Gift | defensa | 8 s | Blood of the Warrior, Cloak of Flame, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Mageblood, Voices |
+| 6 | Blood Mage | Enfeeble | 6.46 M | 2.0 s | 25969 | 503 k | 51 k | 1534.7 | — | defensa | 8 s | Cradle of Blood, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 7 | Chronomancer | Elemental Storm (Fire) | 4.31 M | 37.5 s | 22197 | 99 k | 51 k | 552.7 | — | defensa | 7 s |  |
+| 8 | Infernalist | Elemental Weakness | 4.31 M | 4.1 s | 25738 | 183 k | 50 k | 1515.2 | — | defensa | 34 s | Lavianga's Spirits, Mageblood, Prism of Belief, Voices |
+| 9 | Blood Mage | Despair | 10.34 M | 2.2 s | 23575 | 225 k | 50 k | 1467.5 | Mageblood | defensa | 7 s | Cradle of Blood, Heart of the Well, Mageblood, Prism of Belief, Voices, Windscream |
+| 10 | Blood Mage | Apocalypse (Meteor) | 11.56 M | 26.0 s | 26321 | 259 k | 49 k | 1455.8 | Mageblood + Megalomaniac | defensa | sin límite | Blood of the Warrior, Heart of the Well, Lavianga's Spirits, Mageblood, Megalomaniac, Voices |
+| 11 | Chronomancer | Living Bomb | 4.43 M | 5.1 s | 18902 | 96 k | 48 k | 643.6 | Heart of the Well | defensa | 8 s | Cradle of Blood, Heart of the Well |
+| 12 | Blood Mage | Elemental Storm (Fire) | 2.04 M | 59.8 s | 23822 | 439 k | 48 k | 984.2 | Megalomaniac | defensa | sin límite | Cradle of Blood, Grip of Kulemak, Mageblood, Megalomaniac |
+| 13 | Infernalist | Elemental Storm (Fire) | 5.00 M | 37.5 s | 24180 | 85 k | 48 k | 1029.9 | Beidat's Gaze + Pain Attunement + Mind Over Matter | defensa | 12 s | Flesh Crucible, Heart of the Well, Voices |
+| 14 | Lich | Shadow Extraction (Backstab) | 5.42 M (cargas; PoB 6.96 M) | 3.9 s | 29120 | 148 k | 47 k | 1435.0 | Rathpith Globe | defensa | sin límite | Heart of the Well, Mageblood, Rathpith Globe, Voices |
+| 15 | Disciple of Varashta | Rapid Shot (Projectile) | 14.64 M (cargas; PoB 19.94 M) | 1.3 s | 28369 | 130 k | 47 k | 1330.6 | Ghostwrithe | defensa | sin límite | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 16 | Infernalist | Spiral Volley | 4.92 M (cargas; PoB 5.67 M) | 3.3 s | 28247 | 87 k | 47 k | 451.7 | Ghostwrithe | defensa | 10 s | Asphyxia's Wrath, Ghostwrithe, Grip of Kulemak, Melting Maelstrom |
+| 17 | Chronomancer | Snipe (Explosion) | 19.91 M | 4.4 s | 21306 | 272 k | 47 k | 1418.5 | — | defensa | 10 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Voices |
+| 18 | Chronomancer | Rapid Shot (Projectile) | 12.52 M (cargas; PoB 17.05 M) | 1.3 s | 21361 | 254 k | 46 k | 1429.1 | — | defensa | sin límite | Heart of the Well, Mageblood, Voices |
+| 19 | Chronomancer | Viper's Bite (Serpent) | 17.58 M | 7.4 s | 21080 | 371 k | 44 k | 1607.9 | — | defensa | 8 s | Blood of the Warrior, Doomgate, Grip of Kulemak, Mageblood, Melting Maelstrom, Voices |
+| 20 | Stormweaver | Elemental Weakness | 9.31 M | 2.1 s | 23023 | 81 k | 43 k | 1458.3 | Mageblood | defensa | 8 s | Cradle of Blood, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 21 | Abyssal Lich | Shadow Assault (Shade Dash) | 3.51 M (cargas; PoB 4.40 M) | 5.0 s | 24177 | 190 k | 43 k | 1344.2 | Veilpiercer | defensa | sin límite | Blood of the Warrior, Doomgate, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Mageblood, Veilpiercer, Voices |
+| 22 | Acolyte of Chayula | Temporal Chains | 5.93 M | 1.8 s | 23760 | 110 k | 43 k | 1444.2 | Mageblood + Scold's Bridle + Pale Sovereign's Demand | defensa | 12 s | Ghostwrithe, Mageblood, Melting Maelstrom, Pale Sovereign's Demand, Prism of Belief, Scold's Bridle, Voices |
+| 23 | Blood Mage | Elemental Weakness | 9.17 M | 2.1 s | 22989 | 246 k | 42 k | 1533.8 | Mageblood | defensa | 9 s | Cradle of Blood, Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 24 | Disciple of Varashta | Viper's Bite (Serpent) | 10.46 M (cargas; PoB 12.10 M) | 7.9 s | 23244 | 554 k | 42 k | 1405.1 | Ghostwrithe | defensa | 8 s | Blood of the Warrior, Ghostwrithe, Grip of Kulemak, Mageblood, Melting Maelstrom, Voices |
+| 25 | Disciple of Varashta | Pestilent Volley (Gas Explosion) | 5.71 M (cargas; PoB 6.30 M) | 6.5 s | 27534 | 308 k | 42 k | 1379.8 | Ghostwrithe | defensa | 7 s | Ghostwrithe, Heart of the Well, Mageblood, Melting Maelstrom, Prism Guardian, Voices |
+| 26 | Blood Mage | Spiral Volley | 8.94 M (cargas; PoB 10.21 M) | 3.2 s | 27638 | 493 k | 42 k | 952.9 | — | defensa | 8 s | Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Mageblood |
+| 27 | Blood Mage | Firestorm (Lightning Bolts) | 6.96 M | 260.0 s | 21754 | 246 k | 42 k | 932.0 | Mageblood + Heart of the Well | defensa | sin límite | Cradle of Blood, Heart of the Well, Mageblood |
+| 28 | Infernalist | Snipe (Explosion) | 10.56 M | 9.5 s | 26022 | 219 k | 41 k | 1084.7 | — | defensa | 13 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood |
+| 29 | Lich | Spiral Volley | 7.55 M (cargas; PoB 9.03 M) | 3.1 s | 24087 | 79 k | 41 k | 938.3 | Mageblood + Heart of the Well + Soulless Form | defensa | 22 s | Grip of Kulemak, Heart of the Well, Mageblood, Melting Maelstrom |
+| 30 | Chronomancer | Spiral Volley | 9.28 M (cargas; PoB 10.53 M) | 3.6 s | 19087 | 213 k | 41 k | 946.8 | Phased Form | defensa | 9 s | Blood of the Warrior, Grip of Kulemak, Mageblood, Melting Maelstrom |
+| 31 | Shaman | Ice Nova (Cold-Infused) | 5.77 M | 1.8 s | 23837 | 78 k | 40 k | 1146.4 | — | defensa | 7 s | Melting Maelstrom, Voices |
+| 32 | Abyssal Lich | Firestorm (Lightning Bolts) | 5.69 M | 260.0 s | 21210 | 149 k | 40 k | 934.5 | — | defensa | sin límite | Lavianga's Spirits, Mageblood, Prism of Belief |
+| 33 | Blood Mage | Viper's Bite (Serpent) | 13.11 M (cargas; PoB 14.45 M) | 9.7 s | 21384 | 335 k | 39 k | 1456.4 | Mageblood | defensa | 8 s | Blood of the Warrior, Cradle of Blood, Grip of Kulemak, Mageblood, Voices |
+| 34 | Blood Mage | Pestilent Volley (Gas Explosion) | 4.58 M (cargas; PoB 5.40 M) | 4.9 s | 24837 | 374 k | 39 k | 1383.3 | Mageblood + Veilpiercer | defensa | 7 s | Cradle of Blood, Heart of the Well, Mageblood, Prism Guardian, Veilpiercer, Voices |
+| 35 | Lich | Snipe (Explosion) | 15.56 M | 9.5 s | 22647 | 95 k | 39 k | 929.3 | Mageblood + Megalomaniac | defensa | sin límite | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Mageblood, Megalomaniac |
+| 36 | Shaman | Flameblast | 29.87 M | 6.4 s | 22120 | 114 k | 39 k | 1450.5 | — | defensa | 6 s | Heart of the Well, Mageblood, Prism of Belief, Voices |
+| 37 | Chronomancer | Perfect Strike | 19.85 M | 46.6 s | 19140 | 72 k | 38 k | 992.3 | Mageblood + Heart of the Well + Mind Over Matter | defensa | 31 s | Flesh Crucible, Heart of the Well, Mageblood |
+| 38 | Acolyte of Chayula | Chayula's Grasp (Crushing Vacuum) | 3.84 M (cargas; PoB 4.44 M) | 4.2 s | 20599 | 135 k | 38 k | 977.6 | — | defensa | 10 s | Dreamer's Benediction, Melting Maelstrom, Voices |
+| 39 | Blood Mage | Ethereal Knives (Standard) | 1.05 M | 3.1 s | 25221 | 442 k | 38 k | 1509.5 | — | defensa | 21 s | Cradle of Blood, Heart of the Well, Mageblood, Voices |
+| 40 | Infernalist | Comet (Fire-Infused) | 18.90 M | 12.9 s | 29009 | 72 k | 38 k | 976.6 | — | defensa | 7 s | Grip of Kulemak, Melting Maelstrom, Prism of Belief, Voices |

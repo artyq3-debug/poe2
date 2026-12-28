@@ -82,6 +82,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add results/final/ranking.md results/final/ranking.csv results/final_tank/raw.jsonl.gz results/final_tank/ranking.md results/final_tank/ranking.csv results/final_tank/index.html
+          git add -A results/final results/final_tank
           git commit -m "Reconstrucción tanque: resultados de GitHub Actions (run ${{ github.run_id }})" || exit 0
           for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done

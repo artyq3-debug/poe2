@@ -136,6 +136,9 @@ def part_factor(r: dict) -> float:
 
 
 # Muy jugadas en poe.ninja: se rehacen siempre aunque no estén entre las 150.
+REST = os.environ.get("P2_REST") == "1"   # segunda tanda (ver combo_jobs)
+# Parejas de builds reales que Hugo ha enlazado: se miden siempre.
+REAL_PAIRS = {("Acolyte of Chayula", "Eviscerate"), ("Master at Arms", "Eviscerate"), ("Master at Arms", "Infernal Step")}
 POPULAR = ("Sandblast", "Shield Wall", "Infernal Step")
 
 
@@ -201,6 +204,24 @@ def combo_jobs(per_gain=7, per_mode=7) -> list[dict]:
     extra = [c for i, (_, c) in enumerate(top) if (i < 150 or c["gem"] in POPULAR) and c["key"] not in have]
     extra_keys = {c["key"] for c in extra}
     chosen += extra
+    if REST:
+        # Segunda tanda: cada ascensión solo rehace sus ~14 mejores habilidades, así que una habilidad muy buena puede
+        # quedar sin medir en la segunda o tercera mejor ascensión (Eviscerate con Acolyte o Master at Arms).
+        have = {c["key"] for c in chosen}
+        by_gem = {}
+        for lst in by_asc.values():
+            for c in lst:
+                by_gem.setdefault(c["gem"], []).append((score(c), c))
+        chosen = []
+        for i, (_, c0) in enumerate(top):
+            if i >= 60 and c0["gem"] not in POPULAR:
+                continue
+            l = sorted(by_gem[c0["gem"]], key=lambda x: -x[0])
+            chosen += [c for n, (sc, c) in enumerate(l) if c["key"] not in have and
+                       ((n < 5 and sc >= 0.3 * l[0][0]) or (c["ascendancy"], c["gem"]) in REAL_PAIRS)]
+        chosen += [c for lst in by_asc.values() for c in lst if (c["ascendancy"], c["gem"]) in REAL_PAIRS
+                   and c["key"] not in have and c not in chosen]
+        extra_keys = {c["key"] for c in chosen}
     jobs = []
     for c in chosen:
         r = p2[c["key"]]

@@ -25,7 +25,8 @@ def load():
     from optimizer.phase2_report import boss_factor
     from optimizer.realistic import map_clear
     rows = []
-    for tag, d in (("un objetivo", "final"), ("área", "final_area"), ("defensa", "final_tank")):
+    for tag, d in (("un objetivo", "final"), ("área", "final_area"), ("defensa", "final_tank"),
+                   ("un objetivo", "rest_single"), ("área", "rest_area")):
         path = OUT.parent / d / "raw.jsonl.gz"
         if path.exists():
             for l in gzip.open(path, "rt"):
