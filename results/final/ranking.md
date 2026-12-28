@@ -7,7 +7,7 @@ DPS = DPS contra jefe: en habilidades de Gloria, cadáveres, Rain of Arrows, Aro
 Recurso = segundos atacando sin parar hasta quedarse sin maná (o vida, si el coste es en vida), contando regeneración, robo y un frasco.
 Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (margen 10 %). Precio = únicos + raros (orientativo) + soportes de linaje.
 
-## Presupuesto 0–10 div (2566 builds)
+## Presupuesto 0–10 div (2522 builds)
 
 ### Un objetivo (jefes)
 
@@ -15,44 +15,44 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Titan | Perfect Strike | 15.88 M | 52.3 s | 3991 | 13 k | 7 k | 5.7 | — | defensa | sin límite | Enfolding Dawn, Flesh Crucible, Grip of Kulemak, Twisted Empyrean, Xoph's Blood |
 | 2 | Titan | Falling Thunder (Projectile) | 14.27 M (cargas; PoB 17.12 M) | 3.7 s | 3762 | 14 k | 6 k | 5.5 | — | defensa | sin límite | Alpha's Howl, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Xoph's Blood, Zaida's Longevity |
-| 3 | Acolyte of Chayula | Snipe (Explosion) | 9.13 M | 8.3 s | 4132 | 15 k | 6 k | 7.8 | — | defensa | 41 s | Asphyxia's Wrath, Prism of Belief, Voltaxic Rift |
-| 4 | Stormweaver | Perfect Strike | 8.58 M | 44.0 s | 3558 | 14 k | 6 k | 7.1 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, The Hallowed Monarch, Twisted Empyrean, Xoph's Blood |
-| 5 | Acolyte of Chayula | Viper Strike | 8.52 M | 10.7 s | 3042 | 10 k | 6 k | 4.1 | Heart of the Well + Chayula's Gift | un objetivo | 36 s | Cloak of Flame, Heart of the Well |
-| 6 | Gemling Legionnaire | Spiral Volley | 7.94 M (cargas; PoB 8.23 M) | 2.9 s | 3278 | 19 k | 7 k | 7.9 | Hinekora's Sight + Veilpiercer + Grand Spectrum | un objetivo | 17 s | Alpha's Howl, Asphyxia's Wrath, Grand Spectrum, Grip of Kulemak, Hinekora's Sight, Veilpiercer |
-| 7 | Shaman | Falling Thunder (Projectile) | 7.93 M (cargas; PoB 8.87 M) | 3.5 s | 3868 | 13 k | 6 k | 9.7 | Redflare Conduit | un objetivo | 25 s | Alpha's Howl, Berek's Grip, Heart of the Well, Redflare Conduit, Safrin's Resolve, Xoph's Blood |
-| 8 | Acolyte of Chayula | Spiral Volley | 7.69 M (cargas; PoB 10.51 M) | 3.2 s | 3921 | 13 k | 6 k | 4.8 | Eternal Youth | defensa | 9 s | Asphyxia's Wrath, Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
-| 9 | Titan | Spiral Volley | 7.20 M (cargas; PoB 7.39 M) | 2.9 s | 3780 | 13 k | 6 k | 9.0 | Heart of the Well + Crimson Assault | un objetivo | 9 s | Asphyxia's Wrath, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
-| 10 | Titan | Explosive Spear (Frenzy-Charged) | 7.14 M | 2.0 s | 4155 | 28 k | 7 k | 9.1 | Chernobog's Pillar + Grand Spectrum + Mind Over Matter | defensa | sin límite | Chernobog's Pillar, Flesh Crucible, Grand Spectrum, Grip of Kulemak, Xoph's Blood |
-| 11 | Titan | Gathering Storm (Perfect Dash) | 6.78 M | 21.7 s | 3401 | 13 k | 6 k | 5.0 | — | un objetivo | sin límite | Alpha's Howl, Grip of Kulemak, The Taming, Xoph's Blood |
-| 12 | Chronomancer | Snipe (Explosion) | 6.70 M | 5.2 s | 4063 | 17 k | 7 k | 3.3 | Hinekora's Sight + Megalomaniac + Phased Form | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Silks of Veneration |
-| 13 | Chronomancer | Perfect Strike | 6.49 M | 44.6 s | 3202 | 12 k | 6 k | 7.3 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, The Hallowed Monarch, Twisted Empyrean |
-| 14 | Acolyte of Chayula | Plasma Blast (Projectile) | 6.44 M | 14.8 s | 4915 | 20 k | 9 k | 8.2 | Kaom's Heart | defensa | 22 s | Kaom's Heart, Prism of Belief |
-| 15 | Disciple of Varashta | Perfect Strike | 6.25 M | 50.2 s | 4164 | 20 k | 7 k | 6.1 | Treefingers | un objetivo | sin límite | Heart of the Well, Prism Guardian, The Taming, Treefingers, Veilpiercer, Xoph's Blood |
-| 16 | Gemling Legionnaire | Wing Blast (Shockwave) | 6.13 M | 11.6 s | 3590 | 14 k | 6 k | 6.0 | Bristleboar | un objetivo | 25 s | Bristleboar, Grip of Kulemak, The Taming |
-| 17 | Master at Arms | Snipe (Explosion) | 6.12 M | 9.6 s | 3031 | 16 k | 6 k | 7.8 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Prism of Belief, Uhtred's Chalice |
-| 18 | Witchhunter | Void Illusion | 6.07 M (voltereta; PoB 6.78 M) | 3.3 s | 3726 | 13 k | 6 k | 4.0 | Apron of Emiran | un objetivo | sin límite | Apron of Emiran, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Sable Edge |
-| 19 | Infernalist | Perfect Strike | 6.07 M | 41.5 s | 4934 | 11 k | 6 k | 8.8 | — | un objetivo | sin límite | Flesh Crucible, Heart of the Well, Twisted Empyrean, Zaida's Longevity |
-| 20 | Gemling Legionnaire | Gas Arrow (Explosion) | 6.03 M | 8.8 s | 4293 | 22 k | 8 k | 2.7 | Kaom's Heart | defensa | 10 s | Asphyxia's Wrath, Grip of Kulemak, Kaom's Heart, The Bringer of Rain, The Flame of Hope, Xoph's Blood |
-| 21 | Acolyte of Chayula | Cross Slash (Shockwave) | 5.91 M | 13.3 s | 3265 | 12 k | 6 k | 7.7 | — | un objetivo | 28 s | Grip of Kulemak, Prism of Belief |
-| 22 | Assassin | Spiral Volley | 5.82 M (cargas; PoB 7.15 M) | 2.9 s | 3681 | 13 k | 6 k | 8.8 | — | un objetivo | 13 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Prism of Belief |
-| 23 | Disciple of Varashta | Spiral Volley | 5.78 M (cargas; PoB 7.93 M) | 3.3 s | 4639 | 15 k | 6 k | 3.3 | Megalomaniac | un objetivo | 9 s | Asphyxia's Wrath, Grip of Kulemak, Megalomaniac, Silks of Veneration, Voltaxic Rift |
-| 24 | Titan | Void Illusion | 5.78 M (voltereta; PoB 6.87 M) | 6.2 s | 4559 | 17 k | 7 k | 3.0 | Giant's Blood | defensa | sin límite | Flesh Crucible, Grip of Kulemak |
-| 25 | Ritualist | Plasma Blast (Projectile) | 5.72 M | 11.7 s | 3853 | 15 k | 6 k | 4.3 | — | defensa | 9 s | Alpha's Howl, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
-| 26 | Oracle | Oil Barrage (Empowered) | 5.72 M (cargas; PoB 7.64 M) | 0.6 s | 2968 | 12 k | 6 k | 5.3 | Maligaro's Virtuosity | área | 20 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
-| 27 | Gemling Legionnaire | Viper's Bite (Serpent) | 5.68 M (cargas; PoB 6.36 M) | 9.1 s | 4362 | 30 k | 9 k | 6.2 | — | defensa | 9 s | Cradle of Blood, Heart of the Well, Hinekora's Sight, Prism Guardian |
-| 28 | Deadeye | Spiral Volley | 5.63 M (cargas; PoB 6.46 M) | 3.0 s | 3747 | 13 k | 6 k | 7.7 | — | un objetivo | 12 s | Asphyxia's Wrath, Grip of Kulemak, Prism of Belief |
-| 29 | Oracle | Gathering Storm (Perfect Dash) | 5.62 M | 13.0 s | 3686 | 13 k | 6 k | 9.4 | Maligaro's Virtuosity | un objetivo | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Maligaro's Virtuosity, Prism of Belief |
-| 30 | Disciple of Varashta | Snipe (Explosion) | 5.54 M | 9.4 s | 4188 | 14 k | 6 k | 9.7 | — | un objetivo | sin límite | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Prism of Belief, Silks of Veneration, The Hallowed Monarch |
-| 31 | Abyssal Lich | Perfect Strike | 5.48 M | 39.9 s | 3809 | 13 k | 7 k | 9.1 | — | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, The Hallowed Monarch, Twisted Empyrean, Xoph's Blood |
-| 32 | Titan | Pestilent Volley (Gas Explosion) | 5.42 M | 6.6 s | 3966 | 12 k | 6 k | 6.4 | Sacred Flame + Heart of the Well + Mind Over Matter | un objetivo | 8 s | Cradle of Blood, Flesh Crucible, Grip of Kulemak, Heart of the Well, Sacred Flame |
-| 33 | Titan | Snipe (Explosion) | 5.38 M | 9.5 s | 3658 | 14 k | 6 k | 2.7 | — | un objetivo | sin límite | Asphyxia's Wrath, Grip of Kulemak |
-| 34 | Gemling Legionnaire | Earthshatter (Explosion) | 5.33 M | 10.4 s | 3822 | 14 k | 6 k | 9.7 | Giant's Blood | un objetivo | 15 s | Enfolding Dawn, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
-| 35 | Titan | Wing Blast (Shockwave) | 5.27 M | 13.6 s | 4310 | 14 k | 7 k | 3.0 | — | defensa | sin límite | Grip of Kulemak |
-| 36 | Assassin | Earthquake (Aftershock) | 5.25 M | 16.2 s | 3176 | 12 k | 6 k | 3.7 | Bristleboar | un objetivo | sin límite | Blood of the Warrior, Bristleboar, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
-| 37 | Chronomancer | Spiral Volley | 5.17 M (cargas; PoB 7.12 M) | 3.3 s | 3026 | 11 k | 6 k | 3.9 | Yoke of Suffering + Megalomaniac + Phased Form | un objetivo | 8 s | Megalomaniac, Voltaxic Rift, Yoke of Suffering |
-| 38 | Smith of Kitava | Explosive Spear (Frenzy-Charged) | 5.15 M | 1.9 s | 3101 | 12 k | 6 k | 3.1 | Sacred Flame | un objetivo | sin límite | Grip of Kulemak, Sacred Flame, Xoph's Blood |
-| 39 | Tactician | Viper's Bite (Serpent) | 5.12 M | 11.9 s | 3332 | 16 k | 6 k | 10.6 | Bursting Decay | un objetivo | 10 s | Bursting Decay, Heart of the Well |
-| 40 | Martial Artist | Snipe (Explosion) | 5.10 M | 4.8 s | 3643 | 19 k | 6 k | 8.3 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Hinekora's Sight, Lavianga's Spirits, Prism of Belief |
+| 3 | Gemling Legionnaire | Snipe (Explosion) | 12.56 M | 10.2 s | 3583 | 16 k | 6 k | 8.8 | Apron of Emiran | un objetivo | sin límite | Alpha's Howl, Apron of Emiran, Grip of Kulemak, Heart of the Well, Prism of Belief, Valako's Vice |
+| 4 | Acolyte of Chayula | Snipe (Explosion) | 9.13 M | 8.3 s | 4132 | 15 k | 6 k | 7.8 | — | defensa | 41 s | Asphyxia's Wrath, Prism of Belief, Voltaxic Rift |
+| 5 | Stormweaver | Perfect Strike | 8.58 M | 44.0 s | 3558 | 14 k | 6 k | 7.1 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, The Hallowed Monarch, Twisted Empyrean, Xoph's Blood |
+| 6 | Acolyte of Chayula | Viper Strike | 8.52 M | 10.7 s | 3042 | 10 k | 6 k | 4.1 | Heart of the Well + Chayula's Gift | un objetivo | 36 s | Cloak of Flame, Heart of the Well |
+| 7 | Titan | Snipe (Explosion) | 8.31 M | 10.2 s | 3763 | 12 k | 6 k | 3.1 | Apron of Emiran | un objetivo | sin límite | Apron of Emiran, Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
+| 8 | Gemling Legionnaire | Spiral Volley | 7.94 M (cargas; PoB 8.23 M) | 2.9 s | 3278 | 19 k | 7 k | 7.9 | Hinekora's Sight + Veilpiercer + Grand Spectrum | un objetivo | 17 s | Alpha's Howl, Asphyxia's Wrath, Grand Spectrum, Grip of Kulemak, Hinekora's Sight, Veilpiercer |
+| 9 | Shaman | Falling Thunder (Projectile) | 7.93 M (cargas; PoB 8.87 M) | 3.5 s | 3868 | 13 k | 6 k | 9.7 | Redflare Conduit | un objetivo | 25 s | Alpha's Howl, Berek's Grip, Heart of the Well, Redflare Conduit, Safrin's Resolve, Xoph's Blood |
+| 10 | Acolyte of Chayula | Spiral Volley | 7.69 M (cargas; PoB 10.51 M) | 3.2 s | 3921 | 13 k | 6 k | 4.8 | Eternal Youth | defensa | 9 s | Asphyxia's Wrath, Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 11 | Titan | Spiral Volley | 7.20 M (cargas; PoB 7.39 M) | 2.9 s | 3780 | 13 k | 6 k | 9.0 | Heart of the Well + Crimson Assault | un objetivo | 9 s | Asphyxia's Wrath, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 12 | Titan | Explosive Spear (Frenzy-Charged) | 7.14 M | 2.0 s | 4155 | 28 k | 7 k | 9.1 | Chernobog's Pillar + Grand Spectrum + Mind Over Matter | defensa | sin límite | Chernobog's Pillar, Flesh Crucible, Grand Spectrum, Grip of Kulemak, Xoph's Blood |
+| 13 | Titan | Gathering Storm (Perfect Dash) | 6.78 M | 21.7 s | 3401 | 13 k | 6 k | 5.0 | — | un objetivo | sin límite | Alpha's Howl, Grip of Kulemak, The Taming, Xoph's Blood |
+| 14 | Chronomancer | Snipe (Explosion) | 6.70 M | 5.2 s | 4063 | 17 k | 7 k | 3.3 | Hinekora's Sight + Megalomaniac + Phased Form | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Silks of Veneration |
+| 15 | Chronomancer | Perfect Strike | 6.49 M | 44.6 s | 3202 | 12 k | 6 k | 7.3 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, The Hallowed Monarch, Twisted Empyrean |
+| 16 | Acolyte of Chayula | Plasma Blast (Projectile) | 6.44 M | 14.8 s | 4915 | 20 k | 9 k | 8.2 | Kaom's Heart | defensa | 22 s | Kaom's Heart, Prism of Belief |
+| 17 | Disciple of Varashta | Perfect Strike | 6.25 M | 50.2 s | 4164 | 20 k | 7 k | 6.1 | Treefingers | un objetivo | sin límite | Heart of the Well, Prism Guardian, The Taming, Treefingers, Veilpiercer, Xoph's Blood |
+| 18 | Gemling Legionnaire | Wing Blast (Shockwave) | 6.13 M | 11.6 s | 3590 | 14 k | 6 k | 6.0 | Bristleboar | un objetivo | 25 s | Bristleboar, Grip of Kulemak, The Taming |
+| 19 | Master at Arms | Snipe (Explosion) | 6.12 M | 9.6 s | 3031 | 16 k | 6 k | 7.8 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Prism of Belief, Uhtred's Chalice |
+| 20 | Witchhunter | Void Illusion | 6.07 M (voltereta; PoB 6.78 M) | 3.3 s | 3726 | 13 k | 6 k | 4.0 | Apron of Emiran | un objetivo | sin límite | Apron of Emiran, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Sable Edge |
+| 21 | Infernalist | Perfect Strike | 6.07 M | 41.5 s | 4934 | 11 k | 6 k | 8.8 | — | un objetivo | sin límite | Flesh Crucible, Heart of the Well, Twisted Empyrean, Zaida's Longevity |
+| 22 | Gemling Legionnaire | Gas Arrow (Explosion) | 6.03 M | 8.8 s | 4293 | 22 k | 8 k | 2.7 | Kaom's Heart | defensa | 10 s | Asphyxia's Wrath, Grip of Kulemak, Kaom's Heart, The Bringer of Rain, The Flame of Hope, Xoph's Blood |
+| 23 | Acolyte of Chayula | Cross Slash (Shockwave) | 5.91 M | 13.3 s | 3265 | 12 k | 6 k | 7.7 | — | un objetivo | 28 s | Grip of Kulemak, Prism of Belief |
+| 24 | Assassin | Spiral Volley | 5.82 M (cargas; PoB 7.15 M) | 2.9 s | 3681 | 13 k | 6 k | 8.8 | — | un objetivo | 13 s | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Melting Maelstrom, Prism of Belief |
+| 25 | Disciple of Varashta | Spiral Volley | 5.78 M (cargas; PoB 7.93 M) | 3.3 s | 4639 | 15 k | 6 k | 3.3 | Megalomaniac | un objetivo | 9 s | Asphyxia's Wrath, Grip of Kulemak, Megalomaniac, Silks of Veneration, Voltaxic Rift |
+| 26 | Titan | Void Illusion | 5.78 M (voltereta; PoB 6.87 M) | 6.2 s | 4559 | 17 k | 7 k | 3.0 | Giant's Blood | defensa | sin límite | Flesh Crucible, Grip of Kulemak |
+| 27 | Ritualist | Plasma Blast (Projectile) | 5.72 M | 11.7 s | 3853 | 15 k | 6 k | 4.3 | — | defensa | 9 s | Alpha's Howl, Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
+| 28 | Oracle | Oil Barrage (Empowered) | 5.72 M (cargas; PoB 7.64 M) | 0.6 s | 2968 | 12 k | 6 k | 5.3 | Maligaro's Virtuosity | área | 20 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
+| 29 | Gemling Legionnaire | Viper's Bite (Serpent) | 5.68 M (cargas; PoB 6.36 M) | 9.1 s | 4362 | 30 k | 9 k | 6.2 | — | defensa | 9 s | Cradle of Blood, Heart of the Well, Hinekora's Sight, Prism Guardian |
+| 30 | Deadeye | Spiral Volley | 5.63 M (cargas; PoB 6.46 M) | 3.0 s | 3747 | 13 k | 6 k | 7.7 | — | un objetivo | 12 s | Asphyxia's Wrath, Grip of Kulemak, Prism of Belief |
+| 31 | Oracle | Gathering Storm (Perfect Dash) | 5.62 M | 13.0 s | 3686 | 13 k | 6 k | 9.4 | Maligaro's Virtuosity | un objetivo | sin límite | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Maligaro's Virtuosity, Prism of Belief |
+| 32 | Disciple of Varashta | Snipe (Explosion) | 5.54 M | 9.4 s | 4188 | 14 k | 6 k | 9.7 | — | un objetivo | sin límite | Asphyxia's Wrath, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Prism of Belief, Silks of Veneration, The Hallowed Monarch |
+| 33 | Abyssal Lich | Perfect Strike | 5.48 M | 39.9 s | 3809 | 13 k | 7 k | 9.1 | — | defensa | sin límite | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, The Hallowed Monarch, Twisted Empyrean, Xoph's Blood |
+| 34 | Titan | Pestilent Volley (Gas Explosion) | 5.42 M | 6.6 s | 3966 | 12 k | 6 k | 6.4 | Sacred Flame + Heart of the Well + Mind Over Matter | un objetivo | 8 s | Cradle of Blood, Flesh Crucible, Grip of Kulemak, Heart of the Well, Sacred Flame |
+| 35 | Gemling Legionnaire | Earthshatter (Explosion) | 5.33 M | 10.4 s | 3822 | 14 k | 6 k | 9.7 | Giant's Blood | un objetivo | 15 s | Enfolding Dawn, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 36 | Titan | Wing Blast (Shockwave) | 5.27 M | 13.6 s | 4310 | 14 k | 7 k | 3.0 | — | defensa | sin límite | Grip of Kulemak |
+| 37 | Assassin | Earthquake (Aftershock) | 5.25 M | 16.2 s | 3176 | 12 k | 6 k | 3.7 | Bristleboar | un objetivo | sin límite | Blood of the Warrior, Bristleboar, Flesh Crucible, Grip of Kulemak, Lavianga's Spirits |
+| 38 | Chronomancer | Spiral Volley | 5.17 M (cargas; PoB 7.12 M) | 3.3 s | 3026 | 11 k | 6 k | 3.9 | Yoke of Suffering + Megalomaniac + Phased Form | un objetivo | 8 s | Megalomaniac, Voltaxic Rift, Yoke of Suffering |
+| 39 | Smith of Kitava | Explosive Spear (Frenzy-Charged) | 5.15 M | 1.9 s | 3101 | 12 k | 6 k | 3.1 | Sacred Flame | un objetivo | sin límite | Grip of Kulemak, Sacred Flame, Xoph's Blood |
+| 40 | Tactician | Viper's Bite (Serpent) | 5.12 M | 11.9 s | 3332 | 16 k | 6 k | 10.6 | Bursting Decay | un objetivo | 10 s | Bursting Decay, Heart of the Well |
 
 ### Área (limpiar mapas)
 
@@ -189,7 +189,7 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 39 | Master at Arms | Spiral Volley | 2.03 M (cargas; PoB 2.13 M) | 2.6 s | 3866 | 48 k | 16 k | 3.0 | — | defensa | 10 s | Grip of Kulemak, Rearguard, Uhtred's Chalice |
 | 40 | Blood Mage | Wing Blast (Shockwave) | 1.41 M | 12.5 s | 10421 | 208 k | 15 k | 5.1 | — | defensa | 16 s | Cradle of Blood |
 
-## Presupuesto 10–50 div (2694 builds)
+## Presupuesto 10–50 div (2629 builds)
 
 ### Un objetivo (jefes)
 
@@ -198,43 +198,43 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 1 | Acolyte of Chayula | Snipe (Explosion) | 29.32 M | 8.9 s | 3652 | 13 k | 6 k | 36.1 | — | un objetivo | 14 s | Blood of the Warrior, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
 | 2 | Gemling Legionnaire | Snipe (Explosion) | 25.01 M | 10.3 s | 4572 | 15 k | 6 k | 41.1 | Apron of Emiran | un objetivo | 15 s | Alpha's Howl, Apron of Emiran, Prism of Belief |
 | 3 | Acolyte of Chayula | Spiral Volley | 24.07 M (cargas; PoB 33.44 M) | 3.1 s | 3887 | 14 k | 6 k | 27.5 | Bristleboar | un objetivo | 8 s | Asphyxia's Wrath, Blood of the Warrior, Bristleboar, Grip of Kulemak, Heart of the Well, Lavianga's Spirits |
-| 4 | Titan | Perfect Strike | 23.74 M | 58.8 s | 4978 | 13 k | 6 k | 30.0 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, Kaom's Roots |
-| 5 | Acolyte of Chayula | Viper's Bite (Serpent) | 22.65 M | 9.2 s | 5209 | 14 k | 6 k | 39.4 | Bulwark | un objetivo | 13 s | Flesh Crucible, Heart of the Well, Melting Maelstrom |
+| 4 | Titan | Perfect Strike | 23.74 M | 58.8 s | 4978 | 13 k | 6 k | 30.0 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, Kaom's Roots |
+| 5 | Acolyte of Chayula | Viper's Bite (Serpent) | 22.65 M | 9.2 s | 5209 | 14 k | 6 k | 39.4 | Blood Magic | un objetivo | 13 s | Flesh Crucible, Heart of the Well, Melting Maelstrom |
 | 6 | Titan | Spiral Volley | 21.98 M (cargas; PoB 22.60 M) | 2.8 s | 4295 | 14 k | 6 k | 35.2 | Heart of the Well + Crimson Assault | un objetivo | 8 s | Asphyxia's Wrath, Flesh Crucible, Grip of Kulemak, Heart of the Well, Prism of Belief |
 | 7 | Disciple of Varashta | Perfect Strike | 21.57 M | 49.9 s | 6210 | 14 k | 6 k | 29.8 | — | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak |
-| 8 | Stormweaver | Perfect Strike | 20.09 M | 50.5 s | 5681 | 12 k | 6 k | 27.8 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, Ingenuity |
-| 9 | Blood Mage | Perfect Strike | 18.18 M | 37.7 s | 6771 | 14 k | 8 k | 33.5 | Giant's Blood | un objetivo | 27 s | Flesh Crucible, Grip of Kulemak, Heart of the Well, Yoke of Suffering |
-| 10 | Titan | Gathering Storm (Perfect Dash) | 17.83 M | 26.4 s | 4052 | 12 k | 6 k | 30.7 | — | un objetivo | 16 s |  |
-| 11 | Gemling Legionnaire | Spiral Volley | 17.18 M (cargas; PoB 17.82 M) | 2.9 s | 3491 | 17 k | 6 k | 19.9 | Hinekora's Sight + Veilpiercer + Megalomaniac | un objetivo | 9 s | Alpha's Howl, Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Veilpiercer, Ventor's Gamble |
-| 12 | Oracle | Gathering Storm (Perfect Dash) | 17.17 M (cargas; PoB 17.92 M) | 10.3 s | 3601 | 13 k | 6 k | 39.4 | Maligaro's Virtuosity | un objetivo | 25 s | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
-| 13 | Acolyte of Chayula | Viper Strike | 16.76 M | 10.6 s | 4698 | 13 k | 6 k | 31.4 | — | un objetivo | 10 s |  |
-| 14 | Deadeye | Spiral Volley | 16.31 M (cargas; PoB 18.61 M) | 2.9 s | 3848 | 13 k | 6 k | 37.1 | — | un objetivo | 31 s | Asphyxia's Wrath, Darkray Vectors, Grand Spectrum |
-| 15 | Disciple of Varashta | Snipe (Explosion) | 16.03 M | 10.5 s | 6337 | 17 k | 7 k | 32.6 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Prism of Belief |
-| 16 | Gemling Legionnaire | Viper's Bite (Serpent) | 15.86 M (cargas; PoB 17.85 M) | 8.9 s | 4425 | 13 k | 6 k | 32.5 | — | un objetivo | 8 s | Blood of the Warrior, Heart of the Well, Kaom's Roots, Melting Maelstrom |
-| 17 | Assassin | Spiral Volley | 15.63 M (cargas; PoB 18.64 M) | 2.9 s | 3660 | 12 k | 6 k | 37.6 | Megalomaniac | un objetivo | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac, Prism of Belief |
-| 18 | Ritualist | Plasma Blast (Projectile) | 15.45 M | 11.7 s | 4222 | 14 k | 6 k | 35.3 | — | un objetivo | sin límite | Heart of the Well, Kaom's Roots |
-| 19 | Blood Mage | Explosive Spear (Frenzy-Charged) | 15.08 M (cargas; PoB 15.08 M) | 1.7 s | 4984 | 11 k | 7 k | 32.8 | Solerai's Radiance | un objetivo | 22 s | Grip of Kulemak, Prism of Belief, Sacred Flame, Solerai's Radiance |
-| 20 | Titan | Shadow Extraction (Backstab) | 14.96 M (cargas; PoB 19.34 M) | 3.5 s | 3981 | 12 k | 6 k | 31.0 | — | un objetivo | sin límite | Blackflame, Heart of the Well, Kaom's Roots, Sacred Flame, Xoph's Blood |
-| 21 | Gemling Legionnaire | Wing Blast (Shockwave) | 14.73 M | 10.5 s | 4605 | 15 k | 6 k | 31.3 | Bristleboar | un objetivo | 8 s | Bristleboar, Grip of Kulemak, Heart of the Well |
-| 22 | Oracle | Viper's Bite (Serpent) | 14.72 M | 6.8 s | 4323 | 13 k | 6 k | 46.2 | — | un objetivo | 8 s | Bursting Decay, Cradle of Blood |
-| 23 | Oracle | Rapid Shot (Projectile) | 14.10 M (cargas; PoB 19.20 M) | 1.3 s | 3932 | 13 k | 6 k | 34.7 | Maligaro's Virtuosity | un objetivo | 28 s | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
-| 24 | Tactician | Viper's Bite (Serpent) | 14.07 M | 8.7 s | 3945 | 16 k | 6 k | 42.7 | Bursting Decay | un objetivo | 6 s | Bursting Decay, Cradle of Blood, Heart of the Well |
-| 25 | Assassin | Earthquake (Aftershock) | 14.00 M | 13.3 s | 3586 | 13 k | 7 k | 39.0 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief, Ryslatha's Coil |
-| 26 | Acolyte of Chayula | Plasma Blast (Projectile) | 14.00 M | 11.7 s | 6054 | 19 k | 8 k | 34.2 | Kaom's Heart | defensa | sin límite | Kaom's Heart, Prism of Belief |
-| 27 | Chronomancer | Perfect Strike | 13.73 M | 48.3 s | 5541 | 13 k | 6 k | 29.6 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak |
-| 28 | Invoker | Snipe (Explosion) | 13.63 M | 9.9 s | 3971 | 14 k | 6 k | 36.3 | Heart of the Well + I am the Thunder... | un objetivo | 19 s | Grip of Kulemak, Heart of the Well, Prism of Belief |
-| 29 | Chronomancer | Spiral Volley | 13.22 M (cargas; PoB 17.65 M) | 3.5 s | 3417 | 12 k | 6 k | 28.6 | Yoke of Suffering + Megalomaniac + Phased Form | un objetivo | 9 s | Grip of Kulemak, Megalomaniac, Yoke of Suffering |
-| 30 | Amazon | Spiral Volley | 12.99 M (cargas; PoB 15.04 M) | 3.1 s | 4088 | 13 k | 6 k | 33.9 | Megalomaniac | un objetivo | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac |
-| 31 | Stormweaver | Spiral Volley | 12.85 M (cargas; PoB 16.51 M) | 3.5 s | 5628 | 12 k | 6 k | 33.7 | Megalomaniac | un objetivo | 9 s | Heart of the Well, Megalomaniac |
-| 32 | Infiltrator | Snipe (Explosion) | 12.68 M | 9.7 s | 3710 | 15 k | 6 k | 33.6 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Prism of Belief |
-| 33 | Chronomancer | Snipe (Explosion) | 12.63 M | 5.2 s | 5045 | 18 k | 7 k | 28.3 | Hinekora's Sight + Megalomaniac + Phased Form | un objetivo | 56 s | Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Silks of Veneration |
-| 34 | Deadeye | Viper's Bite (Serpent) | 12.50 M | 10.6 s | 3734 | 16 k | 6 k | 41.4 | Bursting Decay | un objetivo | 8 s | Bursting Decay, Cradle of Blood, Heart of the Well |
-| 35 | Titan | Explosive Spear (Frenzy-Charged) | 12.23 M | 2.0 s | 4997 | 32 k | 8 k | 35.3 | Chernobog's Pillar + Grand Spectrum + Mind Over Matter | defensa | sin límite | Chernobog's Pillar, Flesh Crucible, Grand Spectrum, Grip of Kulemak, Kaom's Roots, Xoph's Blood |
-| 36 | Disciple of Varashta | Viper's Bite (Serpent) | 12.09 M | 7.2 s | 6517 | 19 k | 7 k | 38.1 | — | un objetivo | 8 s | Atsak's Sight, Cradle of Blood, Heart of the Well, Hinekora's Sight |
-| 37 | Oracle | Plasma Blast (Projectile) | 12.05 M | 10.0 s | 4023 | 13 k | 6 k | 30.7 | Maligaro's Virtuosity | un objetivo | 22 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
-| 38 | Acolyte of Chayula | Cross Slash (Shockwave) | 11.80 M | 12.4 s | 4264 | 12 k | 6 k | 34.4 | — | un objetivo | 9 s | Prism of Belief |
-| 39 | Smith of Kitava | Gathering Storm (Perfect Dash) | 11.75 M | 12.8 s | 3677 | 13 k | 7 k | 29.9 | Blackflame + Megalomaniac + Mind Over Matter | defensa | 22 s | Blackflame, Flesh Crucible, Megalomaniac |
-| 40 | Spirit Walker | Spiral Volley | 11.73 M (cargas; PoB 13.65 M) | 3.1 s | 3667 | 13 k | 6 k | 30.4 | — | un objetivo | 8 s | Grip of Kulemak |
+| 8 | Titan | Pestilent Volley (Gas Explosion) | 20.66 M | 5.4 s | 3934 | 13 k | 7 k | 30.4 | Sacred Flame + Heart of the Well + Mind Over Matter | un objetivo | 7 s | Blackflame, Flesh Crucible, Heart of the Well, Melting Maelstrom, Sacred Flame |
+| 9 | Stormweaver | Perfect Strike | 20.09 M | 50.5 s | 5681 | 12 k | 6 k | 27.8 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak, Ingenuity |
+| 10 | Titan | Explosive Spear (Frenzy-Charged) | 18.49 M | 2.1 s | 4000 | 25 k | 6 k | 30.9 | Chernobog's Pillar + Grand Spectrum + Mind Over Matter | un objetivo | sin límite | Chernobog's Pillar, Flesh Crucible, Grand Spectrum, Grip of Kulemak, Xoph's Blood |
+| 11 | Blood Mage | Perfect Strike | 18.18 M | 37.7 s | 6771 | 14 k | 8 k | 33.5 | Giant's Blood | un objetivo | 27 s | Flesh Crucible, Grip of Kulemak, Heart of the Well, Yoke of Suffering |
+| 12 | Titan | Gathering Storm (Perfect Dash) | 17.83 M | 26.4 s | 4052 | 12 k | 6 k | 30.7 | — | un objetivo | 16 s |  |
+| 13 | Gemling Legionnaire | Spiral Volley | 17.18 M (cargas; PoB 17.82 M) | 2.9 s | 3491 | 17 k | 6 k | 19.9 | Hinekora's Sight + Veilpiercer + Megalomaniac | un objetivo | 9 s | Alpha's Howl, Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Veilpiercer, Ventor's Gamble |
+| 14 | Oracle | Gathering Storm (Perfect Dash) | 17.17 M (cargas; PoB 17.92 M) | 10.3 s | 3601 | 13 k | 6 k | 39.4 | Maligaro's Virtuosity | un objetivo | 25 s | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 15 | Acolyte of Chayula | Viper Strike | 16.76 M | 10.6 s | 4698 | 13 k | 6 k | 31.4 | — | un objetivo | 10 s |  |
+| 16 | Deadeye | Spiral Volley | 16.31 M (cargas; PoB 18.61 M) | 2.9 s | 3848 | 13 k | 6 k | 37.1 | — | un objetivo | 31 s | Asphyxia's Wrath, Darkray Vectors, Grand Spectrum |
+| 17 | Disciple of Varashta | Snipe (Explosion) | 16.03 M | 10.5 s | 6337 | 17 k | 7 k | 32.6 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Hinekora's Sight, Prism of Belief |
+| 18 | Gemling Legionnaire | Viper's Bite (Serpent) | 15.86 M (cargas; PoB 17.85 M) | 8.9 s | 4425 | 13 k | 6 k | 32.5 | — | un objetivo | 8 s | Blood of the Warrior, Heart of the Well, Kaom's Roots, Melting Maelstrom |
+| 19 | Assassin | Spiral Volley | 15.63 M (cargas; PoB 18.64 M) | 2.9 s | 3660 | 12 k | 6 k | 37.6 | Megalomaniac | un objetivo | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac, Prism of Belief |
+| 20 | Ritualist | Plasma Blast (Projectile) | 15.45 M | 11.7 s | 4222 | 14 k | 6 k | 35.3 | — | un objetivo | sin límite | Heart of the Well, Kaom's Roots |
+| 21 | Blood Mage | Explosive Spear (Frenzy-Charged) | 15.08 M (cargas; PoB 15.08 M) | 1.7 s | 4984 | 11 k | 7 k | 32.8 | Solerai's Radiance | un objetivo | 22 s | Grip of Kulemak, Prism of Belief, Sacred Flame, Solerai's Radiance |
+| 22 | Titan | Shadow Extraction (Backstab) | 14.96 M (cargas; PoB 19.34 M) | 3.5 s | 3981 | 12 k | 6 k | 31.0 | — | un objetivo | sin límite | Blackflame, Heart of the Well, Kaom's Roots, Sacred Flame, Xoph's Blood |
+| 23 | Gemling Legionnaire | Wing Blast (Shockwave) | 14.73 M | 10.5 s | 4605 | 15 k | 6 k | 31.3 | Bristleboar | un objetivo | 8 s | Bristleboar, Grip of Kulemak, Heart of the Well |
+| 24 | Oracle | Viper's Bite (Serpent) | 14.72 M | 6.8 s | 4323 | 13 k | 6 k | 46.2 | — | un objetivo | 8 s | Bursting Decay, Cradle of Blood |
+| 25 | Oracle | Rapid Shot (Projectile) | 14.10 M (cargas; PoB 19.20 M) | 1.3 s | 3932 | 13 k | 6 k | 34.7 | Maligaro's Virtuosity | un objetivo | 28 s | Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity, Prism of Belief |
+| 26 | Tactician | Viper's Bite (Serpent) | 14.07 M | 8.7 s | 3945 | 16 k | 6 k | 42.7 | Bursting Decay | un objetivo | 6 s | Bursting Decay, Cradle of Blood, Heart of the Well |
+| 27 | Assassin | Earthquake (Aftershock) | 14.00 M | 13.3 s | 3586 | 13 k | 7 k | 39.0 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Flesh Crucible, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief, Ryslatha's Coil |
+| 28 | Acolyte of Chayula | Plasma Blast (Projectile) | 14.00 M | 11.7 s | 6054 | 19 k | 8 k | 34.2 | Kaom's Heart | defensa | sin límite | Kaom's Heart, Prism of Belief |
+| 29 | Chronomancer | Perfect Strike | 13.73 M | 48.3 s | 5541 | 13 k | 6 k | 29.6 | Giant's Blood | un objetivo | sin límite | Flesh Crucible, Grip of Kulemak |
+| 30 | Invoker | Snipe (Explosion) | 13.63 M | 9.9 s | 3971 | 14 k | 6 k | 36.3 | Heart of the Well + I am the Thunder... | un objetivo | 19 s | Grip of Kulemak, Heart of the Well, Prism of Belief |
+| 31 | Invoker | Spiral Volley | 13.60 M (cargas; PoB 15.80 M) | 3.1 s | 3517 | 13 k | 6 k | 35.9 | Bristleboar | un objetivo | 17 s | Asphyxia's Wrath, Blood of the Warrior, Bristleboar, Grip of Kulemak, Heart of the Well, Lavianga's Spirits, Prism of Belief |
+| 32 | Chronomancer | Spiral Volley | 13.22 M (cargas; PoB 17.65 M) | 3.5 s | 3417 | 12 k | 6 k | 28.6 | Yoke of Suffering + Megalomaniac + Phased Form | un objetivo | 9 s | Grip of Kulemak, Megalomaniac, Yoke of Suffering |
+| 33 | Amazon | Spiral Volley | 12.99 M (cargas; PoB 15.04 M) | 3.1 s | 4088 | 13 k | 6 k | 33.9 | Megalomaniac | un objetivo | 8 s | Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits, Megalomaniac |
+| 34 | Stormweaver | Spiral Volley | 12.85 M (cargas; PoB 16.51 M) | 3.5 s | 5628 | 12 k | 6 k | 33.7 | Megalomaniac | un objetivo | 9 s | Heart of the Well, Megalomaniac |
+| 35 | Infiltrator | Snipe (Explosion) | 12.68 M | 9.7 s | 3710 | 15 k | 6 k | 33.6 | Hinekora's Sight | un objetivo | sin límite | Asphyxia's Wrath, Grip of Kulemak, Heart of the Well, Hinekora's Sight, Prism of Belief |
+| 36 | Chronomancer | Snipe (Explosion) | 12.63 M | 5.2 s | 5045 | 18 k | 7 k | 28.3 | Hinekora's Sight + Megalomaniac + Phased Form | un objetivo | 56 s | Asphyxia's Wrath, Hinekora's Sight, Megalomaniac, Silks of Veneration |
+| 37 | Deadeye | Viper's Bite (Serpent) | 12.50 M | 10.6 s | 3734 | 16 k | 6 k | 41.4 | Bursting Decay | un objetivo | 8 s | Bursting Decay, Cradle of Blood, Heart of the Well |
+| 38 | Assassin | Viper's Bite (Serpent) | 12.20 M | 8.2 s | 5139 | 14 k | 7 k | 40.0 | — | un objetivo | 9 s | Cradle of Blood, Heart of the Well, Vestige of Darkness |
+| 39 | Disciple of Varashta | Viper's Bite (Serpent) | 12.09 M | 7.2 s | 6517 | 19 k | 7 k | 38.1 | — | un objetivo | 8 s | Atsak's Sight, Cradle of Blood, Heart of the Well, Hinekora's Sight |
+| 40 | Oracle | Plasma Blast (Projectile) | 12.05 M | 10.0 s | 4023 | 13 k | 6 k | 30.7 | Maligaro's Virtuosity | un objetivo | 22 s | Cradle of Blood, Grip of Kulemak, Heart of the Well, Maligaro's Virtuosity |
 
 ### Área (limpiar mapas)
 
@@ -371,7 +371,7 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 | 39 | Lich | Snipe (Explosion) | 3.81 M | 10.5 s | 15899 | 49 k | 23 k | 33.6 | — | defensa | 17 s | Against the Darkness, Blood of the Warrior, Grip of Kulemak, Lavianga's Spirits |
 | 40 | Blood Mage | Stampede (Slam) | 1.62 M | 4.6 s | 13833 | 221 k | 23 k | 33.2 | Giant's Blood | defensa | 8 s | Blood of the Warrior, Cradle of Blood, Flesh Crucible, Grip of Kulemak |
 
-## Presupuesto más de 50 div (3853 builds)
+## Presupuesto más de 50 div (3764 builds)
 
 ### Un objetivo (jefes)
 
@@ -379,9 +379,9 @@ Solo builds con resistencias elementales al 75 % y que caben en su presupuesto (
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Titan | Perfect Strike | 170.27 M | 27.4 s | 4034 | 17 k | 6 k | 1337.3 | Treefingers | un objetivo | 9 s | Blackflame, Heart of the Well, Mageblood, Treefingers, Voices |
 | 2 | Acolyte of Chayula | Rapid Shot (Projectile) | 124.98 M (cargas; PoB 170.16 M) | 1.3 s | 5734 | 19 k | 6 k | 1387.9 | — | un objetivo | sin límite | Mageblood, Voices |
-| 3 | Oracle | Gas Arrow (Explosion) | 100.48 M (cargas; PoB 114.67 M) | 4.9 s | 5844 | 14 k | 7 k | 1068.0 | — | un objetivo | 7 s | Asphyxia's Wrath, Cradle of Blood, Heart of the Well, Prism of Belief, Voices |
-| 4 | Infernalist | Perfect Strike | 94.15 M | 30.4 s | 7307 | 14 k | 7 k | 1445.2 | Giant's Blood | un objetivo | 15 s | Flesh Crucible, Heart of the Well, Mageblood, Voices |
-| 5 | Assassin | Perfect Strike | 81.42 M | 17.6 s | 4776 | 14 k | 6 k | 912.7 | Giant's Blood | un objetivo | 36 s | Blackflame, Flesh Crucible, Heart of the Well, Mageblood, Prism of Belief |
+| 3 | Assassin | Perfect Strike | 105.53 M | 23.2 s | 3959 | 12 k | 6 k | 1394.3 | — | un objetivo | 57 s | Blackflame, Flesh Crucible, Heart of the Well, Mageblood, Voices |
+| 4 | Oracle | Gas Arrow (Explosion) | 100.48 M (cargas; PoB 114.67 M) | 4.9 s | 5844 | 14 k | 7 k | 1068.0 | — | un objetivo | 7 s | Asphyxia's Wrath, Cradle of Blood, Heart of the Well, Prism of Belief, Voices |
+| 5 | Infernalist | Perfect Strike | 94.15 M | 30.4 s | 7307 | 14 k | 7 k | 1445.2 | Giant's Blood | un objetivo | 15 s | Flesh Crucible, Heart of the Well, Mageblood, Voices |
 | 6 | Titan | Shadow Assault (Shade Dash) | 79.30 M (cargas; PoB 103.20 M) | 3.2 s | 5157 | 13 k | 6 k | 1457.0 | Bulwark | un objetivo | sin límite | Flesh Crucible, Mageblood, Voices |
 | 7 | Oracle | Rapid Shot (Projectile) | 78.32 M (cargas; PoB 106.70 M) | 1.2 s | 5913 | 16 k | 7 k | 952.1 | Maligaro's Virtuosity | un objetivo | 21 s | Cradle of Blood, Heart of the Well, Maligaro's Virtuosity, Prism of Belief, Voices |
 | 8 | Oracle | Gathering Storm (Perfect Dash) | 78.22 M (cargas; PoB 83.33 M) | 9.7 s | 5662 | 15 k | 7 k | 960.0 | Maligaro's Virtuosity | un objetivo | 24 s | Heart of the Well, Maligaro's Virtuosity, Megalomaniac, Prism of Belief, Voices |
