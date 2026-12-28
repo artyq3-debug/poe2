@@ -345,4 +345,9 @@ En las habilidades que ya usan Gloria (Sandblast) Zerphi's sí tiene sentido: pe
 - Eviscerate, +50 div (PoB / descontando cargas): Oracle 144 M / 33 M (~1.410 div), Acolyte 137 M / 31 M (~560 div), Master at Arms 113 M / 25 M (~1.090 div).
   10–50 div: Acolyte 16,7 M, Oracle 12,9 M, Master at Arms 7,7 M (la real de los dos Agnar: 21,5 M con ~55 div).
 - Infernal Step: mejor en Titan (11,8 M) y Shaman; Master at Arms 5,3 M / 0,55 M / 0,46 M.
-Siguiente paso: al acabar Relleno, informe y web definitivos (`python3 -m optimizer.final_report && python3 -m optimizer.phase2_html`).
+
+**Definitivo (28-12, 18:30):** Segunda tanda (1.158 + 1.077) y Relleno (753 + 1.231 + 190) completos y juntados; informe y web hechos.
+Oil Barrage «Empowered» queda fuera del informe: gasta cargas de poder y ninguna de esas builds las genera (`NEEDS_CHARGE`). Pendiente: que el
+buscador pueda añadirle un generador de cargas de poder (pide solo 0,67/s) o medir la parte normal.
+Los trozos repetidos dan resultados algo distintos con la misma clave: el que queda es el último, no el mejor.
+Siguientes ideas: Zerphi's en habilidades con Gloria propia, Whispers of the Damned, raros con precio real, varias maldiciones a la vez.

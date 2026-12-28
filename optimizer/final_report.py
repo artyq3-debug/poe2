@@ -21,6 +21,16 @@ MIN_HIT = 5900      # golpe máximo mínimo del peor tipo en las listas de daño
 DEF_HIT = {"barato": 9000, "medio": 12000, "caro": 15000}   # mínimo en «daño con defensa»
 
 
+# Partes que solo existen gastando un tipo de carga: si la build no genera esa carga, ese daño no sale nunca.
+NEEDS_CHARGE = {("Oil Barrage", "Empowered"): "usePowerCharges", ("Explosive Spear", "Frenzy-Charged"): "useFrenzyCharges",
+                ("Storm Lance", "Frenzy-Charged"): "useFrenzyCharges"}
+
+
+def has_charge(r):
+    need = NEEDS_CHARGE.get((r["gem"], (r.get("variant") or {}).get("label")))
+    return not need or bool((r.get("config") or {}).get(need))
+
+
 def load():
     from optimizer.phase2_report import boss_factor
     from optimizer.realistic import map_clear
@@ -37,7 +47,7 @@ def load():
     rows = [r for r in rows if not r.get("error") and r.get("DPS") and r.get("resOK") and r.get("reqOK") and r.get("costOK")
             and not r.get("overBudget") and not r.get("illegal")
             # Quedarse sin maná (o vida) antes de 5 s no es una build: Flame Breath salía primera en área vaciándose en 1 s.
-            and (r.get("manaSecs") is None or r["manaSecs"] >= 5)]
+            and (r.get("manaSecs") is None or r["manaSecs"] >= 5) and has_charge(r)]
     for r in rows:
         # DPS contra jefe: uso real de Gloria / cadáveres / lluvia / aturdimiento (escenario medio)
         f, kind = boss_factor(r)
